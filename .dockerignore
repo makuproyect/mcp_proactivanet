@@ -1,0 +1,28 @@
+# Dependencias: se instalan dentro de la imagen
+node_modules
+
+# Salida de compilación: se regenera dentro de la imagen
+dist
+
+# Control de versiones y artefactos de herramientas
+.git
+.gitignore
+*.log
+npm-debug.log*
+coverage
+.DS_Store
+
+# Secretos: el token nunca debe entrar en la imagen
+.env
+.env.*
+!.env.example
+
+# Documentación y spec: no se necesitan para compilar ni ejecutar el servidor.
+# Las tools ya están generadas en src/tools/generated/ (npm run generate se hace en local).
+spec
+*.md
+
+# Ficheros de Docker y compose (no afectan al build)
+Dockerfile
+docker-compose.yml
+.dockerignore

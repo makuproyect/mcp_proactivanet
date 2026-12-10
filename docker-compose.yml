@@ -1,0 +1,55 @@
+# Servicio MCP de Proactivanet en modo HTTP (Streamable HTTP en /mcp, salud en /health).
+#
+# Uso:
+#   cp .env.example .env     # y rellenar PROACTIVANET_TOKEN
+#   docker compose up -d --build
+#
+# AVISO: el modo HTTP NO tiene autenticación propia. Quien alcance el puerto publicado
+# puede invocar la API de Proactivanet con el token del servidor. No exponer a Internet
+# sin protección (VPN, red interna o proxy con autenticación).
+
+services:
+  mcp-proactivanet:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mcp-proactivanet
+    container_name: mcp-proactivanet
+    restart: unless-stopped
+
+    # Proceso init (tini) como PID 1: el servidor no maneja SIGTERM, así que sin esto
+    # `docker stop` esperaría al timeout y terminaría con SIGKILL.
+    init: true
+
+    environment:
+      # Secreto: se lee de .env (Compose lo interpola automáticamente). Sin valor, falla al arrancar.
+      PROACTIVANET_TOKEN: ${PROACTIVANET_TOKEN:?Defina PROACTIVANET_TOKEN en el fichero .env}
+
+      # Instancia de Proactivanet (no secretos). Los valores entre comentarios son los defaults;
+      # se pueden sobrescribir en .env.
+      PROACTIVANET_HOST: ${PROACTIVANET_HOST:-celsoalexdiaz.proactivanet.com}    # default: celsoalexdiaz.proactivanet.com
+      PROACTIVANET_BASE_PATH: ${PROACTIVANET_BASE_PATH:-/panet}                  # default: /panet ("/proactivanet" en producción)
+      PROACTIVANET_SCHEME: ${PROACTIVANET_SCHEME:-https}                         # default: https
+      PROACTIVANET_TOKEN_PREFIX: ${PROACTIVANET_TOKEN_PREFIX:-}                  # default: vacío
+      PROACTIVANET_ACCEPT_LANGUAGE: ${PROACTIVANET_ACCEPT_LANGUAGE:-es}          # default: es
+
+      # Transporte del servidor MCP (fijados para este servicio).
+      MCP_TRANSPORT: http                                                        # default del servicio: http
+      MCP_HOST: 0.0.0.0                                                          # obligatorio en contenedor
+      PORT: 3000                                                                 # puerto interno; si cambia, cambiar también "ports"
+
+    ports:
+      # host:contenedor. Solo tiene sentido en modo HTTP.
+      - "3000:3000"
+
+    healthcheck:
+      # Usa el propio Node (imagen node:20-alpine no trae curl ni wget).
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:' + (process.env.PORT || 3000) + '/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
