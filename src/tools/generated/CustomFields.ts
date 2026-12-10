@@ -1,0 +1,691 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: CustomFields · 8 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const CustomFieldsTools: ToolDefinition[] = [
+  {
+    "name": "custom_fields_get_values_by_id",
+    "description": "Obtiene todos los valores de un campo personalizado de tipo lista avanzada",
+    "tag": "CustomFields",
+    "method": "get",
+    "path": "/api/CustomFields/{entity_id}/values",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Sort": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Inactive": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Inactive",
+              "Links",
+              "Name",
+              "Sort"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Inactive",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "custom_fields_post_values_by_id",
+    "description": "Crea un valor concreto de un campo personalizado de tipo lista avanzada",
+    "tag": "CustomFields",
+    "method": "post",
+    "path": "/api/CustomFields/{entity_id}/values",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.CustomFieldValueConfigDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueConfigDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "Sort": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Orden"
+            },
+            "Inactive": {
+              "type": "boolean",
+              "description": "Inactivo"
+            }
+          },
+          "required": [
+            "Name"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "custom_fields_get_values_by_id_by_child_id",
+    "description": "Obtiene un valor concreto de un campo personalizado de tipo lista avanzada",
+    "tag": "CustomFields",
+    "method": "get",
+    "path": "/api/CustomFields/{entity_id}/values/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del valor del campo personalizado"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Inactive",
+              "Links",
+              "Name",
+              "Sort"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "custom_fields_put_values_by_id_by_child_id",
+    "description": "Modifica un valor concreto de un campo personalizado de tipo lista avanzada",
+    "tag": "CustomFields",
+    "method": "put",
+    "path": "/api/CustomFields/{entity_id}/values/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del valor del campo personalizado"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.CustomFieldValueConfigUpdateDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueConfigUpdateDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "Sort": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Orden"
+            },
+            "Inactive": {
+              "type": "boolean",
+              "description": "Inactivo"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "custom_fields_patch_values_by_id_by_child_id",
+    "description": "Modifica un valor concreto de un campo personalizado de tipo lista avanzada",
+    "tag": "CustomFields",
+    "method": "patch",
+    "path": "/api/CustomFields/{entity_id}/values/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del valor del campo personalizado"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "custom_fields_delete_values_by_id_by_child_id",
+    "description": "Elimina un valor concreto de un campo personalizado de tipo lista avanzada",
+    "tag": "CustomFields",
+    "method": "delete",
+    "path": "/api/CustomFields/{entity_id}/values/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del valor del campo personalizado"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "custom_fields_get_by_id",
+    "description": "Obtiene un campo personalizado",
+    "tag": "CustomFields",
+    "method": "get",
+    "path": "/api/CustomFields/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CanSelectOnlyLeafNodes",
+              "Description",
+              "Inactive",
+              "Links",
+              "ListValues",
+              "ListViews",
+              "Name",
+              "Required",
+              "Sort",
+              "SourceElementCode",
+              "Type"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "custom_fields_get",
+    "description": "Obtiene todos los campos personalizados",
+    "tag": "CustomFields",
+    "method": "get",
+    "path": "/api/CustomFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Type": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Text",
+              "Integer",
+              "Date",
+              "List",
+              "Link",
+              "TextMulti",
+              "Float",
+              "Radio",
+              "LogBook",
+              "DateTime",
+              "ListMulti",
+              "ListAdvanced",
+              "Hierarchy",
+              "Attachment"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "ListValues": {
+          "type": "string"
+        },
+        "ListViews": {
+          "type": "string"
+        },
+        "SourceElementCode": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Incidents",
+              "Problems",
+              "KB",
+              "Customers",
+              "RFCs",
+              "Portfolio",
+              "Locations",
+              "DRPs",
+              "Risks",
+              "Threats",
+              "MTAs",
+              "Computers",
+              "Devices",
+              "ComputerModels",
+              "Vendors",
+              "SoftwareCategories",
+              "HardwareCategories",
+              "CIs",
+              "Users",
+              "DBMS",
+              "Suppliers",
+              "Contracts"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Sort": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Required": {
+          "type": "boolean"
+        },
+        "Inactive": {
+          "type": "boolean"
+        },
+        "CanSelectOnlyLeafNodes": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CanSelectOnlyLeafNodes",
+              "Description",
+              "Inactive",
+              "Links",
+              "ListValues",
+              "ListViews",
+              "Name",
+              "Required",
+              "Sort",
+              "SourceElementCode",
+              "Type"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Type",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "ListValues",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ListViews",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "SourceElementCode",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Required",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Inactive",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CanSelectOnlyLeafNodes",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

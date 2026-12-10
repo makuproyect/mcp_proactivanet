@@ -1,0 +1,261 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: Metrics · 3 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const MetricsTools: ToolDefinition[] = [
+  {
+    "name": "metrics_metric_data",
+    "description": "Obtiene los datos de una métrica",
+    "tag": "Metrics",
+    "method": "get",
+    "path": "/api/Metrics/{entity_id}/metricData",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "metrics_get_by_id",
+    "description": "Obtiene una metrica",
+    "tag": "Metrics",
+    "method": "get",
+    "path": "/api/Metrics/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la metrica"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CreationDate",
+              "DateLastModified",
+              "Description",
+              "Filters",
+              "Identifier",
+              "Links",
+              "RenderType",
+              "SourceElementCode"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "metrics_get",
+    "description": "Obtiene todos las metricas",
+    "tag": "Metrics",
+    "method": "get",
+    "path": "/api/Metrics",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Identifier": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "RenderType": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Metric2D",
+              "Metric3D",
+              "MetricMeter",
+              "MetricTable",
+              "MetricIndicator",
+              "None"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "SourceElementCode": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "INCIDENTS",
+              "PROBLEMS",
+              "RFCS",
+              "RELEASES",
+              "KB",
+              "PORTFOLIO",
+              "SERVICELEVEL",
+              "ITSCM",
+              "AVAILABILITY",
+              "PCS_SERVERS",
+              "DEVICES",
+              "MOBILES",
+              "CMDB",
+              "SUPPLIERS",
+              "CONTRACTS",
+              "SOFTWARE"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "CreationDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "DateLastModified": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Filters": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CreationDate",
+              "DateLastModified",
+              "Description",
+              "Filters",
+              "Identifier",
+              "Links",
+              "RenderType",
+              "SourceElementCode"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Identifier",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "RenderType",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "SourceElementCode",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "CreationDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "DateLastModified",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Filters",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

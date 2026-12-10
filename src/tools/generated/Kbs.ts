@@ -1,0 +1,1422 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: Kbs · 17 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const KbsTools: ToolDefinition[] = [
+  {
+    "name": "kbs_get_attachments_by_id",
+    "description": "Obtiene los anexos de un tópico de KB",
+    "tag": "Kbs",
+    "method": "get",
+    "path": "/api/Kbs/{entity_id}/attachments",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del tópico de KB"
+        },
+        "PadKnowledgeBase_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PawSvcAuthUsers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "CreationDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Path": {
+          "type": "string"
+        },
+        "Base64File": {
+          "type": "string"
+        },
+        "FileName": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Base64File",
+              "CreationDate",
+              "Description",
+              "FileName",
+              "Links",
+              "PadKnowledgeBase_id",
+              "Path",
+              "PawSvcAuthUsers_id"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "PadKnowledgeBase_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PawSvcAuthUsers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CreationDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Path",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Base64File",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FileName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_post_attachments_by_id",
+    "description": "Crea un anexo para un tópico de KB",
+    "tag": "Kbs",
+    "method": "post",
+    "path": "/api/Kbs/{entity_id}/attachments",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del tópico de KB"
+        },
+        "FileData": {
+          "type": "string",
+          "description": "Upload file (contenido en base64)",
+          "contentEncoding": "base64"
+        },
+        "FormData": {
+          "$ref": "#/$defs/Models.KBAttachmentDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "FileData",
+        "FormData"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.KBAttachmentDTO": {
+          "type": "object",
+          "properties": {
+            "PawSvcAuthUsers_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id técnico"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            }
+          },
+          "required": [
+            "PawSvcAuthUsers_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "FileData",
+        "in": "formData",
+        "required": true
+      },
+      {
+        "name": "FormData",
+        "in": "formData",
+        "required": true
+      }
+    ],
+    "contentType": "multipart/form-data"
+  },
+  {
+    "name": "kbs_get_attachments_by_id_by_child_id",
+    "description": "Obtiene el anexo de un tópico de KB",
+    "tag": "Kbs",
+    "method": "get",
+    "path": "/api/Kbs/{entity_id}/attachments/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de tópico de KB"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del anexo"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Base64File",
+              "CreationDate",
+              "Description",
+              "FileName",
+              "Links",
+              "PadKnowledgeBase_id",
+              "Path",
+              "PawSvcAuthUsers_id"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_delete_attachments_by_id_by_child_id",
+    "description": "Borra un anexo de un tópico de KB",
+    "tag": "Kbs",
+    "method": "delete",
+    "path": "/api/Kbs/{entity_id}/attachments/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de tópico de KB"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del anexo"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_get_related_categories_by_id",
+    "description": "Obtiene las categorías secundarias del topico",
+    "tag": "Kbs",
+    "method": "get",
+    "path": "/api/Kbs/{entity_id}/relatedCategories",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del topico"
+        },
+        "PadKnowledgeBase_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadCategories_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadCategoriesPath": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Links",
+              "PadCategories_id",
+              "PadCategoriesPath",
+              "PadKnowledgeBase_id"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "PadKnowledgeBase_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadCategories_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadCategoriesPath",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_get_related_categories_by_id_by_child_id",
+    "description": "Obtiene una categoría secundaria del topico",
+    "tag": "Kbs",
+    "method": "get",
+    "path": "/api/Kbs/{entity_id}/relatedCategories/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del topico"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la categoría secundaria del topico"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Links",
+              "PadCategories_id",
+              "PadCategoriesPath",
+              "PadKnowledgeBase_id"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_get_related_kbs_by_id",
+    "description": "Obtiene los topicos de KB relacionados con un topico de KB",
+    "tag": "Kbs",
+    "method": "get",
+    "path": "/api/Kbs/{entity_id}/relatedKbs",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del topico KB"
+        },
+        "PadKnowledgeBase_idRelated": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "RelationComments": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Links",
+              "PadKnowledgeBase_idRelated",
+              "RelationComments"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "PadKnowledgeBase_idRelated",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "RelationComments",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_get_related_kbs_by_id_by_child_id",
+    "description": "Obtiene un topico KB relacionado con un topico de KB",
+    "tag": "Kbs",
+    "method": "get",
+    "path": "/api/Kbs/{entity_id}/relatedKbs/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del topico KB"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del topico de KB relacionado"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Links",
+              "PadKnowledgeBase_idRelated",
+              "RelationComments"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_feedback",
+    "description": "Crear valoración en un tópico de la KB",
+    "tag": "Kbs",
+    "method": "post",
+    "path": "/api/Kbs/{entity_id}/feedback",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del topico"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.FeedbackDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.FeedbackDTO": {
+          "type": "object",
+          "properties": {
+            "Type": {
+              "type": "string",
+              "description": "Origen de la valoración",
+              "enum": [
+                "User",
+                "Technician"
+              ]
+            },
+            "Author_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id autor de la valoración"
+            },
+            "Favorite": {
+              "type": "boolean",
+              "description": "Determina si se marcó como favorito el tópico"
+            },
+            "Useful": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Determina si se marcó como útil el tópico"
+            },
+            "Rating": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Puntuación que se le da al tópico"
+            },
+            "Comments": {
+              "type": "string",
+              "description": "Comentarios de la valoración"
+            }
+          },
+          "required": [
+            "Type"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_get_custom_fields_by_id",
+    "description": "Obtiene los campos personalizados del elemento",
+    "tag": "Kbs",
+    "method": "get",
+    "path": "/api/Kbs/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "Elements_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "CustomField_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Value": {
+          "type": "string"
+        },
+        "View": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Elements_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CustomField_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Value",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "View",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_put_custom_fields_by_id",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "tag": "Kbs",
+    "method": "put",
+    "path": "/api/Kbs/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Models.CustomFieldValueMultiDTO"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueMultiDTO": {
+          "type": "object",
+          "properties": {
+            "CustomField_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado"
+            },
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          },
+          "required": [
+            "CustomField_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_patch_custom_fields_by_id",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "tag": "Kbs",
+    "method": "patch",
+    "path": "/api/Kbs/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KeyValuePair_Guid_PatchDocumentJSON_"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "KeyValuePair_Guid_PatchDocumentJSON_": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_get_custom_fields_by_id_by_child_id",
+    "description": "Obtiene un campo personalizado de un elemento",
+    "tag": "Kbs",
+    "method": "get",
+    "path": "/api/Kbs/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a obtener"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_put_custom_fields_by_id_by_child_id",
+    "description": "Modifica el valor del campo personalizado de un elemento",
+    "tag": "Kbs",
+    "method": "put",
+    "path": "/api/Kbs/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueSingleDTO": {
+          "type": "object",
+          "properties": {
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_patch_custom_fields_by_id_by_child_id",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "tag": "Kbs",
+    "method": "patch",
+    "path": "/api/Kbs/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_get_by_id",
+    "description": "Obtiene un topico de la KB",
+    "tag": "Kbs",
+    "method": "get",
+    "path": "/api/Kbs/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del tópico de la KB"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Code",
+              "CreationDate",
+              "Description",
+              "Keywords",
+              "LastModifiedDate",
+              "Links",
+              "NumAccesesPortal",
+              "NumAccesesServiceDesk",
+              "PadCategories_id",
+              "PadCategoriesPath",
+              "PawSvcAuthUsers_id",
+              "Published",
+              "Solution",
+              "Status",
+              "Title"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "kbs_get",
+    "description": "Obtiene todos los topicos de la KB",
+    "tag": "Kbs",
+    "method": "get",
+    "path": "/api/Kbs",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Title": {
+          "type": "string"
+        },
+        "Code": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Solution": {
+          "type": "string"
+        },
+        "Status": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "NewOrDraft",
+              "AuthPending",
+              "Production"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Published": {
+          "type": "boolean"
+        },
+        "Keywords": {
+          "type": "string"
+        },
+        "PawSvcAuthUsers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadCategories_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadCategoriesPath": {
+          "type": "string"
+        },
+        "CreationDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "LastModifiedDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "NumAccesesServiceDesk": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "NumAccesesPortal": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Code",
+              "CreationDate",
+              "Description",
+              "Keywords",
+              "LastModifiedDate",
+              "Links",
+              "NumAccesesPortal",
+              "NumAccesesServiceDesk",
+              "PadCategories_id",
+              "PadCategoriesPath",
+              "PawSvcAuthUsers_id",
+              "Published",
+              "Solution",
+              "Status",
+              "Title"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Title",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Code",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Solution",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Status",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Published",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Keywords",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PawSvcAuthUsers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadCategories_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadCategoriesPath",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CreationDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LastModifiedDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "NumAccesesServiceDesk",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "NumAccesesPortal",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

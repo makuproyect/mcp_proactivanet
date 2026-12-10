@@ -1,0 +1,424 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: OSFamilies · 5 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const OSFamiliesTools: ToolDefinition[] = [
+  {
+    "name": "osfamilies_get_by_id",
+    "description": "Obtiene una familia de sistemas operativos",
+    "tag": "OSFamilies",
+    "method": "get",
+    "path": "/api/OSFamilies/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la familia de sistemas operativos"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Links",
+              "Name",
+              "PadContracts_id",
+              "PadContractsName",
+              "PadSuppliers_id",
+              "PadSuppliersName",
+              "Server",
+              "Type"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "osfamilies_put_by_id",
+    "description": "Modifica una familia de sistemas operativos",
+    "tag": "OSFamilies",
+    "method": "put",
+    "path": "/api/OSFamilies/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la familia de sistemas operativos"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.OSFamilyUpdateDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.OSFamilyUpdateDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre del cliente"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Denominación comercial"
+            },
+            "Server": {
+              "type": "boolean",
+              "description": "Servidor"
+            },
+            "Type": {
+              "type": "string",
+              "description": "Tipo",
+              "enum": [
+                "Windows",
+                "Unix_Linux",
+                "MacOs",
+                "Others",
+                "BlackBerry_OS",
+                "Android",
+                "iOS",
+                "Windows_Phone",
+                "Chrome_OS"
+              ]
+            },
+            "PadSuppliers_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Proveedor"
+            },
+            "PadContracts_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Contrato"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "osfamilies_patch_by_id",
+    "description": "Modifica un modelo de familia de sistema operativo",
+    "tag": "OSFamilies",
+    "method": "patch",
+    "path": "/api/OSFamilies/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la familia de sistemas operativos"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "osfamilies_get",
+    "description": "Obtiene todas las familias de sistemas operativos",
+    "tag": "OSFamilies",
+    "method": "get",
+    "path": "/api/OSFamilies",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Server": {
+          "type": "boolean"
+        },
+        "Type": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Windows",
+              "Unix_Linux",
+              "MacOs",
+              "Others",
+              "BlackBerry_OS",
+              "Android",
+              "iOS",
+              "Windows_Phone",
+              "Chrome_OS"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "PadSuppliers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadSuppliersName": {
+          "type": "string"
+        },
+        "PadContracts_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadContractsName": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Links",
+              "Name",
+              "PadContracts_id",
+              "PadContractsName",
+              "PadSuppliers_id",
+              "PadSuppliersName",
+              "Server",
+              "Type"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Server",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Type",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "PadSuppliers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadSuppliersName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContracts_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContractsName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "osfamilies_post",
+    "description": "Creación de una familia de sistemas operativos",
+    "tag": "OSFamilies",
+    "method": "post",
+    "path": "/api/OSFamilies",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Models.OSFamilyDTO"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.OSFamilyDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre del cliente"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Denominación comercial"
+            },
+            "Server": {
+              "type": "boolean",
+              "description": "Servidor"
+            },
+            "Type": {
+              "type": "string",
+              "description": "Tipo",
+              "enum": [
+                "Windows",
+                "Unix_Linux",
+                "MacOs",
+                "Others",
+                "BlackBerry_OS",
+                "Android",
+                "iOS",
+                "Windows_Phone",
+                "Chrome_OS"
+              ]
+            },
+            "PadSuppliers_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Proveedor"
+            },
+            "PadContracts_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Contrato"
+            }
+          },
+          "required": [
+            "Name",
+            "Type"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

@@ -1,0 +1,256 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: NetDiscover · 2 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const NetDiscoverTools: ToolDefinition[] = [
+  {
+    "name": "net_discover_get_by_id",
+    "description": "GET /api/NetDiscover/{entity_id}",
+    "tag": "NetDiscover",
+    "method": "get",
+    "path": "/api/NetDiscover/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "BootDate",
+              "ClientLastAuditDate",
+              "FromNetWatch",
+              "Hostname",
+              "Ignored",
+              "Ip",
+              "Links",
+              "Mac",
+              "NetIp",
+              "NetMask",
+              "NicVendor",
+              "OsName",
+              "PanNetworks_id",
+              "PanNetworksName"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "net_discover_get",
+    "description": "Obtiene todos los activos detectados en la red",
+    "tag": "NetDiscover",
+    "method": "get",
+    "path": "/api/NetDiscover",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Ip": {
+          "type": "string"
+        },
+        "Mac": {
+          "type": "string"
+        },
+        "NicVendor": {
+          "type": "string"
+        },
+        "Hostname": {
+          "type": "string"
+        },
+        "OsName": {
+          "type": "string"
+        },
+        "ClientLastAuditDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "BootDate": {
+          "type": "string"
+        },
+        "NetIp": {
+          "type": "string"
+        },
+        "NetMask": {
+          "type": "string"
+        },
+        "PanNetworksName": {
+          "type": "string"
+        },
+        "PanNetworks_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "FromNetWatch": {
+          "type": "boolean"
+        },
+        "Ignored": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "BootDate",
+              "ClientLastAuditDate",
+              "FromNetWatch",
+              "Hostname",
+              "Ignored",
+              "Ip",
+              "Links",
+              "Mac",
+              "NetIp",
+              "NetMask",
+              "NicVendor",
+              "OsName",
+              "PanNetworks_id",
+              "PanNetworksName"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Ip",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Mac",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "NicVendor",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Hostname",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "OsName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ClientLastAuditDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "BootDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "NetIp",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "NetMask",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanNetworksName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanNetworks_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FromNetWatch",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Ignored",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

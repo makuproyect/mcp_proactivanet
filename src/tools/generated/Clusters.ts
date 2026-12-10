@@ -1,0 +1,319 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: Clusters · 3 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const ClustersTools: ToolDefinition[] = [
+  {
+    "name": "clusters_nodes",
+    "description": "Obtiene los nodos de un clúster",
+    "tag": "Clusters",
+    "method": "get",
+    "path": "/api/Clusters/{entity_id}/nodes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del clúster"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "PanComputers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Links",
+              "Name",
+              "PanComputers_id"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanComputers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "clusters_get",
+    "description": "Obtiene todos los clústeres",
+    "tag": "Clusters",
+    "method": "get",
+    "path": "/api/Clusters",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Name": {
+          "type": "string"
+        },
+        "Type": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Windows",
+              "Linux_KeepAlived",
+              "Kubernetes",
+              "Linux_PaceMaker"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Infrastructure": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "OnPremises",
+              "IaaS"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "CloudProvider": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "AWS",
+              "Azure",
+              "Google",
+              "OCI"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Ips": {
+          "type": "string"
+        },
+        "NumClusterNodes": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CloudProvider",
+              "Infrastructure",
+              "Ips",
+              "Links",
+              "Name",
+              "NumClusterNodes",
+              "Type"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Type",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Infrastructure",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "CloudProvider",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Ips",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "NumClusterNodes",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "clusters_get_by_id",
+    "description": "Obtiene un clúster",
+    "tag": "Clusters",
+    "method": "get",
+    "path": "/api/Clusters/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del clúster"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CloudProvider",
+              "Infrastructure",
+              "Ips",
+              "Links",
+              "Name",
+              "NumClusterNodes",
+              "Type"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

@@ -1,0 +1,604 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: LocationRules · 6 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const LocationRulesTools: ToolDefinition[] = [
+  {
+    "name": "location_rules_get_by_id",
+    "description": "Obtiene los datos de una regla de localización automática",
+    "tag": "LocationRules",
+    "method": "get",
+    "path": "/api/LocationRules/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la regla"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "ActiveDevs",
+              "ActivePCs",
+              "Final_Ip",
+              "Initial_Ip",
+              "Links",
+              "Net_Ip",
+              "Net_Mask",
+              "PanLocations_id",
+              "PanOUsAD_id",
+              "Pattern",
+              "PatternMode",
+              "Position",
+              "Type"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "location_rules_put_by_id",
+    "description": "Modifica una regla de localización automática",
+    "tag": "LocationRules",
+    "method": "put",
+    "path": "/api/LocationRules/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la regla de localización automática"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.LocationRuleDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.LocationRuleDTO": {
+          "type": "object",
+          "properties": {
+            "Type": {
+              "type": "string",
+              "description": "Criterio de búsqueda",
+              "enum": [
+                "IP",
+                "NAME",
+                "DOMAIN",
+                "EXTRA",
+                "IP_RANGE",
+                "IP_NET",
+                "OU"
+              ]
+            },
+            "PatternMode": {
+              "type": "string",
+              "description": "Modo de búsqueda",
+              "enum": [
+                "BEGINS_WITH",
+                "ENDS_WITH",
+                "INCLUDES",
+                "IS_BLANK",
+                "IS_EQUAL",
+                "NOT_BEGINS_WITH",
+                "NOT_ENDS_WITH",
+                "NOT_INCLUDES",
+                "NOT_IS_BLANK",
+                "NOT_IS_EQUAL",
+                "GREATER_THAN",
+                "GREATER_OR_EQUAL_THAN",
+                "LESS_THAN",
+                "LESS_OR_EQUAL_THAN",
+                "REG_EXP"
+              ]
+            },
+            "PanLocations_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Localización"
+            },
+            "Pattern": {
+              "type": "string",
+              "description": "Patrón (criterios IP, DOMAIN, EXTRA, NAME)"
+            },
+            "Initial_Ip": {
+              "type": "string",
+              "description": "IP incial (criterio IP_RANGE)"
+            },
+            "Final_Ip": {
+              "type": "string",
+              "description": "IP Final (criterio IP_RANGE)"
+            },
+            "Net_Ip": {
+              "type": "string",
+              "description": "IP Red (criterio IP_NET)"
+            },
+            "Net_Mask": {
+              "type": "string",
+              "description": "Máscara de Red (criterio IP_NET)"
+            },
+            "PanOUsAD_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id OU (criterio OU)"
+            },
+            "Position": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Orden"
+            },
+            "ActivePCs": {
+              "type": "boolean",
+              "description": "Aplica a PCs"
+            },
+            "ActiveDevs": {
+              "type": "boolean",
+              "description": "Aplica a dispositivos (Excluido para criterios de búsqueda OU y DOMAIN)"
+            }
+          },
+          "required": [
+            "Type",
+            "PanLocations_id",
+            "Position",
+            "ActivePCs",
+            "ActiveDevs"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "location_rules_patch_by_id",
+    "description": "Modifica una regla de localización automática",
+    "tag": "LocationRules",
+    "method": "patch",
+    "path": "/api/LocationRules/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la regla de localización automática"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "location_rules_delete_by_id",
+    "description": "Elimina una regla de localización automática",
+    "tag": "LocationRules",
+    "method": "delete",
+    "path": "/api/LocationRules/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la regla de localización automática"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "location_rules_get",
+    "description": "Obtiene los datos de todas las reglas de localización automática",
+    "tag": "LocationRules",
+    "method": "get",
+    "path": "/api/LocationRules",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Type": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "IP",
+              "NAME",
+              "DOMAIN",
+              "EXTRA",
+              "IP_RANGE",
+              "IP_NET",
+              "OU"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "PatternMode": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "BEGINS_WITH",
+              "ENDS_WITH",
+              "INCLUDES",
+              "IS_BLANK",
+              "IS_EQUAL",
+              "NOT_BEGINS_WITH",
+              "NOT_ENDS_WITH",
+              "NOT_INCLUDES",
+              "NOT_IS_BLANK",
+              "NOT_IS_EQUAL",
+              "GREATER_THAN",
+              "GREATER_OR_EQUAL_THAN",
+              "LESS_THAN",
+              "LESS_OR_EQUAL_THAN",
+              "REG_EXP"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Pattern": {
+          "type": "string"
+        },
+        "Initial_Ip": {
+          "type": "string"
+        },
+        "Final_Ip": {
+          "type": "string"
+        },
+        "Net_Ip": {
+          "type": "string"
+        },
+        "Net_Mask": {
+          "type": "string"
+        },
+        "Position": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "PanLocations_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PanOUsAD_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "ActivePCs": {
+          "type": "boolean"
+        },
+        "ActiveDevs": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "ActiveDevs",
+              "ActivePCs",
+              "Final_Ip",
+              "Initial_Ip",
+              "Links",
+              "Net_Ip",
+              "Net_Mask",
+              "PanLocations_id",
+              "PanOUsAD_id",
+              "Pattern",
+              "PatternMode",
+              "Position",
+              "Type"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Type",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "PatternMode",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Pattern",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Initial_Ip",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Final_Ip",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Net_Ip",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Net_Mask",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Position",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanLocations_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanOUsAD_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ActivePCs",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ActiveDevs",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "location_rules_post",
+    "description": "Creación de una regla de localización automática",
+    "tag": "LocationRules",
+    "method": "post",
+    "path": "/api/LocationRules",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Models.LocationRuleDTO"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.LocationRuleDTO": {
+          "type": "object",
+          "properties": {
+            "Type": {
+              "type": "string",
+              "description": "Criterio de búsqueda",
+              "enum": [
+                "IP",
+                "NAME",
+                "DOMAIN",
+                "EXTRA",
+                "IP_RANGE",
+                "IP_NET",
+                "OU"
+              ]
+            },
+            "PatternMode": {
+              "type": "string",
+              "description": "Modo de búsqueda",
+              "enum": [
+                "BEGINS_WITH",
+                "ENDS_WITH",
+                "INCLUDES",
+                "IS_BLANK",
+                "IS_EQUAL",
+                "NOT_BEGINS_WITH",
+                "NOT_ENDS_WITH",
+                "NOT_INCLUDES",
+                "NOT_IS_BLANK",
+                "NOT_IS_EQUAL",
+                "GREATER_THAN",
+                "GREATER_OR_EQUAL_THAN",
+                "LESS_THAN",
+                "LESS_OR_EQUAL_THAN",
+                "REG_EXP"
+              ]
+            },
+            "PanLocations_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Localización"
+            },
+            "Pattern": {
+              "type": "string",
+              "description": "Patrón (criterios IP, DOMAIN, EXTRA, NAME)"
+            },
+            "Initial_Ip": {
+              "type": "string",
+              "description": "IP incial (criterio IP_RANGE)"
+            },
+            "Final_Ip": {
+              "type": "string",
+              "description": "IP Final (criterio IP_RANGE)"
+            },
+            "Net_Ip": {
+              "type": "string",
+              "description": "IP Red (criterio IP_NET)"
+            },
+            "Net_Mask": {
+              "type": "string",
+              "description": "Máscara de Red (criterio IP_NET)"
+            },
+            "PanOUsAD_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id OU (criterio OU)"
+            },
+            "Position": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Orden"
+            },
+            "ActivePCs": {
+              "type": "boolean",
+              "description": "Aplica a PCs"
+            },
+            "ActiveDevs": {
+              "type": "boolean",
+              "description": "Aplica a dispositivos (Excluido para criterios de búsqueda OU y DOMAIN)"
+            }
+          },
+          "required": [
+            "Type",
+            "PanLocations_id",
+            "Position",
+            "ActivePCs",
+            "ActiveDevs"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

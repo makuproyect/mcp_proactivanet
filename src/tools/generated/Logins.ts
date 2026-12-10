@@ -1,0 +1,218 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: Logins · 2 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const LoginsTools: ToolDefinition[] = [
+  {
+    "name": "logins_get_by_id",
+    "description": "Obtiene un login",
+    "tag": "Logins",
+    "method": "get",
+    "path": "/api/Logins/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del login"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "DomainName",
+              "Hostname",
+              "Links",
+              "ListIPs",
+              "LoginDate",
+              "Name",
+              "PanComputers_id",
+              "PanUsers_id",
+              "SurName",
+              "Username"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "logins_get",
+    "description": "Obtiene todos los logins",
+    "tag": "Logins",
+    "method": "get",
+    "path": "/api/Logins",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "LoginDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "PanUsers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "SurName": {
+          "type": "string"
+        },
+        "Username": {
+          "type": "string"
+        },
+        "DomainName": {
+          "type": "string"
+        },
+        "PanComputers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Hostname": {
+          "type": "string"
+        },
+        "ListIPs": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "DomainName",
+              "Hostname",
+              "Links",
+              "ListIPs",
+              "LoginDate",
+              "Name",
+              "PanComputers_id",
+              "PanUsers_id",
+              "SurName",
+              "Username"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "LoginDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanUsers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "SurName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Username",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "DomainName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanComputers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Hostname",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ListIPs",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

@@ -1,0 +1,819 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: Groups · 11 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const GroupsTools: ToolDefinition[] = [
+  {
+    "name": "groups_get_technicians_by_id",
+    "description": "Obtiene los técnicos que pertenecen al grupo",
+    "tag": "Groups",
+    "method": "get",
+    "path": "/api/Groups/{entity_id}/technicians",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del grupo"
+        },
+        "Username": {
+          "type": "string"
+        },
+        "FirstName": {
+          "type": "string"
+        },
+        "LastName": {
+          "type": "string"
+        },
+        "DisplayName": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Email": {
+          "type": "string"
+        },
+        "Telephone": {
+          "type": "string"
+        },
+        "External": {
+          "type": "boolean"
+        },
+        "Inactive": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "DisplayName",
+              "Email",
+              "External",
+              "FirstName",
+              "Inactive",
+              "LastName",
+              "Links",
+              "Telephone",
+              "Username"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Username",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FirstName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LastName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "DisplayName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Email",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Telephone",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "External",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Inactive",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "groups_post_technicians_by_id",
+    "description": "Asigna un técnico a un grupo",
+    "tag": "Groups",
+    "method": "post",
+    "path": "/api/Groups/{entity_id}/technicians",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del grupo"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.GroupTechnicianDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.GroupTechnicianDTO": {
+          "type": "object",
+          "properties": {
+            "PawSvcAuthUsers_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del técnico"
+            }
+          },
+          "required": [
+            "PawSvcAuthUsers_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "groups_delete_technicians_by_id_by_child_id",
+    "description": "Elimina un técnico de un grupo",
+    "tag": "Groups",
+    "method": "delete",
+    "path": "/api/Groups/{entity_id}/technicians/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del grupo"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del técnico a eliminar"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "groups_get_roles_by_id",
+    "description": "Obtiene los roles del grupo",
+    "tag": "Groups",
+    "method": "get",
+    "path": "/api/Groups/{entity_id}/roles",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del grupo"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Alias": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Inactive": {
+          "type": "boolean"
+        },
+        "SystemRole": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Alias",
+              "Description",
+              "Inactive",
+              "Links",
+              "Name",
+              "SystemRole"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Alias",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Inactive",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "SystemRole",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "groups_post_roles_by_id",
+    "description": "Asigna un rol al grupo",
+    "tag": "Groups",
+    "method": "post",
+    "path": "/api/Groups/{entity_id}/roles",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del grupo"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.GroupRoleDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.GroupRoleDTO": {
+          "type": "object",
+          "properties": {
+            "PawSvcAuthRoles_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del rol"
+            }
+          },
+          "required": [
+            "PawSvcAuthRoles_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "groups_delete_roles_by_id_by_child_id",
+    "description": "Elimina un rol del grupo",
+    "tag": "Groups",
+    "method": "delete",
+    "path": "/api/Groups/{entity_id}/roles/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del grupo"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del rol"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "groups_get_by_id",
+    "description": "Obtiene un grupo",
+    "tag": "Groups",
+    "method": "get",
+    "path": "/api/Groups/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del grupo"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Email",
+              "External",
+              "Inactive",
+              "Links",
+              "Name"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "groups_put_by_id",
+    "description": "Modifica un grupo",
+    "tag": "Groups",
+    "method": "put",
+    "path": "/api/Groups/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del grupo a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.GroupUpdateDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.GroupUpdateDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre de grupo"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "Email": {
+              "type": "string",
+              "description": "Email"
+            },
+            "External": {
+              "type": "boolean",
+              "description": "Externo"
+            },
+            "Inactive": {
+              "type": "boolean",
+              "description": "Inactivo"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "groups_patch_by_id",
+    "description": "Modifica un grupo",
+    "tag": "Groups",
+    "method": "patch",
+    "path": "/api/Groups/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del grupo a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "groups_get",
+    "description": "Obtiene todos los grupos",
+    "tag": "Groups",
+    "method": "get",
+    "path": "/api/Groups",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Email": {
+          "type": "string"
+        },
+        "External": {
+          "type": "boolean"
+        },
+        "Inactive": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Email",
+              "External",
+              "Inactive",
+              "Links",
+              "Name"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Email",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "External",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Inactive",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "groups_post",
+    "description": "Creación de un grupo",
+    "tag": "Groups",
+    "method": "post",
+    "path": "/api/Groups",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Models.GroupDTO"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.GroupDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre de grupo"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "Email": {
+              "type": "string",
+              "description": "Email"
+            },
+            "External": {
+              "type": "boolean",
+              "description": "Externo"
+            },
+            "Inactive": {
+              "type": "boolean",
+              "description": "Inactivo"
+            }
+          },
+          "required": [
+            "Name"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

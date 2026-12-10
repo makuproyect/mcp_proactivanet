@@ -1,0 +1,1012 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: Suppliers · 14 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const SuppliersTools: ToolDefinition[] = [
+  {
+    "name": "suppliers_accept",
+    "description": "Acepta un proveedor",
+    "tag": "Suppliers",
+    "method": "put",
+    "path": "/api/Suppliers/{entity_id}/accept",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del proveedor"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.AcceptSupplierDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.AcceptSupplierDTO": {
+          "type": "object",
+          "properties": {
+            "pawSvcAuthGroups_idAuthorizer": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del grupo"
+            },
+            "PawSvcAuthUsers_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del técnico"
+            },
+            "pawSvcAuthUsers_idAuthSign": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id de técnico que firma"
+            },
+            "Comments": {
+              "type": "string",
+              "description": "Comentarios"
+            }
+          },
+          "required": [
+            "pawSvcAuthGroups_idAuthorizer",
+            "pawSvcAuthUsers_idAuthSign"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "suppliers_reject",
+    "description": "Rechaza un proveedor",
+    "tag": "Suppliers",
+    "method": "put",
+    "path": "/api/Suppliers/{entity_id}/reject",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del proveedor"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.RejectSupplierDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.RejectSupplierDTO": {
+          "type": "object",
+          "properties": {
+            "pawSvcAuthUsers_idAuthSign": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id de técnico que firma"
+            },
+            "Comments": {
+              "type": "string",
+              "description": "Comentarios"
+            }
+          },
+          "required": [
+            "pawSvcAuthUsers_idAuthSign"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "suppliers_retire",
+    "description": "Retira un proveedor",
+    "tag": "Suppliers",
+    "method": "put",
+    "path": "/api/Suppliers/{entity_id}/retire",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del proveedor"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.RetireSupplierDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.RetireSupplierDTO": {
+          "type": "object",
+          "properties": {
+            "pawSvcAuthUsers_idRetireSign": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id de técnico que firma"
+            },
+            "Comments": {
+              "type": "string",
+              "description": "Comentarios"
+            },
+            "RetirementEstimatedDate": {
+              "type": "string",
+              "format": "date-time",
+              "description": "appFechaPrevistaDeRetirada"
+            }
+          },
+          "required": [
+            "pawSvcAuthUsers_idRetireSign"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "suppliers_get_custom_fields_by_id",
+    "description": "Obtiene los campos personalizados del elemento",
+    "tag": "Suppliers",
+    "method": "get",
+    "path": "/api/Suppliers/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "Elements_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "CustomField_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Value": {
+          "type": "string"
+        },
+        "View": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Elements_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CustomField_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Value",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "View",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "suppliers_put_custom_fields_by_id",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "tag": "Suppliers",
+    "method": "put",
+    "path": "/api/Suppliers/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Models.CustomFieldValueMultiDTO"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueMultiDTO": {
+          "type": "object",
+          "properties": {
+            "CustomField_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado"
+            },
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          },
+          "required": [
+            "CustomField_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "suppliers_patch_custom_fields_by_id",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "tag": "Suppliers",
+    "method": "patch",
+    "path": "/api/Suppliers/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KeyValuePair_Guid_PatchDocumentJSON_"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "KeyValuePair_Guid_PatchDocumentJSON_": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "suppliers_get_custom_fields_by_id_by_child_id",
+    "description": "Obtiene un campo personalizado de un elemento",
+    "tag": "Suppliers",
+    "method": "get",
+    "path": "/api/Suppliers/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a obtener"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "suppliers_put_custom_fields_by_id_by_child_id",
+    "description": "Modifica el valor del campo personalizado de un elemento",
+    "tag": "Suppliers",
+    "method": "put",
+    "path": "/api/Suppliers/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueSingleDTO": {
+          "type": "object",
+          "properties": {
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "suppliers_patch_custom_fields_by_id_by_child_id",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "tag": "Suppliers",
+    "method": "patch",
+    "path": "/api/Suppliers/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "suppliers_get_by_id",
+    "description": "Obtiene un proveedor",
+    "tag": "Suppliers",
+    "method": "get",
+    "path": "/api/Suppliers/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del proveedor"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CIF",
+              "Code",
+              "Description",
+              "Identifier",
+              "Links",
+              "Name",
+              "padSuppliersCriticalities_id",
+              "padSuppliersCriticalitiesName",
+              "padSuppliersTypes_id",
+              "padSuppliersTypesName",
+              "Status"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "suppliers_put_by_id",
+    "description": "Modifica un proveedor",
+    "tag": "Suppliers",
+    "method": "put",
+    "path": "/api/Suppliers/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del proveedor"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.SupplierUpdateDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.SupplierUpdateDTO": {
+          "type": "object",
+          "properties": {
+            "Identifier": {
+              "type": "string",
+              "description": "Identificador"
+            },
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción (texto plano)"
+            },
+            "PadSuppliersTypes_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Tipo"
+            },
+            "PadSuppliersCriticalities_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Criticidad"
+            },
+            "CIF": {
+              "type": "string",
+              "description": "CIF"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "suppliers_patch_by_id",
+    "description": "Modifica un proveedor",
+    "tag": "Suppliers",
+    "method": "patch",
+    "path": "/api/Suppliers/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del proveedor"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "suppliers_get",
+    "description": "Obtiene todos los proveedores",
+    "tag": "Suppliers",
+    "method": "get",
+    "path": "/api/Suppliers",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Code": {
+          "type": "string"
+        },
+        "Identifier": {
+          "type": "string"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "CIF": {
+          "type": "string"
+        },
+        "Status": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "New",
+              "Rejected",
+              "Active",
+              "Retired"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "padSuppliersTypes_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "padSuppliersTypesName": {
+          "type": "string"
+        },
+        "padSuppliersCriticalities_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "padSuppliersCriticalitiesName": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CIF",
+              "Code",
+              "Description",
+              "Identifier",
+              "Links",
+              "Name",
+              "padSuppliersCriticalities_id",
+              "padSuppliersCriticalitiesName",
+              "padSuppliersTypes_id",
+              "padSuppliersTypesName",
+              "Status"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Code",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Identifier",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CIF",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Status",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "padSuppliersTypes_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "padSuppliersTypesName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "padSuppliersCriticalities_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "padSuppliersCriticalitiesName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "suppliers_post",
+    "description": "Creación de un proveedor",
+    "tag": "Suppliers",
+    "method": "post",
+    "path": "/api/Suppliers",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Models.SupplierDTO"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.SupplierDTO": {
+          "type": "object",
+          "properties": {
+            "Identifier": {
+              "type": "string",
+              "description": "Identificador"
+            },
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción (texto plano)"
+            },
+            "PadSuppliersTypes_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Tipo"
+            },
+            "PadSuppliersCriticalities_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Criticidad"
+            },
+            "CIF": {
+              "type": "string",
+              "description": "CIF"
+            }
+          },
+          "required": [
+            "Identifier",
+            "Name",
+            "PadSuppliersTypes_id",
+            "PadSuppliersCriticalities_id",
+            "CIF"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

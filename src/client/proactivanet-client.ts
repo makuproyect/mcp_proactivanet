@@ -1,0 +1,292 @@
+/**
+ * Cliente HTTP genérico para la API REST de Proactivanet.
+ *
+ * Variables de entorno (se leen en createProactivanetClient(), no al importar el módulo):
+ *
+ * - PROACTIVANET_HOST            Host de la instancia. Default: "celsoalexdiaz.proactivanet.com".
+ * - PROACTIVANET_BASE_PATH       basePath del swagger (prefijo de ruta de la API). Default: "/panet".
+ *                                El mismo host sirve producción con "/proactivanet". Vacío o "/" = raíz.
+ * - PROACTIVANET_SCHEME          "https" (default) o "http" (solo entornos de prueba locales).
+ * - PROACTIVANET_TOKEN           Token de autorización. SIN default: si falta o está vacío,
+ *                                createProactivanetClient() lanza ProactivanetClientError.
+ *                                Se recorta de espacios sobrantes. Nunca se loguea ni se expone.
+ * - PROACTIVANET_TOKEN_PREFIX    Texto que se antepone tal cual al token en el header Authorization.
+ *                                Default: "" (token crudo, porque el esquema del swagger es apiKey,
+ *                                no Bearer). Ej.: "Bearer " (con el espacio incluido) si hiciera falta.
+ * - PROACTIVANET_ACCEPT_LANGUAGE Valor del header Accept-Language
+ *                                (es, en, ca, eu, fr, de, ro, no, pl, pt, sk, fi, sv, tr, ru, da, cs, zh, hi).
+ *                                Default: "es".
+ *
+ * Límites de uso (ver info.description del swagger):
+ * - 429: por volumen/concurrencia o por cuota. Se expone retryAfterSeconds (cabecera Retry-After).
+ * - 503: petición pesada cancelada por el servidor. Se expone retryAfterSeconds si viene.
+ * - 401: token inválido o caducado. 400: error de validación.
+ * El cliente NO reintenta automáticamente: el llamador decide cuándo reintentar.
+ *
+ * Seguridad: el token solo viaja en el header Authorization. Las peticiones no siguen
+ * redirecciones (evita reenviar el token a otro host) y ningún error ni log contiene el token.
+ */
+
+import {
+  ProactivanetClientError,
+  ProactivanetNetworkError,
+  createApiError,
+} from "./errors.js";
+
+export {
+  ProactivanetApiError,
+  ProactivanetClientError,
+  ProactivanetNetworkError,
+} from "./errors.js";
+
+export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+
+export type QueryPrimitive = string | number | boolean;
+export type QueryValue = QueryPrimitive | QueryPrimitive[] | null | undefined;
+
+export interface CallOperationParams {
+  method: HttpMethod;
+  /** Ruta de la operación relativa al basePath, p. ej. "/api/incidents/{incidentId}". */
+  path: string;
+  /** Valores para sustituir los placeholders {nombre} de `path`. */
+  pathParams?: Record<string, string | number>;
+  /**
+   * Parámetros de querystring. undefined/null se omiten; "" se envía como "clave=" (filtro "sin valor");
+   * los arrays se unen con "," (formato del API).
+   */
+  query?: Record<string, QueryValue>;
+  /** Cuerpo JSON. Solo permitido en POST, PUT y PATCH. */
+  body?: unknown;
+}
+
+export interface ProactivanetResponse<T = unknown> {
+  status: number;
+  data: T;
+}
+
+export interface ProactivanetConfig {
+  readonly scheme: "http" | "https";
+  readonly host: string;
+  /** "" o un path como "/panet" (sin barra final). */
+  readonly basePath: string;
+  /** scheme://host + basePath, sin barra final. */
+  readonly baseUrl: string;
+  readonly acceptLanguage: string;
+  /** Prefijo del header Authorization (no secreto). */
+  readonly tokenPrefix: string;
+}
+
+export interface ProactivanetClient {
+  /** Configuración efectiva. No contiene el token. */
+  readonly config: ProactivanetConfig;
+  callOperation<T = unknown>(params: CallOperationParams): Promise<ProactivanetResponse<T>>;
+}
+
+export interface CreateProactivanetClientOptions {
+  /** Origen de variables de entorno. Por defecto process.env. */
+  env?: Readonly<Record<string, string | undefined>>;
+  /** Implementación de fetch (útil para tests). Por defecto la global de Node. */
+  fetch?: typeof fetch;
+  /** Timeout por petición en milisegundos. Default: 30000. */
+  timeoutMs?: number;
+}
+
+const DEFAULT_HOST = "celsoalexdiaz.proactivanet.com";
+const DEFAULT_BASE_PATH = "/panet";
+const DEFAULT_SCHEME = "https";
+const DEFAULT_ACCEPT_LANGUAGE = "es";
+const DEFAULT_TIMEOUT_MS = 30_000;
+const METHODS_WITH_BODY: ReadonlySet<HttpMethod> = new Set<HttpMethod>(["POST", "PUT", "PATCH"]);
+const HOST_PATTERN = /^[a-z0-9.-]+(:\d{1,5})?$/i;
+
+type Env = Readonly<Record<string, string | undefined>>;
+
+function nonEmpty(value: string | undefined): string | undefined {
+  if (value === undefined) return undefined;
+  const trimmed = value.trim();
+  return trimmed === "" ? undefined : trimmed;
+}
+
+function normalizeBasePath(raw: string): string {
+  const trimmed = raw.trim();
+  if (trimmed === "" || trimmed === "/") return "";
+  if (/[?#\s]/.test(trimmed) || trimmed.includes("://")) {
+    throw new ProactivanetClientError(
+      "PROACTIVANET_BASE_PATH no es válido: use solo una ruta, p. ej. \"/panet\" o \"/proactivanet\".",
+    );
+  }
+  const withLeading = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  return withLeading.replace(/\/+$/, "");
+}
+
+function loadConfig(env: Env): { config: ProactivanetConfig; token: string } {
+  const schemeRaw = (nonEmpty(env.PROACTIVANET_SCHEME) ?? DEFAULT_SCHEME).toLowerCase();
+  if (schemeRaw !== "http" && schemeRaw !== "https") {
+    throw new ProactivanetClientError("PROACTIVANET_SCHEME debe ser \"https\" o \"http\".");
+  }
+  const scheme: "http" | "https" = schemeRaw;
+
+  const host = nonEmpty(env.PROACTIVANET_HOST) ?? DEFAULT_HOST;
+  if (!HOST_PATTERN.test(host)) {
+    throw new ProactivanetClientError(
+      "PROACTIVANET_HOST no es válido: indique solo el nombre de host (y puerto opcional), sin esquema ni ruta.",
+    );
+  }
+
+  // basePath: si la variable está definida (aunque vacía) se respeta; undefined = default.
+  const basePath =
+    env.PROACTIVANET_BASE_PATH === undefined
+      ? DEFAULT_BASE_PATH
+      : normalizeBasePath(env.PROACTIVANET_BASE_PATH);
+
+  const acceptLanguage = nonEmpty(env.PROACTIVANET_ACCEPT_LANGUAGE) ?? DEFAULT_ACCEPT_LANGUAGE;
+
+  // El prefijo se toma tal cual (sin trim): "Bearer " conserva su espacio.
+  const tokenPrefix = env.PROACTIVANET_TOKEN_PREFIX ?? "";
+
+  const token = nonEmpty(env.PROACTIVANET_TOKEN);
+  if (token === undefined) {
+    throw new ProactivanetClientError(
+      "Falta PROACTIVANET_TOKEN: defina el token de autorización de la API de Proactivanet. " +
+        "El cliente no realiza peticiones sin token.",
+    );
+  }
+
+  const config: ProactivanetConfig = Object.freeze({
+    scheme,
+    host,
+    basePath,
+    baseUrl: `${scheme}://${host}${basePath}`,
+    acceptLanguage,
+    tokenPrefix,
+  });
+
+  return { config, token };
+}
+
+/** Sustituye {placeholders} de la ruta por los valores codificados de pathParams. */
+export function buildPath(template: string, pathParams: Record<string, string | number> = {}): string {
+  const path = template.startsWith("/") ? template : `/${template}`;
+  return path.replace(/\{([^{}]+)\}/g, (_match, name: string) => {
+    const value = pathParams[name];
+    if (value === undefined || value === null || String(value) === "") {
+      throw new ProactivanetClientError(`Falta el parámetro de ruta "${name}" para ${template}.`);
+    }
+    return encodeURIComponent(String(value));
+  });
+}
+
+/** Serializa el querystring. URLSearchParams codifica correctamente $, %, comas y + (ver $sort, filtros). */
+export function serializeQuery(query?: Record<string, QueryValue>): string {
+  if (!query) return "";
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(query)) {
+    if (value === undefined || value === null) continue;
+    if (Array.isArray(value)) {
+      params.append(key, value.map(String).join(","));
+    } else {
+      params.append(key, String(value));
+    }
+  }
+  return params.toString();
+}
+
+function describeNetworkFailure(err: unknown, host: string, timeoutMs: number): string {
+  const name = (err as { name?: unknown } | null)?.name;
+  if (name === "TimeoutError" || name === "AbortError") {
+    return `Tiempo de espera agotado (${timeoutMs} ms) al contactar con ${host}.`;
+  }
+  return `No se pudo contactar con ${host}. Compruebe la red, PROACTIVANET_HOST y PROACTIVANET_SCHEME.`;
+}
+
+async function parseSuccessBody(response: Response): Promise<unknown> {
+  if (response.status === 204) return undefined;
+  const contentType = response.headers.get("content-type") ?? "";
+  if (contentType.includes("application/octet-stream")) {
+    return Buffer.from(await response.arrayBuffer());
+  }
+  const text = await response.text();
+  if (text === "") return undefined;
+  if (contentType === "" || contentType.includes("json")) {
+    try {
+      return JSON.parse(text) as unknown;
+    } catch {
+      return text;
+    }
+  }
+  return text;
+}
+
+/**
+ * Crea un cliente para la API de Proactivanet.
+ * Lanza ProactivanetClientError si falta PROACTIVANET_TOKEN o la configuración no es válida.
+ */
+export function createProactivanetClient(
+  options: CreateProactivanetClientOptions = {},
+): ProactivanetClient {
+  const env: Env = options.env ?? process.env;
+  const { config, token } = loadConfig(env);
+  const fetchImpl = options.fetch ?? globalThis.fetch;
+  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+
+  // Valor del header Authorization. Vive solo en esta closure, nunca en `config`.
+  const authorizationValue = `${config.tokenPrefix}${token}`;
+  // Secretos que deben redactarse de cualquier texto devuelto por el servidor.
+  const secrets = [authorizationValue, token];
+
+  async function callOperation<T = unknown>(
+    params: CallOperationParams,
+  ): Promise<ProactivanetResponse<T>> {
+    const { method, path, pathParams, query, body } = params;
+
+    if (body !== undefined && !METHODS_WITH_BODY.has(method)) {
+      throw new ProactivanetClientError(`El método ${method} no admite cuerpo de petición.`);
+    }
+
+    const url = `${config.baseUrl}${buildPath(path, pathParams)}`;
+    const search = serializeQuery(query);
+    const fullUrl = search === "" ? url : `${url}?${search}`;
+
+    const headers: Record<string, string> = {
+      Accept: "application/json",
+      "Accept-Language": config.acceptLanguage,
+      Authorization: authorizationValue,
+    };
+    let payload: string | undefined;
+    if (body !== undefined) {
+      headers["Content-Type"] = "application/json; charset=utf-8";
+      payload = JSON.stringify(body);
+    }
+
+    let response: Response;
+    try {
+      response = await fetchImpl(fullUrl, {
+        method,
+        headers,
+        body: payload,
+        // No seguir redirecciones: evita reenviar el token a otro host.
+        redirect: "manual",
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+    } catch (err) {
+      throw new ProactivanetNetworkError(describeNetworkFailure(err, config.host, timeoutMs), {
+        cause: err,
+      });
+    }
+
+    if (!response.ok) {
+      const rawBody = await response.text().catch(() => "");
+      throw createApiError({
+        status: response.status,
+        rawBody,
+        retryAfterHeader: response.headers.get("retry-after"),
+        secrets,
+      });
+    }
+
+    const data = (await parseSuccessBody(response)) as T;
+    return { status: response.status, data };
+  }
+
+  return { config, callOperation };
+}

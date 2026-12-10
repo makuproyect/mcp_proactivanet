@@ -1,0 +1,578 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: OS · 5 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const OSTools: ToolDefinition[] = [
+  {
+    "name": "os_get_by_id",
+    "description": "Obtiene un sistema operativo",
+    "tag": "OS",
+    "method": "get",
+    "path": "/api/OS/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del sistema operativo"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Automatico",
+              "Build",
+              "BuildR2",
+              "Code",
+              "CSID",
+              "Description",
+              "DisplayVersion",
+              "Family",
+              "Family_id",
+              "FamilyType",
+              "Links",
+              "MajorVersion",
+              "MinorVersion",
+              "Name",
+              "Platform",
+              "ProductInfo",
+              "ProductSuite",
+              "ProductType",
+              "Release",
+              "X64"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "os_put_by_id",
+    "description": "Modifica un OS",
+    "tag": "OS",
+    "method": "put",
+    "path": "/api/OS/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del OS"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.OSDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.OSDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre del sistema operativo"
+            },
+            "Family_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id de la familia del sistema operativo"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "X64": {
+              "type": "boolean",
+              "description": "64 bits"
+            },
+            "MajorVersion": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Major Version"
+            },
+            "MinorVersion": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Minor Version"
+            },
+            "Build": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Build"
+            },
+            "Release": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Release"
+            },
+            "BuildR2": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Build R2"
+            }
+          },
+          "required": [
+            "Name",
+            "Family_id",
+            "X64"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "os_patch_by_id",
+    "description": "Modifica un OS",
+    "tag": "OS",
+    "method": "patch",
+    "path": "/api/OS/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del OS"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "os_get",
+    "description": "Obtiene todos los sistemas operativos",
+    "tag": "OS",
+    "method": "get",
+    "path": "/api/OS",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Code": {
+          "type": "string"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Family_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Family": {
+          "type": "string"
+        },
+        "FamilyType": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Windows",
+              "Unix_Linux",
+              "MacOs",
+              "Others",
+              "BlackBerry_OS",
+              "Android",
+              "iOS",
+              "Windows_Phone",
+              "Chrome_OS"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Description": {
+          "type": "string"
+        },
+        "X64": {
+          "type": "boolean"
+        },
+        "Automatico": {
+          "type": "boolean"
+        },
+        "Platform": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "W9x",
+              "NT",
+              "MacOs",
+              "BlackBerry_OS",
+              "Android"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "MajorVersion": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "MinorVersion": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Build": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Release": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "CSID": {
+          "type": "string"
+        },
+        "ProductSuite": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ProductType": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Workstation",
+              "DomainController",
+              "Server"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "ProductInfo": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "BuildR2": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "DisplayVersion": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Automatico",
+              "Build",
+              "BuildR2",
+              "Code",
+              "CSID",
+              "Description",
+              "DisplayVersion",
+              "Family",
+              "Family_id",
+              "FamilyType",
+              "Links",
+              "MajorVersion",
+              "MinorVersion",
+              "Name",
+              "Platform",
+              "ProductInfo",
+              "ProductSuite",
+              "ProductType",
+              "Release",
+              "X64"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Code",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Family_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Family",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FamilyType",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "X64",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Automatico",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Platform",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "MajorVersion",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "MinorVersion",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Build",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Release",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CSID",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProductSuite",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProductType",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "ProductInfo",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "BuildR2",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "DisplayVersion",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "os_post",
+    "description": "Creación de un OS",
+    "tag": "OS",
+    "method": "post",
+    "path": "/api/OS",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Models.OSDTO"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.OSDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre del sistema operativo"
+            },
+            "Family_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id de la familia del sistema operativo"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "X64": {
+              "type": "boolean",
+              "description": "64 bits"
+            },
+            "MajorVersion": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Major Version"
+            },
+            "MinorVersion": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Minor Version"
+            },
+            "Build": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Build"
+            },
+            "Release": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Release"
+            },
+            "BuildR2": {
+              "type": "integer",
+              "format": "int32",
+              "description": "Build R2"
+            }
+          },
+          "required": [
+            "Name",
+            "Family_id",
+            "X64"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

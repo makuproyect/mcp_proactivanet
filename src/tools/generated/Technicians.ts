@@ -1,0 +1,636 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: Technicians · 8 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const TechniciansTools: ToolDefinition[] = [
+  {
+    "name": "technicians_get_groups_by_id",
+    "description": "Obtiene los grupos a los que pertenece el técnico",
+    "tag": "Technicians",
+    "method": "get",
+    "path": "/api/Technicians/{entity_id}/groups",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del técnico"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Email": {
+          "type": "string"
+        },
+        "External": {
+          "type": "boolean"
+        },
+        "Inactive": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Email",
+              "External",
+              "Inactive",
+              "Links",
+              "Name"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Email",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "External",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Inactive",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "technicians_post_groups_by_id",
+    "description": "Asigna un grupo a un técnico",
+    "tag": "Technicians",
+    "method": "post",
+    "path": "/api/Technicians/{entity_id}/groups",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del técnico"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.TechnicianGroupDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.TechnicianGroupDTO": {
+          "type": "object",
+          "properties": {
+            "PawSvcAuthGroups_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del grupo"
+            }
+          },
+          "required": [
+            "PawSvcAuthGroups_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "technicians_delete_groups_by_id_by_child_id",
+    "description": "Elimina un grupo de un técnico",
+    "tag": "Technicians",
+    "method": "delete",
+    "path": "/api/Technicians/{entity_id}/groups/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del técnico"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del grupo a eliminar"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "technicians_get_by_id",
+    "description": "Obtiene un técnico",
+    "tag": "Technicians",
+    "method": "get",
+    "path": "/api/Technicians/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del técnico"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "DisplayName",
+              "Email",
+              "External",
+              "FirstName",
+              "Inactive",
+              "LastName",
+              "Links",
+              "Telephone",
+              "Username"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "technicians_put_by_id",
+    "description": "Modifica un técnico",
+    "tag": "Technicians",
+    "method": "put",
+    "path": "/api/Technicians/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del técnico a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.TechnicianUpdateDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.TechnicianUpdateDTO": {
+          "type": "object",
+          "properties": {
+            "Username": {
+              "type": "string",
+              "description": "Nombre de usuario"
+            },
+            "FirstName": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "LastName": {
+              "type": "string",
+              "description": "Apellido"
+            },
+            "DisplayName": {
+              "type": "string",
+              "description": "Nombre completo"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "Email": {
+              "type": "string",
+              "description": "Email"
+            },
+            "Telephone": {
+              "type": "string",
+              "description": "Teléfono"
+            },
+            "External": {
+              "type": "boolean",
+              "description": "Externo"
+            },
+            "Inactive": {
+              "type": "boolean",
+              "description": "Inactivo"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "technicians_patch_by_id",
+    "description": "Modifica un técnico",
+    "tag": "Technicians",
+    "method": "patch",
+    "path": "/api/Technicians/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del técnico a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "technicians_get",
+    "description": "Obtiene todos los técnicos",
+    "tag": "Technicians",
+    "method": "get",
+    "path": "/api/Technicians",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Username": {
+          "type": "string"
+        },
+        "FirstName": {
+          "type": "string"
+        },
+        "LastName": {
+          "type": "string"
+        },
+        "DisplayName": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Email": {
+          "type": "string"
+        },
+        "Telephone": {
+          "type": "string"
+        },
+        "External": {
+          "type": "boolean"
+        },
+        "Inactive": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "DisplayName",
+              "Email",
+              "External",
+              "FirstName",
+              "Inactive",
+              "LastName",
+              "Links",
+              "Telephone",
+              "Username"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Username",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FirstName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LastName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "DisplayName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Email",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Telephone",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "External",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Inactive",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "technicians_post",
+    "description": "Creación de un técnico",
+    "tag": "Technicians",
+    "method": "post",
+    "path": "/api/Technicians",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Models.TechnicianDTO"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.TechnicianDTO": {
+          "type": "object",
+          "properties": {
+            "Username": {
+              "type": "string",
+              "description": "Nombre de usuario"
+            },
+            "FirstName": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "LastName": {
+              "type": "string",
+              "description": "Apellido"
+            },
+            "DisplayName": {
+              "type": "string",
+              "description": "Nombre completo"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "Email": {
+              "type": "string",
+              "description": "Email"
+            },
+            "Telephone": {
+              "type": "string",
+              "description": "Teléfono"
+            },
+            "External": {
+              "type": "boolean",
+              "description": "Externo"
+            },
+            "Inactive": {
+              "type": "boolean",
+              "description": "Inactivo"
+            }
+          },
+          "required": [
+            "Username",
+            "FirstName",
+            "LastName"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

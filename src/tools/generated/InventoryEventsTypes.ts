@@ -1,0 +1,223 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: InventoryEventsTypes · 2 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const InventoryEventsTypesTools: ToolDefinition[] = [
+  {
+    "name": "inventory_events_types_get_by_id",
+    "description": "Obtiene un tipo de evento del inventario",
+    "tag": "InventoryEventsTypes",
+    "method": "get",
+    "path": "/api/InventoryEventsTypes/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del tipo de evento"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "ElementType",
+              "Enabled",
+              "EnabledPanel",
+              "EventType",
+              "GenerateIncidents",
+              "InternalName",
+              "Links",
+              "Source"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "inventory_events_types_get",
+    "description": "Obtiene todos los tipos de eventos del inventario",
+    "tag": "InventoryEventsTypes",
+    "method": "get",
+    "path": "/api/InventoryEventsTypes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "EventType": {
+          "type": "string"
+        },
+        "InternalName": {
+          "type": "string"
+        },
+        "Source": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Automatic",
+              "Manual"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "ElementType": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PC",
+              "Device"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Enabled": {
+          "type": "boolean"
+        },
+        "EnabledPanel": {
+          "type": "boolean"
+        },
+        "GenerateIncidents": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "ElementType",
+              "Enabled",
+              "EnabledPanel",
+              "EventType",
+              "GenerateIncidents",
+              "InternalName",
+              "Links",
+              "Source"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "EventType",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "InternalName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Source",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "ElementType",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Enabled",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "EnabledPanel",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "GenerateIncidents",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

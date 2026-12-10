@@ -1,0 +1,2337 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: Devices · 26 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const DevicesTools: ToolDefinition[] = [
+  {
+    "name": "devices_get_classifications_by_id",
+    "description": "Obtiene las clasificaciones de un dispositivo",
+    "tag": "Devices",
+    "method": "get",
+    "path": "/api/Devices/{entity_id}/classifications",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "PanClasifications_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Path": {
+          "type": "string"
+        },
+        "PawSvcAuthGroups_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Links",
+              "Name",
+              "PanClasifications_id",
+              "Path",
+              "PawSvcAuthGroups_id"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanClasifications_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Path",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PawSvcAuthGroups_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_post_classifications_by_id",
+    "description": "Añade una clasificación a un dispositivo",
+    "tag": "Devices",
+    "method": "post",
+    "path": "/api/Devices/{entity_id}/classifications",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.RelatedHardwareClassificationDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.RelatedHardwareClassificationDTO": {
+          "type": "object",
+          "properties": {
+            "PanClasifications_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id de la clasificación"
+            }
+          },
+          "required": [
+            "PanClasifications_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_delete_classifications_by_id_by_child_id",
+    "description": "Elimina una clasificación de un dispositivo",
+    "tag": "Devices",
+    "method": "delete",
+    "path": "/api/Devices/{entity_id}/classifications/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la clasificación a eliminar del dispositivo"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_get_connections_by_id",
+    "description": "Obtiene las conexiones de red de un dispositivo",
+    "tag": "Devices",
+    "method": "get",
+    "path": "/api/Devices/{entity_id}/connections",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "IP": {
+          "type": "string"
+        },
+        "Mask": {
+          "type": "string"
+        },
+        "MAC": {
+          "type": "string"
+        },
+        "DHCP": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "DHCP",
+              "IP",
+              "Links",
+              "MAC",
+              "Mask",
+              "Name"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "IP",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Mask",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "MAC",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "DHCP",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_post_connections_by_id",
+    "description": "Añade una conexión de red a un dispositivo",
+    "tag": "Devices",
+    "method": "post",
+    "path": "/api/Devices/{entity_id}/connections",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.DeviceNetworkConnectionDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.DeviceNetworkConnectionDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "IP": {
+              "type": "string",
+              "description": "IP"
+            },
+            "Mask": {
+              "type": "string",
+              "description": "Máscara red / CIDR"
+            },
+            "MAC": {
+              "type": "string",
+              "description": "MAC"
+            },
+            "DHCP": {
+              "type": "boolean",
+              "description": "DHCP Activo"
+            }
+          },
+          "required": [
+            "Name",
+            "IP"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_get_connections_by_id_by_child_id",
+    "description": "Obtiene una conexión de red de un dispositivo",
+    "tag": "Devices",
+    "method": "get",
+    "path": "/api/Devices/{entity_id}/connections/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la conexión de red"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "DHCP",
+              "IP",
+              "Links",
+              "MAC",
+              "Mask",
+              "Name"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_put_connections_by_id_by_child_id",
+    "description": "Modifica el valor de una conexión de red de un dispositivo",
+    "tag": "Devices",
+    "method": "put",
+    "path": "/api/Devices/{entity_id}/connections/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la conexión de red a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.DeviceNetworkConnectionDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.DeviceNetworkConnectionDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "IP": {
+              "type": "string",
+              "description": "IP"
+            },
+            "Mask": {
+              "type": "string",
+              "description": "Máscara red / CIDR"
+            },
+            "MAC": {
+              "type": "string",
+              "description": "MAC"
+            },
+            "DHCP": {
+              "type": "boolean",
+              "description": "DHCP Activo"
+            }
+          },
+          "required": [
+            "Name",
+            "IP"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_patch_connections_by_id_by_child_id",
+    "description": "Modifica el valor de una conexión de red de un dispositivo",
+    "tag": "Devices",
+    "method": "patch",
+    "path": "/api/Devices/{entity_id}/connections/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la conexión de red a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_delete_connections_by_id_by_child_id",
+    "description": "Elimina una conexión de red de un dispositivo",
+    "tag": "Devices",
+    "method": "delete",
+    "path": "/api/Devices/{entity_id}/connections/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la conexión de red a eliminar del dispositivo"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_events",
+    "description": "Obtiene los últimos 10 eventos de un dispositivo",
+    "tag": "Devices",
+    "method": "get",
+    "path": "/api/Devices/{entity_id}/events",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "EventType": {
+          "type": "string"
+        },
+        "Source": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Automatic",
+              "Manual"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Description": {
+          "type": "string"
+        },
+        "ServerDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "UserName": {
+          "type": "string"
+        },
+        "PanUsers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PanDevices_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "EventType",
+              "Links",
+              "PanDevices_id",
+              "PanUsers_id",
+              "ServerDate",
+              "Source",
+              "UserName"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "EventType",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Source",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ServerDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "UserName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanUsers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanDevices_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_get_attachments_by_id",
+    "description": "Obtiene los anexos de un dispositivo",
+    "tag": "Devices",
+    "method": "get",
+    "path": "/api/Devices/{entity_id}/attachments",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "PanElements_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PawSvcAuthUsers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "CreationDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Path": {
+          "type": "string"
+        },
+        "FileName": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CreationDate",
+              "Description",
+              "FileName",
+              "Links",
+              "PanElements_id",
+              "Path",
+              "PawSvcAuthUsers_id"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "PanElements_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PawSvcAuthUsers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CreationDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Path",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FileName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_post_attachments_by_id",
+    "description": "Crea un anexo para un dispositivo",
+    "tag": "Devices",
+    "method": "post",
+    "path": "/api/Devices/{entity_id}/attachments",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "FileData": {
+          "type": "string",
+          "description": "Upload file (contenido en base64)",
+          "contentEncoding": "base64"
+        },
+        "FormData": {
+          "$ref": "#/$defs/Models.InventoryEntityAttachmentDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "FileData",
+        "FormData"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.InventoryEntityAttachmentDTO": {
+          "type": "object",
+          "properties": {
+            "PawSvcAuthUsers_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id técnico"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            }
+          },
+          "required": [
+            "PawSvcAuthUsers_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "FileData",
+        "in": "formData",
+        "required": true
+      },
+      {
+        "name": "FormData",
+        "in": "formData",
+        "required": true
+      }
+    ],
+    "contentType": "multipart/form-data"
+  },
+  {
+    "name": "devices_get_attachments_by_id_by_child_id",
+    "description": "Obtiene el anexo de un dispositivo",
+    "tag": "Devices",
+    "method": "get",
+    "path": "/api/Devices/{entity_id}/attachments/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de dispositivo"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del anexo"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CreationDate",
+              "Description",
+              "FileName",
+              "Links",
+              "PanElements_id",
+              "Path",
+              "PawSvcAuthUsers_id"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_delete_attachments_by_id_by_child_id",
+    "description": "Borra un anexo de un dispositivo",
+    "tag": "Devices",
+    "method": "delete",
+    "path": "/api/Devices/{entity_id}/attachments/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del anexo"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_get_custom_fields_by_id",
+    "description": "Obtiene los campos personalizados del elemento",
+    "tag": "Devices",
+    "method": "get",
+    "path": "/api/Devices/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "Elements_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "CustomField_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Value": {
+          "type": "string"
+        },
+        "View": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Elements_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CustomField_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Value",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "View",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_put_custom_fields_by_id",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "tag": "Devices",
+    "method": "put",
+    "path": "/api/Devices/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Models.CustomFieldValueMultiDTO"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueMultiDTO": {
+          "type": "object",
+          "properties": {
+            "CustomField_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado"
+            },
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          },
+          "required": [
+            "CustomField_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_patch_custom_fields_by_id",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "tag": "Devices",
+    "method": "patch",
+    "path": "/api/Devices/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KeyValuePair_Guid_PatchDocumentJSON_"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "KeyValuePair_Guid_PatchDocumentJSON_": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_get_custom_fields_by_id_by_child_id",
+    "description": "Obtiene un campo personalizado de un elemento",
+    "tag": "Devices",
+    "method": "get",
+    "path": "/api/Devices/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a obtener"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_put_custom_fields_by_id_by_child_id",
+    "description": "Modifica el valor del campo personalizado de un elemento",
+    "tag": "Devices",
+    "method": "put",
+    "path": "/api/Devices/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueSingleDTO": {
+          "type": "object",
+          "properties": {
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_patch_custom_fields_by_id_by_child_id",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "tag": "Devices",
+    "method": "patch",
+    "path": "/api/Devices/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_get_by_id",
+    "description": "Obtiene un dispositivo",
+    "tag": "Devices",
+    "method": "get",
+    "path": "/api/Devices/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "AgentVersion",
+              "AssociatedCI",
+              "AssociatedCIName",
+              "AssociatedTo",
+              "Code",
+              "Description",
+              "Detection",
+              "DeviceModel",
+              "ElementAssociated",
+              "ElementAssociated_id",
+              "FromAgent",
+              "Label",
+              "LastEventDate",
+              "Links",
+              "LocationPath",
+              "ManualClassification",
+              "ManualLocation",
+              "ManualTipyfication",
+              "Manufacturer",
+              "Name",
+              "Notes",
+              "PadContracts_id",
+              "PadContractsName",
+              "PadSuppliers_id",
+              "PadSuppliersName",
+              "PanDeviceModels_id",
+              "PanDeviceTypes_id",
+              "PanHardwareStatus_id",
+              "PanLocations_id",
+              "Serial",
+              "ServerDateDetected",
+              "ServerLastAuditDate",
+              "StatusName",
+              "Type"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_put_by_id",
+    "description": "Modifica un dispositivo",
+    "tag": "Devices",
+    "method": "put",
+    "path": "/api/Devices/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.DeviceUpdateDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.DeviceUpdateDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "Serial": {
+              "type": "string",
+              "description": "Nº de serie"
+            },
+            "PanDeviceTypes_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Tipo de dispositivo"
+            },
+            "PanDeviceModels_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Modelo de dispositivo"
+            },
+            "ManualTipyfication": {
+              "type": "boolean",
+              "description": "Tipificación manual (SNMP)"
+            },
+            "PanHardwareStatus_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Estado del hardware"
+            },
+            "Label": {
+              "type": "string",
+              "description": "Etiqueta"
+            },
+            "Notes": {
+              "type": "string",
+              "description": "Nota"
+            },
+            "AssociatedTo": {
+              "type": "string",
+              "description": "Asociado a",
+              "enum": [
+                "PC",
+                "User",
+                "Device",
+                "Automatic_User"
+              ]
+            },
+            "ElementAssociated_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id elemento asociado"
+            },
+            "ManualClassification": {
+              "type": "boolean",
+              "description": "Clasificación manual"
+            },
+            "ManualLocation": {
+              "type": "boolean",
+              "description": "Localización manual"
+            },
+            "PanLocations_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Localización"
+            },
+            "PadSuppliers_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Proveedor"
+            },
+            "PadContracts_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Contrato"
+            }
+          },
+          "required": [
+            "Name"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_patch_by_id",
+    "description": "Modifica un dispositivo",
+    "tag": "Devices",
+    "method": "patch",
+    "path": "/api/Devices/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_delete_by_id",
+    "description": "Borra un dispositivo",
+    "tag": "Devices",
+    "method": "delete",
+    "path": "/api/Devices/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_get",
+    "description": "Obtiene todos los dispositivos",
+    "tag": "Devices",
+    "method": "get",
+    "path": "/api/Devices",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Code": {
+          "type": "string"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Serial": {
+          "type": "string"
+        },
+        "PanHardwareStatus_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "StatusName": {
+          "type": "string"
+        },
+        "Label": {
+          "type": "string"
+        },
+        "Notes": {
+          "type": "string"
+        },
+        "AssociatedTo": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PC",
+              "User",
+              "Device",
+              "Automatic_User"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "ElementAssociated_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "ElementAssociated": {
+          "type": "string"
+        },
+        "ManualClassification": {
+          "type": "boolean"
+        },
+        "ManualLocation": {
+          "type": "boolean"
+        },
+        "PanLocations_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "LocationPath": {
+          "type": "string"
+        },
+        "PanDeviceTypes_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Type": {
+          "type": "string"
+        },
+        "PanDeviceModels_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "DeviceModel": {
+          "type": "string"
+        },
+        "Manufacturer": {
+          "type": "string"
+        },
+        "FromAgent": {
+          "type": "boolean"
+        },
+        "AgentVersion": {
+          "type": "string"
+        },
+        "Detection": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Manual",
+              "Automatic",
+              "SNMP",
+              "Windows",
+              "MacOS",
+              "BlackBerry",
+              "Android",
+              "iOS",
+              "Windows_Phone",
+              "Linux",
+              "Airwatch"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "ManualTipyfication": {
+          "type": "boolean"
+        },
+        "ServerDateDetected": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ServerLastAuditDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "LastEventDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "AssociatedCI": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "AssociatedCIName": {
+          "type": "string"
+        },
+        "PadSuppliers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadSuppliersName": {
+          "type": "string"
+        },
+        "PadContracts_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadContractsName": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "AgentVersion",
+              "AssociatedCI",
+              "AssociatedCIName",
+              "AssociatedTo",
+              "Code",
+              "Description",
+              "Detection",
+              "DeviceModel",
+              "ElementAssociated",
+              "ElementAssociated_id",
+              "FromAgent",
+              "Label",
+              "LastEventDate",
+              "Links",
+              "LocationPath",
+              "ManualClassification",
+              "ManualLocation",
+              "ManualTipyfication",
+              "Manufacturer",
+              "Name",
+              "Notes",
+              "PadContracts_id",
+              "PadContractsName",
+              "PadSuppliers_id",
+              "PadSuppliersName",
+              "PanDeviceModels_id",
+              "PanDeviceTypes_id",
+              "PanHardwareStatus_id",
+              "PanLocations_id",
+              "Serial",
+              "ServerDateDetected",
+              "ServerLastAuditDate",
+              "StatusName",
+              "Type"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Code",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Serial",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanHardwareStatus_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "StatusName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Label",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Notes",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AssociatedTo",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "ElementAssociated_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ElementAssociated",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ManualClassification",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ManualLocation",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanLocations_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LocationPath",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanDeviceTypes_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Type",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanDeviceModels_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "DeviceModel",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Manufacturer",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FromAgent",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AgentVersion",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Detection",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "ManualTipyfication",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ServerDateDetected",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ServerLastAuditDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LastEventDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AssociatedCI",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AssociatedCIName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadSuppliers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadSuppliersName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContracts_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContractsName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "devices_post",
+    "description": "Creación de un dispositivo",
+    "tag": "Devices",
+    "method": "post",
+    "path": "/api/Devices",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Models.DevicePostDTO"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.DevicePostDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "Serial": {
+              "type": "string",
+              "description": "Nº de serie"
+            },
+            "PanDeviceTypes_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Tipo de dispositivo"
+            },
+            "PanDeviceModels_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Modelo de dispositivo"
+            },
+            "PanHardwareStatus_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Estado del hardware"
+            },
+            "Label": {
+              "type": "string",
+              "description": "Etiqueta"
+            },
+            "Notes": {
+              "type": "string",
+              "description": "Nota"
+            },
+            "AssociatedTo": {
+              "type": "string",
+              "description": "Asociado a",
+              "enum": [
+                "PC",
+                "User",
+                "Device",
+                "Automatic_User"
+              ]
+            },
+            "ElementAssociated_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id elemento asociado"
+            },
+            "ManualClassification": {
+              "type": "boolean",
+              "description": "Clasificación manual"
+            },
+            "ManualLocation": {
+              "type": "boolean",
+              "description": "Localización manual"
+            },
+            "PanLocations_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Localización"
+            },
+            "PadSuppliers_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Proveedor"
+            },
+            "PadContracts_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Contrato"
+            }
+          },
+          "required": [
+            "Name",
+            "PanDeviceTypes_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

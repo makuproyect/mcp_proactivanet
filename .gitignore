@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+
+# Salida de compilación
+dist/
+
+# Logs y ficheros temporales
+*.log
+npm-debug.log*
+.DS_Store
+coverage/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example

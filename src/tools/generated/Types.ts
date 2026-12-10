@@ -1,0 +1,236 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: Types · 2 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const TypesTools: ToolDefinition[] = [
+  {
+    "name": "types_get_by_id",
+    "description": "Obtiene un tipo de Incidencias/Peticiones/Cambios",
+    "tag": "Types",
+    "method": "get",
+    "path": "/api/Types/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del tipo"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "AppliesToIncidents",
+              "AppliesToKB",
+              "AppliesToProblems",
+              "AppliesToRequests",
+              "AppliesToRFCs",
+              "CodePrefix",
+              "Description",
+              "Inactive",
+              "Links",
+              "Name",
+              "ShowInPortal",
+              "Sort"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "types_get",
+    "description": "Obtiene todos los tipos de Incidencias/Peticiones/Cambios",
+    "tag": "Types",
+    "method": "get",
+    "path": "/api/Types",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Sort": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ShowInPortal": {
+          "type": "boolean"
+        },
+        "AppliesToIncidents": {
+          "type": "boolean"
+        },
+        "AppliesToRequests": {
+          "type": "boolean"
+        },
+        "AppliesToProblems": {
+          "type": "boolean"
+        },
+        "AppliesToRFCs": {
+          "type": "boolean"
+        },
+        "AppliesToKB": {
+          "type": "boolean"
+        },
+        "CodePrefix": {
+          "type": "string"
+        },
+        "Inactive": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "AppliesToIncidents",
+              "AppliesToKB",
+              "AppliesToProblems",
+              "AppliesToRequests",
+              "AppliesToRFCs",
+              "CodePrefix",
+              "Description",
+              "Inactive",
+              "Links",
+              "Name",
+              "ShowInPortal",
+              "Sort"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ShowInPortal",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AppliesToIncidents",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AppliesToRequests",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AppliesToProblems",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AppliesToRFCs",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AppliesToKB",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CodePrefix",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Inactive",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

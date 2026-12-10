@@ -1,0 +1,366 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: DeviceModels · 5 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const DeviceModelsTools: ToolDefinition[] = [
+  {
+    "name": "device_models_get_by_id",
+    "description": "Obtiene un modelo de dispositivo",
+    "tag": "DeviceModels",
+    "method": "get",
+    "path": "/api/DeviceModels/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del modelo de dispositivo"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Links",
+              "Name",
+              "PanDeviceTypes_id",
+              "PanDeviceTypesName",
+              "PanVendors_id",
+              "PanVendorsName",
+              "Stackable"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "device_models_put_by_id",
+    "description": "Modifica un modelo de dispositivo",
+    "tag": "DeviceModels",
+    "method": "put",
+    "path": "/api/DeviceModels/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del modelo de dispositivo a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.DeviceModelDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.DeviceModelDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "PanVendors_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Fabricante"
+            },
+            "Stackable": {
+              "type": "boolean",
+              "description": "Compatible con dispositivos Stack"
+            }
+          },
+          "required": [
+            "Name"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "device_models_patch_by_id",
+    "description": "Modifica un modelo de dispositivo",
+    "tag": "DeviceModels",
+    "method": "patch",
+    "path": "/api/DeviceModels/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del modelo de dispositivo"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "device_models_get",
+    "description": "Obtiene todos los modelos de dispositivos",
+    "tag": "DeviceModels",
+    "method": "get",
+    "path": "/api/DeviceModels",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "PanDeviceTypes_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PanDeviceTypesName": {
+          "type": "string"
+        },
+        "PanVendors_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PanVendorsName": {
+          "type": "string"
+        },
+        "Stackable": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Links",
+              "Name",
+              "PanDeviceTypes_id",
+              "PanDeviceTypesName",
+              "PanVendors_id",
+              "PanVendorsName",
+              "Stackable"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanDeviceTypes_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanDeviceTypesName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanVendors_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanVendorsName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Stackable",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "device_models_post",
+    "description": "Creación de un modelo de dispositivo",
+    "tag": "DeviceModels",
+    "method": "post",
+    "path": "/api/DeviceModels",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Models.DeviceModelPostDTO"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.DeviceModelPostDTO": {
+          "type": "object",
+          "properties": {
+            "PanDeviceTypes_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Tipo de dispositivo"
+            },
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "PanVendors_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Fabricante"
+            },
+            "Stackable": {
+              "type": "boolean",
+              "description": "Compatible con dispositivos Stack"
+            }
+          },
+          "required": [
+            "PanDeviceTypes_id",
+            "Name"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

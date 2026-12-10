@@ -1,0 +1,254 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: CMDBRelationTypes · 3 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const CMDBRelationTypesTools: ToolDefinition[] = [
+  {
+    "name": "cmdbrelation_types_cirestriction",
+    "description": "Obtiene los tipos de CI compatibles con una relación",
+    "tag": "CMDBRelationTypes",
+    "method": "get",
+    "path": "/api/CMDBRelationTypes/{entity_id}/CIRestriction",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del tipo de relación"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Links",
+              "panCMDBCITypes_idReverse",
+              "panCMDBCITypes_idStraight",
+              "panCMDBCITypes_nameReverse",
+              "panCMDBCITypes_nameStraight",
+              "panCMDBRelShipTypes_id"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "cmdbrelation_types_get_by_id",
+    "description": "Obtiene un tipo de relación de la CMDB",
+    "tag": "CMDBRelationTypes",
+    "method": "get",
+    "path": "/api/CMDBRelationTypes/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del tipo de relación de la CMDB"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CheckCITypes",
+              "Description",
+              "Links",
+              "Name",
+              "ReverseName",
+              "StraightName"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "cmdbrelation_types_get",
+    "description": "Obtiene todos los tipos de relación de la CMDB",
+    "tag": "CMDBRelationTypes",
+    "method": "get",
+    "path": "/api/CMDBRelationTypes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "StraightName": {
+          "type": "string"
+        },
+        "ReverseName": {
+          "type": "string"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "CheckCITypes": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CheckCITypes",
+              "Description",
+              "Links",
+              "Name",
+              "ReverseName",
+              "StraightName"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "StraightName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ReverseName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CheckCITypes",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

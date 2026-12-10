@@ -1,0 +1,979 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: CapacityViews · 8 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const CapacityViewsTools: ToolDefinition[] = [
+  {
+    "name": "capacity_views_triggers",
+    "description": "Obtiene los triggers dependientes de la vista",
+    "tag": "CapacityViews",
+    "method": "get",
+    "path": "/api/CapacityViews/{entity_id}/triggers",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "ToolId": {
+          "type": "string"
+        },
+        "Status": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Enabled",
+              "Disabled"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Url": {
+          "type": "string"
+        },
+        "Value": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "KO",
+              "Unknown"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Deleted": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Deleted",
+              "Links",
+              "Name",
+              "Status",
+              "ToolId",
+              "Url",
+              "Value"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ToolId",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Status",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Url",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Value",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Deleted",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "capacity_views_dependent_views",
+    "description": "Obtiene las vistas dependientes de la vista",
+    "tag": "CapacityViews",
+    "method": "get",
+    "path": "/api/CapacityViews/{entity_id}/dependentViews",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Status": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "KO"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "CalculationMode": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "NativeIntegration",
+              "OtherViews",
+              "ExternalAPI"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "panCMDBCIs_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "panCMDBCIsName": {
+          "type": "string"
+        },
+        "Inactive": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CalculationMode",
+              "Description",
+              "Inactive",
+              "Links",
+              "Name",
+              "panCMDBCIs_id",
+              "panCMDBCIsName",
+              "Status"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Status",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "CalculationMode",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "panCMDBCIs_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "panCMDBCIsName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Inactive",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "capacity_views_views_it_depends_on",
+    "description": "Obtiene las vistas de las que depende la vista",
+    "tag": "CapacityViews",
+    "method": "get",
+    "path": "/api/CapacityViews/{entity_id}/viewsItDependsOn",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Status": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "KO"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "CalculationMode": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "NativeIntegration",
+              "OtherViews",
+              "ExternalAPI"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "panCMDBCIs_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "panCMDBCIsName": {
+          "type": "string"
+        },
+        "Inactive": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CalculationMode",
+              "Description",
+              "Inactive",
+              "Links",
+              "Name",
+              "panCMDBCIs_id",
+              "panCMDBCIsName",
+              "Status"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Status",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "CalculationMode",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "panCMDBCIs_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "panCMDBCIsName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Inactive",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "capacity_views_issue_history",
+    "description": "Obtiene el histórico de capacidad comprometida de la vista",
+    "tag": "CapacityViews",
+    "method": "get",
+    "path": "/api/CapacityViews/{entity_id}/issueHistory",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "totalHours": {
+          "type": "number",
+          "format": "double"
+        },
+        "outMaintenanceHours": {
+          "type": "number",
+          "format": "double"
+        },
+        "sinceUnavailabilityHours": {
+          "type": "number",
+          "format": "double"
+        },
+        "sinceAvailabilityHours": {
+          "type": "number",
+          "format": "double"
+        },
+        "padIncidentsCode": {
+          "type": "string"
+        },
+        "RootCause": {
+          "type": "string"
+        },
+        "panAvailabilityViews_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "endDate",
+              "Links",
+              "outMaintenanceHours",
+              "padIncidentsCode",
+              "panAvailabilityViews_id",
+              "RootCause",
+              "sinceAvailabilityHours",
+              "sinceUnavailabilityHours",
+              "startDate",
+              "totalHours"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "startDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "endDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "totalHours",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "outMaintenanceHours",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "sinceUnavailabilityHours",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "sinceAvailabilityHours",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "padIncidentsCode",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "RootCause",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "panAvailabilityViews_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "capacity_views_get_by_id",
+    "description": "Obtiene una vista de tipo capacidad",
+    "tag": "CapacityViews",
+    "method": "get",
+    "path": "/api/CapacityViews/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la vista de tipo capacidad"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CalculationMode",
+              "Description",
+              "Inactive",
+              "Links",
+              "Name",
+              "panCMDBCIs_id",
+              "panCMDBCIsName",
+              "Status"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "capacity_views_put_by_id",
+    "description": "Modifica una vista de tipo capacidad",
+    "tag": "CapacityViews",
+    "method": "put",
+    "path": "/api/CapacityViews/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la vista a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.ViewsDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.ViewsDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre de la vista"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción de la vista"
+            },
+            "Inactive": {
+              "type": "boolean",
+              "description": "Inactivo"
+            },
+            "Status": {
+              "type": "string",
+              "description": "Estado de la vista",
+              "enum": [
+                "OK",
+                "KO"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "capacity_views_patch_by_id",
+    "description": "Modifica una vista de tipo capacidad",
+    "tag": "CapacityViews",
+    "method": "patch",
+    "path": "/api/CapacityViews/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la vista"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "capacity_views_get",
+    "description": "Obtiene todas las vistas de tipo capacidad",
+    "tag": "CapacityViews",
+    "method": "get",
+    "path": "/api/CapacityViews",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Status": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "KO"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "CalculationMode": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "NativeIntegration",
+              "OtherViews",
+              "ExternalAPI"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "panCMDBCIs_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "panCMDBCIsName": {
+          "type": "string"
+        },
+        "Inactive": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CalculationMode",
+              "Description",
+              "Inactive",
+              "Links",
+              "Name",
+              "panCMDBCIs_id",
+              "panCMDBCIsName",
+              "Status"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Status",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "CalculationMode",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "panCMDBCIs_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "panCMDBCIsName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Inactive",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

@@ -1,0 +1,320 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: DeviceTypes · 3 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const DeviceTypesTools: ToolDefinition[] = [
+  {
+    "name": "device_types_status",
+    "description": "Obtiene los estados de hardware disponibles para un tipo de dispositivo",
+    "tag": "DeviceTypes",
+    "method": "get",
+    "path": "/api/DeviceTypes/{entity_id}/status",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del tipo de dispositivo"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Sort": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "AppliesToPCs": {
+          "type": "boolean"
+        },
+        "AppliesToServers": {
+          "type": "boolean"
+        },
+        "AppliesToMobiles": {
+          "type": "boolean"
+        },
+        "AppliesToDevices": {
+          "type": "boolean"
+        },
+        "LimitDeviceTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "AnyDeviceType",
+              "SomeDeviceTypes"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "AppliesToDevices",
+              "AppliesToMobiles",
+              "AppliesToPCs",
+              "AppliesToServers",
+              "Code",
+              "Description",
+              "LimitDeviceTypes",
+              "Links",
+              "Name",
+              "Sort"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Code",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AppliesToPCs",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AppliesToServers",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AppliesToMobiles",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AppliesToDevices",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LimitDeviceTypes",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "device_types_get_by_id",
+    "description": "Obtiene un tipo de dispositivo",
+    "tag": "DeviceTypes",
+    "method": "get",
+    "path": "/api/DeviceTypes/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del tipo de dispositivo"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Links",
+              "Name"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "device_types_get",
+    "description": "Obtiene todos los tipos de dispositivos",
+    "tag": "DeviceTypes",
+    "method": "get",
+    "path": "/api/DeviceTypes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Links",
+              "Name"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

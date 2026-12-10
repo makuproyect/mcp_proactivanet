@@ -1,0 +1,731 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: Vendors · 11 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const VendorsTools: ToolDefinition[] = [
+  {
+    "name": "vendors_get_custom_fields_by_id",
+    "description": "Obtiene los campos personalizados del elemento",
+    "tag": "Vendors",
+    "method": "get",
+    "path": "/api/Vendors/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "Elements_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "CustomField_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Value": {
+          "type": "string"
+        },
+        "View": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Elements_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CustomField_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Value",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "View",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "vendors_put_custom_fields_by_id",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "tag": "Vendors",
+    "method": "put",
+    "path": "/api/Vendors/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Models.CustomFieldValueMultiDTO"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueMultiDTO": {
+          "type": "object",
+          "properties": {
+            "CustomField_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado"
+            },
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          },
+          "required": [
+            "CustomField_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "vendors_patch_custom_fields_by_id",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "tag": "Vendors",
+    "method": "patch",
+    "path": "/api/Vendors/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KeyValuePair_Guid_PatchDocumentJSON_"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "KeyValuePair_Guid_PatchDocumentJSON_": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "vendors_get_custom_fields_by_id_by_child_id",
+    "description": "Obtiene un campo personalizado de un elemento",
+    "tag": "Vendors",
+    "method": "get",
+    "path": "/api/Vendors/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a obtener"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "vendors_put_custom_fields_by_id_by_child_id",
+    "description": "Modifica el valor del campo personalizado de un elemento",
+    "tag": "Vendors",
+    "method": "put",
+    "path": "/api/Vendors/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueSingleDTO": {
+          "type": "object",
+          "properties": {
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "vendors_patch_custom_fields_by_id_by_child_id",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "tag": "Vendors",
+    "method": "patch",
+    "path": "/api/Vendors/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "vendors_get_by_id",
+    "description": "Obtiene un fabricante",
+    "tag": "Vendors",
+    "method": "get",
+    "path": "/api/Vendors/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del fabricante"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Contact",
+              "Description",
+              "Links",
+              "Name",
+              "Url"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "vendors_put_by_id",
+    "description": "Modifica un fabricante",
+    "tag": "Vendors",
+    "method": "put",
+    "path": "/api/Vendors/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "id del fabricante a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.VendorDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.VendorDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "Url": {
+              "type": "string",
+              "description": "URL"
+            },
+            "Contact": {
+              "type": "string",
+              "description": "Contacto"
+            }
+          },
+          "required": [
+            "Name"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "vendors_patch_by_id",
+    "description": "Modifica un fabricante",
+    "tag": "Vendors",
+    "method": "patch",
+    "path": "/api/Vendors/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del fabricante"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "vendors_get",
+    "description": "Obtiene todos los fabricantes",
+    "tag": "Vendors",
+    "method": "get",
+    "path": "/api/Vendors",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Url": {
+          "type": "string"
+        },
+        "Contact": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Contact",
+              "Description",
+              "Links",
+              "Name",
+              "Url"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Url",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Contact",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "vendors_post",
+    "description": "Creación de un fabricante",
+    "tag": "Vendors",
+    "method": "post",
+    "path": "/api/Vendors",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Models.VendorDTO"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.VendorDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "Url": {
+              "type": "string",
+              "description": "URL"
+            },
+            "Contact": {
+              "type": "string",
+              "description": "Contacto"
+            }
+          },
+          "required": [
+            "Name"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

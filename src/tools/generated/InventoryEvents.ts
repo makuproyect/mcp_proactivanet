@@ -1,0 +1,247 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: InventoryEvents · 2 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const InventoryEventsTools: ToolDefinition[] = [
+  {
+    "name": "inventory_events_get_by_id",
+    "description": "Obtiene un evento del inventario",
+    "tag": "InventoryEvents",
+    "method": "get",
+    "path": "/api/InventoryEvents/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del evento"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Element_id",
+              "ElementType",
+              "EventType",
+              "InternalName",
+              "Links",
+              "PanEventTypes_id",
+              "PanUsers_id",
+              "ServerDate",
+              "Source",
+              "UserName"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "inventory_events_get",
+    "description": "Obtiene todos los eventos del inventario",
+    "tag": "InventoryEvents",
+    "method": "get",
+    "path": "/api/InventoryEvents",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "PanEventTypes_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "EventType": {
+          "type": "string"
+        },
+        "InternalName": {
+          "type": "string"
+        },
+        "ElementType": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PC",
+              "Device"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Source": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Automatic",
+              "Manual"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Element_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "ServerDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "PanUsers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "UserName": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Element_id",
+              "ElementType",
+              "EventType",
+              "InternalName",
+              "Links",
+              "PanEventTypes_id",
+              "PanUsers_id",
+              "ServerDate",
+              "Source",
+              "UserName"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "PanEventTypes_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "EventType",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "InternalName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ElementType",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Source",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Element_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ServerDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanUsers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "UserName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

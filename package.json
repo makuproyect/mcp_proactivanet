@@ -1,0 +1,20 @@
+{
+  "name": "mcp-proactivanet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Servidor MCP que expone el API REST de Proactivanet como tools para LLMs",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "tsx src/generator/generate-tools.ts",
+    "build": "tsc -p tsconfig.json",
+    "test": "tsx --test src/**/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

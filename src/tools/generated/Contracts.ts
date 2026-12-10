@@ -1,0 +1,1401 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: Contracts · 16 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const ContractsTools: ToolDefinition[] = [
+  {
+    "name": "contracts_approve",
+    "description": "Aprueba un contrato",
+    "tag": "Contracts",
+    "method": "put",
+    "path": "/api/Contracts/{entity_id}/approve",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del contrato"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.ApproveContractDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.ApproveContractDTO": {
+          "type": "object",
+          "properties": {
+            "pawSvcAuthGroups_idAuthorizer": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del grupo"
+            },
+            "pawSvcAuthUsers_idAuthorizer": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del técnico"
+            },
+            "pawSvcAuthUsers_idAuthSign": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id de técnico que firma"
+            },
+            "Comments": {
+              "type": "string",
+              "description": "Comentarios"
+            }
+          },
+          "required": [
+            "pawSvcAuthGroups_idAuthorizer",
+            "pawSvcAuthUsers_idAuthSign"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_reject",
+    "description": "Rechaza un contrato",
+    "tag": "Contracts",
+    "method": "put",
+    "path": "/api/Contracts/{entity_id}/reject",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del contrato"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.RejectContractDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.RejectContractDTO": {
+          "type": "object",
+          "properties": {
+            "pawSvcAuthUsers_idAuthSign": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id de técnico que firma"
+            },
+            "Comments": {
+              "type": "string",
+              "description": "Comentarios"
+            }
+          },
+          "required": [
+            "pawSvcAuthUsers_idAuthSign"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_finish",
+    "description": "Finaliza un contrato",
+    "tag": "Contracts",
+    "method": "put",
+    "path": "/api/Contracts/{entity_id}/finish",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del contrato"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.FinishContractDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.FinishContractDTO": {
+          "type": "object",
+          "properties": {
+            "pawSvcAuthUsers_idRetireSign": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id de técnico que firma"
+            },
+            "Comments": {
+              "type": "string",
+              "description": "Comentarios"
+            }
+          },
+          "required": [
+            "pawSvcAuthUsers_idRetireSign"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_post_related_contracts_by_id",
+    "description": "Relaciona dos contratos",
+    "tag": "Contracts",
+    "method": "post",
+    "path": "/api/Contracts/{entity_id}/relatedContracts",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del contrato"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.RelateContractDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.RelateContractDTO": {
+          "type": "object",
+          "properties": {
+            "PadContracts_idRelated": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del contrato relacionado"
+            },
+            "Comments": {
+              "type": "string",
+              "description": "Comentarios relación"
+            }
+          },
+          "required": [
+            "PadContracts_idRelated"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_delete_related_contracts_by_id_by_child_id",
+    "description": "Elimina la relación entre dos contratos",
+    "tag": "Contracts",
+    "method": "delete",
+    "path": "/api/Contracts/{entity_id}/relatedContracts/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del contrato"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del contrato relacionado"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_get_custom_fields_by_id",
+    "description": "Obtiene los campos personalizados del elemento",
+    "tag": "Contracts",
+    "method": "get",
+    "path": "/api/Contracts/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "Elements_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "CustomField_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Value": {
+          "type": "string"
+        },
+        "View": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Elements_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CustomField_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Value",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "View",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_put_custom_fields_by_id",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "tag": "Contracts",
+    "method": "put",
+    "path": "/api/Contracts/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Models.CustomFieldValueMultiDTO"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueMultiDTO": {
+          "type": "object",
+          "properties": {
+            "CustomField_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado"
+            },
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          },
+          "required": [
+            "CustomField_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_patch_custom_fields_by_id",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "tag": "Contracts",
+    "method": "patch",
+    "path": "/api/Contracts/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KeyValuePair_Guid_PatchDocumentJSON_"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "KeyValuePair_Guid_PatchDocumentJSON_": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_get_custom_fields_by_id_by_child_id",
+    "description": "Obtiene un campo personalizado de un elemento",
+    "tag": "Contracts",
+    "method": "get",
+    "path": "/api/Contracts/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a obtener"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_put_custom_fields_by_id_by_child_id",
+    "description": "Modifica el valor del campo personalizado de un elemento",
+    "tag": "Contracts",
+    "method": "put",
+    "path": "/api/Contracts/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueSingleDTO": {
+          "type": "object",
+          "properties": {
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_patch_custom_fields_by_id_by_child_id",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "tag": "Contracts",
+    "method": "patch",
+    "path": "/api/Contracts/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_get_by_id",
+    "description": "Obtiene un contrato",
+    "tag": "Contracts",
+    "method": "get",
+    "path": "/api/Contracts/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del contrato"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Amount",
+              "Code",
+              "Conditions",
+              "Description",
+              "EndDate",
+              "EndPayment",
+              "EndPaymentDate",
+              "Identifier",
+              "InitialPayment",
+              "InitialPaymentDate",
+              "Links",
+              "Name",
+              "NextReviewDate",
+              "PadContractsCurrencies_id",
+              "PadContractsCurrenciesName",
+              "PadContractsPayModes_id",
+              "PadContractsPayModesName",
+              "PadContractsPayPeriods_id",
+              "PadContractsPayPeriodsName",
+              "PadContractsTypes_id",
+              "PadContractsTypesName",
+              "PadSuppliers_id",
+              "PadSuppliersCriticalities_id",
+              "PadSuppliersCriticalitiesName",
+              "PadSuppliersName",
+              "StartDate",
+              "Status"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_put_by_id",
+    "description": "Modifica un contrato",
+    "tag": "Contracts",
+    "method": "put",
+    "path": "/api/Contracts/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del contrato a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.ContractDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.ContractDTO": {
+          "type": "object",
+          "properties": {
+            "Identifier": {
+              "type": "string",
+              "description": "Identificador"
+            },
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción (texto plano)"
+            },
+            "PadSuppliers_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Proveedor"
+            },
+            "PadContractsTypes_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Tipo"
+            },
+            "PadSuppliersCriticalities_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Criticidad"
+            },
+            "StartDate": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Fecha inicio"
+            },
+            "EndDate": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Fecha fin"
+            },
+            "Conditions": {
+              "type": "string",
+              "description": "Términos y condiciones"
+            },
+            "PadContractsPayPeriods_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id periodicidad de pago"
+            },
+            "PadContractsPayModes_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id modo de pago"
+            },
+            "Amount": {
+              "type": "number",
+              "format": "double",
+              "description": "Importe"
+            },
+            "PadContractsCurrencies_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id divisa"
+            },
+            "InitialPayment": {
+              "type": "number",
+              "format": "double",
+              "description": "Pago inicial"
+            },
+            "InitialPaymentDate": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Fecha pago inicial"
+            },
+            "EndPayment": {
+              "type": "number",
+              "format": "double",
+              "description": "Pago final"
+            },
+            "EndPaymentDate": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Fecha pago final"
+            },
+            "NextReviewDate": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Fecha próxima revisión"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_patch_by_id",
+    "description": "Modifica un contrato",
+    "tag": "Contracts",
+    "method": "patch",
+    "path": "/api/Contracts/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del contrato"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_get",
+    "description": "Obtiene todos los contratos",
+    "tag": "Contracts",
+    "method": "get",
+    "path": "/api/Contracts",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Code": {
+          "type": "string"
+        },
+        "Identifier": {
+          "type": "string"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Status": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "New",
+              "Rejected",
+              "Active",
+              "Retired"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "PadSuppliers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadSuppliersName": {
+          "type": "string"
+        },
+        "PadContractsTypes_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadContractsTypesName": {
+          "type": "string"
+        },
+        "PadSuppliersCriticalities_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadSuppliersCriticalitiesName": {
+          "type": "string"
+        },
+        "StartDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "EndDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "PadContractsPayModes_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadContractsPayModesName": {
+          "type": "string"
+        },
+        "PadContractsCurrencies_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadContractsCurrenciesName": {
+          "type": "string"
+        },
+        "Amount": {
+          "type": "number",
+          "format": "double"
+        },
+        "PadContractsPayPeriods_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadContractsPayPeriodsName": {
+          "type": "string"
+        },
+        "Conditions": {
+          "type": "string"
+        },
+        "InitialPayment": {
+          "type": "number",
+          "format": "double"
+        },
+        "InitialPaymentDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "EndPayment": {
+          "type": "number",
+          "format": "double"
+        },
+        "EndPaymentDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "NextReviewDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Amount",
+              "Code",
+              "Conditions",
+              "Description",
+              "EndDate",
+              "EndPayment",
+              "EndPaymentDate",
+              "Identifier",
+              "InitialPayment",
+              "InitialPaymentDate",
+              "Links",
+              "Name",
+              "NextReviewDate",
+              "PadContractsCurrencies_id",
+              "PadContractsCurrenciesName",
+              "PadContractsPayModes_id",
+              "PadContractsPayModesName",
+              "PadContractsPayPeriods_id",
+              "PadContractsPayPeriodsName",
+              "PadContractsTypes_id",
+              "PadContractsTypesName",
+              "PadSuppliers_id",
+              "PadSuppliersCriticalities_id",
+              "PadSuppliersCriticalitiesName",
+              "PadSuppliersName",
+              "StartDate",
+              "Status"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Code",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Identifier",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Status",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "PadSuppliers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadSuppliersName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContractsTypes_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContractsTypesName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadSuppliersCriticalities_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadSuppliersCriticalitiesName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "StartDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "EndDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContractsPayModes_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContractsPayModesName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContractsCurrencies_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContractsCurrenciesName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Amount",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContractsPayPeriods_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContractsPayPeriodsName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Conditions",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "InitialPayment",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "InitialPaymentDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "EndPayment",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "EndPaymentDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "NextReviewDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "contracts_post",
+    "description": "Crea un contrato",
+    "tag": "Contracts",
+    "method": "post",
+    "path": "/api/Contracts",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Models.CreateContractDTO"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CreateContractDTO": {
+          "type": "object",
+          "properties": {
+            "Identifier": {
+              "type": "string",
+              "description": "Identificador"
+            },
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "PadSuppliers_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Proveedor"
+            },
+            "PadContractsTypes_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Tipo"
+            },
+            "PadSuppliersCriticalities_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Criticidad"
+            },
+            "StartDate": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Fecha inicio"
+            },
+            "EndDate": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Fecha fin"
+            },
+            "Conditions": {
+              "type": "string",
+              "description": "Términos y condiciones"
+            },
+            "PadContractsPayPeriods_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id periodicidad de pago"
+            },
+            "PadContractsPayModes_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id modo de pago"
+            },
+            "Amount": {
+              "type": "number",
+              "format": "double",
+              "description": "Importe"
+            },
+            "PadContractsCurrencies_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id moneda"
+            },
+            "InitialPayment": {
+              "type": "number",
+              "format": "double",
+              "description": "Pago inicial"
+            },
+            "InitialPaymentDate": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Fecha pago inicial"
+            },
+            "EndPayment": {
+              "type": "number",
+              "format": "double",
+              "description": "Pago final"
+            },
+            "EndPaymentDate": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Fecha pago final"
+            },
+            "NextReviewDate": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Fecha próxima revisión"
+            }
+          },
+          "required": [
+            "Identifier",
+            "Name",
+            "PadSuppliers_id",
+            "PadContractsTypes_id",
+            "PadSuppliersCriticalities_id",
+            "StartDate",
+            "PadContractsPayPeriods_id",
+            "PadContractsPayModes_id",
+            "Amount",
+            "PadContractsCurrencies_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

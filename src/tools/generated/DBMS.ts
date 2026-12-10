@@ -1,0 +1,944 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: DBMS · 10 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const DBMSTools: ToolDefinition[] = [
+  {
+    "name": "dbms_get_databases_by_id",
+    "description": "Obtiene las bases de datos de un SGBD",
+    "tag": "DBMS",
+    "method": "get",
+    "path": "/api/DBMS/{entity_id}/databases",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del SGBD"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "TotalSizeMB": {
+          "type": "number",
+          "format": "double"
+        },
+        "LastAccessDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Collation": {
+          "type": "string"
+        },
+        "UsedSizeMB": {
+          "type": "number",
+          "format": "double"
+        },
+        "CreationDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "LastBackupDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "TableCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ViewCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "TriggerCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ProcedureCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "FunctionCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Collation",
+              "CreationDate",
+              "FunctionCount",
+              "LastAccessDate",
+              "LastBackupDate",
+              "Links",
+              "Name",
+              "ProcedureCount",
+              "TableCount",
+              "TotalSizeMB",
+              "TriggerCount",
+              "UsedSizeMB",
+              "ViewCount"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "TotalSizeMB",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LastAccessDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Collation",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "UsedSizeMB",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CreationDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LastBackupDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "TableCount",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ViewCount",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "TriggerCount",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProcedureCount",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FunctionCount",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "dbms_get_databases_by_id_by_child_id",
+    "description": "Obtiene una base de datos de un SGBD",
+    "tag": "DBMS",
+    "method": "get",
+    "path": "/api/DBMS/{entity_id}/databases/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del SDBG"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la base de datos a obtener"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Collation",
+              "CreationDate",
+              "FunctionCount",
+              "LastAccessDate",
+              "LastBackupDate",
+              "Links",
+              "Name",
+              "ProcedureCount",
+              "TableCount",
+              "TotalSizeMB",
+              "TriggerCount",
+              "UsedSizeMB",
+              "ViewCount"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "dbms_get_custom_fields_by_id",
+    "description": "Obtiene los campos personalizados del elemento",
+    "tag": "DBMS",
+    "method": "get",
+    "path": "/api/DBMS/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "Elements_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "CustomField_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Value": {
+          "type": "string"
+        },
+        "View": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Elements_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CustomField_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Value",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "View",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "dbms_put_custom_fields_by_id",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "tag": "DBMS",
+    "method": "put",
+    "path": "/api/DBMS/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Models.CustomFieldValueMultiDTO"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueMultiDTO": {
+          "type": "object",
+          "properties": {
+            "CustomField_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado"
+            },
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          },
+          "required": [
+            "CustomField_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "dbms_patch_custom_fields_by_id",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "tag": "DBMS",
+    "method": "patch",
+    "path": "/api/DBMS/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KeyValuePair_Guid_PatchDocumentJSON_"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "KeyValuePair_Guid_PatchDocumentJSON_": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "dbms_get_custom_fields_by_id_by_child_id",
+    "description": "Obtiene un campo personalizado de un elemento",
+    "tag": "DBMS",
+    "method": "get",
+    "path": "/api/DBMS/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a obtener"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "dbms_put_custom_fields_by_id_by_child_id",
+    "description": "Modifica el valor del campo personalizado de un elemento",
+    "tag": "DBMS",
+    "method": "put",
+    "path": "/api/DBMS/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueSingleDTO": {
+          "type": "object",
+          "properties": {
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "dbms_patch_custom_fields_by_id_by_child_id",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "tag": "DBMS",
+    "method": "patch",
+    "path": "/api/DBMS/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "dbms_get_by_id",
+    "description": "Obtiene un SGBD",
+    "tag": "DBMS",
+    "method": "get",
+    "path": "/api/DBMS/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del SGBD"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "AutomaticDetection",
+              "ClientLastAuditDate",
+              "Code",
+              "Computer_id",
+              "ComputerClientLastAuditDate",
+              "ConnectToDBMS",
+              "DBMSType",
+              "Description",
+              "Hostname",
+              "InstanceName",
+              "Links",
+              "ManualDatabases",
+              "Name",
+              "ProductName",
+              "ProductVersion"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "dbms_get",
+    "description": "Obtiene todos los SGBDs",
+    "tag": "DBMS",
+    "method": "get",
+    "path": "/api/DBMS",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Code": {
+          "type": "string"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "DBMSType": {
+          "type": "string"
+        },
+        "InstanceName": {
+          "type": "string"
+        },
+        "Computer_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Hostname": {
+          "type": "string"
+        },
+        "ManualDatabases": {
+          "type": "boolean"
+        },
+        "AutomaticDetection": {
+          "type": "boolean"
+        },
+        "ComputerClientLastAuditDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ConnectToDBMS": {
+          "type": "boolean"
+        },
+        "ClientLastAuditDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ProductName": {
+          "type": "string"
+        },
+        "ProductVersion": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "AutomaticDetection",
+              "ClientLastAuditDate",
+              "Code",
+              "Computer_id",
+              "ComputerClientLastAuditDate",
+              "ConnectToDBMS",
+              "DBMSType",
+              "Description",
+              "Hostname",
+              "InstanceName",
+              "Links",
+              "ManualDatabases",
+              "Name",
+              "ProductName",
+              "ProductVersion"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Code",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "DBMSType",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "InstanceName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Computer_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Hostname",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ManualDatabases",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AutomaticDetection",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ComputerClientLastAuditDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ConnectToDBMS",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ClientLastAuditDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProductName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProductVersion",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

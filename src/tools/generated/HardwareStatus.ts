@@ -1,0 +1,327 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: HardwareStatus · 3 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const HardwareStatusTools: ToolDefinition[] = [
+  {
+    "name": "hardware_status_devicetypes",
+    "description": "Obtiene los tipos de dispositivos configurados para un estado de hardware con limitación por tipo de dispositivo",
+    "tag": "HardwareStatus",
+    "method": "get",
+    "path": "/api/HardwareStatus/{entity_id}/devicetypes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del estado de hardware"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Links",
+              "Name"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_status_get_by_id",
+    "description": "Obtiene un estado de hardware",
+    "tag": "HardwareStatus",
+    "method": "get",
+    "path": "/api/HardwareStatus/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del estado de hardware"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "AppliesToDevices",
+              "AppliesToMobiles",
+              "AppliesToPCs",
+              "AppliesToServers",
+              "Code",
+              "Description",
+              "LimitDeviceTypes",
+              "Links",
+              "Name",
+              "Sort"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_status_get",
+    "description": "Obtiene todos los estados de hardware",
+    "tag": "HardwareStatus",
+    "method": "get",
+    "path": "/api/HardwareStatus",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Sort": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "AppliesToPCs": {
+          "type": "boolean"
+        },
+        "AppliesToServers": {
+          "type": "boolean"
+        },
+        "AppliesToMobiles": {
+          "type": "boolean"
+        },
+        "AppliesToDevices": {
+          "type": "boolean"
+        },
+        "LimitDeviceTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "AnyDeviceType",
+              "SomeDeviceTypes"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "AppliesToDevices",
+              "AppliesToMobiles",
+              "AppliesToPCs",
+              "AppliesToServers",
+              "Code",
+              "Description",
+              "LimitDeviceTypes",
+              "Links",
+              "Name",
+              "Sort"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Code",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AppliesToPCs",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AppliesToServers",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AppliesToMobiles",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AppliesToDevices",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LimitDeviceTypes",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

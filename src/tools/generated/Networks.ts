@@ -1,0 +1,247 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: Networks · 2 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const NetworksTools: ToolDefinition[] = [
+  {
+    "name": "networks_get_by_id",
+    "description": "GET /api/Networks/{entity_id}",
+    "tag": "Networks",
+    "method": "get",
+    "path": "/api/Networks/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Active",
+              "CorporateNetwork",
+              "CreationDate",
+              "Links",
+              "ListIPsGateways",
+              "ListMACsGateways",
+              "Name",
+              "NetIp",
+              "NetMask",
+              "NumGateways",
+              "NumPCs",
+              "WatchFlow",
+              "WatchNewElements"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "networks_get",
+    "description": "Obtiene todas las redes detectadas",
+    "tag": "Networks",
+    "method": "get",
+    "path": "/api/Networks",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "NetIp": {
+          "type": "string"
+        },
+        "NetMask": {
+          "type": "string"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "CorporateNetwork": {
+          "type": "boolean"
+        },
+        "Active": {
+          "type": "boolean"
+        },
+        "WatchNewElements": {
+          "type": "boolean"
+        },
+        "WatchFlow": {
+          "type": "boolean"
+        },
+        "NumPCs": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "NumGateways": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ListIPsGateways": {
+          "type": "string"
+        },
+        "ListMACsGateways": {
+          "type": "string"
+        },
+        "CreationDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Active",
+              "CorporateNetwork",
+              "CreationDate",
+              "Links",
+              "ListIPsGateways",
+              "ListMACsGateways",
+              "Name",
+              "NetIp",
+              "NetMask",
+              "NumGateways",
+              "NumPCs",
+              "WatchFlow",
+              "WatchNewElements"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "NetIp",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "NetMask",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CorporateNetwork",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Active",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "WatchNewElements",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "WatchFlow",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "NumPCs",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "NumGateways",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ListIPsGateways",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ListMACsGateways",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CreationDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

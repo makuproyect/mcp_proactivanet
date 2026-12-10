@@ -1,0 +1,1989 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: HardwareClassifications · 14 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const HardwareClassificationsTools: ToolDefinition[] = [
+  {
+    "name": "hardware_classifications_pcs",
+    "description": "Obtiene los PCs de una clasificación de hardware",
+    "tag": "HardwareClassifications",
+    "method": "get",
+    "path": "/api/HardwareClassifications/{entity_id}/pcs",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la clasificación de hardware"
+        },
+        "Code": {
+          "type": "string"
+        },
+        "Hostname": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Notes": {
+          "type": "string"
+        },
+        "Label": {
+          "type": "string"
+        },
+        "ServiceTag": {
+          "type": "string"
+        },
+        "FromAgent": {
+          "type": "boolean"
+        },
+        "AgentType": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Win32",
+              "MacOS",
+              "VMware",
+              "GSUITE",
+              "UNIX_LINUX"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "AgentVersion": {
+          "type": "string"
+        },
+        "TradeMark": {
+          "type": "string"
+        },
+        "PanComputerModels_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "ComputerModelName": {
+          "type": "string"
+        },
+        "PanUsers_idResponsible": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "UserNameResponsable": {
+          "type": "string"
+        },
+        "FullNameResponsable": {
+          "type": "string"
+        },
+        "PanUsers_idHabitual": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "UserNameHabitual": {
+          "type": "string"
+        },
+        "FullNameHabitual": {
+          "type": "string"
+        },
+        "ManualClassification": {
+          "type": "boolean"
+        },
+        "ManualLocation": {
+          "type": "boolean"
+        },
+        "PanLocations_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PanLocationsName": {
+          "type": "string"
+        },
+        "LocationTranslatedPath": {
+          "type": "string"
+        },
+        "PanDomains_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "ComputerDomainName": {
+          "type": "string"
+        },
+        "PanHardwareStatus_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "StatusName": {
+          "type": "string"
+        },
+        "PanOS_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PanOSFamily_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "OsName": {
+          "type": "string"
+        },
+        "PanOSFamilyName": {
+          "type": "string"
+        },
+        "PanProcessors_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "ProcessorName": {
+          "type": "string"
+        },
+        "ProcSpeed": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ProcPhysicalCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ProcCoreCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ProcHTEnabled": {
+          "type": "boolean"
+        },
+        "ProcCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "MemoryInstalledMB": {
+          "type": "number",
+          "format": "double"
+        },
+        "HdSizeGB": {
+          "type": "number",
+          "format": "double"
+        },
+        "PhysicalDiskCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "CDCount": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "IsServer": {
+          "type": "boolean"
+        },
+        "ChassisType": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Others",
+              "Desktop",
+              "Laptop",
+              "Virtual",
+              "IaaS"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "RDSEnabled": {
+          "type": "boolean"
+        },
+        "RDSPort": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "FirewallStatus": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Off",
+              "On",
+              "Snoozed",
+              "Expired"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "FirewallProvider": {
+          "type": "string"
+        },
+        "FirewallIsSystem": {
+          "type": "boolean"
+        },
+        "FirewallEnabled": {
+          "type": "boolean",
+          "description": "Obsolete"
+        },
+        "IsVM": {
+          "type": "boolean"
+        },
+        "IsVirtualizer": {
+          "type": "boolean"
+        },
+        "VMPlatform": {
+          "type": "string"
+        },
+        "IsClusterized": {
+          "type": "boolean"
+        },
+        "ListIPs": {
+          "type": "string"
+        },
+        "ListMACs": {
+          "type": "string"
+        },
+        "clientLastAuditDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "serverLastAuditDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "LastEventDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "AssociatedCI": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "AssociatedCIName": {
+          "type": "string"
+        },
+        "PadSuppliers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadSuppliersName": {
+          "type": "string"
+        },
+        "PadContracts_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadContractsName": {
+          "type": "string"
+        },
+        "UBR": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ManualWarranty": {
+          "type": "boolean"
+        },
+        "WarrantyEndDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Intune": {
+          "type": "boolean"
+        },
+        "CloudPlatform": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "AWS",
+              "Azure",
+              "Google",
+              "OCI"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "CloudInstanceId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "AgentType",
+              "AgentVersion",
+              "AssociatedCI",
+              "AssociatedCIName",
+              "CDCount",
+              "ChassisType",
+              "clientLastAuditDate",
+              "CloudInstanceId",
+              "CloudPlatform",
+              "Code",
+              "ComputerDomainName",
+              "ComputerModelName",
+              "Description",
+              "FirewallEnabled",
+              "FirewallIsSystem",
+              "FirewallProvider",
+              "FirewallStatus",
+              "FromAgent",
+              "FullNameHabitual",
+              "FullNameResponsable",
+              "HdSizeGB",
+              "Hostname",
+              "Intune",
+              "IsClusterized",
+              "IsServer",
+              "IsVirtualizer",
+              "IsVM",
+              "Label",
+              "LastEventDate",
+              "Links",
+              "ListIPs",
+              "ListMACs",
+              "LocationTranslatedPath",
+              "ManualClassification",
+              "ManualLocation",
+              "ManualWarranty",
+              "MemoryInstalledMB",
+              "Notes",
+              "OsName",
+              "PadContracts_id",
+              "PadContractsName",
+              "PadSuppliers_id",
+              "PadSuppliersName",
+              "PanComputerModels_id",
+              "PanDomains_id",
+              "PanHardwareStatus_id",
+              "PanLocations_id",
+              "PanLocationsName",
+              "PanOS_id",
+              "PanOSFamily_id",
+              "PanOSFamilyName",
+              "PanProcessors_id",
+              "PanUsers_idHabitual",
+              "PanUsers_idResponsible",
+              "PhysicalDiskCount",
+              "ProcCoreCount",
+              "ProcCount",
+              "ProcessorName",
+              "ProcHTEnabled",
+              "ProcPhysicalCount",
+              "ProcSpeed",
+              "RDSEnabled",
+              "RDSPort",
+              "serverLastAuditDate",
+              "ServiceTag",
+              "StatusName",
+              "TradeMark",
+              "UBR",
+              "UserNameHabitual",
+              "UserNameResponsable",
+              "VMPlatform",
+              "WarrantyEndDate"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Code",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Hostname",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Notes",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Label",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ServiceTag",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FromAgent",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AgentType",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "AgentVersion",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "TradeMark",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanComputerModels_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ComputerModelName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanUsers_idResponsible",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "UserNameResponsable",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FullNameResponsable",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanUsers_idHabitual",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "UserNameHabitual",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FullNameHabitual",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ManualClassification",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ManualLocation",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanLocations_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanLocationsName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LocationTranslatedPath",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanDomains_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ComputerDomainName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanHardwareStatus_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "StatusName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanOS_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanOSFamily_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "OsName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanOSFamilyName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanProcessors_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProcessorName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProcSpeed",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProcPhysicalCount",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProcCoreCount",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProcHTEnabled",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProcCount",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "MemoryInstalledMB",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "HdSizeGB",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PhysicalDiskCount",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CDCount",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "IsServer",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ChassisType",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "RDSEnabled",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "RDSPort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FirewallStatus",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "FirewallProvider",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FirewallIsSystem",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FirewallEnabled",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "IsVM",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "IsVirtualizer",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "VMPlatform",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "IsClusterized",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ListIPs",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ListMACs",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "clientLastAuditDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "serverLastAuditDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LastEventDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AssociatedCI",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AssociatedCIName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadSuppliers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadSuppliersName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContracts_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContractsName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "UBR",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ManualWarranty",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "WarrantyEndDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Intune",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CloudPlatform",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "CloudInstanceId",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_classifications_devices",
+    "description": "Obtiene los dispositivos de una clasificación de hardware",
+    "tag": "HardwareClassifications",
+    "method": "get",
+    "path": "/api/HardwareClassifications/{entity_id}/devices",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la clasificación de hardware"
+        },
+        "Code": {
+          "type": "string"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Serial": {
+          "type": "string"
+        },
+        "PanHardwareStatus_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "StatusName": {
+          "type": "string"
+        },
+        "Label": {
+          "type": "string"
+        },
+        "Notes": {
+          "type": "string"
+        },
+        "AssociatedTo": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PC",
+              "User",
+              "Device",
+              "Automatic_User"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "ElementAssociated_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "ElementAssociated": {
+          "type": "string"
+        },
+        "ManualClassification": {
+          "type": "boolean"
+        },
+        "ManualLocation": {
+          "type": "boolean"
+        },
+        "PanLocations_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "LocationPath": {
+          "type": "string"
+        },
+        "PanDeviceTypes_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Type": {
+          "type": "string"
+        },
+        "PanDeviceModels_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "DeviceModel": {
+          "type": "string"
+        },
+        "Manufacturer": {
+          "type": "string"
+        },
+        "FromAgent": {
+          "type": "boolean"
+        },
+        "AgentVersion": {
+          "type": "string"
+        },
+        "Detection": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Manual",
+              "Automatic",
+              "SNMP",
+              "Windows",
+              "MacOS",
+              "BlackBerry",
+              "Android",
+              "iOS",
+              "Windows_Phone",
+              "Linux",
+              "Airwatch"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "ManualTipyfication": {
+          "type": "boolean"
+        },
+        "ServerDateDetected": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ServerLastAuditDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "LastEventDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "AssociatedCI": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "AssociatedCIName": {
+          "type": "string"
+        },
+        "PadSuppliers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadSuppliersName": {
+          "type": "string"
+        },
+        "PadContracts_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadContractsName": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "AgentVersion",
+              "AssociatedCI",
+              "AssociatedCIName",
+              "AssociatedTo",
+              "Code",
+              "Description",
+              "Detection",
+              "DeviceModel",
+              "ElementAssociated",
+              "ElementAssociated_id",
+              "FromAgent",
+              "Label",
+              "LastEventDate",
+              "Links",
+              "LocationPath",
+              "ManualClassification",
+              "ManualLocation",
+              "ManualTipyfication",
+              "Manufacturer",
+              "Name",
+              "Notes",
+              "PadContracts_id",
+              "PadContractsName",
+              "PadSuppliers_id",
+              "PadSuppliersName",
+              "PanDeviceModels_id",
+              "PanDeviceTypes_id",
+              "PanHardwareStatus_id",
+              "PanLocations_id",
+              "Serial",
+              "ServerDateDetected",
+              "ServerLastAuditDate",
+              "StatusName",
+              "Type"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Code",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Serial",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanHardwareStatus_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "StatusName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Label",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Notes",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AssociatedTo",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "ElementAssociated_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ElementAssociated",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ManualClassification",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ManualLocation",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanLocations_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LocationPath",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanDeviceTypes_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Type",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanDeviceModels_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "DeviceModel",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Manufacturer",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FromAgent",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AgentVersion",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Detection",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "ManualTipyfication",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ServerDateDetected",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ServerLastAuditDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LastEventDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AssociatedCI",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AssociatedCIName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadSuppliers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadSuppliersName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContracts_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContractsName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_classifications_get_custom_fields_by_id",
+    "description": "Obtiene los campos personalizados del elemento",
+    "tag": "HardwareClassifications",
+    "method": "get",
+    "path": "/api/HardwareClassifications/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "Elements_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "CustomField_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Value": {
+          "type": "string"
+        },
+        "View": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Elements_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CustomField_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Value",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "View",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_classifications_put_custom_fields_by_id",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "tag": "HardwareClassifications",
+    "method": "put",
+    "path": "/api/HardwareClassifications/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Models.CustomFieldValueMultiDTO"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueMultiDTO": {
+          "type": "object",
+          "properties": {
+            "CustomField_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado"
+            },
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          },
+          "required": [
+            "CustomField_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_classifications_patch_custom_fields_by_id",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "tag": "HardwareClassifications",
+    "method": "patch",
+    "path": "/api/HardwareClassifications/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KeyValuePair_Guid_PatchDocumentJSON_"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "KeyValuePair_Guid_PatchDocumentJSON_": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_classifications_get_custom_fields_by_id_by_child_id",
+    "description": "Obtiene un campo personalizado de un elemento",
+    "tag": "HardwareClassifications",
+    "method": "get",
+    "path": "/api/HardwareClassifications/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a obtener"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_classifications_put_custom_fields_by_id_by_child_id",
+    "description": "Modifica el valor del campo personalizado de un elemento",
+    "tag": "HardwareClassifications",
+    "method": "put",
+    "path": "/api/HardwareClassifications/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueSingleDTO": {
+          "type": "object",
+          "properties": {
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_classifications_patch_custom_fields_by_id_by_child_id",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "tag": "HardwareClassifications",
+    "method": "patch",
+    "path": "/api/HardwareClassifications/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_classifications_get_by_id",
+    "description": "Obtiene una clasificación de hardware",
+    "tag": "HardwareClassifications",
+    "method": "get",
+    "path": "/api/HardwareClassifications/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la clasificación de hardware"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Links",
+              "Name",
+              "PanClasifications_id",
+              "Path",
+              "PawSvcAuthGroups_id"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_classifications_put_by_id",
+    "description": "Modifica una clasificación hardware",
+    "tag": "HardwareClassifications",
+    "method": "put",
+    "path": "/api/HardwareClassifications/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la clasificación hardware a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.HardwareClassificationUpdateDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.HardwareClassificationUpdateDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "PanClasifications_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id de la clasificación padre"
+            },
+            "PawSvcAuthGroups_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del grupo"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_classifications_patch_by_id",
+    "description": "Modifica una clasificación hardware",
+    "tag": "HardwareClassifications",
+    "method": "patch",
+    "path": "/api/HardwareClassifications/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la clasificación hardware a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_classifications_delete_by_id",
+    "description": "Elimina una clasificación de hardware",
+    "tag": "HardwareClassifications",
+    "method": "delete",
+    "path": "/api/HardwareClassifications/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la clasificación"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_classifications_get",
+    "description": "Obtiene todas las clasificaciones de hardware",
+    "tag": "HardwareClassifications",
+    "method": "get",
+    "path": "/api/HardwareClassifications",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "PanClasifications_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Path": {
+          "type": "string"
+        },
+        "PawSvcAuthGroups_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Links",
+              "Name",
+              "PanClasifications_id",
+              "Path",
+              "PawSvcAuthGroups_id"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanClasifications_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Path",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PawSvcAuthGroups_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "hardware_classifications_post",
+    "description": "Creación de una clasificación de hardware",
+    "tag": "HardwareClassifications",
+    "method": "post",
+    "path": "/api/HardwareClassifications",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Models.HardwareClassificationDTO"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.HardwareClassificationDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "PanClasifications_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id de la clasificación padre"
+            },
+            "PawSvcAuthGroups_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del grupo"
+            }
+          },
+          "required": [
+            "Name"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

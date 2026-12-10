@@ -1,0 +1,220 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: CloudVPCs · 2 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const CloudVPCsTools: ToolDefinition[] = [
+  {
+    "name": "cloud_vpcs_get",
+    "description": "Obtiene todas las VPCs IaaS",
+    "tag": "CloudVPCs",
+    "method": "get",
+    "path": "/api/CloudVPCs",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "CloudId": {
+          "type": "string"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "IsDefault": {
+          "type": "boolean"
+        },
+        "PanCloudRegions_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PanCloudAvailabilityZones_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "CloudPlatform": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "AWS",
+              "Azure",
+              "Google",
+              "OCI"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "ServerDateDetected": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ServerLastAuditDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CloudId",
+              "CloudPlatform",
+              "IsDefault",
+              "Links",
+              "Name",
+              "PanCloudAvailabilityZones_id",
+              "PanCloudRegions_id",
+              "ServerDateDetected",
+              "ServerLastAuditDate"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "CloudId",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "IsDefault",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanCloudRegions_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanCloudAvailabilityZones_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CloudPlatform",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "ServerDateDetected",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ServerLastAuditDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "cloud_vpcs_get_by_id",
+    "description": "Obtiene una VPC IaaS",
+    "tag": "CloudVPCs",
+    "method": "get",
+    "path": "/api/CloudVPCs/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la VPC IaaS"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CloudId",
+              "CloudPlatform",
+              "IsDefault",
+              "Links",
+              "Name",
+              "PanCloudAvailabilityZones_id",
+              "PanCloudRegions_id",
+              "ServerDateDetected",
+              "ServerLastAuditDate"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

@@ -1,0 +1,2608 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: Mobiles · 26 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const MobilesTools: ToolDefinition[] = [
+  {
+    "name": "mobiles_get_classifications_by_id",
+    "description": "Obtiene las clasificaciones de un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "get",
+    "path": "/api/Mobiles/{entity_id}/classifications",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "PanClasifications_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Path": {
+          "type": "string"
+        },
+        "PawSvcAuthGroups_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "Links",
+              "Name",
+              "PanClasifications_id",
+              "Path",
+              "PawSvcAuthGroups_id"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanClasifications_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Path",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PawSvcAuthGroups_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_post_classifications_by_id",
+    "description": "Añade una clasificación a un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "post",
+    "path": "/api/Mobiles/{entity_id}/classifications",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.RelatedHardwareClassificationDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.RelatedHardwareClassificationDTO": {
+          "type": "object",
+          "properties": {
+            "PanClasifications_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id de la clasificación"
+            }
+          },
+          "required": [
+            "PanClasifications_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_delete_classifications_by_id_by_child_id",
+    "description": "Elimina una clasificación de un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "delete",
+    "path": "/api/Mobiles/{entity_id}/classifications/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de la clasificación a eliminar del dispositivo móvil"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_events",
+    "description": "Obtiene los últimos 10 eventos de un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "get",
+    "path": "/api/Mobiles/{entity_id}/events",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "EventType": {
+          "type": "string"
+        },
+        "Source": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Automatic",
+              "Manual"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Description": {
+          "type": "string"
+        },
+        "ServerDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "UserName": {
+          "type": "string"
+        },
+        "PanUsers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PanDevices_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Description",
+              "EventType",
+              "Links",
+              "PanDevices_id",
+              "PanUsers_id",
+              "ServerDate",
+              "Source",
+              "UserName"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "EventType",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Source",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ServerDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "UserName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanUsers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanDevices_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_get_sims_by_id",
+    "description": "Obtiene los operadores telefónicos / SIMs de un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "get",
+    "path": "/api/Mobiles/{entity_id}/SIMs",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "Providers": {
+          "type": "string"
+        },
+        "SIMIdentificator": {
+          "type": "string"
+        },
+        "PhoneNumber": {
+          "type": "string"
+        },
+        "NetworkType": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Links",
+              "NetworkType",
+              "PhoneNumber",
+              "Providers",
+              "SIMIdentificator"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Providers",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "SIMIdentificator",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PhoneNumber",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "NetworkType",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_post_sims_by_id",
+    "description": "Añade un operador telefónico / SIM a un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "post",
+    "path": "/api/Mobiles/{entity_id}/SIMs",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.MobileSIMDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.MobileSIMDTO": {
+          "type": "object",
+          "properties": {
+            "Providers": {
+              "type": "string",
+              "description": "Operadores"
+            },
+            "SIMIdentificator": {
+              "type": "string",
+              "description": "Identificador SIM"
+            },
+            "PhoneNumber": {
+              "type": "string",
+              "description": "Nº Teléfono"
+            },
+            "NetworkType": {
+              "type": "string",
+              "description": "Tipo de red"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_get_sims_by_id_by_child_id",
+    "description": "Obtiene un operador telefónico / SIM de un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "get",
+    "path": "/api/Mobiles/{entity_id}/SIMs/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del operador telefónico / SIM"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Links",
+              "NetworkType",
+              "PhoneNumber",
+              "Providers",
+              "SIMIdentificator"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_put_sims_by_id_by_child_id",
+    "description": "Modifica un operador telefónico / SIM de un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "put",
+    "path": "/api/Mobiles/{entity_id}/SIMs/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del operador telefónico / SIM a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.MobileSIMDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.MobileSIMDTO": {
+          "type": "object",
+          "properties": {
+            "Providers": {
+              "type": "string",
+              "description": "Operadores"
+            },
+            "SIMIdentificator": {
+              "type": "string",
+              "description": "Identificador SIM"
+            },
+            "PhoneNumber": {
+              "type": "string",
+              "description": "Nº Teléfono"
+            },
+            "NetworkType": {
+              "type": "string",
+              "description": "Tipo de red"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_patch_sims_by_id_by_child_id",
+    "description": "Modifica un operador telefónico / SIM de un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "patch",
+    "path": "/api/Mobiles/{entity_id}/SIMs/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del operador telefónico / SIM a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_delete_sims_by_id_by_child_id",
+    "description": "Elimina un operador telefónico / SIM de un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "delete",
+    "path": "/api/Mobiles/{entity_id}/SIMs/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del operador telefónico / SIM a eliminar del dispositivo móvil"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_get_attachments_by_id",
+    "description": "Obtiene los anexos de un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "get",
+    "path": "/api/Mobiles/{entity_id}/attachments",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "PanElements_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PawSvcAuthUsers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "CreationDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Path": {
+          "type": "string"
+        },
+        "FileName": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CreationDate",
+              "Description",
+              "FileName",
+              "Links",
+              "PanElements_id",
+              "Path",
+              "PawSvcAuthUsers_id"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "PanElements_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PawSvcAuthUsers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CreationDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Path",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FileName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_post_attachments_by_id",
+    "description": "Crea un anexo para un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "post",
+    "path": "/api/Mobiles/{entity_id}/attachments",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "FileData": {
+          "type": "string",
+          "description": "Upload file (contenido en base64)",
+          "contentEncoding": "base64"
+        },
+        "FormData": {
+          "$ref": "#/$defs/Models.InventoryEntityAttachmentDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "FileData",
+        "FormData"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.InventoryEntityAttachmentDTO": {
+          "type": "object",
+          "properties": {
+            "PawSvcAuthUsers_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id técnico"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            }
+          },
+          "required": [
+            "PawSvcAuthUsers_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "FileData",
+        "in": "formData",
+        "required": true
+      },
+      {
+        "name": "FormData",
+        "in": "formData",
+        "required": true
+      }
+    ],
+    "contentType": "multipart/form-data"
+  },
+  {
+    "name": "mobiles_get_attachments_by_id_by_child_id",
+    "description": "Obtiene el anexo de un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "get",
+    "path": "/api/Mobiles/{entity_id}/attachments/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id de dispositivo móvil"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del anexo"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CreationDate",
+              "Description",
+              "FileName",
+              "Links",
+              "PanElements_id",
+              "Path",
+              "PawSvcAuthUsers_id"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_delete_attachments_by_id_by_child_id",
+    "description": "Borra un anexo de un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "delete",
+    "path": "/api/Mobiles/{entity_id}/attachments/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del anexo"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_get_custom_fields_by_id",
+    "description": "Obtiene los campos personalizados del elemento",
+    "tag": "Mobiles",
+    "method": "get",
+    "path": "/api/Mobiles/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "Elements_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "CustomField_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "Value": {
+          "type": "string"
+        },
+        "View": {
+          "type": "string"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "Elements_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "CustomField_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Value",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "View",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_put_custom_fields_by_id",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "tag": "Mobiles",
+    "method": "put",
+    "path": "/api/Mobiles/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Models.CustomFieldValueMultiDTO"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueMultiDTO": {
+          "type": "object",
+          "properties": {
+            "CustomField_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado"
+            },
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          },
+          "required": [
+            "CustomField_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_patch_custom_fields_by_id",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "tag": "Mobiles",
+    "method": "patch",
+    "path": "/api/Mobiles/{entity_id}/customFields",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KeyValuePair_Guid_PatchDocumentJSON_"
+          }
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "KeyValuePair_Guid_PatchDocumentJSON_": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_get_custom_fields_by_id_by_child_id",
+    "description": "Obtiene un campo personalizado de un elemento",
+    "tag": "Mobiles",
+    "method": "get",
+    "path": "/api/Mobiles/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a obtener"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "CustomField_id",
+              "Elements_id",
+              "Links",
+              "Value",
+              "View"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_put_custom_fields_by_id_by_child_id",
+    "description": "Modifica el valor del campo personalizado de un elemento",
+    "tag": "Mobiles",
+    "method": "put",
+    "path": "/api/Mobiles/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.CustomFieldValueSingleDTO": {
+          "type": "object",
+          "properties": {
+            "Value": {
+              "type": "object",
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+            }
+          }
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_patch_custom_fields_by_id_by_child_id",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "tag": "Mobiles",
+    "method": "patch",
+    "path": "/api/Mobiles/{entity_id}/customFields/{childId}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del elemento"
+        },
+        "childId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del campo personalizado"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "childId",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "childId",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_get_by_id",
+    "description": "Obtiene un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "get",
+    "path": "/api/Mobiles/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "AgentSource",
+              "AgentVersion",
+              "AssociatedCI",
+              "AssociatedCIName",
+              "AssociatedTo",
+              "BatteryLevel",
+              "BatteryStatus",
+              "BatteryTemperature",
+              "BluetoothMAC",
+              "Code",
+              "Description",
+              "Detection",
+              "DeviceModel",
+              "DiskFree",
+              "DiskSize",
+              "ElementAssociated",
+              "ElementAssociated_id",
+              "FromAgent",
+              "IMEI",
+              "IMEI2",
+              "Label",
+              "LastEventDate",
+              "LastPolicySyncTime",
+              "Links",
+              "LocationPath",
+              "ManualClassification",
+              "ManualLocation",
+              "Manufacturer",
+              "MemoryFree",
+              "MemorySize",
+              "MobileType",
+              "Name",
+              "Notes",
+              "OsName",
+              "PadContracts_id",
+              "PadContractsName",
+              "PadSuppliers_id",
+              "PadSuppliersName",
+              "PanDeviceModels_id",
+              "PanHardwareStatus_id",
+              "PanLocations_id",
+              "PanMobilesPolicies_id",
+              "PanOS_id",
+              "Platform",
+              "ProcessorArchitecture",
+              "ProcessorCores",
+              "ProcessorFrequency",
+              "ProcessorInstructionSet",
+              "Serial",
+              "ServerDateDetected",
+              "ServerLastAuditDate",
+              "StatusName",
+              "VideoDensity",
+              "VideoPhysicalSize",
+              "VideoRefreshRate",
+              "VideoResolution",
+              "WifiMAC"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_put_by_id",
+    "description": "Modifica un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "put",
+    "path": "/api/Mobiles/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil a modificar"
+        },
+        "body": {
+          "$ref": "#/$defs/Models.MobileDTO"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.MobileDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "Serial": {
+              "type": "string",
+              "description": "Nº de serie"
+            },
+            "PanDeviceModels_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Modelo de dispositivo"
+            },
+            "PanHardwareStatus_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Estado del hardware"
+            },
+            "Label": {
+              "type": "string",
+              "description": "Etiqueta"
+            },
+            "Notes": {
+              "type": "string",
+              "description": "Nota"
+            },
+            "PanOS_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Sistema Operativo"
+            },
+            "IMEI": {
+              "type": "string",
+              "description": "IMEI"
+            },
+            "AssociatedTo": {
+              "type": "string",
+              "description": "Asociado a",
+              "enum": [
+                "PC",
+                "User",
+                "Device",
+                "Automatic_User"
+              ]
+            },
+            "ElementAssociated_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id elemento asociado"
+            },
+            "ManualClassification": {
+              "type": "boolean",
+              "description": "Clasificación manual"
+            },
+            "ManualLocation": {
+              "type": "boolean",
+              "description": "Localización manual"
+            },
+            "PanLocations_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Localización"
+            },
+            "PadSuppliers_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Proveedor"
+            },
+            "PadContracts_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Contrato"
+            },
+            "BluetoothMAC": {
+              "type": "string",
+              "description": "MAC Bluetooth"
+            },
+            "WifiMAC": {
+              "type": "string",
+              "description": "MAC WIFI"
+            }
+          },
+          "required": [
+            "Name",
+            "PanOS_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_patch_by_id",
+    "description": "Modifica un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "patch",
+    "path": "/api/Mobiles/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        },
+        "body": {
+          "$ref": "#/$defs/PatchDocumentJSON"
+        }
+      },
+      "required": [
+        "entity_id",
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "PatchDocumentJSON": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_delete_by_id",
+    "description": "Borra un dispositivo movil",
+    "tag": "Mobiles",
+    "method": "delete",
+    "path": "/api/Mobiles/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del dispositivo móvil"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_get",
+    "description": "Obtiene todos los dispositivos móviles",
+    "tag": "Mobiles",
+    "method": "get",
+    "path": "/api/Mobiles",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "Code": {
+          "type": "string"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "Serial": {
+          "type": "string"
+        },
+        "PanHardwareStatus_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "StatusName": {
+          "type": "string"
+        },
+        "Label": {
+          "type": "string"
+        },
+        "Notes": {
+          "type": "string"
+        },
+        "PanOS_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "OsName": {
+          "type": "string"
+        },
+        "Platform": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "BlackBerry_OS",
+              "Android",
+              "iOS",
+              "Windows_Phone"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "IMEI": {
+          "type": "string"
+        },
+        "IMEI2": {
+          "type": "string"
+        },
+        "AssociatedTo": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PC",
+              "User",
+              "Device",
+              "Automatic_User"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "ElementAssociated_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "ElementAssociated": {
+          "type": "string"
+        },
+        "ManualClassification": {
+          "type": "boolean"
+        },
+        "ManualLocation": {
+          "type": "boolean"
+        },
+        "PanLocations_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "LocationPath": {
+          "type": "string"
+        },
+        "PanDeviceModels_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "DeviceModel": {
+          "type": "string"
+        },
+        "MobileType": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Smartphone",
+              "Phablet",
+              "Tablet",
+              "Weareable"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Manufacturer": {
+          "type": "string"
+        },
+        "FromAgent": {
+          "type": "boolean"
+        },
+        "AgentSource": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Proactivanet",
+              "WorkspaceONE",
+              "MSIntune",
+              "ProactivanetMDM"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "AgentVersion": {
+          "type": "string"
+        },
+        "Detection": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Manual",
+              "Automatic",
+              "SNMP",
+              "Windows",
+              "MacOS",
+              "BlackBerry",
+              "Android",
+              "iOS",
+              "Windows_Phone",
+              "Linux",
+              "Airwatch"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "ServerDateDetected": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ServerLastAuditDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "LastEventDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "AssociatedCI": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "AssociatedCIName": {
+          "type": "string"
+        },
+        "PadSuppliers_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadSuppliersName": {
+          "type": "string"
+        },
+        "PadContracts_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "PadContractsName": {
+          "type": "string"
+        },
+        "ProcessorArchitecture": {
+          "type": "string"
+        },
+        "ProcessorFrequency": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ProcessorCores": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "ProcessorInstructionSet": {
+          "type": "string"
+        },
+        "VideoPhysicalSize": {
+          "type": "number",
+          "format": "double"
+        },
+        "VideoResolution": {
+          "type": "string"
+        },
+        "VideoDensity": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "VideoRefreshRate": {
+          "type": "number",
+          "format": "double"
+        },
+        "MemorySize": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "MemoryFree": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "DiskSize": {
+          "type": "number",
+          "format": "double"
+        },
+        "DiskFree": {
+          "type": "number",
+          "format": "double"
+        },
+        "BluetoothMAC": {
+          "type": "string"
+        },
+        "WifiMAC": {
+          "type": "string"
+        },
+        "BatteryStatus": {
+          "type": "string"
+        },
+        "BatteryLevel": {
+          "type": "number",
+          "format": "double"
+        },
+        "BatteryTemperature": {
+          "type": "number",
+          "format": "double"
+        },
+        "PanMobilesPolicies_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "LastPolicySyncTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "AgentSource",
+              "AgentVersion",
+              "AssociatedCI",
+              "AssociatedCIName",
+              "AssociatedTo",
+              "BatteryLevel",
+              "BatteryStatus",
+              "BatteryTemperature",
+              "BluetoothMAC",
+              "Code",
+              "Description",
+              "Detection",
+              "DeviceModel",
+              "DiskFree",
+              "DiskSize",
+              "ElementAssociated",
+              "ElementAssociated_id",
+              "FromAgent",
+              "IMEI",
+              "IMEI2",
+              "Label",
+              "LastEventDate",
+              "LastPolicySyncTime",
+              "Links",
+              "LocationPath",
+              "ManualClassification",
+              "ManualLocation",
+              "Manufacturer",
+              "MemoryFree",
+              "MemorySize",
+              "MobileType",
+              "Name",
+              "Notes",
+              "OsName",
+              "PadContracts_id",
+              "PadContractsName",
+              "PadSuppliers_id",
+              "PadSuppliersName",
+              "PanDeviceModels_id",
+              "PanHardwareStatus_id",
+              "PanLocations_id",
+              "PanMobilesPolicies_id",
+              "PanOS_id",
+              "Platform",
+              "ProcessorArchitecture",
+              "ProcessorCores",
+              "ProcessorFrequency",
+              "ProcessorInstructionSet",
+              "Serial",
+              "ServerDateDetected",
+              "ServerLastAuditDate",
+              "StatusName",
+              "VideoDensity",
+              "VideoPhysicalSize",
+              "VideoRefreshRate",
+              "VideoResolution",
+              "WifiMAC"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "Code",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Serial",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanHardwareStatus_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "StatusName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Label",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Notes",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanOS_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "OsName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Platform",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "IMEI",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "IMEI2",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AssociatedTo",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "ElementAssociated_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ElementAssociated",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ManualClassification",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ManualLocation",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanLocations_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LocationPath",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanDeviceModels_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "DeviceModel",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "MobileType",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Manufacturer",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "FromAgent",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AgentSource",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "AgentVersion",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Detection",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "ServerDateDetected",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ServerLastAuditDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LastEventDate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AssociatedCI",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "AssociatedCIName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadSuppliers_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadSuppliersName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContracts_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PadContractsName",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProcessorArchitecture",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProcessorFrequency",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProcessorCores",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "ProcessorInstructionSet",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "VideoPhysicalSize",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "VideoResolution",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "VideoDensity",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "VideoRefreshRate",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "MemorySize",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "MemoryFree",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "DiskSize",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "DiskFree",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "BluetoothMAC",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "WifiMAC",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "BatteryStatus",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "BatteryLevel",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "BatteryTemperature",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "PanMobilesPolicies_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "LastPolicySyncTime",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "mobiles_post",
+    "description": "Creación de un dispositivo móvil",
+    "tag": "Mobiles",
+    "method": "post",
+    "path": "/api/Mobiles",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "$ref": "#/$defs/Models.MobileDTO"
+        }
+      },
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "Models.MobileDTO": {
+          "type": "object",
+          "properties": {
+            "Name": {
+              "type": "string",
+              "description": "Nombre"
+            },
+            "Description": {
+              "type": "string",
+              "description": "Descripción"
+            },
+            "Serial": {
+              "type": "string",
+              "description": "Nº de serie"
+            },
+            "PanDeviceModels_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Modelo de dispositivo"
+            },
+            "PanHardwareStatus_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Estado del hardware"
+            },
+            "Label": {
+              "type": "string",
+              "description": "Etiqueta"
+            },
+            "Notes": {
+              "type": "string",
+              "description": "Nota"
+            },
+            "PanOS_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Sistema Operativo"
+            },
+            "IMEI": {
+              "type": "string",
+              "description": "IMEI"
+            },
+            "AssociatedTo": {
+              "type": "string",
+              "description": "Asociado a",
+              "enum": [
+                "PC",
+                "User",
+                "Device",
+                "Automatic_User"
+              ]
+            },
+            "ElementAssociated_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id elemento asociado"
+            },
+            "ManualClassification": {
+              "type": "boolean",
+              "description": "Clasificación manual"
+            },
+            "ManualLocation": {
+              "type": "boolean",
+              "description": "Localización manual"
+            },
+            "PanLocations_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Localización"
+            },
+            "PadSuppliers_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Proveedor"
+            },
+            "PadContracts_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id Contrato"
+            },
+            "BluetoothMAC": {
+              "type": "string",
+              "description": "MAC Bluetooth"
+            },
+            "WifiMAC": {
+              "type": "string",
+              "description": "MAC WIFI"
+            }
+          },
+          "required": [
+            "Name",
+            "PanOS_id"
+          ]
+        }
+      }
+    },
+    "parameters": [
+      {
+        "name": "body",
+        "in": "body",
+        "required": true
+      }
+    ],
+    "contentType": "application/json"
+  }
+];

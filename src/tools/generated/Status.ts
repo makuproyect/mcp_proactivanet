@@ -1,0 +1,228 @@
+// AUTO-GENERADO — no editar a mano, ejecutar `npm run generate`
+// Fuente: spec/swagger.json · tag: Status · 2 operaciones
+
+import type { ToolDefinition } from "../types.js";
+
+export const StatusTools: ToolDefinition[] = [
+  {
+    "name": "status_get_by_id",
+    "description": "Obtiene un estado/subestado de Incidencias/Peticiones/Problemas/Cambios/Catálogo",
+    "tag": "Status",
+    "method": "get",
+    "path": "/api/Status/{entity_id}",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id del estado/subestado"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Code",
+              "Description",
+              "Inactive",
+              "IncreaseOLAUC",
+              "IncreaseSLA",
+              "Links",
+              "Name",
+              "PadStatus_id",
+              "SourceElementCode",
+              "Static"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "entity_id",
+        "in": "path",
+        "required": true
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  },
+  {
+    "name": "status_get",
+    "description": "Obtiene todos los estados/subestados de Incidencias/Peticiones/Problemas/Cambios/Catálogo",
+    "tag": "Status",
+    "method": "get",
+    "path": "/api/Status",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "PadStatus_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "SourceElementCode": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Incidents",
+              "Problems",
+              "RFCs",
+              "Portfolio"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "Code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "Name": {
+          "type": "string"
+        },
+        "Description": {
+          "type": "string"
+        },
+        "IncreaseOLAUC": {
+          "type": "boolean"
+        },
+        "IncreaseSLA": {
+          "type": "boolean"
+        },
+        "Inactive": {
+          "type": "boolean"
+        },
+        "Static": {
+          "type": "boolean"
+        },
+        "Id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "$sort": {
+          "type": "string",
+          "description": "Ordenar campos"
+        },
+        "$offset": {
+          "type": "integer",
+          "description": "Rango de datos - Desplazamiento"
+        },
+        "$limit": {
+          "type": "integer",
+          "description": "Rango de datos - Límite"
+        },
+        "$fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "none",
+              "Code",
+              "Description",
+              "Inactive",
+              "IncreaseOLAUC",
+              "IncreaseSLA",
+              "Links",
+              "Name",
+              "PadStatus_id",
+              "SourceElementCode",
+              "Static"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Selección de campos"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "parameters": [
+      {
+        "name": "PadStatus_id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "SourceElementCode",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      },
+      {
+        "name": "Code",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Name",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Description",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "IncreaseOLAUC",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "IncreaseSLA",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Inactive",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Static",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "Id",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$sort",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$offset",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$limit",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "$fields",
+        "in": "query",
+        "required": false,
+        "collectionFormat": "csv"
+      }
+    ],
+    "contentType": "application/json"
+  }
+];
