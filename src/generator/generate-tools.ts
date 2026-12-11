@@ -19,6 +19,7 @@
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PATCH_DOCUMENT_DEFINITION, PATCH_DOCUMENT_SCHEMA } from "../tools/patch-document.js";
 import type {
   HttpMethod,
   JsonSchema,
@@ -177,7 +178,10 @@ class SchemaBuilder {
       const definition = this.definitions[rawName];
       if (!definition) throw new Error(`Referencia no resuelta en swagger: ${rawRef}`);
       this.defs[safe] = {}; // reserva antes de convertir por si hay ciclos
-      this.defs[safe] = this.convert(definition);
+      // PatchDocumentJSON: su única propiedad es readOnly en el swagger y quedaría vacío (ver patch-document.ts).
+      this.defs[safe] = rawName === PATCH_DOCUMENT_DEFINITION
+        ? (structuredClone(PATCH_DOCUMENT_SCHEMA) as unknown as JsonSchema)
+        : this.convert(definition);
     }
     return { $ref: `#/$defs/${safe}` };
   }

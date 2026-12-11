@@ -70,6 +70,7 @@ import {
 import { buildClientForInstance, buildInstanceRegistry, parseInstanceIds } from "./client/instances.js";
 import { allTools } from "./tools/generated/index.js";
 import { describePagination } from "./tools/pagination.js";
+import { callWithPatchFallback } from "./tools/patch-document.js";
 import { ResponseCache, describeEndpoint } from "./cache/response-cache.js";
 import type { ToolDefinition } from "./tools/types.js";
 import { handleDashboardRequest, loadDashboardAuth, type DashboardAuth } from "./metrics/dashboard.js";
@@ -303,7 +304,9 @@ export function createMcpServer(
       if (hit) {
         ({ status, data, pagination } = hit.response);
       } else {
-        ({ status, data, pagination } = await client.callOperation(params));
+        ({ status, data, pagination } = await callWithPatchFallback((p) => client.callOperation(p), params, (worked) => {
+          console.error(`PATCH ${tool.name}: la API rechazó {operations: [...]}; reintento con el array sin envolver: ${worked ? "aceptado" : "también rechazado"}.`);
+        }));
         if (isGet && !Buffer.isBuffer(data)) {
           cache.set(cacheInstance, tool.name, endpoint, { status, data, pagination, originalMs: elapsedSince(startedAt) });
         }
