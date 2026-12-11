@@ -132,13 +132,13 @@ let responseCache = new ResponseCache(0);
  * activo, independiente de CACHE_TTL_SECONDS. No aplica a 503 (sobrecarga, sí tiene sentido
  * reintentar más tarde).
  *
- * Escrituras: si una escritura (POST/PUT/PATCH/DELETE) es rechazada por validación (400, 409, 422),
+ * Escrituras: si una escritura (POST/PUT/PATCH/DELETE) es rechazada (400, 404, 409, 422),
  * la MISMA escritura (mismo destino y mismo body) repetida en los 5 minutos siguientes devuelve el
  * mismo error sin reenviarla: el rechazo es determinista (p. ej. "Can not modify mobile devices").
  */
 const SERVER_ERROR_MEMO_MS = 60_000;
 const WRITE_ERROR_MEMO_MS = 5 * 60_000;
-const WRITE_ERROR_STATUSES = new Set([400, 409, 422]);
+const WRITE_ERROR_STATUSES = new Set([400, 404, 409, 422]);
 const recentServerErrors = new Map<string, { message: string; status: number; at: number; originalMs: number; ttlMs: number }>();
 
 function rememberServerError(key: string, status: number, message: string, originalMs: number, ttlMs = SERVER_ERROR_MEMO_MS): void {

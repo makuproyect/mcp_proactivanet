@@ -4,13 +4,27 @@
  * Solo mensajes observados en la API real; añadir aquí los nuevos.
  */
 
-const HINTS: ReadonlyArray<{ pattern: RegExp; hint: string }> = [
+const HINTS: ReadonlyArray<{ pattern: RegExp; hint: string | ((m: RegExpExecArray) => string) }> = [
   {
     pattern: /can ?not modify mobile devices/i,
     hint:
-      "Este dispositivo es un móvil: la API no permite modificarlo por /api/Devices. Use las tools " +
-      "mobiles_* (mobiles_get_by_id para comprobar que existe con ese id, mobiles_patch_by_id o " +
-      "mobiles_put_by_id para modificarlo). Si está recorriendo una lista de devices_get, omita los móviles.",
+      "Este dispositivo es un móvil: la API no permite modificarlo por /api/Devices. No dé por hecho que su id " +
+      "en Mobiles es el mismo: búsquelo con mobiles_get filtrando por Name, Serial o IMEI y modifíquelo con " +
+      "mobiles_patch_by_id usando el id que devuelva. Si está recorriendo devices_get, omita los móviles.",
+  },
+  {
+    // 404 de una operación sobre un elemento concreto: el id no existe en ESE recurso.
+    pattern: /No data found on (\w+) with (PATCH|PUT|DELETE|POST)/i,
+    hint: (m) =>
+      `No existe ningún elemento en ${m[1]} con ese id: probablemente es un id de otro recurso o no existe. ` +
+      `No invente ni reutilice ids entre recursos: obtenga el id correcto con la tool de listado de ${m[1]} ` +
+      "(filtrando por nombre u otro dato) y no reintente con este.",
+  },
+  {
+    pattern: /ElementAssociated_id must have value/i,
+    hint:
+      "Si cambia AssociatedTo (PC, User, Device) debe indicar en la MISMA operación ElementAssociated_id con " +
+      "el id de ese PC, usuario o dispositivo. Si no quiere cambiar la asociación, no incluya AssociatedTo.",
   },
   {
     pattern: /can ?not modify stack device/i,
@@ -22,5 +36,9 @@ const HINTS: ReadonlyArray<{ pattern: RegExp; hint: string }> = [
 
 /** Pista para el mensaje de error, o undefined si no es un error conocido. */
 export function hintForApiError(message: string): string | undefined {
-  return HINTS.find((h) => h.pattern.test(message))?.hint;
+  for (const { pattern, hint } of HINTS) {
+    const match = pattern.exec(message);
+    if (match) return typeof hint === "string" ? hint : hint(match);
+  }
+  return undefined;
 }
