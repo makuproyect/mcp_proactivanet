@@ -19,12 +19,21 @@
  * src/client/proactivanet-client.ts. Sin PROACTIVANET_TOKEN el proceso termina al arrancar.
  *
  * Multi-instancia (varios Proactivanet bajo el mismo servidor/puerto, solo modo HTTP): si se
- * define PROACTIVANET_INSTANCES (lista de ids separados por comas, p. ej. "demo,prod"), las
- * tools se sirven en /mcp/<id> (y la salud en /health/<id>) en vez de /mcp. Cada id usa sus
- * propias variables PROACTIVANET_<ID>_*; ver src/client/instances.ts. El identificador es solo
- * una etiqueta de la URL: el token de cada instancia vive únicamente en variables de entorno del
- * servidor, nunca en la URL. En stdio no tiene sentido (un proceso = un cliente MCP conectado),
- * así que PROACTIVANET_INSTANCES con MCP_TRANSPORT=stdio hace que el proceso termine al arrancar.
+ * define PROACTIVANET_INSTANCES (lista de ids separados por comas, p. ej. "demo,prod"), además
+ * de /mcp (si hay PROACTIVANET_TOKEN) se sirven /mcp/<id> (y la salud en /health/<id>). Cada id
+ * usa sus propias variables PROACTIVANET_<ID>_*; ver src/client/instances.ts. El identificador es
+ * solo una etiqueta de la URL: el token de cada instancia vive únicamente en variables de entorno
+ * del servidor, nunca en la URL. En stdio no tiene sentido (un proceso = un cliente MCP
+ * conectado), así que PROACTIVANET_INSTANCES con MCP_TRANSPORT=stdio hace que el proceso termine
+ * al arrancar.
+ *
+ * Panel de administración (solo modo HTTP, apagado por defecto): si ADMIN_USER y ADMIN_PASSWORD
+ * están definidas, /admin sirve un panel para dar de alta/editar/borrar instancias en caliente
+ * (sin reiniciar el proceso), persistidas en disco (ver src/admin/). Protegido por Basic Auth Y,
+ * además, por un filtro de red: cualquier IP que no sea privada/local recibe 403 antes incluso de
+ * comprobar credenciales (ver src/admin/private-network.ts). Con ADMIN_USER/ADMIN_PASSWORD
+ * definidas pero sin PROACTIVANET_TOKEN ni PROACTIVANET_INSTANCES, el servidor arranca igualmente
+ * sin ninguna instancia activa, a la espera de que se den de alta desde el panel.
  */
 
 import { readFileSync } from "node:fs";
@@ -55,11 +64,13 @@ import {
   ProactivanetNetworkError,
   redactSecrets,
 } from "./client/errors.js";
-import { buildInstanceRegistry, parseInstanceIds, type InstanceRegistry } from "./client/instances.js";
+import { buildClientForInstance, buildInstanceRegistry, parseInstanceIds } from "./client/instances.js";
 import { allTools } from "./tools/generated/index.js";
 import type { ToolDefinition } from "./tools/types.js";
 import { handleDashboardRequest, loadDashboardAuth, type DashboardAuth } from "./metrics/dashboard.js";
 import { initMetrics, recordCall } from "./metrics/store.js";
+import { handleAdminRequest, loadAdminAuth, type AdminAuth, type AdminContext } from "./admin/admin.js";
+import { InstanceStore } from "./admin/store.js";
 
 const SERVER_NAME = "proactivanet";
 // dist/server.js (y src/server.ts) están ambos a un nivel de la raíz del proyecto.
@@ -264,10 +275,23 @@ async function startStdio(client: ProactivanetClient, secrets: readonly string[]
   console.error(`${SERVER_NAME} MCP v${SERVER_VERSION} listo por stdio (${allTools.length} tools).`);
 }
 
-/** Configuración de servicio HTTP: una sola instancia (comportamiento clásico) o varias por URL. */
-type HttpServing =
-  | { mode: "single"; client: ProactivanetClient; secrets: readonly string[] }
-  | { mode: "multi"; instances: InstanceRegistry["clients"]; secrets: readonly string[] };
+/**
+ * Configuración de servicio HTTP. `instances` es un Map MUTABLE: el panel de administración
+ * (src/admin/) añade o quita entradas en caliente, por referencia, sin reiniciar el proceso.
+ * `secrets` también es mutable: cada token que entra por el panel se añade aquí para que
+ * `describeError` lo redacte en cualquier error futuro.
+ */
+interface HttpServing {
+  /** Cliente de /mcp (instancia única, variables PROACTIVANET_* sin prefijo); null si no hay. */
+  legacyClient: ProactivanetClient | null;
+  /** Clientes de /mcp/<id>: los de PROACTIVANET_INSTANCES más los dados de alta por el panel. */
+  instances: Map<string, ProactivanetClient>;
+  secrets: string[];
+  /** Ids definidos por PROACTIVANET_INSTANCES: el panel los trata como solo lectura. */
+  envInstanceIds: ReadonlySet<string>;
+  adminStore: InstanceStore;
+  adminAuth: AdminAuth | null;
+}
 
 /** Arma el Server MCP y atiende una petición Streamable HTTP. Modo sin estado (ver cabecera del fichero). */
 async function serveMcp(
@@ -332,27 +356,28 @@ async function handleHttpRequest(
   dashboardAuth: DashboardAuth | null,
 ): Promise<void> {
   const url = new URL(req.url ?? "/", "http://localhost");
+  const clientIp = clientIpOf(req);
 
   if (handleDashboardRequest(req, res, url, dashboardAuth)) {
     return;
   }
 
-  if (serving.mode === "single") {
-    if (url.pathname === "/health" && req.method === "GET") {
-      sendHealthOk(res);
-      return;
-    }
-    if (url.pathname !== HTTP_PATH) {
-      res.writeHead(404).end();
-      return;
-    }
-    await serveMcp(req, res, serving.client, serving.secrets, { clientIp: clientIpOf(req) });
+  const adminContext: AdminContext = {
+    store: serving.adminStore,
+    liveInstances: serving.instances,
+    envInstanceIds: serving.envInstanceIds,
+    addSecret: (secret) => {
+      if (!serving.secrets.includes(secret)) serving.secrets.push(secret);
+    },
+    fallbackEnv: process.env,
+  };
+  if (await handleAdminRequest(req, res, url, clientIp, serving.adminAuth, adminContext)) {
     return;
   }
 
-  // Modo multi-instancia: el id en la URL (/mcp/<id>, /health/<id>) solo selecciona qué cliente
-  // preconfigurado se usa. El id nunca es el token; el token sigue viviendo en variables de
-  // entorno del servidor (ver src/client/instances.ts).
+  // El id en la URL (/mcp/<id>, /health/<id>) solo selecciona qué cliente preconfigurado se usa.
+  // El id nunca es el token; el token sigue viviendo en variables de entorno o en el fichero del
+  // panel (ver src/client/instances.ts y src/admin/store.ts), nunca en la URL.
   const healthMatch = HEALTH_PATH_PATTERN.exec(url.pathname);
   if (healthMatch && req.method === "GET") {
     const id = healthMatch[1];
@@ -363,16 +388,23 @@ async function handleHttpRequest(
     sendHealthOk(res);
     return;
   }
+
+  if (url.pathname === HTTP_PATH) {
+    if (!serving.legacyClient) {
+      res.writeHead(404).end();
+      return;
+    }
+    await serveMcp(req, res, serving.legacyClient, serving.secrets, { clientIp });
+    return;
+  }
+
   const mcpMatch = MCP_PATH_PATTERN.exec(url.pathname);
   const client = mcpMatch ? serving.instances.get(mcpMatch[1] as string) : undefined;
   if (!mcpMatch || !client) {
     res.writeHead(404).end();
     return;
   }
-  await serveMcp(req, res, client, serving.secrets, {
-    clientIp: clientIpOf(req),
-    instanceId: mcpMatch[1],
-  });
+  await serveMcp(req, res, client, serving.secrets, { clientIp, instanceId: mcpMatch[1] });
 }
 
 function startHttp(serving: HttpServing): Promise<void> {
@@ -397,12 +429,15 @@ function startHttp(serving: HttpServing): Promise<void> {
   return new Promise((resolve, reject) => {
     httpServer.once("error", reject);
     httpServer.listen(port, host, () => {
-      const routeDescription =
-        serving.mode === "single"
-          ? HTTP_PATH
-          : `/mcp/<id> (instancias: ${[...serving.instances.keys()].join(", ")})`;
+      const routes: string[] = [];
+      if (serving.legacyClient) routes.push(HTTP_PATH);
+      if (serving.instances.size > 0) {
+        routes.push(`/mcp/<id> (instancias: ${[...serving.instances.keys()].join(", ")})`);
+      }
+      if (routes.length === 0) routes.push("(sin instancias activas todavía; use /admin para dar de alta una)");
+      if (serving.adminAuth) routes.push("/admin (panel, solo red local)");
       console.error(
-        `${SERVER_NAME} MCP v${SERVER_VERSION} escuchando por HTTP en http://${host}:${port} — ${routeDescription} (${allTools.length} tools por instancia).`,
+        `${SERVER_NAME} MCP v${SERVER_VERSION} escuchando por HTTP en http://${host}:${port} — ${routes.join(" · ")} (${allTools.length} tools por instancia).`,
       );
       resolve();
     });
@@ -424,21 +459,28 @@ async function main(): Promise<void> {
     );
   }
 
+  const envInstanceIds = new Set(instanceIds);
+  const instances = new Map<string, ProactivanetClient>();
+  const secrets: string[] = [];
+  let legacyClient: ProactivanetClient | null = null;
+
   // Lanza ProactivanetClientError si falta algún PROACTIVANET[_<ID>]_TOKEN o la configuración no es válida.
-  let serving: HttpServing | null = null;
-  let stdio: { client: ProactivanetClient; secrets: readonly string[] } | null = null;
   if (instanceIds.length > 0) {
     const registry = buildInstanceRegistry(instanceIds, process.env);
-    serving = { mode: "multi", instances: registry.clients, secrets: registry.secrets };
-  } else {
-    const client = createProactivanetClient();
+    for (const [id, client] of registry.clients) instances.set(id, client);
+    secrets.push(...registry.secrets);
+  }
+
+  // El cliente de /mcp (instancia única) se crea si hay PROACTIVANET_TOKEN, o si no hay forma de
+  // configurar nada más: únicamente se omite cuando el panel de administración está habilitado
+  // (ADMIN_USER/ADMIN_PASSWORD) en modo http, para permitir un arranque sin ninguna instancia
+  // todavía, a la espera de que se den de alta desde /admin.
+  const tokenPresent = Boolean(process.env.PROACTIVANET_TOKEN?.trim());
+  const adminEnabledHttp = transportMode === "http" && loadAdminAuth(process.env) !== null;
+  if (tokenPresent || !adminEnabledHttp) {
+    legacyClient = createProactivanetClient();
     const token = process.env.PROACTIVANET_TOKEN?.trim();
-    const secrets = token ? [token] : [];
-    if (transportMode === "http") {
-      serving = { mode: "single", client, secrets };
-    } else {
-      stdio = { client, secrets };
-    }
+    if (token) secrets.push(token);
   }
 
   // Métricas: carga el histórico (METRICS_LOG_PATH) antes de atender llamadas. No lanza.
@@ -447,11 +489,37 @@ async function main(): Promise<void> {
     `Métricas: ${metrics.loaded} eventos cargados; fichero ${metrics.logPath ?? "(solo memoria)"}.`,
   );
 
-  if (serving) {
-    await startHttp(serving);
-  } else if (stdio) {
-    await startStdio(stdio.client, stdio.secrets);
+  if (transportMode === "stdio") {
+    if (!legacyClient) {
+      throw new Error("Error interno: no se pudo construir el cliente MCP para stdio.");
+    }
+    await startStdio(legacyClient, secrets);
+    return;
   }
+
+  const adminAuth = loadAdminAuth(process.env);
+  const adminStore = await InstanceStore.load(process.env);
+  for (const entry of adminStore.list()) {
+    if (envInstanceIds.has(entry.id)) {
+      console.error(
+        `Aviso: la instancia "${entry.id}" guardada por el panel coincide con una de PROACTIVANET_INSTANCES; ` +
+          "se ignora la del panel (manda la de entorno).",
+      );
+      continue;
+    }
+    try {
+      instances.set(entry.id, buildClientForInstance(entry.id, entry, process.env));
+      secrets.push(entry.token);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "error desconocido";
+      console.error(`No se pudo cargar la instancia guardada por el panel "${entry.id}": ${message}`);
+    }
+  }
+  if (adminAuth !== null) {
+    console.error("Panel de administración habilitado en /admin (Basic Auth + solo accesible desde la red local).");
+  }
+
+  await startHttp({ legacyClient, instances, secrets, envInstanceIds, adminStore, adminAuth });
 }
 
 main().catch((err: unknown) => {

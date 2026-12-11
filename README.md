@@ -28,10 +28,11 @@ con validación de parámetros y manejo de errores ya resueltos.
 > los mismos permisos, cuotas y reglas que ya tiene la API.
 
 > [!WARNING]
-> **❌ No existe interfaz web de configuración.** Hoy el token, el host y el resto de
-> valores se configuran editando un archivo de texto (`.env` en Docker, un fichero de
-> config en IIS) — no hay ningún panel ni formulario en el navegador. Si la quieres,
-> es una funcionalidad nueva por construir, no algo que ya exista.
+> **La configuración sigue siendo mayormente por archivo de texto.** El host/token/etc. de la
+> instancia "clásica" (`/mcp`) se configuran en `.env` (Docker) o un fichero de config (IIS).
+> La única parte con panel web es la **gestión de instancias multi-tenant** (dar de alta/editar/
+> borrar instancias de `/mcp/<id>`, ver "Panel de administración" más abajo) — y ese panel está
+> **apagado por defecto y solo accesible desde la red local**, nunca desde fuera.
 
 ---
 
@@ -117,7 +118,8 @@ docs/                        Manual de implementación + capturas
 
 ## ⚙️ Variables de entorno
 
-Configuración **solo por variables de entorno** (sin interfaz web, ver aviso arriba):
+Configuración **por variables de entorno** (la instancia `/mcp` clásica siempre; las instancias
+multi-tenant también se pueden gestionar desde el panel `/admin`, ver más abajo):
 
 | Variable | Obligatoria | Default | Descripción |
 |---|:---:|---|---|
@@ -132,6 +134,8 @@ Configuración **solo por variables de entorno** (sin interfaz web, ver aviso ar
 | `DASHBOARD_USER` / `DASHBOARD_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan `/dashboard` con Basic Auth. Solo en modo `http` |
 | `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | Fichero JSONL donde se añaden las métricas. Contiene IPs: protegerlo |
 | `PROACTIVANET_INSTANCES` | No | *(instancia única)* | Lista `demo,prod` → sirve varios Proactivanet por URL (`/mcp/<id>`). Ver sección de abajo |
+| `ADMIN_USER` / `ADMIN_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan el panel `/admin` (dar de alta/editar/borrar instancias desde el navegador) |
+| `ADMIN_INSTANCES_PATH` | No | `data/instances.json` | Fichero donde el panel guarda las instancias. Contiene tokens: protegerlo igual que `.env` |
 
 > El token nunca se pega en texto plano (chat, commits, logs). En Docker va en `.env`
 > (ignorado por git); en IIS, en el fichero fuera del repo que describe `deploy/iis/README.md`.
@@ -190,6 +194,37 @@ PROACTIVANET_PROD_BASE_PATH=/proactivanet
 
 Detalle y variables completas en el manual, sección 13.
 
+## 🛠️ Panel de administración de instancias (solo modo HTTP, apagado por defecto)
+
+Opcional. Un panel en `/admin` para **dar de alta, editar o borrar instancias** (las de
+`PROACTIVANET_INSTANCES`, más las que se creen aquí) desde el navegador, sin tocar `.env` ni
+reiniciar el proceso. Se activa solo si defines **ambas** `ADMIN_USER` y `ADMIN_PASSWORD`; si
+falta una, `/admin` responde 404 igual que el dashboard.
+
+> [!WARNING]
+> **Solo accesible desde la red local, nunca desde fuera.** Además de Basic Auth, el propio
+> servidor rechaza con **403** cualquier petición cuya IP no sea privada/local (RFC1918,
+> loopback, ULA IPv6) — **antes** de mirar la contraseña. Esto es defensa en profundidad: el
+> control principal sigue siendo no publicar ese puerto a Internet (firewall, VPN, red interna).
+
+```bash
+MCP_TRANSPORT=http
+ADMIN_USER=operador
+ADMIN_PASSWORD=una-contraseña-larga
+```
+
+- Los cambios **se aplican al instante**: una instancia creada en el panel responde en
+  `POST /mcp/<id>` en la siguiente petición, sin reiniciar nada.
+- Se persisten en `ADMIN_INSTANCES_PATH` (default `data/instances.json`, permisos 0600): **mismo
+  nivel de secreto que `.env`**, nunca se versiona.
+- Las instancias de `PROACTIVANET_INSTANCES` (variables de entorno) se ven en el panel pero como
+  **solo lectura** — se editan en `.env`, no aquí, para que quede claro quién manda en cada una.
+- El token nunca se devuelve una vez guardado: la lista solo dice "configurado" / "falta".
+- Peticiones que mutan algo (`POST`/`DELETE`) exigen `Content-Type: application/json` y, si
+  llega `Origin`, que coincida con el host — bloquea el CSRF clásico vía `<form>`.
+
+Detalle completo en el manual, sección 14.
+
 ## 🚧 Limitaciones conocidas
 
 - El modo HTTP no tiene autenticación propia: debe protegerse por red (VPN, IP
@@ -198,7 +233,9 @@ Detalle y variables completas en el manual, sección 13.
   todavía por el cliente HTTP (solo envía JSON).
 - Una sola instancia de Proactivanet por proceso en modo `stdio`. En modo `http` se pueden
   servir varias bajo el mismo puerto por URL (`PROACTIVANET_INSTANCES`, ver más arriba).
-- Sin interfaz web de configuración (ver aviso arriba). El dashboard de métricas es solo de lectura.
+- Sin interfaz web para el token/host de la instancia `/mcp` clásica (ver aviso arriba); solo las
+  instancias multi-tenant tienen panel, y apagado/solo-red-local por defecto. El dashboard de
+  métricas es de solo lectura.
 - Dashboard de métricas e IP de cliente: solo en modo HTTP (en stdio no hay IP ni dashboard).
 
 ---

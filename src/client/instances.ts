@@ -30,7 +30,6 @@ import { createProactivanetClient, type ProactivanetClient } from "./proactivane
 type Env = Readonly<Record<string, string | undefined>>;
 
 const INSTANCE_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,31}$/;
-const OVERRIDABLE_SUFFIXES = ["HOST", "BASE_PATH", "SCHEME", "TOKEN_PREFIX", "ACCEPT_LANGUAGE"] as const;
 
 export interface InstanceRegistry {
   /** Clientes por id (el id ya validado, en minúsculas, tal como aparece en la URL). */
@@ -39,9 +38,72 @@ export interface InstanceRegistry {
   readonly secrets: readonly string[];
 }
 
+/**
+ * Configuración explícita de una instancia (la usa también el panel de administración, ver
+ * src/admin/, para instancias dadas de alta por ahí en vez de por variables de entorno).
+ * Los campos opcionales, si faltan, heredan el PROACTIVANET_* genérico del `fallbackEnv`.
+ */
+export interface InstanceConfig {
+  host?: string;
+  basePath?: string;
+  scheme?: string;
+  tokenPrefix?: string;
+  acceptLanguage?: string;
+  token: string;
+}
+
 /** Convierte un id de instancia ("demo-2") en el prefijo de sus variables de entorno ("DEMO_2"). */
 function envPrefixFor(id: string): string {
   return id.toUpperCase().replace(/-/g, "_");
+}
+
+/** Lanza ProactivanetClientError si el id no cumple el formato de PROACTIVANET_INSTANCES. */
+export function validateInstanceId(id: string): void {
+  if (!INSTANCE_ID_PATTERN.test(id)) {
+    throw new ProactivanetClientError(
+      `Identificador de instancia no válido: "${id}". Use solo minúsculas, dígitos y guiones, ` +
+        "empezando por minúscula o dígito (máx. 32 caracteres).",
+    );
+  }
+}
+
+/**
+ * Crea el cliente de una instancia a partir de una InstanceConfig explícita (no de variables
+ * PROACTIVANET_<ID>_*): la usa el panel de administración. `fallbackEnv` aporta los valores
+ * genéricos PROACTIVANET_* para los campos que falten en `config`.
+ */
+export function buildClientForInstance(
+  id: string,
+  config: InstanceConfig,
+  fallbackEnv: Env,
+): ProactivanetClient {
+  validateInstanceId(id);
+  const token = config.token.trim();
+  if (!token) {
+    throw new ProactivanetClientError(`Instancia "${id}": falta el token.`);
+  }
+  const instanceEnv: Env = {
+    PROACTIVANET_HOST: nonEmptyOr(config.host, fallbackEnv.PROACTIVANET_HOST),
+    PROACTIVANET_BASE_PATH: config.basePath !== undefined ? config.basePath : fallbackEnv.PROACTIVANET_BASE_PATH,
+    PROACTIVANET_SCHEME: nonEmptyOr(config.scheme, fallbackEnv.PROACTIVANET_SCHEME),
+    PROACTIVANET_TOKEN_PREFIX:
+      config.tokenPrefix !== undefined ? config.tokenPrefix : fallbackEnv.PROACTIVANET_TOKEN_PREFIX,
+    PROACTIVANET_ACCEPT_LANGUAGE: nonEmptyOr(config.acceptLanguage, fallbackEnv.PROACTIVANET_ACCEPT_LANGUAGE),
+    PROACTIVANET_TOKEN: token,
+  };
+  try {
+    return createProactivanetClient({ env: instanceEnv });
+  } catch (err) {
+    if (err instanceof ProactivanetClientError) {
+      throw new ProactivanetClientError(`Instancia "${id}": ${err.message}`);
+    }
+    throw err;
+  }
+}
+
+function nonEmptyOr(value: string | undefined, fallback: string | undefined): string | undefined {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : fallback;
 }
 
 /** Lee PROACTIVANET_INSTANCES. Devuelve [] si no está definida (modo instancia única). */
@@ -65,8 +127,8 @@ export function parseInstanceIds(raw: string | undefined): string[] {
   return ids;
 }
 
-/** Construye el env sintético de una instancia a partir del env real del proceso. */
-function envForInstance(id: string, env: Env): Env {
+/** Lee la InstanceConfig de un id desde las variables PROACTIVANET_<ID>_* del entorno. */
+function configFromEnv(id: string, env: Env): InstanceConfig {
   const prefix = `PROACTIVANET_${envPrefixFor(id)}_`;
   const token = env[`${prefix}TOKEN`]?.trim();
   if (!token) {
@@ -75,14 +137,14 @@ function envForInstance(id: string, env: Env): Env {
         `(no se reutiliza PROACTIVANET_TOKEN entre instancias). Defina ${prefix}TOKEN.`,
     );
   }
-
-  const instanceEnv: Record<string, string | undefined> = {};
-  for (const suffix of OVERRIDABLE_SUFFIXES) {
-    const scoped = env[`${prefix}${suffix}`];
-    instanceEnv[`PROACTIVANET_${suffix}`] = scoped !== undefined ? scoped : env[`PROACTIVANET_${suffix}`];
-  }
-  instanceEnv.PROACTIVANET_TOKEN = token;
-  return instanceEnv;
+  return {
+    token,
+    host: env[`${prefix}HOST`],
+    basePath: env[`${prefix}BASE_PATH`],
+    scheme: env[`${prefix}SCHEME`],
+    tokenPrefix: env[`${prefix}TOKEN_PREFIX`],
+    acceptLanguage: env[`${prefix}ACCEPT_LANGUAGE`],
+  };
 }
 
 /**
@@ -93,18 +155,9 @@ export function buildInstanceRegistry(ids: readonly string[], env: Env): Instanc
   const clients = new Map<string, ProactivanetClient>();
   const secrets: string[] = [];
   for (const id of ids) {
-    const instanceEnv = envForInstance(id, env);
-    let client: ProactivanetClient;
-    try {
-      client = createProactivanetClient({ env: instanceEnv });
-    } catch (err) {
-      if (err instanceof ProactivanetClientError) {
-        throw new ProactivanetClientError(`Instancia "${id}": ${err.message}`);
-      }
-      throw err;
-    }
-    clients.set(id, client);
-    secrets.push(instanceEnv.PROACTIVANET_TOKEN as string);
+    const config = configFromEnv(id, env);
+    clients.set(id, buildClientForInstance(id, config, env));
+    secrets.push(config.token);
   }
   return { clients, secrets };
 }

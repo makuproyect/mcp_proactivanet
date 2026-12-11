@@ -8,6 +8,12 @@
 # AVISO: el modo HTTP NO tiene autenticación propia. Quien alcance el puerto publicado
 # puede invocar la API de Proactivanet con el token del servidor. No exponer a Internet
 # sin protección (VPN, red interna o proxy con autenticación).
+#
+# Panel de administración (ADMIN_USER/ADMIN_PASSWORD en .env, ver .env.example): con
+# "ports: 3000:3000" como está abajo, Docker conserva la IP real del cliente al publicar el
+# puerto (no la sustituye por la del gateway), así que el filtro de red local del panel (ver
+# src/admin/private-network.ts) ve la IP correcta sin configuración extra, salvo que se ponga
+# otro proxy delante que la reescriba.
 
 services:
   mcp-proactivanet:

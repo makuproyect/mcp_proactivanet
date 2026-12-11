@@ -27,6 +27,7 @@ se verificó, y cómo instalarlo paso a paso en cada entorno de despliegue sopor
 11. [Resolución de problemas](#11-resolución-de-problemas)
 12. [Dashboard de observabilidad (solo modo HTTP)](#12-dashboard-de-observabilidad-solo-modo-http)
 13. [Multi-instancia por URL (solo modo HTTP)](#13-multi-instancia-por-url-solo-modo-http)
+14. [Panel de administración de instancias (solo modo HTTP)](#14-panel-de-administración-de-instancias-solo-modo-http)
 
 ---
 
@@ -56,21 +57,23 @@ hoy**, ni más ni menos:
 
 ### ¿Hay una interfaz web para configurarlo?
 
-**No, hoy no existe.** Toda la configuración (token, host, base path, puerto, etc.) se
-hace por variables de entorno:
+**Parcialmente.** La instancia "clásica" (`/mcp`, la que usa `PROACTIVANET_TOKEN`/`_HOST`/...)
+sigue siendo solo por variables de entorno:
 
 - En Docker: editando el fichero `.env` antes de `docker compose up`.
 - En IIS: editando el fichero de configuración fuera del repositorio que carga el
   servicio de Windows (ver `deploy/iis/README.md`).
 - En stdio local: variables de entorno del proceso que lanza el cliente MCP.
 
-No hay ningún panel, formulario ni dashboard donde cambiar esto desde un navegador — es
-edición de texto plano en un fichero, y reiniciar el proceso/contenedor/servicio para
-que tome efecto. Si se quiere una interfaz web de configuración (por ejemplo, para que
-alguien sin acceso a la consola del servidor pueda rotar el token o cambiar el host),
-**eso es una funcionalidad nueva, no construida todavía**, y habría que definir su
-alcance (¿solo editar variables?, ¿gestión de varios tokens/instancias?, ¿quién puede
-acceder a ella y cómo se protege a su vez ese panel?) antes de implementarla.
+Para esa instancia no hay panel: es edición de texto plano y reiniciar el proceso para que
+tome efecto.
+
+**La gestión de instancias multi-tenant (`/mcp/<id>`) sí tiene panel web**, en `/admin`
+(ver [sección 14](#14-panel-de-administración-de-instancias-solo-modo-http)): da de alta,
+edita o borra instancias ahí, en caliente, sin reiniciar nada. Está **apagado por defecto**
+(exige definir `ADMIN_USER`/`ADMIN_PASSWORD`) y, aunque se active, **rechaza cualquier
+petición que no venga de la red local** antes incluso de mirar la contraseña — pensado
+explícitamente para no ser alcanzable desde fuera, ni por error.
 
 ---
 
@@ -356,6 +359,9 @@ ejecutarían allí, y el comportamiento de reinicio automático del servicio.
 | `PROACTIVANET_INSTANCES` | No | *(instancia única)* | servidor (modo http) | Lista de ids separados por comas (p. ej. `demo,prod`). Activa el modo multi-instancia: ver [sección 13](#13-multi-instancia-por-url-solo-modo-http). |
 | `PROACTIVANET_<ID>_TOKEN` | Sí, una por cada id de `PROACTIVANET_INSTANCES` | — | cliente HTTP (modo multi-instancia) | Token de esa instancia. Obligatoria por instancia; nunca hereda `PROACTIVANET_TOKEN`. |
 | `PROACTIVANET_<ID>_HOST` / `_BASE_PATH` / `_SCHEME` / `_TOKEN_PREFIX` / `_ACCEPT_LANGUAGE` | No | hereda el `PROACTIVANET_*` genérico de arriba | cliente HTTP (modo multi-instancia) | Igual que su homónima sin prefijo, pero solo para esa instancia. |
+| `ADMIN_USER` | No | *(vacío = panel deshabilitado)* | servidor (modo http) | Usuario de Basic Auth del panel `/admin`. Debe definirse junto con `ADMIN_PASSWORD`. Ver [sección 14](#14-panel-de-administración-de-instancias-solo-modo-http). |
+| `ADMIN_PASSWORD` | No | *(vacío = panel deshabilitado)* | servidor (modo http) | Contraseña de Basic Auth del panel `/admin`. |
+| `ADMIN_INSTANCES_PATH` | No | `data/instances.json` | servidor (modo http) | Fichero donde el panel guarda las instancias que da de alta (contiene tokens: misma sensibilidad que `.env`). |
 
 El token (y en general cualquier secreto) **nunca se pega en texto plano** en chats,
 commits o logs: en Docker se inyecta vía `.env` (ignorado por git), y en IIS vía el
@@ -529,7 +535,106 @@ del error se sanea otra vez (quita patrones tipo `Bearer ...` o `token=...`) ant
 
 ---
 
-## 13. Multi-instancia por URL (solo modo HTTP)
+## 14. Panel de administración de instancias (solo modo HTTP)
+
+### Qué es
+
+Un panel web en `/admin` (mismo proceso y puerto que `/mcp`, `/health` y `/dashboard`) para dar
+de alta, editar o borrar instancias multi-tenant (las de la [sección 13](#13-multi-instancia-por-url-solo-modo-http))
+desde el navegador, **sin editar `.env` ni reiniciar el proceso**: los cambios se aplican a la
+petición siguiente.
+
+**No gestiona la instancia clásica `/mcp`** (la de `PROACTIVANET_TOKEN`/`_HOST`/...): esa sigue
+siendo solo por variables de entorno, a propósito — mezclar ambas rutas de configuración para la
+misma instancia abriría la puerta a inconsistencias entre lo que dice `.env` y lo que dice el
+panel.
+
+### Activación (apagado por defecto) y doble barrera de acceso
+
+| Variable | Obligatoria | Default | Descripción |
+|---|---|---|---|
+| `ADMIN_USER` | Sí, junto con la otra | *(vacío)* | Usuario de Basic Auth |
+| `ADMIN_PASSWORD` | Sí, junto con la otra | *(vacío)* | Contraseña de Basic Auth |
+
+- **Falta cualquiera**: todas las rutas `/admin*` responden **404**, igual que una ruta
+  inexistente (no revela que el panel existe) — mismo patrón que el dashboard de la sección 12.
+- **Ambas definidas**: el panel queda activo, pero protegido por **dos barreras independientes**,
+  en este orden:
+  1. **Red local únicamente.** Se calcula la IP del cliente (igual que en el dashboard: IP del
+     socket, o la primera de `X-Forwarded-For` si llega) y, si no es una dirección privada/local
+     (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `127.0.0.0/8`, link-local, `::1`, ULA
+     IPv6 `fc00::/7`), la petición recibe **403** antes de leer ninguna cabecera de autenticación.
+     Código en `src/admin/private-network.ts`.
+  2. **HTTP Basic Auth** (timing-safe, igual patrón que el dashboard): si la IP pasa el filtro
+     anterior pero las credenciales no coinciden, **401**.
+  - **Esto es defensa en profundidad, no el control principal.** El control principal sigue
+    siendo no exponer el puerto a Internet (firewall, VPN, red interna, IIS/ARR solo en una red
+    interna). El mismo aviso que ya existe para `X-Forwarded-For` en el dashboard aplica aquí: si
+    el servidor está detrás de un proxy de confianza, la IP es fiable; si el puerto está expuesto
+    directamente, un cliente podría intentar falsear esa cabecera — aunque, al no ser el socket
+    real, normalmente seguiría viendo la IP real de origen salvo que el propio proxy la reescriba
+    mal.
+
+```bash
+MCP_TRANSPORT=http
+ADMIN_USER=operador
+ADMIN_PASSWORD=una-contraseña-larga
+```
+
+Comprobación rápida:
+
+```bash
+curl -i http://127.0.0.1:3000/admin                                       # 401 (red local, falta auth)
+curl -i -H "X-Forwarded-For: 203.0.113.9" -u operador:x http://127.0.0.1:3000/admin   # 403 (IP no local)
+curl -i -u operador:una-contraseña-larga http://127.0.0.1:3000/admin      # 200, HTML
+```
+
+### Qué permite hacer
+
+- **Listar** instancias: las de `PROACTIVANET_INSTANCES` (etiquetadas "entorno", de solo
+  lectura aquí) y las dadas de alta por el panel (etiquetadas "panel", editables/borrables). El
+  token nunca se devuelve una vez guardado: solo se informa si está "configurado" o "falta".
+- **Dar de alta / editar** (`POST /admin/api/instances`, cuerpo JSON `{id, token, host?,
+  basePath?, scheme?, tokenPrefix?, acceptLanguage?}`): mismas reglas de validación e
+  "hereda el genérico si falta" que las instancias por entorno (ver sección 13) — se construyen
+  con la misma función (`buildClientForInstance` en `src/client/instances.ts`). Al editar, un
+  `token` vacío conserva el token ya guardado (para no tener que volver a pegarlo cada vez que
+  se cambia solo el `basePath`, por ejemplo).
+- **Borrar** (`DELETE /admin/api/instances/<id>`): dejará de responder en `/mcp/<id>` de
+  inmediato. No se puede borrar (ni editar) una instancia que venga de `PROACTIVANET_INSTANCES`.
+- Un id no puede estar a la vez en `PROACTIVANET_INSTANCES` y en el panel: si colisionan, manda
+  el de entorno y se registra un aviso en los logs al arrancar.
+
+### Persistencia
+
+- Las instancias del panel se guardan en `ADMIN_INSTANCES_PATH` (default
+  `data/instances.json`), en JSON, **incluido el token en texto plano** — exactamente la misma
+  sensibilidad que `.env` o que `METRICS_LOG_PATH`. Mismo endurecimiento de permisos: directorio
+  `0700`, fichero `0600` (ver `src/admin/store.ts`), y `data/` nunca se versiona ni entra en la
+  imagen Docker (`.gitignore` / `.dockerignore`).
+- Al arrancar, el servidor carga ese fichero y reconstruye los clientes antes de empezar a
+  escuchar: una instancia dada de alta en una sesión anterior del panel sigue respondiendo tras
+  reiniciar el proceso/contenedor.
+- Docker: igual que con las métricas, para conservar `data/instances.json` entre recreaciones del
+  contenedor, móntelo con un volumen.
+
+### Seguridad adicional (CSRF)
+
+Las peticiones que mutan algo (`POST`, `DELETE`) exigen `Content-Type: application/json`, lo que
+obliga a un *preflight* CORS en cualquier intento desde otro origen (un `<form>` HTML clásico no
+puede enviar ese `Content-Type` sin JavaScript) — bloquea el CSRF más simple. Si llega la
+cabecera `Origin`, además se exige que coincida con el `Host` de la petición; si no coincide, se
+rechaza con 415 antes de tocar nada.
+
+### Limitaciones
+
+- No gestiona `DASHBOARD_USER`/`DASHBOARD_PASSWORD`/`ADMIN_USER`/`ADMIN_PASSWORD` ni ninguna otra
+  variable de arranque del proceso — solo instancias multi-tenant. Cambiar esas credenciales
+  sigue siendo editar `.env`/el fichero de IIS y reiniciar.
+- No valida en vivo el token contra la API de Proactivanet al guardarlo (solo valida el formato
+  de host/basePath/scheme): un token inválido se detecta en la primera llamada real a esa
+  instancia, no al darla de alta.
+- Solo modo HTTP, igual que el dashboard: no tiene sentido en stdio.
 
 ### Qué es
 
