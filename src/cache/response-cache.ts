@@ -28,6 +28,8 @@ export interface CachedResponse {
   readonly status: number;
   readonly data: unknown;
   readonly pagination?: PaginationInfo;
+  /** Lo que tardó la llamada real a Proactivanet; sirve para estimar el tiempo ahorrado. */
+  readonly originalMs?: number;
 }
 
 interface Entry {

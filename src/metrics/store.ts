@@ -49,6 +49,8 @@ export interface MetricEvent {
    * Proactivanet son GUID; los filtros de búsqueda (que pueden llevar nombres) no se guardan.
    */
   target?: string;
+  /** Solo si cached: lo que tardó la llamada real que se evitó (estimación del tiempo ahorrado). */
+  savedMs?: number;
 }
 
 export interface MetricsInitResult {
@@ -184,6 +186,9 @@ function toStoredEvent(input: MetricEvent): MetricEvent {
   }
   if (input.cached === true) event.cached = true;
   if (input.target !== undefined) event.target = sanitizeText(String(input.target), MAX_PATH_LENGTH);
+  if (input.cached === true && input.savedMs !== undefined && Number.isFinite(input.savedMs)) {
+    event.savedMs = Math.max(0, Math.round(input.savedMs * 10) / 10);
+  }
   return event;
 }
 
@@ -295,7 +300,51 @@ function eventsSince(sinceTs?: number): MetricEvent[] {
 }
 
 /** Resumen del buffer en memoria (últimos MEMORY_CAPACITY eventos como máximo). */
-export function getSummary(sinceTs?: number): MetricsSummary & { cachedCalls: number } {
+/** Consultas que no llegaron a Proactivanet (caché o error repetido), en total y por tool. */
+export interface AvoidedSummary {
+  /** Total de llamadas resueltas sin consultar la API. */
+  total: number;
+  /** Respondidas desde la caché de consultas. */
+  fromCache: number;
+  /** Errores 5xx repetidos devueltos sin volver a llamar. */
+  repeatedErrors: number;
+  /** Suma de la duración de las llamadas reales evitadas (estimación del tiempo ahorrado). */
+  savedMs: number;
+  /** Fracción de las llamadas a tools que se evitaron (0..1). */
+  rate: number;
+  byTool: { tool: string; avoided: number; savedMs: number }[];
+}
+
+function summarizeAvoided(all: readonly MetricEvent[]): AvoidedSummary {
+  let fromCache = 0;
+  let repeatedErrors = 0;
+  let savedMs = 0;
+  const perTool = new Map<string, { avoided: number; savedMs: number }>();
+  for (const e of all) {
+    if (!e.cached) continue;
+    if (e.outcome === "ok") fromCache++;
+    else repeatedErrors++;
+    savedMs += e.savedMs ?? 0;
+    const row = perTool.get(e.tool) ?? { avoided: 0, savedMs: 0 };
+    row.avoided++;
+    row.savedMs += e.savedMs ?? 0;
+    perTool.set(e.tool, row);
+  }
+  const total = fromCache + repeatedErrors;
+  return {
+    total,
+    fromCache,
+    repeatedErrors,
+    savedMs: Math.round(savedMs),
+    rate: all.length === 0 ? 0 : total / all.length,
+    byTool: [...perTool.entries()]
+      .map(([tool, r]) => ({ tool, avoided: r.avoided, savedMs: Math.round(r.savedMs) }))
+      .sort((a, b) => b.avoided - a.avoided || a.tool.localeCompare(b.tool))
+      .slice(0, 10),
+  };
+}
+
+export function getSummary(sinceTs?: number): MetricsSummary & { cachedCalls: number; avoided: AvoidedSummary } {
   const all = eventsSince(sinceTs);
   const durations = all.map((e) => e.durationMs).sort((a, b) => a - b);
   const errorCount = all.filter((e) => e.outcome === "error").length;
@@ -326,6 +375,7 @@ export function getSummary(sinceTs?: number): MetricsSummary & { cachedCalls: nu
     callsByTool,
     callsByInstance,
     cachedCalls: all.filter((e) => e.cached && e.outcome === "ok").length,
+    avoided: summarizeAvoided(all),
   };
 }
 

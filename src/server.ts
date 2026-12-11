@@ -207,11 +207,11 @@ let responseCache = new ResponseCache(0);
  * reintentar más tarde) ni a escrituras.
  */
 const SERVER_ERROR_MEMO_MS = 60_000;
-const recentServerErrors = new Map<string, { message: string; status: number; at: number }>();
+const recentServerErrors = new Map<string, { message: string; status: number; at: number; originalMs: number }>();
 
-function rememberServerError(key: string, status: number, message: string): void {
+function rememberServerError(key: string, status: number, message: string, originalMs: number): void {
   if (recentServerErrors.size >= 500) recentServerErrors.clear();
-  recentServerErrors.set(key, { message, status, at: Date.now() });
+  recentServerErrors.set(key, { message, status, at: Date.now(), originalMs });
 }
 
 const SERVER_ERROR_HINT =
@@ -292,7 +292,7 @@ export function createMcpServer(
       if (memo && Date.now() - memo.at < SERVER_ERROR_MEMO_MS) {
         const ago = Math.round((Date.now() - memo.at) / 1000);
         const message = `${memo.message} (Misma consulta falló hace ${ago} s; no se volvió a llamar a la API.)`;
-        recordCall({ ...metricBase, target, durationMs: elapsedSince(startedAt), outcome: "error", httpStatus: memo.status, errorMessage: message, cached: true });
+        recordCall({ ...metricBase, target, durationMs: elapsedSince(startedAt), outcome: "error", httpStatus: memo.status, errorMessage: message, cached: true, savedMs: memo.originalMs });
         return errorResult(message);
       }
       const hit = isGet ? cache.get(cacheInstance, endpoint) : undefined;
@@ -304,12 +304,17 @@ export function createMcpServer(
         ({ status, data, pagination } = hit.response);
       } else {
         ({ status, data, pagination } = await client.callOperation(params));
-        if (isGet && !Buffer.isBuffer(data)) cache.set(cacheInstance, tool.name, endpoint, { status, data, pagination });
+        if (isGet && !Buffer.isBuffer(data)) {
+          cache.set(cacheInstance, tool.name, endpoint, { status, data, pagination, originalMs: elapsedSince(startedAt) });
+        }
         // Una escritura puede cambiar cualquier listado de la instancia: se vacía su caché.
         if (!isGet) cache.invalidateInstance(cacheInstance);
       }
       if (memoKey) recentServerErrors.delete(memoKey);
-      recordCall({ ...metricBase, target, durationMs: elapsedSince(startedAt), outcome: "ok", httpStatus: status, cached: hit !== undefined });
+      recordCall({
+        ...metricBase, target, durationMs: elapsedSince(startedAt), outcome: "ok", httpStatus: status,
+        cached: hit !== undefined, savedMs: hit?.response.originalMs,
+      });
 
       const offsetParam = tool.parameters.find((p) => p.apiName === "$offset");
       const pageSummary = describePagination(
@@ -358,7 +363,7 @@ export function createMcpServer(
       let message = describeError(err, secrets);
       if (err instanceof ProactivanetApiError && err.status >= 500 && err.status !== 503) {
         message += SERVER_ERROR_HINT;
-        if (memoKey) rememberServerError(memoKey, err.status, message);
+        if (memoKey) rememberServerError(memoKey, err.status, message, elapsedSince(startedAt));
       }
       recordCall({
         ...metricBase,

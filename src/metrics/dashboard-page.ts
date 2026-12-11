@@ -90,7 +90,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     <div class="card"><div class="label">Tasa de error</div><div class="value" id="c-err">—</div><div class="sub" id="c-err-sub"></div></div>
     <div class="card"><div class="label">Latencia p95</div><div class="value" id="c-p95">—</div><div class="sub" id="c-p95-sub"></div></div>
     <div class="card"><div class="label">IPs únicas</div><div class="value" id="c-ips">—</div><div class="sub">solo modo HTTP</div></div>
-    <div class="card"><div class="label">Respondidas desde caché</div><div class="value" id="c-cached">—</div><div class="sub" id="c-cached-sub"></div></div>
+    <div class="card"><div class="label">Consultas evitadas</div><div class="value" id="c-avoided">—</div><div class="sub" id="c-avoided-sub"></div><div class="sub" id="c-avoided-saved"></div></div>
   </section>
 
   <section class="panel">
@@ -141,6 +141,9 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     </div>
     <p class="muted" id="cache-help"></p>
     <table id="t-cache"></table>
+    <h2 style="margin-top:18px">Consultas evitadas por tool (top 10)</h2>
+    <p class="muted">Llamadas resueltas sin consultar Proactivanet: respuestas desde caché y errores 5xx repetidos. El tiempo ahorrado es lo que tardó la consulta original. Respeta el filtro "Desde".</p>
+    <table id="t-avoided"></table>
   </section>
 
   <p class="muted">Haga clic en una cabecera para ordenar (otro clic invierte el orden). Los resúmenes, tablas y rankings usan los últimos eventos en memoria (hasta 2000, incluido el histórico cargado del fichero de métricas al arrancar), filtrados por "Desde". Sin IP = llamada por stdio.</p>
@@ -202,8 +205,11 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     setText("c-p95", fmtMs(s.p95Ms));
     setText("c-p95-sub", "p50: " + fmtMs(s.p50Ms));
     setText("c-ips", String(s.uniqueIps));
-    setText("c-cached", String(s.cachedCalls || 0));
-    setText("c-cached-sub", s.totalCalls > 0 ? fmtPct((s.cachedCalls || 0) / s.totalCalls) + " de las llamadas" : "");
+    var av = s.avoided || { total: 0, fromCache: 0, repeatedErrors: 0, savedMs: 0, rate: 0, byTool: [] };
+    setText("c-avoided", String(av.total));
+    setText("c-avoided-sub", fmtPct(av.rate) + " de las llamadas · " + av.fromCache + " caché · " + av.repeatedErrors + " errores repetidos");
+    setText("c-avoided-saved", "≈ " + fmtDuration(av.savedMs) + " de espera ahorrada");
+    setRows("t-avoided", av.byTool);
     fillBody(byId("tools"), s.callsByTool.map(function (t) {
       return [cell(t.tool), cell(String(t.count), "num")];
     }), 2);
@@ -364,6 +370,18 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     { key: "hits", label: "Aciertos", num: true, value: function (c) { return c.hits; }, text: function (c) { return String(c.hits); } },
     { key: "bytes", label: "Tamaño", num: true, value: function (c) { return c.bytes; }, text: function (c) { return fmtBytes(c.bytes); } }
   ], "storedAt", "desc");
+  defineTable("t-avoided", [
+    { key: "tool", label: "Tool", firstDir: "asc", value: function (r) { return r.tool; }, text: function (r) { return r.tool; } },
+    { key: "avoided", label: "Consultas evitadas", num: true, value: function (r) { return r.avoided; }, text: function (r) { return String(r.avoided); } },
+    { key: "savedMs", label: "Tiempo ahorrado", num: true, value: function (r) { return r.savedMs; }, text: function (r) { return fmtDuration(r.savedMs); } }
+  ], "avoided", "desc");
+
+  function fmtDuration(ms) {
+    if (!ms) return "0 s";
+    if (ms < 1000) return Math.round(ms) + " ms";
+    if (ms < 60000) return (ms / 1000).toFixed(1) + " s";
+    return Math.floor(ms / 60000) + " min " + Math.round((ms % 60000) / 1000) + " s";
+  }
 
   function fmtBytes(n) { return n < 1024 ? n + " B" : (n < 1048576 ? (n / 1024).toFixed(1) + " KB" : (n / 1048576).toFixed(1) + " MB"); }
 
