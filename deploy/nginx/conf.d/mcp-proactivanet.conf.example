@@ -77,6 +77,20 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 
+    # OAuth (conectores personalizados de Claude), solo si OAUTH_* está configurado en el servidor
+    # (y entonces quite auth_basic de /mcp: ver deploy/npm/README.md, "Conector en el chat de Claude").
+    location /.well-known/oauth- {
+        proxy_pass http://mcp-proactivanet:3000;
+        proxy_set_header Host $host;
+    }
+    location /oauth/ {
+        limit_req zone=mcp_auth burst=10 nodelay;
+        proxy_pass http://mcp-proactivanet:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
     # Sin autenticación propia: solo informa de si el proceso está vivo, sin datos sensibles.
     location /health {
         proxy_pass http://mcp-proactivanet:3000;

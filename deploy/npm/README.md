@@ -16,10 +16,11 @@ Opción **recomendada** para publicar el servidor fuera de tu red:
 
 ## Qué clientes MCP pueden conectarse así
 
-Cualquiera que permita añadir una cabecera HTTP: Claude Code, Claude Desktop (a través de
-`mcp-remote`), VS Code, Cursor, n8n, scripts propios. **No** sirve para los conectores remotos
-de Claude.ai o ChatGPT (web/móvil): esos solo admiten OAuth o ningún login. Si algún día hace
-falta, el paso siguiente es OAuth 2.1; este token Bearer no lo impide.
+- Con `MCP_AUTH_TOKEN` (cabecera Bearer): Claude Code (terminal y pestaña Code de la app),
+  Claude Desktop vía `mcp-remote`, VS Code, Cursor, n8n, scripts propios.
+- Con OAuth (opcional, ver "Conector en el chat de Claude" más abajo): los **conectores
+  personalizados** del chat de Claude (claude.ai, app de escritorio y móvil), que no admiten
+  cabeceras propias.
 
 ## Requisitos
 
@@ -164,9 +165,42 @@ sobre todo en Windows, parten los argumentos por los espacios.)
 **Multi-instancia**: misma forma, con la URL `https://mcp.tu-dominio.com/mcp/<id>` y el token de
 esa instancia si le diste uno propio.
 
+## Conector en el chat de Claude (OAuth)
+
+Para añadirlo en Claude → Configuración → Conectores → **Añadir conector personalizado**:
+
+1. En el `.env` del servidor (en el homelab, `/etc/mcp-proactivanet.env`):
+   ```bash
+   OAUTH_ISSUER=https://mcp.tu-dominio.com   # URL pública, solo esquema y host
+   OAUTH_USER=operador
+   OAUTH_PASSWORD=<openssl rand -base64 24>  # mínimo 12 caracteres, solo para esto
+   ```
+   Reinicia y comprueba en el log: `OAuth habilitado (issuer ...)`.
+2. El `advanced.conf` ya incluye `location /oauth/`. Si lo pegaste antes de este cambio, vuelve a
+   pegarlo. `/.well-known/oauth-*` lo reenvía el `location /` de NPM sin configuración extra.
+3. En Claude, como URL del conector pon la ruta MCP completa, p. ej.
+   `https://mcp.tu-dominio.com/mcp/cadm`. Pulsa **Conectar**: se abre la pantalla de login de tu
+   servidor; usuario y contraseña de `OAUTH_USER`/`OAUTH_PASSWORD` → **Permitir**.
+
+Cómo funciona: el `401` de `/mcp` indica dónde están los metadatos OAuth (RFC 9728); Claude se
+registra solo (RFC 7591), hace el login con PKCE y recibe un token ligado a esa ruta (`/mcp/cadm`
+no sirve para `/mcp/prod`), válido 1 hora y que renueva solo durante 30 días. `MCP_AUTH_TOKEN`
+sigue funcionando a la vez para Claude Code.
+
+Seguridad:
+- Solo se permite volver a `claude.ai`, `claude.com` y localhost tras el login
+  (`OAUTH_ALLOWED_REDIRECT_HOSTS`): nadie puede registrar un cliente propio para quedarse con un
+  token tuyo.
+- 5 logins fallidos desde una IP en 15 min la bloquean 15 min; además los 401 del login entran en
+  el filtro de fail2ban.
+- Los tokens se guardan solo como hash en `data/oauth.json` (0600); sobreviven a los reinicios.
+  Para invalidar todos los conectores de golpe: para el servicio, borra ese fichero y arranca.
+- Las llamadas de un conector vienen de los servidores de Anthropic, no de tu red: si restringes
+  `/mcp` por IP, el conector deja de funcionar.
+
 ## fail2ban: banear tras varios 401
 
-Los `401` los genera el servidor y NPM los registra en `deploy/npm/data/logs/proxy-host-<N>_access.log`
+Los `401` (token incorrecto en `/mcp` y contraseña incorrecta en el login OAuth) los genera el servidor y NPM los registra en `deploy/npm/data/logs/proxy-host-<N>_access.log`
 (formato propio de NPM, distinto del `combined` de nginx: por eso hay un filtro específico).
 
 ```bash

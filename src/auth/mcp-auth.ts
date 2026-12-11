@@ -94,6 +94,11 @@ export class McpAuth {
     return this.digestsFor(instanceId).length > 0;
   }
 
+  /** true si la cabecera trae un token estático (MCP_AUTH_TOKEN) válido para la ruta. false si no hay ninguno configurado. */
+  matchesStatic(header: string | undefined, instanceId?: string): boolean {
+    return this.isRequired(instanceId) && this.isAuthorized(header, instanceId);
+  }
+
   /** true si la petición puede pasar: la ruta no exige token, o la cabecera trae uno válido. */
   isAuthorized(header: string | undefined, instanceId?: string): boolean {
     const digests = this.digestsFor(instanceId);
@@ -116,6 +121,12 @@ export const UNAUTHORIZED_HEADERS = {
   "WWW-Authenticate": 'Bearer realm="mcp-proactivanet"',
   "Cache-Control": "no-store",
 } as const;
+
+/** Extrae el token de "Authorization: Bearer <token>", o null. */
+export function bearerToken(header: string | undefined): string | null {
+  const match = header === undefined ? null : /^bearer\s+(\S+)\s*$/i.exec(header);
+  return match ? (match[1] as string) : null;
+}
 
 export const UNAUTHORIZED_BODY = JSON.stringify({
   jsonrpc: "2.0",

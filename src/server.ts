@@ -74,7 +74,8 @@ import { handleDashboardRequest, loadDashboardAuth, type DashboardAuth } from ".
 import { initMetrics, recordCall } from "./metrics/store.js";
 import { handleAdminRequest, loadAdminAuth, type AdminAuth, type AdminContext } from "./admin/admin.js";
 import { InstanceStore } from "./admin/store.js";
-import { McpAuth, UNAUTHORIZED_BODY, UNAUTHORIZED_HEADERS } from "./auth/mcp-auth.js";
+import { McpAuth, UNAUTHORIZED_BODY, UNAUTHORIZED_HEADERS, bearerToken } from "./auth/mcp-auth.js";
+import { OAuthServer, loadOAuthConfig } from "./oauth/oauth.js";
 
 const SERVER_NAME = "proactivanet";
 // dist/server.js (y src/server.ts) están ambos a un nivel de la raíz del proyecto.
@@ -332,6 +333,36 @@ interface HttpServing {
   adminStore: InstanceStore;
   adminAuth: AdminAuth | null;
   mcpAuth: McpAuth;
+  /** Servidor OAuth integrado (conectores de Claude); null si OAUTH_* no está configurado. */
+  oauth: OAuthServer | null;
+}
+
+/**
+ * Login de una ruta MCP. Pasa si: no hay ningún login configurado para ella (sin MCP_AUTH_TOKEN
+ * aplicable ni OAuth), o trae el token estático correcto, o un access token OAuth vigente ligado
+ * a esa ruta. Si no, responde 401 y devuelve false. Con OAuth activo, el 401 incluye
+ * resource_metadata (RFC 9728) para que el cliente descubra cómo obtener un token.
+ */
+function authorizeMcp(
+  req: IncomingMessage,
+  res: ServerResponse,
+  serving: HttpServing,
+  resourcePath: string,
+  instanceId: string | undefined,
+): boolean {
+  const header = req.headers.authorization;
+  if (!serving.oauth && !serving.mcpAuth.isRequired(instanceId)) return true;
+  if (serving.mcpAuth.matchesStatic(header, instanceId)) return true;
+  const token = bearerToken(header);
+  if (serving.oauth && token !== null && serving.oauth.verifyAccessToken(token, resourcePath)) return true;
+
+  let challenge = 'Bearer realm="mcp-proactivanet"';
+  if (serving.oauth) {
+    challenge += `, resource_metadata="${serving.oauth.resourceMetadataUrl(resourcePath)}"`;
+    if (token !== null) challenge += ', error="invalid_token"';
+  }
+  res.writeHead(401, { ...UNAUTHORIZED_HEADERS, "WWW-Authenticate": challenge }).end(UNAUTHORIZED_BODY);
+  return false;
 }
 
 /** Arma el Server MCP y atiende una petición Streamable HTTP. Modo sin estado (ver cabecera del fichero). */
@@ -416,6 +447,10 @@ async function handleHttpRequest(
     return;
   }
 
+  if (serving.oauth && (await serving.oauth.handle(req, res, url, clientIp))) {
+    return;
+  }
+
   // El id en la URL (/mcp/<id>, /health/<id>) solo selecciona qué cliente preconfigurado se usa.
   // El id nunca es el token; el token sigue viviendo en variables de entorno o en el fichero del
   // panel (ver src/client/instances.ts y src/admin/store.ts), nunca en la URL.
@@ -435,10 +470,7 @@ async function handleHttpRequest(
       res.writeHead(404).end();
       return;
     }
-    if (!serving.mcpAuth.isAuthorized(req.headers.authorization)) {
-      res.writeHead(401, UNAUTHORIZED_HEADERS).end(UNAUTHORIZED_BODY);
-      return;
-    }
+    if (!authorizeMcp(req, res, serving, HTTP_PATH, undefined)) return;
     await serveMcp(req, res, serving.legacyClient, serving.secrets, { clientIp });
     return;
   }
@@ -450,10 +482,7 @@ async function handleHttpRequest(
     return;
   }
   // El 401 va DESPUÉS del 404 a propósito: un id inexistente responde igual con o sin token.
-  if (!serving.mcpAuth.isAuthorized(req.headers.authorization, mcpMatch[1])) {
-    res.writeHead(401, UNAUTHORIZED_HEADERS).end(UNAUTHORIZED_BODY);
-    return;
-  }
+  if (!authorizeMcp(req, res, serving, url.pathname, mcpMatch[1])) return;
   await serveMcp(req, res, client, serving.secrets, { clientIp, instanceId: mcpMatch[1] });
 }
 
@@ -487,9 +516,11 @@ function startHttp(serving: HttpServing): Promise<void> {
       if (routes.length === 0) routes.push("(sin instancias activas todavía; use /admin para dar de alta una)");
       if (serving.adminAuth) routes.push("/admin (panel, solo red local)");
       const open: string[] = [];
-      if (serving.legacyClient && !serving.mcpAuth.isRequired()) open.push(HTTP_PATH);
-      for (const id of serving.instances.keys()) {
-        if (!serving.mcpAuth.isRequired(id)) open.push(`/mcp/${id}`);
+      if (!serving.oauth) {
+        if (serving.legacyClient && !serving.mcpAuth.isRequired()) open.push(HTTP_PATH);
+        for (const id of serving.instances.keys()) {
+          if (!serving.mcpAuth.isRequired(id)) open.push(`/mcp/${id}`);
+        }
       }
       if (open.length > 0) {
         console.error(
@@ -584,7 +615,21 @@ async function main(): Promise<void> {
   const mcpAuth = McpAuth.load(process.env, instances.keys());
   if (mcpAuth.isRequired()) console.error("Login de /mcp habilitado (Bearer, MCP_AUTH_TOKEN).");
 
-  await startHttp({ legacyClient, instances, secrets, envInstanceIds, adminStore, adminAuth, mcpAuth });
+  // Lanza si OAUTH_* está a medias o es inseguro (p. ej. issuer sin https).
+  const oauthConfig = loadOAuthConfig(process.env);
+  let oauth: OAuthServer | null = null;
+  if (oauthConfig) {
+    oauth = await OAuthServer.create(oauthConfig, {
+      resourcePathExists: (path) => {
+        if (path === HTTP_PATH) return legacyClient !== null;
+        const match = MCP_PATH_PATTERN.exec(path);
+        return match !== null && instances.has(match[1] as string);
+      },
+    });
+    console.error(`OAuth habilitado (issuer ${oauthConfig.issuer}): conectores personalizados de Claude con login.`);
+  }
+
+  await startHttp({ legacyClient, instances, secrets, envInstanceIds, adminStore, adminAuth, mcpAuth, oauth });
 }
 
 main().catch((err: unknown) => {

@@ -116,6 +116,7 @@ deploy/iis/                  Despliegue en IIS (Windows Server, reverse proxy v�
 deploy/npm/                  Publicar hacia Internet con Nginx Proxy Manager + login Bearer (recomendado)
 deploy/nginx/                 Alternativa con nginx + Let's Encrypt + Basic Auth en el proxy
 src/auth/                    Login Bearer de /mcp (MCP_AUTH_TOKEN)
+src/oauth/                   Servidor OAuth 2.1 integrado (conectores personalizados de Claude)
 docs/                        Manual de implementación + capturas
 ```
 
@@ -135,6 +136,7 @@ multi-tenant también se pueden gestionar desde el panel `/admin`, ver más abaj
 | `MCP_TRANSPORT` | No | `stdio` | `http` para exponerlo como servicio (Docker/IIS) |
 | `PORT` / `MCP_HOST` | No | `3000` / `127.0.0.1` | Solo en modo `http` |
 | `MCP_AUTH_TOKEN` | No (sí si se publica) | *(sin login)* | Login de `/mcp`: exige `Authorization: Bearer <token>` (mín. 32 caracteres, varios separados por comas). `PROACTIVANET_<ID>_MCP_AUTH_TOKEN` da token propio a `/mcp/<id>`. Solo en modo `http` |
+| `OAUTH_ISSUER` / `OAUTH_USER` / `OAUTH_PASSWORD` | No | *(deshabilitado)* | Las tres activan OAuth: conector personalizado en el chat de Claude (claude.ai/app) con pantalla de login. Ver `deploy/npm/README.md` |
 | `DASHBOARD_USER` / `DASHBOARD_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan `/dashboard` con Basic Auth. Solo en modo `http` |
 | `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | Fichero JSONL donde se añaden las métricas. Contiene IPs: protegerlo |
 | `PROACTIVANET_INSTANCES` | No | *(instancia única)* | Lista `demo,prod` → sirve varios Proactivanet por URL (`/mcp/<id>`). Ver sección de abajo |
@@ -240,16 +242,19 @@ Si el cliente MCP necesita llegar desde fuera de tu red (no solo VPN/red interna
    bloqueados, lista de IPs opcional y fail2ban adaptado a su formato de log). Ejemplos de
    conexión para Claude Code y Claude Desktop incluidos.
 
-Alternativa sin NPM: [`deploy/nginx/`](deploy/nginx/README.md) (nginx + certbot a mano, con Basic
-Auth en el proxy). Los conectores web de Claude.ai/ChatGPT no admiten cabeceras propias: para
-ellos haría falta OAuth, que hoy no está implementado.
+3. **Opcional, conector en el chat de Claude** (claude.ai, app de escritorio y móvil): define
+   `OAUTH_ISSUER`, `OAUTH_USER` y `OAUTH_PASSWORD`. Al añadir la URL como conector personalizado,
+   Claude abre una pantalla de login del propio servidor y recibe un token OAuth (con PKCE,
+   registro dinámico, ligado a la ruta `/mcp/<id>` y renovable).
+
+Alternativa sin NPM: [`deploy/nginx/`](deploy/nginx/README.md) (nginx + certbot a mano).
 
 ## 🚧 Limitaciones conocidas
 
-- El login de `/mcp` en modo HTTP es un token Bearer compartido (`MCP_AUTH_TOKEN`), no usuarios
-  individuales ni OAuth: sirve para clientes que permiten añadir cabeceras (Claude Code/Desktop,
-  VS Code, n8n…), no para los conectores web de Claude.ai/ChatGPT. Sin `MCP_AUTH_TOKEN`, `/mcp`
-  no tiene login (el servidor lo avisa al arrancar): no lo publique así.
+- El login de `/mcp` en modo HTTP es un token Bearer compartido (`MCP_AUTH_TOKEN`) u OAuth, no usuarios
+  individuales; para los conectores del chat de Claude está OAuth, con un único usuario
+  (`OAUTH_USER`). Sin `MCP_AUTH_TOKEN` ni OAuth, `/mcp` no tiene login (el servidor lo avisa al
+  arrancar): no lo publique así.
 - Las 9 operaciones de subida de adjuntos (`multipart/form-data`) no están soportadas
   todavía por el cliente HTTP (solo envía JSON).
 - Una sola instancia de Proactivanet por proceso en modo `stdio`. En modo `http` se pueden

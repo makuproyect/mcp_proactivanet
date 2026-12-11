@@ -30,6 +30,7 @@ se verificó, y cómo instalarlo paso a paso en cada entorno de despliegue sopor
 14. [Panel de administración de instancias (solo modo HTTP)](#14-panel-de-administración-de-instancias-solo-modo-http)
 15. [Publicarlo hacia Internet (nginx + TLS)](#15-publicarlo-hacia-internet-nginx--tls)
 16. [Login Bearer de /mcp y publicación con Nginx Proxy Manager (recomendado)](#16-login-bearer-de-mcp-y-publicación-con-nginx-proxy-manager-recomendado)
+17. [OAuth integrado: conector personalizado en el chat de Claude](#17-oauth-integrado-conector-personalizado-en-el-chat-de-claude)
 
 ---
 
@@ -940,3 +941,67 @@ nginx.
   `fail2ban-client -d`.
 - **No probado**: el contenedor real de NPM, la emisión del certificado y fail2ban baneando contra
   tráfico real (no había Docker ni dominio público en el entorno de desarrollo).
+
+---
+
+## 17. OAuth integrado: conector personalizado en el chat de Claude
+
+### Por qué
+
+Los conectores personalizados de Claude (claude.ai, app de escritorio y móvil) solo piden la URL:
+no permiten añadir la cabecera `Authorization: Bearer` de `MCP_AUTH_TOKEN` (sección 16). Solo
+admiten servidores sin login u OAuth. Por eso el servidor incluye su propio servidor OAuth 2.1
+(`src/oauth/`), sin depender de Keycloak, Authentik ni otro proveedor.
+
+### Configuración
+
+| Variable | Default | Descripción |
+|---|---|---|
+| `OAUTH_ISSUER` | — | URL pública (solo esquema y host, `https://`). Hace falta porque detrás del proxy el servidor no conoce su URL pública. |
+| `OAUTH_USER` / `OAUTH_PASSWORD` | — | Credenciales de la pantalla de login (contraseña de 12 caracteres o más). |
+| `OAUTH_STORE_PATH` | `data/oauth.json` | Clientes registrados y hashes de los tokens (0600). |
+| `OAUTH_ALLOWED_REDIRECT_HOSTS` | `claude.ai,claude.com,localhost,127.0.0.1,[::1]` | Hosts a los que se puede volver tras el login. |
+
+Las tres primeras van juntas: si solo hay alguna, el proceso no arranca (mensaje claro).
+
+### Flujo (especificación de autorización de MCP)
+
+1. Claude llama a `/mcp/<id>` sin token → `401` con
+   `WWW-Authenticate: Bearer resource_metadata=".../.well-known/oauth-protected-resource/mcp/<id>"` (RFC 9728).
+2. Lee esos metadatos y los del servidor de autorización
+   (`/.well-known/oauth-authorization-server`, RFC 8414).
+3. Se registra en `/oauth/register` (RFC 7591). Solo se aceptan `redirect_uri` de los hosts
+   permitidos.
+4. Abre `/oauth/authorize` en el navegador: pantalla de login propia, sin JavaScript, con CSP
+   estricta y sin poder mostrarse en iframes. PKCE `S256` obligatorio.
+5. Canjea el código en `/oauth/token`. El código es de un solo uso, caduca en 60 s y exige el
+   `code_verifier` correcto. Recibe un access token (1 h) y un refresh token (30 días, rotativo:
+   cada uso emite uno nuevo e invalida el anterior).
+6. El token queda ligado al recurso pedido (RFC 8707): uno emitido para `/mcp/cadm` no vale en
+   `/mcp/prod`.
+7. Revocación en `/oauth/revoke` (RFC 7009).
+
+`MCP_AUTH_TOKEN` sigue funcionando en paralelo: con OAuth activo, `/mcp*` acepta cualquiera de
+los dos.
+
+### Seguridad
+
+- Tokens opacos aleatorios (256 bits), guardados solo como SHA-256: quien lea `data/oauth.json`
+  no puede usarlos.
+- Bloqueo por IP tras 5 logins fallidos en 15 min. Responde `401`, que fail2ban recoge con los
+  filtros de `deploy/npm/` y `deploy/nginx/`. Detrás de NPM la IP es fiable porque
+  `advanced.conf` fija `X-Forwarded-For` a la IP real en `/oauth/`.
+- Máximo de 200 clientes registrados (el registro es abierto y no debe llenar el disco).
+- Un solo usuario (`OAUTH_USER`): es un login de operador, no una gestión de usuarios.
+
+### Validación
+
+- `src/oauth/oauth.test.ts`: configuración, flujo completo (metadatos, registro, login, PKCE,
+  código de un solo uso, token ligado al recurso, refresh con rotación, revocación),
+  cancelación, bloqueo por intentos y cliente confidencial. 46/46 tests en total.
+- De punta a punta con el servidor compilado, imitando a Claude: 401 → descubrimiento →
+  registro → login → token → `tools/list` con 680 tools. Token falso → 401 `invalid_token`.
+  `MCP_AUTH_TOKEN` sigue en 200. El token sobrevive a un reinicio y no vale en otra ruta.
+- A través de nginx con el `advanced.conf` de NPM: metadatos y login accesibles; un
+  `X-Forwarded-For` falso no evita el bloqueo; fail2ban detecta los 401 del login.
+- **No probado** contra claude.ai real (requiere el dominio público): pruébelo al configurarlo.
