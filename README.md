@@ -129,6 +129,8 @@ Configuración **solo por variables de entorno** (sin interfaz web, ver aviso ar
 | `PROACTIVANET_ACCEPT_LANGUAGE` | No | `es` | |
 | `MCP_TRANSPORT` | No | `stdio` | `http` para exponerlo como servicio (Docker/IIS) |
 | `PORT` / `MCP_HOST` | No | `3000` / `127.0.0.1` | Solo en modo `http` |
+| `DASHBOARD_USER` / `DASHBOARD_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan `/dashboard` con Basic Auth. Solo en modo `http` |
+| `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | Fichero JSONL donde se añaden las métricas. Contiene IPs: protegerlo |
 
 > El token nunca se pega en texto plano (chat, commits, logs). En Docker va en `.env`
 > (ignorado por git); en IIS, en el fichero fuera del repo que describe `deploy/iis/README.md`.
@@ -141,6 +143,21 @@ Configuración **solo por variables de entorno** (sin interfaz web, ver aviso ar
 4. `npm run build && npm test`.
 5. Redeploy: Docker → `docker compose up -d --build` · IIS → ver "Paso 9" de `deploy/iis/README.md`.
 
+## 📊 Dashboard de observabilidad (solo modo HTTP)
+
+Opcional. Con `MCP_TRANSPORT=http`, el mismo servidor sirve un panel **de solo lectura** en
+`/dashboard` (mismo puerto que `/mcp`, sin proceso nuevo). Está **apagado por defecto**: solo se
+activa si defines **ambas** `DASHBOARD_USER` y `DASHBOARD_PASSWORD`. Si falta una, `/dashboard`
+responde 404, igual que cualquier ruta inexistente.
+
+- Número de llamadas, tasa de error, latencia p50/p95 y llamadas por minuto (última hora).
+- Las 20 llamadas más lentas, los últimos 50 errores (tool, hora, HTTP, mensaje e IP) y las IPs que más interactúan.
+- Solo metadatos: nunca se guardan el token, la cabecera `Authorization` ni los cuerpos de petición o respuesta.
+- Acceso con HTTP Basic Auth: ponlo siempre detrás de HTTPS (proxy o IIS), o las credenciales viajan sin cifrar.
+
+> [!NOTE]
+> En stdio no hay IP de cliente ni dashboard. Detalle en el manual, sección 12.
+
 ## 🚧 Limitaciones conocidas
 
 - El modo HTTP no tiene autenticación propia: debe protegerse por red (VPN, IP
@@ -148,7 +165,8 @@ Configuración **solo por variables de entorno** (sin interfaz web, ver aviso ar
 - Las 9 operaciones de subida de adjuntos (`multipart/form-data`) no están soportadas
   todavía por el cliente HTTP (solo envía JSON).
 - Una sola instancia de Proactivanet por proceso (ver manual, sección 10).
-- Sin interfaz web de configuración (ver aviso arriba).
+- Sin interfaz web de configuración (ver aviso arriba). El dashboard de métricas es solo de lectura.
+- Dashboard de métricas e IP de cliente: solo en modo HTTP (en stdio no hay IP ni dashboard).
 
 ---
 

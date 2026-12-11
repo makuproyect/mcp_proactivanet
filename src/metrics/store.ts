@@ -1,0 +1,363 @@
+/**
+ * Métricas de las llamadas a tools MCP.
+ *
+ * Por cada llamada se guardan SOLO metadatos (ver MetricEvent). Nunca se registran el token de
+ * Proactivanet, el header Authorization ni el cuerpo de la petición o de la respuesta.
+ * Defensa en capas:
+ * - quien llama a recordCall() solo pasa esos campos;
+ * - recordCall() copia únicamente los campos permitidos (lista blanca) y sanea el texto del error
+ *   (quita patrones tipo "Bearer x" / "token=x" y trunca), por si un mensaje trajera credenciales.
+ *
+ * Almacenamiento:
+ * - Buffer en memoria (anillo) con los últimos MEMORY_CAPACITY eventos. Todas las agregaciones
+ *   (getSummary, getTimeSeries, ...) se calculan sobre este buffer.
+ * - Fichero JSONL (METRICS_LOG_PATH, default data/metrics.jsonl): cada evento se AÑADE con
+ *   appendFile, nunca se reescribe. Al arrancar, initMetrics() carga las últimas
+ *   MEMORY_CAPACITY líneas. No hay rotación ni retención: el fichero crece sin límite.
+ *
+ * AVISO: el fichero contiene IPs de clientes (en modo HTTP), que son datos personales. Protéjalo
+ * en disco y defina una política de retención.
+ */
+
+import { appendFile, chmod, mkdir, readFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+
+export type CallOutcome = "ok" | "error";
+
+export interface MetricEvent {
+  /** Epoch en ms del inicio de la llamada. */
+  ts: number;
+  /** Nombre de la tool MCP, p. ej. "get_incidents". */
+  tool: string;
+  method: string;
+  /** Plantilla de la ruta de la operación, p. ej. "/api/incidents/{incidentId}". Nunca la URL con valores. */
+  path: string;
+  durationMs: number;
+  outcome: CallOutcome;
+  httpStatus?: number;
+  /** Mensaje de error ya saneado. Nunca el cuerpo de la respuesta. */
+  errorMessage?: string;
+  /** IP del cliente en modo HTTP; null en stdio. */
+  clientIp?: string | null;
+}
+
+export interface MetricsInitResult {
+  /** Fichero donde se añaden los eventos, o null si solo se guarda en memoria. */
+  logPath: string | null;
+  /** Eventos cargados desde el fichero al arrancar. */
+  loaded: number;
+}
+
+export interface TimeBucket {
+  /** Inicio del bucket, epoch en ms. */
+  ts: number;
+  calls: number;
+  errors: number;
+}
+
+export interface TimeSeries {
+  bucketMinutes: number;
+  windowMinutes: number;
+  buckets: TimeBucket[];
+}
+
+export interface MetricsSummary {
+  /** ts del evento más antiguo del buffer; null si no hay eventos. */
+  windowStartTs: number | null;
+  totalCalls: number;
+  errorCount: number;
+  /** Fracción entre 0 y 1. */
+  errorRate: number;
+  p50Ms: number | null;
+  p95Ms: number | null;
+  /** IPs distintas (solo modo HTTP). */
+  uniqueIps: number;
+  /** Top 10 de tools por número de llamadas. */
+  callsByTool: { tool: string; count: number }[];
+}
+
+export interface IpActivity {
+  ip: string;
+  calls: number;
+  errors: number;
+  /** ts de la última llamada de esa IP. */
+  lastTs: number;
+}
+
+export const MEMORY_CAPACITY = 2000;
+const DEFAULT_LOG_PATH = "data/metrics.jsonl";
+const MAX_ERROR_MESSAGE_LENGTH = 300;
+const MAX_TOOL_LENGTH = 128;
+const MAX_PATH_LENGTH = 256;
+const MAX_METHOD_LENGTH = 16;
+const MAX_IP_LENGTH = 64;
+const REDACTED = "[REDACTED]";
+
+/** Segunda capa de saneado: credenciales que pudieran colarse en un texto. */
+const SENSITIVE_PATTERNS: readonly RegExp[] = [
+  /\bbearer\s+[^\s"',;]+/gi,
+  /\bauthorization\b\s*[:=]?\s*[^\s"',;]+/gi,
+  /\b(?:token|password|passwd|secret|api[_-]?key)\b\s*[:=]\s*[^\s"',;]+/gi,
+];
+
+class RingBuffer<T> {
+  private readonly slots: (T | undefined)[];
+  private nextIndex = 0;
+  private count = 0;
+
+  constructor(private readonly capacity: number) {
+    this.slots = new Array<T | undefined>(capacity).fill(undefined);
+  }
+
+  push(item: T): void {
+    this.slots[this.nextIndex] = item;
+    this.nextIndex = (this.nextIndex + 1) % this.capacity;
+    if (this.count < this.capacity) this.count++;
+  }
+
+  /** Elementos del más antiguo al más reciente. */
+  toArray(): T[] {
+    const start = this.count < this.capacity ? 0 : this.nextIndex;
+    const out: T[] = [];
+    for (let i = 0; i < this.count; i++) {
+      const item = this.slots[(start + i) % this.capacity];
+      if (item !== undefined) out.push(item);
+    }
+    return out;
+  }
+}
+
+const buffer = new RingBuffer<MetricEvent>(MEMORY_CAPACITY);
+let logPath: string | null = null;
+let writeQueue: Promise<void> = Promise.resolve();
+
+function messageOf(err: unknown): string {
+  return err instanceof Error ? err.message : "error desconocido";
+}
+
+function sanitizeText(text: string, maxLength: number): string {
+  let result = text.replace(/\s+/g, " ").trim();
+  for (const pattern of SENSITIVE_PATTERNS) {
+    result = result.replace(pattern, REDACTED);
+  }
+  return result.length > maxLength ? `${result.slice(0, maxLength - 3)}...` : result;
+}
+
+function finiteOr(value: number, fallback: number): number {
+  return Number.isFinite(value) ? value : fallback;
+}
+
+/** Copia solo los campos permitidos y los sanea. Cualquier otra propiedad se descarta. */
+function toStoredEvent(input: MetricEvent): MetricEvent {
+  const event: MetricEvent = {
+    ts: Math.trunc(finiteOr(input.ts, 0)),
+    tool: sanitizeText(String(input.tool), MAX_TOOL_LENGTH),
+    method: sanitizeText(String(input.method), MAX_METHOD_LENGTH),
+    path: sanitizeText(String(input.path), MAX_PATH_LENGTH),
+    durationMs: Math.max(0, Math.round(finiteOr(input.durationMs, 0) * 10) / 10),
+    outcome: input.outcome === "error" ? "error" : "ok",
+  };
+  if (input.httpStatus !== undefined) {
+    event.httpStatus = Math.trunc(finiteOr(input.httpStatus, 0));
+  }
+  if (input.errorMessage !== undefined) {
+    event.errorMessage = sanitizeText(String(input.errorMessage), MAX_ERROR_MESSAGE_LENGTH);
+  }
+  if (input.clientIp !== undefined) {
+    event.clientIp = input.clientIp === null ? null : sanitizeText(String(input.clientIp), MAX_IP_LENGTH);
+  }
+  return event;
+}
+
+function isMetricLike(value: unknown): value is MetricEvent {
+  if (value === null || typeof value !== "object") return false;
+  const v = value as Record<string, unknown>;
+  return (
+    typeof v.ts === "number" &&
+    typeof v.tool === "string" &&
+    typeof v.durationMs === "number" &&
+    (v.outcome === "ok" || v.outcome === "error")
+  );
+}
+
+/**
+ * Añade una línea al fichero, en serie para mantener el orden. Nunca lanza.
+ * mode 0o600 en la creación (el fichero contiene IPs, dato personal): solo el usuario del
+ * proceso debe poder leerlo. appendFile solo aplica `mode` si el fichero no existía.
+ */
+function persist(event: MetricEvent, path: string): void {
+  const line = `${JSON.stringify(event)}\n`;
+  writeQueue = writeQueue
+    .then(() => appendFile(path, line, { encoding: "utf8", mode: 0o600 }))
+    .catch((err: unknown) => {
+      console.error(`No se pudo escribir en el fichero de métricas: ${messageOf(err)}`);
+    });
+}
+
+/**
+ * Prepara el almacén: fija el fichero de métricas (METRICS_LOG_PATH) y carga en memoria las
+ * últimas MEMORY_CAPACITY líneas si el fichero existe. Nunca lanza: si no se puede crear el
+ * directorio, las métricas quedan solo en memoria.
+ */
+export async function initMetrics(
+  env: Readonly<Record<string, string | undefined>> = process.env,
+): Promise<MetricsInitResult> {
+  const configured = env.METRICS_LOG_PATH?.trim();
+  const path = resolve(configured && configured !== "" ? configured : DEFAULT_LOG_PATH);
+
+  try {
+    // mode 0o700: el fichero contiene IPs (dato personal); solo el usuario del proceso
+    // debe poder listar/entrar al directorio. `mode` en mkdir solo se aplica si el
+    // directorio se crea aquí; si ya existía con permisos más laxos, se endurece debajo.
+    await mkdir(dirname(path), { recursive: true, mode: 0o700 });
+    await chmod(dirname(path), 0o700).catch(() => undefined);
+    logPath = path;
+  } catch (err) {
+    logPath = null;
+    console.error(
+      `No se pudo crear el directorio de métricas (${dirname(path)}): ${messageOf(err)}. Las métricas solo se guardan en memoria.`,
+    );
+  }
+
+  let loaded = 0;
+  try {
+    // Igual que con el directorio: si el fichero ya existía de una ejecución anterior con
+    // permisos más laxos, se endurece aquí (appendFile solo fija `mode` al crearlo).
+    await chmod(path, 0o600).catch(() => undefined);
+    const text = await readFile(path, "utf8");
+    const lines = text.split("\n").filter((line) => line.trim() !== "").slice(-MEMORY_CAPACITY);
+    for (const line of lines) {
+      try {
+        const parsed: unknown = JSON.parse(line);
+        if (isMetricLike(parsed)) {
+          buffer.push(toStoredEvent(parsed));
+          loaded++;
+        }
+      } catch {
+        // Línea corrupta (p. ej. escritura interrumpida): se omite.
+      }
+    }
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException).code;
+    if (code !== "ENOENT") {
+      console.error(`No se pudo leer el histórico de métricas: ${messageOf(err)}`);
+    }
+  }
+
+  return { logPath, loaded };
+}
+
+/** Registra una llamada a tool. Nunca lanza. */
+export function recordCall(input: MetricEvent): void {
+  const event = toStoredEvent(input);
+  buffer.push(event);
+  if (logPath !== null) persist(event, logPath);
+}
+
+function clampInt(value: number, min: number, max: number, fallback: number): number {
+  if (!Number.isFinite(value)) return fallback;
+  return Math.min(max, Math.max(min, Math.trunc(value)));
+}
+
+function percentile(sorted: readonly number[], p: number): number | null {
+  const n = sorted.length;
+  if (n === 0) return null;
+  const rank = Math.ceil((p / 100) * n);
+  const index = Math.min(Math.max(rank - 1, 0), n - 1);
+  return sorted[index] ?? null;
+}
+
+/** Resumen del buffer en memoria (últimos MEMORY_CAPACITY eventos como máximo). */
+export function getSummary(): MetricsSummary {
+  const all = buffer.toArray();
+  const durations = all.map((e) => e.durationMs).sort((a, b) => a - b);
+  const errorCount = all.filter((e) => e.outcome === "error").length;
+  const perTool = new Map<string, number>();
+  const ips = new Set<string>();
+  for (const e of all) {
+    perTool.set(e.tool, (perTool.get(e.tool) ?? 0) + 1);
+    if (e.clientIp) ips.add(e.clientIp);
+  }
+  const callsByTool = [...perTool.entries()]
+    .map(([tool, count]) => ({ tool, count }))
+    .sort((a, b) => b.count - a.count || a.tool.localeCompare(b.tool))
+    .slice(0, 10);
+
+  return {
+    windowStartTs: all[0]?.ts ?? null,
+    totalCalls: all.length,
+    errorCount,
+    errorRate: all.length === 0 ? 0 : errorCount / all.length,
+    p50Ms: percentile(durations, 50),
+    p95Ms: percentile(durations, 95),
+    uniqueIps: ips.size,
+    callsByTool,
+  };
+}
+
+/**
+ * Serie temporal para graficar: buckets alineados al reloj de `bucketMinutes` minutos que cubren
+ * los últimos `windowMinutes` minutos (incluido el bucket en curso). Los buckets sin llamadas
+ * aparecen con 0. Valores fuera de rango se acotan (bucket 1..60, ventana bucket..1440).
+ */
+export function getTimeSeries(bucketMinutes = 1, windowMinutes = 60, nowMs: number = Date.now()): TimeSeries {
+  const bucket = clampInt(bucketMinutes, 1, 60, 1);
+  const window = clampInt(windowMinutes, bucket, 24 * 60, 60);
+  const bucketMs = bucket * 60_000;
+  const count = Math.ceil(window / bucket);
+  const end = (Math.floor(nowMs / bucketMs) + 1) * bucketMs;
+  const start = end - count * bucketMs;
+
+  const buckets: TimeBucket[] = Array.from({ length: count }, (_, i) => ({
+    ts: start + i * bucketMs,
+    calls: 0,
+    errors: 0,
+  }));
+  for (const e of buffer.toArray()) {
+    if (e.ts < start || e.ts >= end) continue;
+    const target = buckets[Math.floor((e.ts - start) / bucketMs)];
+    if (!target) continue;
+    target.calls++;
+    if (e.outcome === "error") target.errors++;
+  }
+  return { bucketMinutes: bucket, windowMinutes: window, buckets };
+}
+
+/** Llamadas más lentas, de mayor a menor duración. */
+export function getSlowestCalls(limit = 20): MetricEvent[] {
+  return buffer
+    .toArray()
+    .sort((a, b) => b.durationMs - a.durationMs)
+    .slice(0, clampInt(limit, 1, 500, 20));
+}
+
+/** Errores más recientes primero. */
+export function getRecentErrors(limit = 50): MetricEvent[] {
+  const max = clampInt(limit, 1, 500, 50);
+  const all = buffer.toArray();
+  const out: MetricEvent[] = [];
+  for (let i = all.length - 1; i >= 0 && out.length < max; i--) {
+    const e = all[i];
+    if (e && e.outcome === "error") out.push(e);
+  }
+  return out;
+}
+
+/** IPs que más han llamado (solo modo HTTP; en stdio no hay IP). */
+export function getTopIps(limit = 10): IpActivity[] {
+  const byIp = new Map<string, IpActivity>();
+  for (const e of buffer.toArray()) {
+    if (!e.clientIp) continue;
+    let row = byIp.get(e.clientIp);
+    if (!row) {
+      row = { ip: e.clientIp, calls: 0, errors: 0, lastTs: e.ts };
+      byIp.set(e.clientIp, row);
+    }
+    row.calls++;
+    if (e.outcome === "error") row.errors++;
+    if (e.ts > row.lastTs) row.lastTs = e.ts;
+  }
+  return [...byIp.values()]
+    .sort((a, b) => b.calls - a.calls || b.lastTs - a.lastTs)
+    .slice(0, clampInt(limit, 1, 500, 10));
+}

@@ -26,3 +26,6 @@ spec
 Dockerfile
 docker-compose.yml
 .dockerignore
+
+# Métricas en tiempo de ejecución (contienen IPs de clientes): no van en la imagen
+data

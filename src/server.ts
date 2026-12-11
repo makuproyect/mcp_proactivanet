@@ -12,6 +12,8 @@
  *   AVISO: el endpoint HTTP no tiene autenticación propia. Quien alcance el puerto puede
  *   invocar la API de Proactivanet con el token del servidor. Protegerlo a nivel de red o
  *   de proxy antes de exponerlo.
+ *   Dashboard de métricas (solo HTTP): /dashboard, si DASHBOARD_USER y DASHBOARD_PASSWORD
+ *   están definidas. Ver src/metrics/.
  *
  * Variables del cliente HTTP (PROACTIVANET_TOKEN, PROACTIVANET_HOST, ...): ver
  * src/client/proactivanet-client.ts. Sin PROACTIVANET_TOKEN el proceso termina al arrancar.
@@ -19,6 +21,7 @@
 
 import { readFileSync } from "node:fs";
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { isIP } from "node:net";
 
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -46,6 +49,8 @@ import {
 } from "./client/errors.js";
 import { allTools } from "./tools/generated/index.js";
 import type { ToolDefinition } from "./tools/types.js";
+import { handleDashboardRequest, loadDashboardAuth, type DashboardAuth } from "./metrics/dashboard.js";
+import { initMetrics, recordCall } from "./metrics/store.js";
 
 const SERVER_NAME = "proactivanet";
 // dist/server.js (y src/server.ts) están ambos a un nivel de la raíz del proyecto.
@@ -159,12 +164,25 @@ function describeError(err: unknown, secrets: readonly string[]): string {
   return redactSecrets(message, secrets);
 }
 
+export interface McpServerOptions {
+  /** IP del cliente para las métricas. Solo se informa en modo HTTP; en stdio es null. */
+  clientIp?: string | null;
+}
+
+function elapsedSince(start: number): number {
+  return performance.now() - start;
+}
+
 /**
  * Crea un Server MCP con todas las tools de `allTools`.
  * Se usa la clase Server de bajo nivel (en el SDK está marcada como deprecated frente a McpServer)
  * porque McpServer.registerTool exige esquemas zod, y aquí los inputSchema ya son JSON Schema.
  */
-export function createMcpServer(client: ProactivanetClient, secrets: readonly string[]): Server {
+export function createMcpServer(
+  client: ProactivanetClient,
+  secrets: readonly string[],
+  options: McpServerOptions = {},
+): Server {
   const toolsByName = new Map<string, ToolDefinition>(allTools.map((tool) => [tool.name, tool]));
 
   const server = new Server(
@@ -182,6 +200,17 @@ export function createMcpServer(client: ProactivanetClient, secrets: readonly st
       throw new McpError(ErrorCode.InvalidParams, `Tool desconocida: ${request.params.name}`);
     }
 
+    // Métricas: solo metadatos (nombre de tool, ruta plantilla, duración, estado). Nunca el token,
+    // el header Authorization ni el cuerpo de la petición o la respuesta.
+    const metricBase = {
+      ts: Date.now(),
+      tool: tool.name,
+      method: tool.method.toUpperCase(),
+      path: tool.path,
+      clientIp: options.clientIp ?? null,
+    };
+    const startedAt = performance.now();
+
     try {
       const { pathParams, query, body } = buildOperationInput(tool, request.params.arguments ?? {});
       const params: CallOperationParams = {
@@ -192,6 +221,7 @@ export function createMcpServer(client: ProactivanetClient, secrets: readonly st
         body,
       };
       const { status, data } = await client.callOperation(params);
+      recordCall({ ...metricBase, durationMs: elapsedSince(startedAt), outcome: "ok", httpStatus: status });
 
       if (Buffer.isBuffer(data)) {
         return { content: [{ type: "text", text: `Respuesta binaria de ${data.length} bytes (HTTP ${status}); no se muestra.` }] };
@@ -201,7 +231,15 @@ export function createMcpServer(client: ProactivanetClient, secrets: readonly st
       }
       return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
     } catch (err) {
-      return errorResult(describeError(err, secrets));
+      const message = describeError(err, secrets);
+      recordCall({
+        ...metricBase,
+        durationMs: elapsedSince(startedAt),
+        outcome: "error",
+        httpStatus: err instanceof ProactivanetApiError ? err.status : undefined,
+        errorMessage: message,
+      });
+      return errorResult(message);
     }
   });
 
@@ -222,14 +260,41 @@ function parsePort(raw: string): number {
   return port;
 }
 
+function normalizeIp(ip: string): string {
+  // Convierte la forma IPv4-mapeada de IPv6 ("::ffff:1.2.3.4") a IPv4 ("1.2.3.4").
+  return ip.startsWith("::ffff:") && isIP(ip.slice(7)) === 4 ? ip.slice(7) : ip;
+}
+
+/**
+ * IP del cliente para las métricas.
+ * - Por defecto, la IP del socket (req.socket.remoteAddress).
+ * - Si viene la cabecera X-Forwarded-For, se usa su primera IP válida.
+ *
+ * AVISO: X-Forwarded-For SOLO es fiable si el servidor está detrás de un proxy de confianza que
+ * sobrescribe esa cabecera (IIS/ARR, un reverse proxy). Si el puerto está expuesto directamente,
+ * cualquier cliente puede falsearla y aparecer con la IP que quiera en el dashboard.
+ */
+function clientIpOf(req: IncomingMessage): string | null {
+  const forwarded = req.headers["x-forwarded-for"];
+  const headerValue = Array.isArray(forwarded) ? forwarded[0] : forwarded;
+  const first = headerValue?.split(",")[0]?.trim();
+  if (first && isIP(first) !== 0) return normalizeIp(first);
+  const remote = req.socket.remoteAddress;
+  return remote ? normalizeIp(remote) : null;
+}
+
 async function handleHttpRequest(
   req: IncomingMessage,
   res: ServerResponse,
   client: ProactivanetClient,
   secrets: readonly string[],
+  dashboardAuth: DashboardAuth | null,
 ): Promise<void> {
   const url = new URL(req.url ?? "/", "http://localhost");
 
+  if (handleDashboardRequest(req, res, url, dashboardAuth)) {
+    return;
+  }
   if (url.pathname === "/health" && req.method === "GET") {
     res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ status: "ok" }));
     return;
@@ -240,7 +305,7 @@ async function handleHttpRequest(
   }
 
   // Modo sin estado: cada petición usa su propio Server y transporte.
-  const server = createMcpServer(client, secrets);
+  const server = createMcpServer(client, secrets, { clientIp: clientIpOf(req) });
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
   res.on("close", () => {
     void transport.close();
@@ -253,9 +318,13 @@ async function handleHttpRequest(
 function startHttp(client: ProactivanetClient, secrets: readonly string[]): Promise<void> {
   const port = parsePort(process.env.PORT?.trim() || "3000");
   const host = process.env.MCP_HOST?.trim() || "127.0.0.1";
+  const dashboardAuth = loadDashboardAuth(process.env);
+  if (dashboardAuth !== null) {
+    console.error("Dashboard de métricas habilitado en /dashboard (Basic Auth).");
+  }
 
   const httpServer = createHttpServer((req, res) => {
-    handleHttpRequest(req, res, client, secrets).catch((err: unknown) => {
+    handleHttpRequest(req, res, client, secrets, dashboardAuth).catch((err: unknown) => {
       console.error(`Error en petición HTTP: ${describeError(err, secrets)}`);
       if (!res.headersSent) {
         res
@@ -286,6 +355,12 @@ async function main(): Promise<void> {
   const client = createProactivanetClient();
   const token = process.env.PROACTIVANET_TOKEN?.trim();
   const secrets = token ? [token] : [];
+
+  // Métricas: carga el histórico (METRICS_LOG_PATH) antes de atender llamadas. No lanza.
+  const metrics = await initMetrics(process.env);
+  console.error(
+    `Métricas: ${metrics.loaded} eventos cargados; fichero ${metrics.logPath ?? "(solo memoria)"}.`,
+  );
 
   if (transportMode === "http") {
     await startHttp(client, secrets);

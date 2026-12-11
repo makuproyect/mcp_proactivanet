@@ -25,6 +25,7 @@ se verificó, y cómo instalarlo paso a paso en cada entorno de despliegue sopor
 9. [Seguridad](#9-seguridad)
 10. [Limitaciones conocidas](#10-limitaciones-conocidas)
 11. [Resolución de problemas](#11-resolución-de-problemas)
+12. [Dashboard de observabilidad (solo modo HTTP)](#12-dashboard-de-observabilidad-solo-modo-http)
 
 ---
 
@@ -348,6 +349,9 @@ ejecutarían allí, y el comportamiento de reinicio automático del servicio.
 | `MCP_TRANSPORT` | No | `stdio` | servidor | `http` para Docker/IIS; cualquier otro valor (u omitido) usa stdio. |
 | `MCP_HOST` | No | `127.0.0.1` | servidor (modo http) | Debe ser `0.0.0.0` dentro de un contenedor para ser alcanzable. |
 | `PORT` | No | `3000` | servidor (modo http) | Puerto del endpoint `/mcp` y `/health`. |
+| `DASHBOARD_USER` | No | *(vacío = dashboard deshabilitado)* | servidor (modo http) | Usuario de Basic Auth del dashboard. Debe definirse junto con `DASHBOARD_PASSWORD`. Ver [sección 12](#12-dashboard-de-observabilidad-solo-modo-http). |
+| `DASHBOARD_PASSWORD` | No | *(vacío = dashboard deshabilitado)* | servidor (modo http) | Contraseña de Basic Auth del dashboard. Ambas variables deben estar definidas, si no el dashboard queda apagado. |
+| `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | servidor (ambos modos) | Fichero JSONL donde se añade una línea por llamada a tool. Contiene IPs de clientes: protegerlo y definir retención. |
 
 El token (y en general cualquier secreto) **nunca se pega en texto plano** en chats,
 commits o logs: en Docker se inyecta vía `.env` (ignorado por git), y en IIS vía el
@@ -408,3 +412,118 @@ fichero de configuración fuera del repositorio que describe `deploy/iis/README.
 | `docker build` falla en `npm ci` con errores de TLS/certificado | Proxy de red que intercepta TLS (típico de sandboxes/CI) | No ocurre en un host normal con salida directa a npm registry; si el host sí tiene un proxy TLS, inyectar su CA (`NODE_EXTRA_CA_CERTS`) en el build |
 | Respuesta HTTP se corta o llega bufferizada (modo HTTP / IIS) | ARR sin `responseBufferLimit="0"` o usando iisnode | Usar la configuración de `deploy/iis/web.config` tal cual, no iisnode |
 | Una tool de subida de adjuntos falla con error de validación | Limitación conocida: sin soporte multipart | Ver [sección 10](#10-limitaciones-conocidas) |
+| `/dashboard` responde 404 | Falta `DASHBOARD_USER` o `DASHBOARD_PASSWORD` (el dashboard queda apagado a propósito), o el proceso no está en `MCP_TRANSPORT=http` | Definir ambas variables y reiniciar el proceso |
+| `/dashboard` responde 401 con credenciales correctas | Usuario o contraseña distintos a las variables, o el proxy delante elimina la cabecera `Authorization` | Revisar ambas variables; comprobar que el proxy reenvía `Authorization` |
+| El dashboard no muestra el histórico tras reiniciar | `METRICS_LOG_PATH` apunta a otra ruta, o el contenedor no conserva `data/` | Fijar la ruta con un volumen persistente o revisar el log de arranque (`Métricas: N eventos cargados`) |
+
+---
+
+## 12. Dashboard de observabilidad (solo modo HTTP)
+
+### Qué es
+
+Un panel de **solo lectura** que sirve el mismo proceso HTTP, en el mismo puerto que `/mcp`
+(no hay proceso ni puerto nuevo). Sirve para saber si hay errores, cuántas interacciones se
+producen, qué tools tardan más y qué IP ha interactuado con el servidor.
+
+**Limitación: solo existe en modo HTTP.** En stdio no hay IP de cliente ni dashboard (el
+proceso lo lanza directamente el cliente MCP, sin red).
+
+### Qué muestra
+
+- Tarjetas: llamadas totales, tasa de error, latencia p95 (con p50) e IPs únicas.
+- Gráfica de llamadas y errores por minuto de la última hora (SVG dibujado por JS, sin librerías).
+- Top 10 de tools más usadas.
+- Top de IPs: llamadas, errores y última actividad.
+- Las 20 llamadas más lentas.
+- Los últimos 50 errores: tool, hora, HTTP, mensaje e IP.
+
+La página se refresca sola cada 10 segundos (polling simple).
+
+### Activación (apagado por defecto)
+
+| Variable | Obligatoria | Default | Descripción |
+|---|---|---|---|
+| `DASHBOARD_USER` | Sí, junto con la otra | *(vacío)* | Usuario de Basic Auth |
+| `DASHBOARD_PASSWORD` | Sí, junto con la otra | *(vacío)* | Contraseña de Basic Auth |
+
+- **Ambas definidas**: `/dashboard` queda activo y protegido con HTTP Basic Auth.
+- **Falta cualquiera**: todas las rutas `/dashboard*` responden **404**, igual que una ruta
+  inexistente. No se revela que la funcionalidad existe.
+
+```bash
+MCP_TRANSPORT=http
+DASHBOARD_USER=operador
+DASHBOARD_PASSWORD=una-contraseña-larga
+```
+
+Comprobación rápida:
+
+```bash
+curl -i http://127.0.0.1:3000/dashboard                  # 401 + WWW-Authenticate: Basic
+curl -i -u operador:una-contraseña-larga http://127.0.0.1:3000/dashboard   # 200, HTML
+```
+
+Endpoints JSON del dashboard (todos con Basic Auth): `/dashboard/api/summary`,
+`/dashboard/api/timeseries?bucket=1&window=60` (minutos), `/dashboard/api/slowest?limit=`,
+`/dashboard/api/errors?limit=` y `/dashboard/api/ips?limit=`.
+
+> **Basic Auth viaja en claro** salvo que haya HTTPS delante. Publique el dashboard siempre
+> detrás de un proxy o IIS con TLS, nunca directamente.
+
+### Qué se registra (y qué no)
+
+Por cada llamada a una tool se guarda **solo metadatos**, en memoria y en el fichero JSONL:
+
+| Campo | Contenido |
+|---|---|
+| `ts` | Inicio de la llamada, epoch en ms |
+| `tool`, `method`, `path` | Nombre de la tool, método y **plantilla** de la ruta (`/api/incidents/{incidentId}`, nunca los valores) |
+| `durationMs` | Duración de la llamada |
+| `outcome` | `ok` o `error` |
+| `httpStatus` | Código HTTP devuelto por la API de Proactivanet (si lo hubo) |
+| `errorMessage` | Mensaje de error ya saneado y truncado a 300 caracteres |
+| `clientIp` | IP del cliente en modo HTTP; `null` en stdio |
+
+Ejemplo de una línea del fichero:
+
+```json
+{"ts":1797005297890,"tool":"auth_info","method":"GET","path":"/api/auth/info","durationMs":18.5,"outcome":"ok","httpStatus":200,"clientIp":"203.0.113.7"}
+```
+
+**Nunca se registra** el token de Proactivanet, la cabecera `Authorization` ni el cuerpo de la
+petición o de la respuesta. Hay dos capas: el módulo solo copia campos permitidos, y el texto
+del error se sanea otra vez (quita patrones tipo `Bearer ...` o `token=...`) antes de guardarse.
+
+### Memoria y fichero
+
+- En memoria se guardan los últimos **2000 eventos** (anillo). Todas las vistas se calculan sobre
+  esa ventana.
+- El fichero está en `METRICS_LOG_PATH` (default `data/metrics.jsonl`, relativo al directorio
+  desde donde arranca el proceso). Cada evento se **añade** al final; nunca se reescribe. Al
+  arrancar se cargan las últimas 2000 líneas para que el dashboard tenga histórico.
+- **No hay rotación ni retención**: el fichero crece sin límite. Si hace falta, gestiónelo con
+  `logrotate` o un proceso de limpieza.
+- **El fichero contiene IPs de clientes**, que son datos personales. Protéjalo en disco y defina
+  una política de retención.
+- Docker: `data/` está en `.dockerignore`, así que no entra en la imagen. Para conservar el
+  histórico entre recreaciones del contenedor, monte un volumen y apunte `METRICS_LOG_PATH` a él.
+
+### IP del cliente
+
+- Modo HTTP: se usa la IP del socket. Si llega la cabecera `X-Forwarded-For`, se toma su primera
+  IP válida.
+- **`X-Forwarded-For` solo es fiable detrás de un proxy de confianza** que la sobrescriba (IIS con
+  ARR, un reverse proxy). Si el puerto está expuesto directamente, cualquier cliente puede
+  falsearla y aparecer con la IP que quiera.
+- Modo stdio: `clientIp` siempre es `null`.
+
+### Limitaciones
+
+- Dashboard e IPs: solo en modo HTTP. En stdio las llamadas se registran en el fichero, pero sin IP
+  y sin vista.
+- Basic Auth sin HTTPS viaja sin cifrar (ver arriba).
+- Tras un reinicio, la memoria solo recupera las últimas 2000 líneas del fichero.
+- Las llamadas a nombres de tool que no existen no se registran.
+- La gráfica muestra la última hora; el resto de vistas usan la ventana de 2000 eventos.
+
