@@ -62,3 +62,10 @@ test("si el array también falla por formato, se devuelve el primer error", asyn
     formatError,
   );
 });
+
+test("pistas para errores de negocio conocidos (móviles y stacks)", async () => {
+  const { hintForApiError } = await import("./error-hints.js");
+  assert.match(hintForApiError('["Can not modify mobile devices"]') ?? "", /mobiles_patch_by_id/);
+  assert.match(hintForApiError('["Can not modify stack device"]') ?? "", /pila/);
+  assert.equal(hintForApiError("Otro error"), undefined);
+});

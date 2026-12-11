@@ -38,6 +38,7 @@
  * sin ninguna instancia activa, a la espera de que se den de alta desde el panel.
  */
 
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { isIP } from "node:net";
@@ -70,6 +71,7 @@ import { buildClientForInstance, buildInstanceRegistry, parseInstanceIds } from 
 import { allTools } from "./tools/generated/index.js";
 import { describePagination } from "./tools/pagination.js";
 import { callWithPatchFallback } from "./tools/patch-document.js";
+import { hintForApiError } from "./tools/error-hints.js";
 import { InvalidArgumentsError, buildOperationInput, type ToolArguments } from "./tools/operation-input.js";
 import { ResponseCache, describeEndpoint } from "./cache/response-cache.js";
 import type { ToolDefinition } from "./tools/types.js";
@@ -128,14 +130,28 @@ let responseCache = new ResponseCache(0);
  * consulta que acaba de fallar con un error interno de Proactivanet, se le devuelve el mismo error
  * sin volver a llamar a la API (reintentarla no lo arregla y solo carga el servidor). Siempre
  * activo, independiente de CACHE_TTL_SECONDS. No aplica a 503 (sobrecarga, sí tiene sentido
- * reintentar más tarde) ni a escrituras.
+ * reintentar más tarde).
+ *
+ * Escrituras: si una escritura (POST/PUT/PATCH/DELETE) es rechazada por validación (400, 409, 422),
+ * la MISMA escritura (mismo destino y mismo body) repetida en los 5 minutos siguientes devuelve el
+ * mismo error sin reenviarla: el rechazo es determinista (p. ej. "Can not modify mobile devices").
  */
 const SERVER_ERROR_MEMO_MS = 60_000;
-const recentServerErrors = new Map<string, { message: string; status: number; at: number; originalMs: number }>();
+const WRITE_ERROR_MEMO_MS = 5 * 60_000;
+const WRITE_ERROR_STATUSES = new Set([400, 409, 422]);
+const recentServerErrors = new Map<string, { message: string; status: number; at: number; originalMs: number; ttlMs: number }>();
 
-function rememberServerError(key: string, status: number, message: string, originalMs: number): void {
+function rememberServerError(key: string, status: number, message: string, originalMs: number, ttlMs = SERVER_ERROR_MEMO_MS): void {
   if (recentServerErrors.size >= 500) recentServerErrors.clear();
-  recentServerErrors.set(key, { message, status, at: Date.now(), originalMs });
+  recentServerErrors.set(key, { message, status, at: Date.now(), originalMs, ttlMs });
+}
+
+/** Huella del contenido de una escritura (body o partes multipart, sin el contenido de ficheros). */
+function writeFingerprint(params: CallOperationParams): string {
+  const payload = params.multipart
+    ? { fields: params.multipart.fields, files: params.multipart.files.map((f) => [f.field, f.fileName, f.base64.length]) }
+    : params.body ?? null;
+  return createHash("sha256").update(JSON.stringify(payload)).digest("hex");
 }
 
 const SERVER_ERROR_HINT =
@@ -211,12 +227,13 @@ export function createMcpServer(
       const endpoint = describeEndpoint(params.method, tool.path, pathParams, query);
       target = describeEndpoint(params.method, tool.path, pathParams, {}).slice(params.method.length + 1);
       const isGet = params.method === "GET";
-      if (isGet) memoKey = `${cacheInstance}\u0000${endpoint}`;
+      memoKey = isGet ? `${cacheInstance}\u0000${endpoint}` : `${cacheInstance}\u0000${endpoint}\u0000${writeFingerprint(params)}`;
 
-      const memo = memoKey ? recentServerErrors.get(memoKey) : undefined;
-      if (memo && Date.now() - memo.at < SERVER_ERROR_MEMO_MS) {
+      const memo = recentServerErrors.get(memoKey);
+      if (memo && Date.now() - memo.at < memo.ttlMs) {
         const ago = Math.round((Date.now() - memo.at) / 1000);
-        const message = `${memo.message} (Misma consulta falló hace ${ago} s; no se volvió a llamar a la API.)`;
+        const what = isGet ? "Misma consulta" : "La misma escritura (mismo destino y mismos datos)";
+        const message = `${memo.message} (${what} falló hace ${ago} s; no se volvió a llamar a la API.)`;
         recordCall({ ...metricBase, target, durationMs: elapsedSince(startedAt), outcome: "error", httpStatus: memo.status, errorMessage: message, cached: true, savedMs: memo.originalMs });
         return errorResult(message);
       }
@@ -288,9 +305,14 @@ export function createMcpServer(
         };
       }
       let message = describeError(err, secrets);
+      const hint = err instanceof ProactivanetApiError ? hintForApiError(`${err.message} ${err.rawBody ?? ""}`) : undefined;
+      if (hint) message += ` ${hint}`;
+      const isWrite = tool.method !== "get";
       if (err instanceof ProactivanetApiError && err.status >= 500 && err.status !== 503) {
         message += SERVER_ERROR_HINT;
-        if (memoKey) rememberServerError(memoKey, err.status, message, elapsedSince(startedAt));
+        if (memoKey && !isWrite) rememberServerError(memoKey, err.status, message, elapsedSince(startedAt));
+      } else if (err instanceof ProactivanetApiError && isWrite && WRITE_ERROR_STATUSES.has(err.status) && memoKey) {
+        rememberServerError(memoKey, err.status, message, elapsedSince(startedAt), WRITE_ERROR_MEMO_MS);
       }
       recordCall({
         ...metricBase,
