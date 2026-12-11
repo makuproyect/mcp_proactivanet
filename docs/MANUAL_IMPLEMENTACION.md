@@ -215,11 +215,31 @@ Cuando un filtro o un offset no tiene resultados, la API de listados responde
 `404 "No data found on X with GET"`. El servidor lo convierte en un resultado vacío
 (`devueltos=0`), no en un error, y en el dashboard cuenta como `ok`.
 
-**No hay caché.** Cada llamada a una tool consulta Proactivanet en vivo, así que los datos
-siempre están al día. Si en la misma conversación se repite una pregunta, el LLM puede reutilizar
-lo que ya leyó, pero el servidor no guarda nada. Para depurar qué se consultó, el dashboard
-(sección 12) muestra cada llamada con su tool, duración, código HTTP e IP. No guarda parámetros
-ni respuestas, a propósito: pueden contener datos personales.
+**Caché (opcional, desactivada por defecto).** Sin configurar nada, cada llamada consulta
+Proactivanet en vivo. Con `CACHE_TTL_SECONDS=60` (por ejemplo), una consulta GET idéntica (misma
+instancia, endpoint y parámetros) repetida dentro de ese plazo se responde desde memoria
+(`src/cache/response-cache.ts`):
+
+- Solo respuestas GET correctas; los errores nunca se guardan.
+- Cualquier escritura correcta desde el MCP (POST/PUT/PATCH/DELETE) vacía la caché de esa
+  instancia. Los cambios hechos fuera del MCP (consola, otros usuarios) pueden tardar hasta el
+  TTL en verse.
+- El resultado de la tool lo avisa al LLM con una línea `[Caché] Respuesta guardada hace N s`.
+- Límites: `CACHE_MAX_ENTRIES` (500) y `CACHE_MAX_MB` (20), con descarte LRU. Solo memoria.
+
+**Depuración desde el dashboard** (sección 12):
+- Filtro **Desde** para todo el panel, con botones *Todo*, *Última hora*, *Últimos 15 min* y
+  *Desde ahora*. Este último sirve para comprobar si un error deja de aparecer después de un
+  cambio. Se recuerda entre recargas.
+- **Registro de llamadas**: las últimas 100 en orden cronológico, con la opción *solo errores*,
+  e indicando cuáles se respondieron desde caché.
+- Todas las tablas se ordenan haciendo clic en la cabecera (otro clic invierte el orden).
+- Panel **Caché de consultas**: qué endpoints hay guardados (con sus parámetros), cuándo se
+  guardaron, cuándo caducan, aciertos, tamaño, tasa de aciertos y botón *Vaciar caché*. El botón
+  exige una cabecera propia y el mismo origen, para que otra web no pueda activarlo.
+- Las métricas siguen sin guardar parámetros ni respuestas. Solo el panel de caché muestra los
+  parámetros de las consultas guardadas en ese momento, porque forman la clave; el dashboard
+  exige login y no se publica a Internet.
 
 ---
 

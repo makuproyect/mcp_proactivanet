@@ -56,6 +56,7 @@ import {
 
 import {
   createProactivanetClient,
+  type PaginationInfo,
   type CallOperationParams,
   type ProactivanetClient,
   type QueryValue,
@@ -69,6 +70,7 @@ import {
 import { buildClientForInstance, buildInstanceRegistry, parseInstanceIds } from "./client/instances.js";
 import { allTools } from "./tools/generated/index.js";
 import { describePagination } from "./tools/pagination.js";
+import { ResponseCache, describeEndpoint } from "./cache/response-cache.js";
 import type { ToolDefinition } from "./tools/types.js";
 import { handleDashboardRequest, loadDashboardAuth, type DashboardAuth } from "./metrics/dashboard.js";
 import { initMetrics, recordCall } from "./metrics/store.js";
@@ -194,6 +196,9 @@ function describeError(err: unknown, secrets: readonly string[]): string {
   return redactSecrets(message, secrets);
 }
 
+/** Caché de respuestas GET (desactivada salvo CACHE_TTL_SECONDS > 0). La sustituye main(). */
+let responseCache = new ResponseCache(0);
+
 export interface McpServerOptions {
   /** IP del cliente para las métricas. Solo se informa en modo HTTP; en stdio es null. */
   clientIp?: string | null;
@@ -254,8 +259,24 @@ export function createMcpServer(
         query,
         body,
       };
-      const { status, data, pagination } = await client.callOperation(params);
-      recordCall({ ...metricBase, durationMs: elapsedSince(startedAt), outcome: "ok", httpStatus: status });
+      const cache = responseCache;
+      const cacheInstance = options.instanceId ?? "";
+      const endpoint = describeEndpoint(params.method, tool.path, pathParams, query);
+      const isGet = params.method === "GET";
+      const hit = isGet ? cache.get(cacheInstance, endpoint) : undefined;
+
+      let status: number;
+      let data: unknown;
+      let pagination: PaginationInfo | undefined;
+      if (hit) {
+        ({ status, data, pagination } = hit.response);
+      } else {
+        ({ status, data, pagination } = await client.callOperation(params));
+        if (isGet && !Buffer.isBuffer(data)) cache.set(cacheInstance, tool.name, endpoint, { status, data, pagination });
+        // Una escritura puede cambiar cualquier listado de la instancia: se vacía su caché.
+        if (!isGet) cache.invalidateInstance(cacheInstance);
+      }
+      recordCall({ ...metricBase, durationMs: elapsedSince(startedAt), outcome: "ok", httpStatus: status, cached: hit !== undefined });
 
       const offsetParam = tool.parameters.find((p) => p.apiName === "$offset");
       const pageSummary = describePagination(
@@ -264,10 +285,16 @@ export function createMcpServer(
         Array.isArray(data) ? data.length : undefined,
         offsetParam ? numberArg(args, offsetParam.name) : undefined,
       );
+      const notes: string[] = [];
+      if (hit) {
+        notes.push(
+          `[Caché] Respuesta guardada hace ${Math.round(hit.ageMs / 1000)} s (caché de ${cache.ttlSeconds} s): ` +
+            "puede no incluir cambios hechos fuera de este MCP en ese intervalo.",
+        );
+      }
+      if (pageSummary !== null) notes.push(pageSummary);
       const withSummary = (text: string): CallToolResult => ({
-        content: pageSummary === null
-          ? [{ type: "text", text }]
-          : [{ type: "text", text: pageSummary }, { type: "text", text }],
+        content: [...notes.map((note) => ({ type: "text" as const, text: note })), { type: "text", text }],
       });
 
       if (Buffer.isBuffer(data)) {
@@ -430,7 +457,7 @@ async function handleHttpRequest(
   const url = new URL(req.url ?? "/", "http://localhost");
   const clientIp = clientIpOf(req);
 
-  if (handleDashboardRequest(req, res, url, dashboardAuth)) {
+  if (handleDashboardRequest(req, res, url, dashboardAuth, () => responseCache)) {
     return;
   }
 
@@ -573,6 +600,12 @@ async function main(): Promise<void> {
     legacyClient = createProactivanetClient();
     const token = process.env.PROACTIVANET_TOKEN?.trim();
     if (token) secrets.push(token);
+  }
+
+  // Lanza si CACHE_* no son números válidos.
+  responseCache = ResponseCache.fromEnv(process.env);
+  if (responseCache.enabled) {
+    console.error(`Caché de consultas GET activada: ${responseCache.ttlSeconds} s (máx. ${responseCache.maxEntries} entradas).`);
   }
 
   // Métricas: carga el histórico (METRICS_LOG_PATH) antes de atender llamadas. No lanza.

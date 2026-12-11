@@ -13,7 +13,8 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
 import { DASHBOARD_HTML } from "./dashboard-page.js";
-import { getRecentErrors, getSlowestCalls, getSummary, getTimeSeries, getTopIps } from "./store.js";
+import { getRecentCalls, getRecentErrors, getSlowestCalls, getSummary, getTimeSeries, getTopIps } from "./store.js";
+import type { ResponseCache } from "../cache/response-cache.js";
 
 const DASHBOARD_PREFIX = "/dashboard";
 
@@ -79,6 +80,30 @@ function sendNotFound(res: ServerResponse): void {
   res.writeHead(404).end();
 }
 
+/** Filtro "Desde" (epoch ms) del dashboard; undefined si no viene o no es válido. */
+function sinceParam(url: URL): number | undefined {
+  const raw = url.searchParams.get("since");
+  if (raw === null || !/^\d{1,15}$/.test(raw)) return undefined;
+  return Number(raw);
+}
+
+/**
+ * El vaciado de caché es la única acción con efecto del dashboard. Como el navegador reenvía solo
+ * el Basic Auth, se exige una cabecera propia (un formulario de otra web no puede ponerla y un
+ * fetch de otro origen necesitaría un preflight CORS que no se concede) y, si viene Origin, que
+ * sea el mismo host.
+ */
+function isSafeDashboardAction(req: IncomingMessage): boolean {
+  if (req.headers["x-dashboard-action"] !== "clear-cache") return false;
+  const origin = req.headers.origin;
+  if (origin === undefined) return true;
+  try {
+    return new URL(origin).host === req.headers.host;
+  } catch {
+    return false;
+  }
+}
+
 function optionalInt(url: URL, name: string): number | undefined {
   const raw = url.searchParams.get(name);
   if (raw === null || !/^\d{1,6}$/.test(raw)) return undefined;
@@ -94,6 +119,7 @@ export function handleDashboardRequest(
   res: ServerResponse,
   url: URL,
   auth: DashboardAuth | null,
+  getCache: () => ResponseCache | null = () => null,
 ): boolean {
   if (url.pathname !== DASHBOARD_PREFIX && !url.pathname.startsWith(`${DASHBOARD_PREFIX}/`)) {
     return false;
@@ -112,10 +138,20 @@ export function handleDashboardRequest(
       .end("Se requiere autenticación.\n");
     return true;
   }
+  if (req.method === "POST" && url.pathname === `${DASHBOARD_PREFIX}/api/cache/clear`) {
+    const cache = getCache();
+    if (!isSafeDashboardAction(req)) {
+      res.writeHead(403, COMMON_HEADERS).end();
+      return true;
+    }
+    sendJson(res, { removed: cache ? cache.clear() : 0 });
+    return true;
+  }
   if (req.method !== "GET") {
     res.writeHead(405, { ...COMMON_HEADERS, Allow: "GET" }).end();
     return true;
   }
+  const since = sinceParam(url);
 
   switch (url.pathname) {
     case DASHBOARD_PREFIX:
@@ -123,20 +159,28 @@ export function handleDashboardRequest(
       sendHtml(res);
       return true;
     case `${DASHBOARD_PREFIX}/api/summary`:
-      sendJson(res, getSummary());
+      sendJson(res, getSummary(since));
       return true;
     case `${DASHBOARD_PREFIX}/api/timeseries`:
       sendJson(res, getTimeSeries(optionalInt(url, "bucket"), optionalInt(url, "window")));
       return true;
     case `${DASHBOARD_PREFIX}/api/slowest`:
-      sendJson(res, getSlowestCalls(optionalInt(url, "limit")));
+      sendJson(res, getSlowestCalls(optionalInt(url, "limit"), since));
       return true;
     case `${DASHBOARD_PREFIX}/api/errors`:
-      sendJson(res, getRecentErrors(optionalInt(url, "limit")));
+      sendJson(res, getRecentErrors(optionalInt(url, "limit"), since));
       return true;
     case `${DASHBOARD_PREFIX}/api/ips`:
-      sendJson(res, getTopIps(optionalInt(url, "limit")));
+      sendJson(res, getTopIps(optionalInt(url, "limit"), since));
       return true;
+    case `${DASHBOARD_PREFIX}/api/calls`:
+      sendJson(res, getRecentCalls(optionalInt(url, "limit"), since, url.searchParams.get("errors") === "1"));
+      return true;
+    case `${DASHBOARD_PREFIX}/api/cache`: {
+      const cache = getCache();
+      sendJson(res, cache ? { stats: cache.stats(), entries: cache.list().slice(0, 200) } : { stats: null, entries: [] });
+      return true;
+    }
     default:
       sendNotFound(res);
       return true;
