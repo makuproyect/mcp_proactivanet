@@ -1,0 +1,16 @@
+# Jail fail2ban para /mcp detrás de Nginx Proxy Manager. ANTES DE USAR: sustituya "CAMBIA-ESTO"
+# por la ruta absoluta real de este checkout en el servidor (ver deploy/npm/README.md).
+#
+# chain = DOCKER-USER: NPM corre en Docker y el tráfico hacia sus puertos publicados pasa por la
+# cadena FORWARD, no por INPUT. Un baneo en INPUT (lo que hace fail2ban por defecto) NO bloquearía
+# nada. DOCKER-USER es la cadena que Docker reserva para reglas propias y se evalúa antes.
+[mcp-proactivanet-npm]
+enabled   = true
+filter    = mcp-proactivanet-npm
+logpath   = CAMBIA-ESTO/deploy/npm/data/logs/proxy-host-*_access.log
+banaction = iptables-multiport
+chain     = DOCKER-USER
+port      = http,https
+maxretry  = 5
+findtime  = 10m
+bantime   = 1h

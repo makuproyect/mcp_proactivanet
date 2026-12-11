@@ -9,9 +9,11 @@
  * - "http": Streamable HTTP en http://MCP_HOST:PORT/mcp. PORT default 3000; MCP_HOST default
  *   127.0.0.1 (para Docker, MCP_HOST=0.0.0.0). Modo sin estado: una instancia de Server por
  *   petición. GET /health devuelve 200 para health checks.
- *   AVISO: el endpoint HTTP no tiene autenticación propia. Quien alcance el puerto puede
- *   invocar la API de Proactivanet con el token del servidor. Protegerlo a nivel de red o
- *   de proxy antes de exponerlo.
+ *   Login: si MCP_AUTH_TOKEN está definida, /mcp y /mcp/<id> exigen
+ *   "Authorization: Bearer <token>" (401 si no); PROACTIVANET_<ID>_MCP_AUTH_TOKEN da un token
+ *   propio a una instancia. Ver src/auth/mcp-auth.ts. AVISO: sin MCP_AUTH_TOKEN el endpoint no
+ *   tiene login y quien alcance el puerto opera Proactivanet con el token del servidor (el
+ *   proceso lo avisa al arrancar); no lo exponga así fuera de una red de confianza.
  *   Dashboard de métricas (solo HTTP): /dashboard, si DASHBOARD_USER y DASHBOARD_PASSWORD
  *   están definidas. Ver src/metrics/.
  *
@@ -71,6 +73,7 @@ import { handleDashboardRequest, loadDashboardAuth, type DashboardAuth } from ".
 import { initMetrics, recordCall } from "./metrics/store.js";
 import { handleAdminRequest, loadAdminAuth, type AdminAuth, type AdminContext } from "./admin/admin.js";
 import { InstanceStore } from "./admin/store.js";
+import { McpAuth, UNAUTHORIZED_BODY, UNAUTHORIZED_HEADERS } from "./auth/mcp-auth.js";
 
 const SERVER_NAME = "proactivanet";
 // dist/server.js (y src/server.ts) están ambos a un nivel de la raíz del proyecto.
@@ -291,6 +294,7 @@ interface HttpServing {
   envInstanceIds: ReadonlySet<string>;
   adminStore: InstanceStore;
   adminAuth: AdminAuth | null;
+  mcpAuth: McpAuth;
 }
 
 /** Arma el Server MCP y atiende una petición Streamable HTTP. Modo sin estado (ver cabecera del fichero). */
@@ -394,6 +398,10 @@ async function handleHttpRequest(
       res.writeHead(404).end();
       return;
     }
+    if (!serving.mcpAuth.isAuthorized(req.headers.authorization)) {
+      res.writeHead(401, UNAUTHORIZED_HEADERS).end(UNAUTHORIZED_BODY);
+      return;
+    }
     await serveMcp(req, res, serving.legacyClient, serving.secrets, { clientIp });
     return;
   }
@@ -402,6 +410,11 @@ async function handleHttpRequest(
   const client = mcpMatch ? serving.instances.get(mcpMatch[1] as string) : undefined;
   if (!mcpMatch || !client) {
     res.writeHead(404).end();
+    return;
+  }
+  // El 401 va DESPUÉS del 404 a propósito: un id inexistente responde igual con o sin token.
+  if (!serving.mcpAuth.isAuthorized(req.headers.authorization, mcpMatch[1])) {
+    res.writeHead(401, UNAUTHORIZED_HEADERS).end(UNAUTHORIZED_BODY);
     return;
   }
   await serveMcp(req, res, client, serving.secrets, { clientIp, instanceId: mcpMatch[1] });
@@ -436,6 +449,17 @@ function startHttp(serving: HttpServing): Promise<void> {
       }
       if (routes.length === 0) routes.push("(sin instancias activas todavía; use /admin para dar de alta una)");
       if (serving.adminAuth) routes.push("/admin (panel, solo red local)");
+      const open: string[] = [];
+      if (serving.legacyClient && !serving.mcpAuth.isRequired()) open.push(HTTP_PATH);
+      for (const id of serving.instances.keys()) {
+        if (!serving.mcpAuth.isRequired(id)) open.push(`/mcp/${id}`);
+      }
+      if (open.length > 0) {
+        console.error(
+          `AVISO: ${open.join(", ")} SIN login (no hay MCP_AUTH_TOKEN aplicable). Cualquiera que alcance ` +
+            "el puerto puede operar Proactivanet. Defina MCP_AUTH_TOKEN antes de exponerlo fuera de una red de confianza.",
+        );
+      }
       console.error(
         `${SERVER_NAME} MCP v${SERVER_VERSION} escuchando por HTTP en http://${host}:${port} — ${routes.join(" · ")} (${allTools.length} tools por instancia).`,
       );
@@ -519,7 +543,11 @@ async function main(): Promise<void> {
     console.error("Panel de administración habilitado en /admin (Basic Auth + solo accesible desde la red local).");
   }
 
-  await startHttp({ legacyClient, instances, secrets, envInstanceIds, adminStore, adminAuth });
+  // Lanza si algún MCP_AUTH_TOKEN es demasiado corto: mejor no arrancar que arrancar con un token débil.
+  const mcpAuth = McpAuth.load(process.env, instances.keys());
+  if (mcpAuth.isRequired()) console.error("Login de /mcp habilitado (Bearer, MCP_AUTH_TOKEN).");
+
+  await startHttp({ legacyClient, instances, secrets, envInstanceIds, adminStore, adminAuth, mcpAuth });
 }
 
 main().catch((err: unknown) => {

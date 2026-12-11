@@ -1,0 +1,59 @@
+# Publicar mcp-proactivanet hacia Internet con Nginx Proxy Manager (NPM): TLS (Let's Encrypt desde
+# la interfaz de NPM) y login Bearer propio del servidor (MCP_AUTH_TOKEN). Paso a paso en README.md.
+#
+# Diferencia clave con el ../../docker-compose.yml de la raíz: mcp-proactivanet NO publica el
+# puerto 3000 al host. Solo NPM lo alcanza, por nombre de servicio, en la red "mcp-npm".
+#
+# ¿Ya tiene NPM en otro compose? Borre el servicio "npm" de aquí y, en "networks" al final,
+# cambie la red por la de su NPM marcándola external (ver README.md, "Si ya tienes NPM").
+
+services:
+  mcp-proactivanet:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    image: mcp-proactivanet
+    container_name: mcp-proactivanet
+    restart: unless-stopped
+    init: true
+    env_file:
+      - ../../.env      # Debe incluir MCP_AUTH_TOKEN (ver README.md, paso 1)
+    environment:
+      MCP_TRANSPORT: http
+      MCP_HOST: 0.0.0.0
+      PORT: 3000
+    # Sin "ports": no se publica al host a propósito.
+    networks:
+      - mcp-npm
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  npm:
+    # Fije una versión concreta (p. ej. jc21/nginx-proxy-manager:2.12.6) cuando la tenga probada.
+    image: jc21/nginx-proxy-manager:latest
+    container_name: mcp-npm
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      # Interfaz de administración de NPM: SOLO en localhost del host. Acceda con un túnel SSH
+      # (ssh -L 8181:127.0.0.1:81 usuario@servidor y abra http://localhost:8181). Nunca la
+      # publique en 0.0.0.0: es el panel que controla todos sus certificados y proxys.
+      - "127.0.0.1:81:81"
+    volumes:
+      - ./data:/data                     # incluye ./data/logs, que lee fail2ban en el host
+      - ./letsencrypt:/etc/letsencrypt
+    networks:
+      - mcp-npm
+
+networks:
+  mcp-npm:
+    name: mcp-npm

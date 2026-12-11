@@ -4,6 +4,13 @@ Esta carpeta monta un reverse proxy delante del servidor MCP para poder publicar
 red local, con certificado TLS y una autenticación propia del proxy delante de `/mcp` (que no
 tiene autenticación propia — ver el aviso en `src/server.ts`).
 
+> **Recomendado ahora: [`../npm/`](../npm/README.md)** (Nginx Proxy Manager + login Bearer en el
+> propio servidor con `MCP_AUTH_TOKEN`). Si usas esta plantilla de nginx **no combines** su
+> `auth_basic` con `MCP_AUTH_TOKEN`: nginx reenvía la cabecera `Authorization: Basic` a Node, que
+> esperaría un Bearer y respondería 401. Elige una: quita `auth_basic`/`auth_basic_user_file` de
+> `location /mcp` y define `MCP_AUTH_TOKEN` (mejor, porque el login vive en el servidor), o deja
+> `MCP_AUTH_TOKEN` vacío.
+
 **Antes de seguir, decide si de verdad necesitas esto.** Si el cliente MCP que va a usar el
 servidor está en la misma red (o conectas por VPN), usa directamente `../../docker-compose.yml`
 sin publicar nada a Internet: es más simple y hay menos superficie de ataque. Esta carpeta es
@@ -160,8 +167,10 @@ Pasos:
    ```
 4. Comprueba que el jail está activo: `sudo fail2ban-client status mcp-proactivanet`.
 
-Si tu host del proxy usa `iptables`/`nftables` vía fail2ban como de costumbre, el baneo bloquea la
-IP a nivel de firewall del host, antes de que la petición llegue siquiera a nginx. No se ha
+El jail banea en la cadena `DOCKER-USER` de iptables (`banaction = iptables-multiport`,
+`chain = DOCKER-USER`): nginx corre en Docker y el tráfico hacia sus puertos publicados pasa por
+`FORWARD`, no por `INPUT`, que es la cadena por defecto de fail2ban y no bloquearía nada aquí. Así
+el baneo corta la IP en el firewall del host antes de que llegue a nginx. No se ha
 probado en vivo en esta sandbox (no corre fail2ban aquí), pero el filtro sí se validó contra una
 línea de log real con el formato `combined` por defecto de nginx (ver comprobación de regex más
 abajo si cambias el formato del log).

@@ -56,6 +56,9 @@ server {
     location /mcp {
         limit_req zone=mcp_auth burst=10 nodelay;
 
+        # NO combinar con MCP_AUTH_TOKEN en el servidor (este Basic Auth llega a Node en la misma
+        # cabecera Authorization y el Bearer nunca llegaría). Si usa MCP_AUTH_TOKEN, borre estas
+        # dos líneas. Ver deploy/nginx/README.md y deploy/npm/ (opción recomendada).
         auth_basic "mcp-proactivanet";
         auth_basic_user_file /etc/nginx/conf.d/mcp.htpasswd;
 

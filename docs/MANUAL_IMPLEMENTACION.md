@@ -29,6 +29,7 @@ se verificó, y cómo instalarlo paso a paso en cada entorno de despliegue sopor
 13. [Multi-instancia por URL (solo modo HTTP)](#13-multi-instancia-por-url-solo-modo-http)
 14. [Panel de administración de instancias (solo modo HTTP)](#14-panel-de-administración-de-instancias-solo-modo-http)
 15. [Publicarlo hacia Internet (nginx + TLS)](#15-publicarlo-hacia-internet-nginx--tls)
+16. [Login Bearer de /mcp y publicación con Nginx Proxy Manager (recomendado)](#16-login-bearer-de-mcp-y-publicación-con-nginx-proxy-manager-recomendado)
 
 ---
 
@@ -354,6 +355,8 @@ ejecutarían allí, y el comportamiento de reinicio automático del servicio.
 | `MCP_TRANSPORT` | No | `stdio` | servidor | `http` para Docker/IIS; cualquier otro valor (u omitido) usa stdio. |
 | `MCP_HOST` | No | `127.0.0.1` | servidor (modo http) | Debe ser `0.0.0.0` dentro de un contenedor para ser alcanzable. |
 | `PORT` | No | `3000` | servidor (modo http) | Puerto del endpoint `/mcp` y `/health`. |
+| `MCP_AUTH_TOKEN` | No (sí si se publica fuera de una red de confianza) | *(vacío = sin login)* | servidor (modo http) | Token(s) Bearer que el cliente MCP debe enviar en `Authorization` para usar `/mcp` y `/mcp/<id>`. Mínimo 32 caracteres; varios separados por comas para rotar. Ver [sección 16](#16-login-bearer-de-mcp-y-publicación-con-nginx-proxy-manager-recomendado). |
+| `PROACTIVANET_<ID>_MCP_AUTH_TOKEN` | No | hereda `MCP_AUTH_TOKEN` | servidor (modo http) | Token(s) propios de `/mcp/<id>`; sustituyen a `MCP_AUTH_TOKEN` en esa ruta. |
 | `DASHBOARD_USER` | No | *(vacío = dashboard deshabilitado)* | servidor (modo http) | Usuario de Basic Auth del dashboard. Debe definirse junto con `DASHBOARD_PASSWORD`. Ver [sección 12](#12-dashboard-de-observabilidad-solo-modo-http). |
 | `DASHBOARD_PASSWORD` | No | *(vacío = dashboard deshabilitado)* | servidor (modo http) | Contraseña de Basic Auth del dashboard. Ambas variables deben estar definidas, si no el dashboard queda apagado. |
 | `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | servidor (ambos modos) | Fichero JSONL donde se añade una línea por llamada a tool. Contiene IPs de clientes: protegerlo y definir retención. |
@@ -384,10 +387,11 @@ fichero de configuración fuera del repositorio que describe `deploy/iis/README.
 
 ## 9. Seguridad
 
-- El modo HTTP (Docker/IIS) **no tiene autenticación propia** en `/mcp`. Cualquiera que
-  alcance ese puerto puede operar la API de Proactivanet con el token configurado en el
-  servidor. Debe quedar detrás de una red protegida (VPN, IP allowlist) o un proxy con
-  su propia autenticación — nunca expuesto directo a Internet.
+- En modo HTTP (Docker/IIS), `/mcp` exige un token Bearer **solo si `MCP_AUTH_TOKEN` está
+  definida** ([sección 16](#16-login-bearer-de-mcp-y-publicación-con-nginx-proxy-manager-recomendado)).
+  Sin ella, cualquiera que alcance el puerto puede operar la API de Proactivanet con el token
+  del servidor (el proceso lo avisa al arrancar con una línea `AVISO: ... SIN login`). Para
+  publicarlo fuera de una red de confianza: `MCP_AUTH_TOKEN` + TLS delante.
 - El token nunca se loguea: verificado con tests automáticos (`proactivanet-client.test.ts`)
   y con una sesión MCP real (sección 4) en la que un token de prueba no aparece en
   ninguna salida de `stdout`/`stderr`.
@@ -825,3 +829,79 @@ real. El README recomienda probar primero contra el entorno de *staging* de Let'
   otros usuarios legítimos, un baneo puede afectar a más que al atacante. Ajustar
   `maxretry`/`findtime`/`bantime` en `jail.d/mcp-proactivanet.local` según el caso.
 
+
+---
+
+## 16. Login Bearer de /mcp y publicación con Nginx Proxy Manager (recomendado)
+
+### Por qué
+
+Hasta esta versión `/mcp` no tenía login propio y dependía de que el proxy (sección 15) pusiera
+uno delante. Eso tenía dos problemas: si alguien alcanzaba el puerto 3000 saltándose el proxy,
+operaba Proactivanet sin credenciales; y con Nginx Proxy Manager (NPM) la forma natural de poner
+login (Access List con usuarios = Basic Auth) obliga a usar Basic Auth en el cliente MCP, cosa
+que la mayoría de clientes no ofrecen de forma directa (sí permiten una cabecera
+`Authorization: Bearer`).
+
+Se evaluaron tres opciones:
+
+| Opción | Veredicto |
+|---|---|
+| Solo NPM con Access List (Basic Auth) | Descartada como única barrera: el servidor sigue abierto por detrás, y choca con el Bearer (misma cabecera). |
+| **Token Bearer en el servidor + NPM para TLS/IPs** | **Elegida.** Protege en cualquier despliegue, sirve para Claude Code/Desktop, VS Code y n8n. |
+| OAuth 2.1 (especificación de autorización de MCP) | Pendiente: solo necesaria para los conectores web de Claude.ai/ChatGPT, que no admiten cabeceras propias. Requiere un proveedor de identidad. |
+
+### Cómo funciona (`src/auth/mcp-auth.ts`)
+
+- `MCP_AUTH_TOKEN` definido → `/mcp` y `/mcp/<id>` exigen `Authorization: Bearer <token>`. Sin
+  él o con uno incorrecto: `401` con `WWW-Authenticate: Bearer realm="mcp-proactivanet"` y un
+  cuerpo JSON-RPC de error, **antes** de crear el Server MCP o llamar a Proactivanet.
+- Varios tokens separados por comas → rotación sin corte.
+- `PROACTIVANET_<ID>_MCP_AUTH_TOKEN` → token propio para `/mcp/<id>` que **sustituye** al genérico
+  en esa ruta. También se aplica a instancias dadas de alta desde `/admin`.
+- Para un id inexistente se responde `404` antes de comprobar el token: no se revela qué ids
+  existen.
+- Cada token debe tener al menos 32 caracteres y no contener espacios; si no, el proceso **no
+  arranca**.
+- Solo se guardan en memoria digests SHA-256; la comparación es de tiempo constante y recorre
+  todos los tokens sin cortocircuito.
+- `/health` sigue sin login (no devuelve datos). `/admin` y `/dashboard` mantienen su propio Basic
+  Auth, sin cambios.
+- Sin `MCP_AUTH_TOKEN`, el comportamiento es el de antes (sin login), con un `AVISO` al arrancar
+  que lista las rutas abiertas. No se hizo obligatorio para no romper despliegues internos
+  existentes (IIS, red local).
+
+### Publicación con NPM (`deploy/npm/`)
+
+Paso a paso completo en [`deploy/npm/README.md`](../deploy/npm/README.md). Resumen:
+
+- `docker-compose.yml`: `mcp-proactivanet` sin puerto publicado + NPM (80/443, y el panel de NPM
+  en el puerto 81 **solo en `127.0.0.1`**, al que se accede con un túnel SSH). Variante para
+  quien ya tiene NPM: red `external`.
+- `advanced.conf`: se pega en la pestaña *Advanced* del Proxy Host. Bloquea `/admin` y
+  `/dashboard` en el propio NPM; desactiva el búfer en `/mcp` (SSE); y fija `X-Forwarded-For` a la
+  IP real del cliente para que no se pueda falsear. Esto último importa porque, detrás de NPM, la
+  IP del socket que ve Node es la privada del contenedor de NPM.
+- `fail2ban/`: filtro para el formato de log propio de NPM (`[Client <IP>]`) y jail que banea en
+  la cadena `DOCKER-USER` de iptables. La cadena `INPUT` por defecto no afecta al tráfico que
+  Docker reenvía a los contenedores.
+
+### Uso con `deploy/nginx/` (sección 15)
+
+Esa plantilla pone Basic Auth en nginx y nginx reenvía esa cabecera `Authorization: Basic` a
+Node. Con `MCP_AUTH_TOKEN` definido a la vez, Node esperaría un Bearer y respondería 401. Hay que
+elegir una de las dos: o se quitan `auth_basic` / `auth_basic_user_file` de `location /mcp` y se
+usa `MCP_AUTH_TOKEN` (recomendado), o se deja `MCP_AUTH_TOKEN` vacío y el login lo hace solo
+nginx.
+
+### Validación
+
+- 6 tests nuevos en `src/auth/mcp-auth.test.ts` (35/35 en total).
+- En vivo contra el servidor compilado: 401 sin token o con token incorrecto, 200 con el token
+  correcto, token por instancia, 404 para id inexistente, `/health` abierto, arranque rechazado
+  con un token corto, y `AVISO` cuando no hay token.
+- `advanced.conf` con nginx real (`nginx -t` y tráfico), dentro de un bloque `server` que imita el
+  generado por NPM. Filtro de fail2ban con `fail2ban-regex` contra ese log, y jail interpretada con
+  `fail2ban-client -d`.
+- **No probado**: el contenedor real de NPM, la emisión del certificado y fail2ban baneando contra
+  tráfico real (no había Docker ni dominio público en el entorno de desarrollo).

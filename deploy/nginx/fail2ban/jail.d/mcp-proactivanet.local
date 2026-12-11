@@ -1,7 +1,12 @@
 # Jail fail2ban para /mcp. ANTES DE USAR: sustituya "CAMBIA-ESTO" por la ruta absoluta real de
 # este checkout en el servidor (ver "Baneo automático con fail2ban" en deploy/nginx/README.md).
+#
+# chain = DOCKER-USER: nginx corre en Docker; el tráfico a sus puertos publicados pasa por FORWARD,
+# no por INPUT (la cadena por defecto de fail2ban), así que banear en INPUT no bloquearía nada.
 [mcp-proactivanet]
 enabled = true
+banaction = iptables-multiport
+chain = DOCKER-USER
 port = http,https
 filter = mcp-proactivanet
 logpath = CAMBIA-ESTO/deploy/nginx/logs/mcp-proactivanet.access.log

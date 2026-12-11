@@ -1,0 +1,3 @@
+# Estado de Nginx Proxy Manager (base de datos, logs) y certificados: nunca versionar.
+data/
+letsencrypt/

@@ -113,7 +113,9 @@ src/client/                  Cliente HTTP genérico hacia la API de Proactivanet
 src/server.ts                Entrypoint del servidor MCP (stdio y HTTP)
 Dockerfile, docker-compose.yml   Despliegue en Docker
 deploy/iis/                  Despliegue en IIS (Windows Server, reverse proxy vía ARR)
-deploy/nginx/                 Publicar hacia Internet con TLS (nginx + Let's Encrypt + auth propia)
+deploy/npm/                  Publicar hacia Internet con Nginx Proxy Manager + login Bearer (recomendado)
+deploy/nginx/                 Alternativa con nginx + Let's Encrypt + Basic Auth en el proxy
+src/auth/                    Login Bearer de /mcp (MCP_AUTH_TOKEN)
 docs/                        Manual de implementación + capturas
 ```
 
@@ -132,6 +134,7 @@ multi-tenant también se pueden gestionar desde el panel `/admin`, ver más abaj
 | `PROACTIVANET_ACCEPT_LANGUAGE` | No | `es` | |
 | `MCP_TRANSPORT` | No | `stdio` | `http` para exponerlo como servicio (Docker/IIS) |
 | `PORT` / `MCP_HOST` | No | `3000` / `127.0.0.1` | Solo en modo `http` |
+| `MCP_AUTH_TOKEN` | No (sí si se publica) | *(sin login)* | Login de `/mcp`: exige `Authorization: Bearer <token>` (mín. 32 caracteres, varios separados por comas). `PROACTIVANET_<ID>_MCP_AUTH_TOKEN` da token propio a `/mcp/<id>`. Solo en modo `http` |
 | `DASHBOARD_USER` / `DASHBOARD_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan `/dashboard` con Basic Auth. Solo en modo `http` |
 | `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | Fichero JSONL donde se añaden las métricas. Contiene IPs: protegerlo |
 | `PROACTIVANET_INSTANCES` | No | *(instancia única)* | Lista `demo,prod` → sirve varios Proactivanet por URL (`/mcp/<id>`). Ver sección de abajo |
@@ -226,21 +229,27 @@ ADMIN_PASSWORD=una-contraseña-larga
 
 Detalle completo en el manual, sección 14.
 
-## 🌐 Publicarlo hacia Internet (TLS + autenticación en el proxy)
+## 🌐 Publicarlo hacia Internet (TLS + login)
 
-Si el cliente MCP necesita llegar desde fuera de tu red (no solo VPN/red interna), hay una
-plantilla lista en [`deploy/nginx/`](deploy/nginx/README.md): nginx con certificado Let's
-Encrypt delante de `/mcp`, con **HTTP Basic Auth propia del proxy** (nunca el token de
-Proactivanet) y **sin ninguna ruta hacia `/admin` ni `/dashboard`** — esas dos, aunque se
-intenten, nunca llegan a Node por ese camino. Incluye además límite de peticiones por IP y,
-opcionalmente, baneo automático tras varios fallos de login con **fail2ban** (filtro y jail ya
-listos en `deploy/nginx/fail2ban/`). Antes de usarla, lee el aviso de abajo.
+Si el cliente MCP necesita llegar desde fuera de tu red (no solo VPN/red interna):
+
+1. **Login en el servidor**: define `MCP_AUTH_TOKEN` (`openssl rand -hex 32`). `/mcp` exige
+   entonces `Authorization: Bearer <token>` y responde 401 sin él, esté detrás del proxy que esté.
+2. **Proxy con TLS delante**. Recomendado: [`deploy/npm/`](deploy/npm/README.md), con **Nginx
+   Proxy Manager** (certificado Let's Encrypt desde su interfaz, `/admin` y `/dashboard`
+   bloqueados, lista de IPs opcional y fail2ban adaptado a su formato de log). Ejemplos de
+   conexión para Claude Code y Claude Desktop incluidos.
+
+Alternativa sin NPM: [`deploy/nginx/`](deploy/nginx/README.md) (nginx + certbot a mano, con Basic
+Auth en el proxy). Los conectores web de Claude.ai/ChatGPT no admiten cabeceras propias: para
+ellos haría falta OAuth, que hoy no está implementado.
 
 ## 🚧 Limitaciones conocidas
 
-- El modo HTTP no tiene autenticación propia: debe protegerse por red (VPN, IP
-  allowlist) o detrás de un proxy con autenticación — nunca expuesto directo a Internet
-  sin esa capa delante (ver [`deploy/nginx/`](deploy/nginx/README.md) si hace falta publicarlo).
+- El login de `/mcp` en modo HTTP es un token Bearer compartido (`MCP_AUTH_TOKEN`), no usuarios
+  individuales ni OAuth: sirve para clientes que permiten añadir cabeceras (Claude Code/Desktop,
+  VS Code, n8n…), no para los conectores web de Claude.ai/ChatGPT. Sin `MCP_AUTH_TOKEN`, `/mcp`
+  no tiene login (el servidor lo avisa al arrancar): no lo publique así.
 - Las 9 operaciones de subida de adjuntos (`multipart/form-data`) no están soportadas
   todavía por el cliente HTTP (solo envía JSON).
 - Una sola instancia de Proactivanet por proceso en modo `stdio`. En modo `http` se pueden
