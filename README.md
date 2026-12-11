@@ -113,6 +113,7 @@ src/client/                  Cliente HTTP genérico hacia la API de Proactivanet
 src/server.ts                Entrypoint del servidor MCP (stdio y HTTP)
 Dockerfile, docker-compose.yml   Despliegue en Docker
 deploy/iis/                  Despliegue en IIS (Windows Server, reverse proxy vía ARR)
+deploy/nginx/                 Publicar hacia Internet con TLS (nginx + Let's Encrypt + auth propia)
 docs/                        Manual de implementación + capturas
 ```
 
@@ -225,10 +226,21 @@ ADMIN_PASSWORD=una-contraseña-larga
 
 Detalle completo en el manual, sección 14.
 
+## 🌐 Publicarlo hacia Internet (TLS + autenticación en el proxy)
+
+Si el cliente MCP necesita llegar desde fuera de tu red (no solo VPN/red interna), hay una
+plantilla lista en [`deploy/nginx/`](deploy/nginx/README.md): nginx con certificado Let's
+Encrypt delante de `/mcp`, con **HTTP Basic Auth propia del proxy** (nunca el token de
+Proactivanet) y **sin ninguna ruta hacia `/admin` ni `/dashboard`** — esas dos, aunque se
+intenten, nunca llegan a Node por ese camino. Incluye además límite de peticiones por IP y,
+opcionalmente, baneo automático tras varios fallos de login con **fail2ban** (filtro y jail ya
+listos en `deploy/nginx/fail2ban/`). Antes de usarla, lee el aviso de abajo.
+
 ## 🚧 Limitaciones conocidas
 
 - El modo HTTP no tiene autenticación propia: debe protegerse por red (VPN, IP
-  allowlist) o detrás de un proxy con autenticación — nunca expuesto directo a Internet.
+  allowlist) o detrás de un proxy con autenticación — nunca expuesto directo a Internet
+  sin esa capa delante (ver [`deploy/nginx/`](deploy/nginx/README.md) si hace falta publicarlo).
 - Las 9 operaciones de subida de adjuntos (`multipart/form-data`) no están soportadas
   todavía por el cliente HTTP (solo envía JSON).
 - Una sola instancia de Proactivanet por proceso en modo `stdio`. En modo `http` se pueden

@@ -1,0 +1,77 @@
+# Stack completo para publicar mcp-proactivanet hacia Internet con TLS (Let's Encrypt) y
+# autenticación en el proxy delante de /mcp. Ver deploy/nginx/README.md para el paso a paso
+# (incluida la obtención del primer certificado, que requiere un par de comandos manuales).
+#
+# Diferencia clave con el ../../docker-compose.yml de la raíz: aquí mcp-proactivanet NO publica
+# el puerto 3000 al host. Solo nginx (mismo stack, misma red de Docker) lo alcanza, por su nombre
+# de servicio ("http://mcp-proactivanet:3000"); nadie puede saltarse el proxy y hablar con Node
+# directamente, ni siquiera sabiendo el puerto.
+#
+# Uso:
+#   cp ../../.env.example ../../.env        # PROACTIVANET_TOKEN, etc. — igual que siempre
+#   cp conf.d/mcp-proactivanet.conf.example conf.d/mcp-proactivanet.conf
+#   # editar conf.d/mcp-proactivanet.conf: sustituir CAMBIA-ESTO.example.com por su dominio real
+#   htpasswd -c conf.d/mcp.htpasswd operador     # credencial del proxy (NO el token de Proactivanet)
+#   # ver README.md para la obtención del primer certificado antes del primer "up"
+#   docker compose up -d --build
+
+services:
+  mcp-proactivanet:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    image: mcp-proactivanet
+    container_name: mcp-proactivanet
+    restart: unless-stopped
+    init: true
+    env_file:
+      - ../../.env
+    environment:
+      MCP_TRANSPORT: http
+      MCP_HOST: 0.0.0.0
+      PORT: 3000
+    # Sin "ports": no se publica al host a propósito (ver cabecera de este fichero).
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: mcp-proactivanet-nginx
+    restart: unless-stopped
+    depends_on:
+      - mcp-proactivanet
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./conf.d:/etc/nginx/conf.d:ro
+      - certbot-conf:/etc/letsencrypt:ro
+      - certbot-www:/var/www/certbot:ro
+      # Bind mount (no volumen nombrado) para que fail2ban, corriendo en el host, pueda leer
+      # el log directamente por su ruta en ./logs — ver "Baneo automático con fail2ban" en README.md.
+      - ./logs:/var/log/nginx
+
+  # Renueva el certificado automáticamente cada 12 h (certbot no renueva si todavía no toca).
+  # La emisión del PRIMER certificado se hace a mano una vez (ver README.md): este contenedor
+  # solo se encarga de las renovaciones posteriores.
+  certbot:
+    image: certbot/certbot:latest
+    container_name: mcp-proactivanet-certbot
+    restart: unless-stopped
+    volumes:
+      - certbot-conf:/etc/letsencrypt
+      - certbot-www:/var/www/certbot
+    entrypoint: >
+      sh -c "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done"
+
+volumes:
+  certbot-conf:
+  certbot-www:

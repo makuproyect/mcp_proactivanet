@@ -28,6 +28,7 @@ se verificó, y cómo instalarlo paso a paso en cada entorno de despliegue sopor
 12. [Dashboard de observabilidad (solo modo HTTP)](#12-dashboard-de-observabilidad-solo-modo-http)
 13. [Multi-instancia por URL (solo modo HTTP)](#13-multi-instancia-por-url-solo-modo-http)
 14. [Panel de administración de instancias (solo modo HTTP)](#14-panel-de-administración-de-instancias-solo-modo-http)
+15. [Publicarlo hacia Internet (nginx + TLS)](#15-publicarlo-hacia-internet-nginx--tls)
 
 ---
 
@@ -747,4 +748,80 @@ propio `.env` apuntando a su Proactivanet — exactamente como antes de esta fun
 - Tras un reinicio, la memoria solo recupera las últimas 2000 líneas del fichero.
 - Las llamadas a nombres de tool que no existen no se registran.
 - La gráfica muestra la última hora; el resto de vistas usan la ventana de 2000 eventos.
+
+---
+
+## 15. Publicación hacia Internet con TLS (nginx + Let's Encrypt + fail2ban)
+
+### Qué es
+
+Una plantilla de despliegue en `deploy/nginx/` (ficheros de ejemplo, no se versiona nada con
+datos reales — ver su `.gitignore`) para los casos en que el cliente MCP necesita llegar al
+servidor **desde fuera de la red local o de la VPN**. Si el cliente está en la misma red, no
+hace falta nada de esto: se usa `docker-compose.yml` de la raíz tal cual, sin publicar puertos a
+Internet.
+
+### Por qué hace falta algo más que TLS
+
+`/mcp` no tiene autenticación propia (ver el aviso en `src/server.ts`): quien lo alcance puede
+operar la API de Proactivanet con el token configurado en el servidor. Un certificado TLS cifra
+el transporte pero no autentica a nadie. Por eso la plantilla exige, delante de `/mcp`, un
+usuario/contraseña **propios del proxy, nunca el token de Proactivanet** (HTTP Basic Auth en
+nginx) — así una fuga de uno no compromete el otro.
+
+### Piezas de la plantilla
+
+- `deploy/nginx/docker-compose.yml`: stack separado (no un override del compose de la raíz, a
+  propósito — un override heredaría y *concatenaría* la lista `ports:` en vez de reemplazarla,
+  arriesgando publicar igualmente el puerto 3000 al host). Aquí `mcp-proactivanet` **no publica
+  ningún puerto**: solo `nginx`, en el mismo stack, lo alcanza por nombre de servicio Docker
+  (`http://mcp-proactivanet:3000`). Incluye también `certbot`, con un bucle de renovación cada
+  12h (la emisión del primer certificado es manual, una vez, por el problema clásico de huevo y
+  gallina entre "nginx no arranca sin certificado" y "Let's Encrypt necesita que nginx responda
+  en el puerto 80").
+- `deploy/nginx/conf.d/mcp-proactivanet.conf.example`: vhost de nginx. `auth_basic` delante de
+  `/mcp`, `limit_req_zone` (5 req/s, ráfaga 10) contra fuerza bruta/DoS básico, proxy sin búfer
+  para no romper las respuestas SSE del modo Streamable HTTP (mismo motivo que en IIS/ARR,
+  sección anterior sobre despliegue en IIS), y **sin ningún `location` para `/admin` ni
+  `/dashboard`** — caen en el 404 por defecto del vhost, sin llegar nunca a Node por esta vía.
+  Esto es una segunda barrera, independiente de que `/admin` ya se autoprotege por red local
+  (sección 14).
+- `deploy/nginx/fail2ban/`: filtro (`filter.d/mcp-proactivanet.conf`) y jail
+  (`jail.d/mcp-proactivanet.local`) para banear, a nivel de firewall del host, a quien falle el
+  usuario/contraseña del proxy repetidas veces (5 fallos en 10 min → baneo de 1h por defecto).
+  Complementa al `limit_req_zone`: ese limita el ritmo, fail2ban corta del todo tras varios
+  fallos. Requiere fail2ban instalado en el host (no dentro de un contenedor, porque necesita
+  poder tocar el firewall), leyendo el log de nginx por un **bind mount** a
+  `deploy/nginx/logs/` (no un volumen nombrado de Docker, para que el host pueda leer el fichero
+  por una ruta normal).
+- `deploy/nginx/README.md`: paso a paso completo (variables, credencial del proxy, emisión del
+  primer certificado, arranque, comprobación, restricción opcional por IP, instalación de
+  fail2ban).
+
+### Qué se validó en esta sesión y qué no
+
+La lógica de seguridad (auth_basic exigido, `/admin`/`/dashboard` nunca alcanzables, proxy
+SSE-safe) se probó en vivo con nginx instalado directamente (sin Docker, que no tenía daemon
+disponible en el entorno de desarrollo) contra una instancia real y compilada del servidor, en
+HTTP plano: sin credenciales → 401; credenciales incorrectas → 401; credenciales correctas →
+respuesta MCP válida; `/admin` y `/dashboard` por el proxy → 404; `/health` sin autenticar → 200;
+cabeceras de seguridad presentes. El filtro de fail2ban se validó por separado con una expresión
+regular contra una línea de log de ejemplo en formato `combined` (el por defecto de nginx).
+
+**No probado en esta sesión** (requiere un dominio público real, que el entorno de desarrollo no
+tiene): la emisión real de un certificado de Let's Encrypt, el stack completo vía
+`docker compose up` (sin daemon Docker disponible), y fail2ban baneando de verdad contra tráfico
+real. El README recomienda probar primero contra el entorno de *staging* de Let's Encrypt
+(`certbot certonly --staging`) antes de gastar los límites de emisión reales.
+
+### Limitaciones
+
+- Solo cubre `/mcp` (y `/health`, sin autenticar, por no ser sensible). Si algún día hace falta
+  exponer `/dashboard` hacia fuera, necesita su **propio** `auth_basic` (no reutilizar
+  `mcp.htpasswd`) y pensarlo dos veces — por defecto se queda fuera a propósito.
+- El Basic Auth del proxy no sustituye ninguna validación de "quién debería tener acceso a
+  Proactivanet": esa decisión la toma quien reparte la credencial del proxy.
+- fail2ban banea por IP: si quien llama tiene IP dinámica o está detrás de un NAT compartido con
+  otros usuarios legítimos, un baneo puede afectar a más que al atacante. Ajustar
+  `maxretry`/`findtime`/`bantime` en `jail.d/mcp-proactivanet.local` según el caso.
 

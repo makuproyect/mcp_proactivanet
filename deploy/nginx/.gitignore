@@ -1,0 +1,6 @@
+# Lleva el dominio real: no versionar.
+conf.d/mcp-proactivanet.conf
+# Credencial del proxy: no versionar.
+conf.d/mcp.htpasswd
+# Logs de nginx (bind mount para fail2ban): contienen IPs de quien llama, no versionar.
+logs/

@@ -1,0 +1,10 @@
+# Jail fail2ban para /mcp. ANTES DE USAR: sustituya "CAMBIA-ESTO" por la ruta absoluta real de
+# este checkout en el servidor (ver "Baneo automático con fail2ban" en deploy/nginx/README.md).
+[mcp-proactivanet]
+enabled = true
+port = http,https
+filter = mcp-proactivanet
+logpath = CAMBIA-ESTO/deploy/nginx/logs/mcp-proactivanet.access.log
+maxretry = 5
+findtime = 10m
+bantime = 1h

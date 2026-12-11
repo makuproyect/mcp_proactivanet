@@ -1,0 +1,87 @@
+# Reverse proxy TLS delante de mcp-proactivanet, para publicarlo hacia Internet.
+#
+# ANTES DE USAR: copie este fichero como "mcp-proactivanet.conf" (sin ".example") en el mismo
+# directorio, y sustituya "CAMBIA-ESTO.example.com" por su dominio real en TODO el fichero.
+# El fichero con el dominio real no se versiona (ver deploy/nginx/README.md, paso 0).
+#
+# Por qué esta forma y no solo TLS:
+# - /mcp no tiene autenticación propia (ver AVISO en src/server.ts): cualquiera que lo alcance
+#   puede operar la API de Proactivanet con el token del servidor. Por eso aquí se exige
+#   auth_basic ANTES de reenviar la petición — un secreto del proxy, DISTINTO del token de
+#   Proactivanet (así una fuga de uno no compromete el otro).
+# - /admin y /dashboard NO tienen "location" en este vhost a propósito: no existe forma de
+#   alcanzarlos desde fuera por aquí. /admin además se autoprotege (solo red local), pero esta
+#   es la segunda barrera, independiente de esa. Si algún día hace falta /dashboard desde fuera,
+#   añádalo con su PROPIO auth_basic (no reutilice mcp.htpasswd) y piénselo dos veces.
+
+# Reto ACME de Let's Encrypt (para emitir/renovar el certificado) + redirección a HTTPS.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name CAMBIA-ESTO.example.com;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+# Limita los intentos de autenticación (defensa básica contra fuerza bruta sobre el usuario/
+# contraseña del proxy). 5 peticiones/seg de media, ráfaga de hasta 10 antes de empezar a rechazar.
+limit_req_zone $binary_remote_addr zone=mcp_auth:10m rate=5r/s;
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name CAMBIA-ESTO.example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/CAMBIA-ESTO.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/CAMBIA-ESTO.example.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:mcp_ssl:10m;
+    ssl_session_timeout 1d;
+
+    add_header Strict-Transport-Security "max-age=63072000" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Cache-Control "no-store" always;
+
+    # Log propio (no el access_log global) para que fail2ban pueda vigilar solo los 401 de /mcp
+    # sin mezclarse con el resto del tráfico. Ver "Baneo automático con fail2ban" en README.md.
+    access_log /var/log/nginx/mcp-proactivanet.access.log;
+
+    location /mcp {
+        limit_req zone=mcp_auth burst=10 nodelay;
+
+        auth_basic "mcp-proactivanet";
+        auth_basic_user_file /etc/nginx/conf.d/mcp.htpasswd;
+
+        proxy_pass http://mcp-proactivanet:3000;
+        proxy_http_version 1.1;
+
+        # Streamable HTTP puede responder con text/event-stream (SSE): no bufferizar, para que
+        # llegue al cliente en cuanto el proceso Node lo emite (mismo motivo que en IIS/ARR).
+        proxy_buffering off;
+        proxy_request_buffering off;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Sin autenticación propia: solo informa de si el proceso está vivo, sin datos sensibles.
+    location /health {
+        proxy_pass http://mcp-proactivanet:3000;
+        proxy_set_header Host $host;
+    }
+
+    # Cualquier otra ruta (incluidas /admin y /dashboard): 404, sin reenviarla a Node.
+    location / {
+        return 404;
+    }
+}
