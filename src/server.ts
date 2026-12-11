@@ -154,6 +154,19 @@ function writeFingerprint(params: CallOperationParams): string {
   return createHash("sha256").update(JSON.stringify(payload)).digest("hex");
 }
 
+/** Registros y bytes de una respuesta, para las métricas de volumen del dashboard. */
+function responseVolume(data: unknown): { items: number; bytes: number } {
+  if (Buffer.isBuffer(data)) return { items: 1, bytes: data.length };
+  if (data === undefined || data === null || data === "") return { items: 0, bytes: 0 };
+  let bytes = 0;
+  try {
+    bytes = Buffer.byteLength(typeof data === "string" ? data : JSON.stringify(data), "utf8");
+  } catch {
+    bytes = 0;
+  }
+  return { items: Array.isArray(data) ? data.length : 1, bytes };
+}
+
 const SERVER_ERROR_HINT =
   " Es un error interno de Proactivanet al procesar este registro concreto: reintentar la misma " +
   "llamada no lo resuelve. No la repita; continúe con los demás registros e informe al usuario de " +
@@ -257,7 +270,7 @@ export function createMcpServer(
       if (memoKey) recentServerErrors.delete(memoKey);
       recordCall({
         ...metricBase, target, durationMs: elapsedSince(startedAt), outcome: "ok", httpStatus: status,
-        cached: hit !== undefined, savedMs: hit?.response.originalMs,
+        cached: hit !== undefined, savedMs: hit?.response.originalMs, ...responseVolume(data),
       });
 
       const offsetParam = tool.parameters.find((p) => p.apiName === "$offset");

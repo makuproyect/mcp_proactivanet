@@ -51,6 +51,10 @@ export interface MetricEvent {
   target?: string;
   /** Solo si cached: lo que tardó la llamada real que se evitó (estimación del tiempo ahorrado). */
   savedMs?: number;
+  /** Registros devueltos (longitud de la lista, o 1 si es un objeto). Solo llamadas correctas. */
+  items?: number;
+  /** Tamaño de la respuesta en bytes (JSON). Solo llamadas correctas. */
+  bytes?: number;
 }
 
 export interface MetricsInitResult {
@@ -65,6 +69,14 @@ export interface TimeBucket {
   ts: number;
   calls: number;
   errors: number;
+  /** Respondidas desde caché (sin llamar a Proactivanet). */
+  cached: number;
+  /** Llamadas por método HTTP (GET, POST, PUT, PATCH, DELETE). */
+  byMethod: Record<string, number>;
+  /** Latencia media de las llamadas del bucket (null si no hubo). */
+  avgMs: number | null;
+  /** Latencia p95 del bucket (null si no hubo). */
+  p95Ms: number | null;
 }
 
 export interface TimeSeries {
@@ -189,6 +201,8 @@ function toStoredEvent(input: MetricEvent): MetricEvent {
   if (input.cached === true && input.savedMs !== undefined && Number.isFinite(input.savedMs)) {
     event.savedMs = Math.max(0, Math.round(input.savedMs * 10) / 10);
   }
+  if (input.items !== undefined && Number.isFinite(input.items)) event.items = Math.max(0, Math.trunc(input.items));
+  if (input.bytes !== undefined && Number.isFinite(input.bytes)) event.bytes = Math.max(0, Math.trunc(input.bytes));
   return event;
 }
 
@@ -344,7 +358,120 @@ function summarizeAvoided(all: readonly MetricEvent[]): AvoidedSummary {
   };
 }
 
-export function getSummary(sinceTs?: number): MetricsSummary & { cachedCalls: number; avoided: AvoidedSummary } {
+/** Rendimiento y volumen por método, código, recurso y tool, para el dashboard. */
+export interface PerformanceSummary {
+  avgMs: number | null;
+  p99Ms: number | null;
+  maxMs: number | null;
+  /** Llamadas que llegaron a Proactivanet (no respondidas desde caché ni error repetido). */
+  apiCalls: number;
+  /** Latencias solo de las llamadas reales a la API. */
+  apiP50Ms: number | null;
+  apiP95Ms: number | null;
+  itemsReturned: number;
+  bytesReturned: number;
+  byMethod: { method: string; calls: number; errors: number; cached: number; avgMs: number | null; p95Ms: number | null; items: number }[];
+  byStatus: { group: string; count: number }[];
+  byResource: { resource: string; calls: number; errors: number; avgMs: number | null; items: number }[];
+  toolStats: { tool: string; calls: number; errors: number; avgMs: number | null; p95Ms: number | null; items: number }[];
+  /** Histograma de latencias de las llamadas reales a la API. */
+  latencyBuckets: { label: string; count: number }[];
+}
+
+const METHOD_ORDER = ["GET", "POST", "PUT", "PATCH", "DELETE"];
+const LATENCY_EDGES: ReadonlyArray<[number, string]> = [
+  [100, "< 100 ms"], [300, "100–300 ms"], [1000, "0,3–1 s"], [3000, "1–3 s"], [Infinity, "> 3 s"],
+];
+
+function avg(values: readonly number[]): number | null {
+  return values.length === 0 ? null : Math.round(values.reduce((a, b) => a + b, 0) / values.length);
+}
+
+/** "/api/Pcs/{entity_id}/logins" -> "Pcs". */
+function resourceOf(path: string): string {
+  const parts = path.split("/").filter(Boolean);
+  return (parts[0] === "api" ? parts[1] : parts[0]) ?? "—";
+}
+
+function summarizePerformance(all: readonly MetricEvent[]): PerformanceSummary {
+  const durations = all.map((e) => e.durationMs).sort((a, b) => a - b);
+  const api = all.filter((e) => !e.cached);
+  const apiDurations = api.map((e) => e.durationMs).sort((a, b) => a - b);
+
+  type Acc = { calls: number; errors: number; cached: number; items: number; durations: number[] };
+  const group = (key: (e: MetricEvent) => string): Map<string, Acc> => {
+    const map = new Map<string, Acc>();
+    for (const e of all) {
+      const k = key(e);
+      const row = map.get(k) ?? { calls: 0, errors: 0, cached: 0, items: 0, durations: [] };
+      row.calls++;
+      if (e.outcome === "error") row.errors++;
+      if (e.cached) row.cached++;
+      row.items += e.items ?? 0;
+      if (!e.cached) row.durations.push(e.durationMs);
+      map.set(k, row);
+    }
+    return map;
+  };
+  const p95 = (d: number[]) => percentile([...d].sort((a, b) => a - b), 95);
+
+  const byMethod = [...group((e) => e.method.toUpperCase()).entries()]
+    .map(([method, r]) => ({ method, calls: r.calls, errors: r.errors, cached: r.cached, avgMs: avg(r.durations), p95Ms: p95(r.durations), items: r.items }))
+    .sort((a, b) => {
+      const ia = METHOD_ORDER.indexOf(a.method), ib = METHOD_ORDER.indexOf(b.method);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.method.localeCompare(b.method);
+    });
+
+  const statusCount = new Map<string, number>();
+  for (const e of all) {
+    const g = e.cached ? (e.outcome === "ok" ? "caché" : "error repetido")
+      : e.httpStatus === undefined ? (e.outcome === "ok" ? "2xx" : "sin respuesta")
+        : `${Math.floor(e.httpStatus / 100)}xx`;
+    statusCount.set(g, (statusCount.get(g) ?? 0) + 1);
+  }
+  const statusOrder = ["2xx", "caché", "4xx", "5xx", "error repetido", "sin respuesta"];
+  const byStatus = [...statusCount.entries()]
+    .map(([g, count]) => ({ group: g, count }))
+    .sort((a, b) => {
+      const rank = (g: string) => (statusOrder.includes(g) ? statusOrder.indexOf(g) : 99);
+      return rank(a.group) - rank(b.group) || a.group.localeCompare(b.group);
+    });
+
+  const byResource = [...group((e) => resourceOf(e.path)).entries()]
+    .map(([resource, r]) => ({ resource, calls: r.calls, errors: r.errors, avgMs: avg(r.durations), items: r.items }))
+    .sort((a, b) => b.calls - a.calls || a.resource.localeCompare(b.resource))
+    .slice(0, 12);
+
+  const toolStats = [...group((e) => e.tool).entries()]
+    .map(([tool, r]) => ({ tool, calls: r.calls, errors: r.errors, avgMs: avg(r.durations), p95Ms: p95(r.durations), items: r.items }))
+    .sort((a, b) => b.calls - a.calls || a.tool.localeCompare(b.tool))
+    .slice(0, 50);
+
+  const latencyBuckets = LATENCY_EDGES.map(([, label]) => ({ label, count: 0 }));
+  for (const d of apiDurations) {
+    const i = LATENCY_EDGES.findIndex(([edge]) => d < edge);
+    const bucket = latencyBuckets[i < 0 ? latencyBuckets.length - 1 : i];
+    if (bucket) bucket.count++;
+  }
+
+  return {
+    avgMs: avg(durations),
+    p99Ms: percentile(durations, 99),
+    maxMs: durations.length === 0 ? null : (durations[durations.length - 1] ?? null),
+    apiCalls: api.length,
+    apiP50Ms: percentile(apiDurations, 50),
+    apiP95Ms: percentile(apiDurations, 95),
+    itemsReturned: all.reduce((s, e) => s + (e.items ?? 0), 0),
+    bytesReturned: all.reduce((s, e) => s + (e.bytes ?? 0), 0),
+    byMethod,
+    byStatus,
+    byResource,
+    toolStats,
+    latencyBuckets,
+  };
+}
+
+export function getSummary(sinceTs?: number): MetricsSummary & { cachedCalls: number; avoided: AvoidedSummary; performance: PerformanceSummary } {
   const all = eventsSince(sinceTs);
   const durations = all.map((e) => e.durationMs).sort((a, b) => a - b);
   const errorCount = all.filter((e) => e.outcome === "error").length;
@@ -376,6 +503,7 @@ export function getSummary(sinceTs?: number): MetricsSummary & { cachedCalls: nu
     callsByInstance,
     cachedCalls: all.filter((e) => e.cached && e.outcome === "ok").length,
     avoided: summarizeAvoided(all),
+    performance: summarizePerformance(all),
   };
 }
 
@@ -396,14 +524,29 @@ export function getTimeSeries(bucketMinutes = 1, windowMinutes = 60, nowMs: numb
     ts: start + i * bucketMs,
     calls: 0,
     errors: 0,
+    cached: 0,
+    byMethod: {},
+    avgMs: null,
+    p95Ms: null,
   }));
+  const durations: number[][] = buckets.map(() => []);
   for (const e of buffer.toArray()) {
     if (e.ts < start || e.ts >= end) continue;
-    const target = buckets[Math.floor((e.ts - start) / bucketMs)];
+    const index = Math.floor((e.ts - start) / bucketMs);
+    const target = buckets[index];
     if (!target) continue;
     target.calls++;
     if (e.outcome === "error") target.errors++;
+    if (e.cached) target.cached++;
+    else durations[index]?.push(e.durationMs);
+    const method = e.method.toUpperCase();
+    target.byMethod[method] = (target.byMethod[method] ?? 0) + 1;
   }
+  buckets.forEach((b, i) => {
+    const d = (durations[i] ?? []).sort((x, y) => x - y);
+    b.avgMs = avg(d);
+    b.p95Ms = percentile(d, 95);
+  });
   return { bucketMinutes: bucket, windowMinutes: window, buckets };
 }
 
