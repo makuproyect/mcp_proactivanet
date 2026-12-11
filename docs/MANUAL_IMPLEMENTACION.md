@@ -986,6 +986,12 @@ no permiten añadir la cabecera `Authorization: Bearer` de `MCP_AUTH_TOKEN` (sec
 admiten servidores sin login u OAuth. Por eso el servidor incluye su propio servidor OAuth 2.1
 (`src/oauth/`), sin depender de Keycloak, Authentik ni otro proveedor.
 
+Al añadir el conector, escriba solo la URL (p. ej. `https://mcp.example.com/mcp/cadm`) y deje
+**vacíos** los campos «OAuth Client ID» y «OAuth Client Secret» de la configuración avanzada:
+Claude se registra solo (registro dinámico, RFC 7591). Si se rellena el Client ID (p. ej. con el
+id de instancia `cadm`), el servidor no reconoce ese cliente y la página de login muestra
+«Cliente desconocido».
+
 ### Configuración
 
 | Variable | Default | Descripción |

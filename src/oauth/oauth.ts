@@ -440,7 +440,7 @@ export class OAuthServer {
     const clientId = params.get("client_id") ?? "";
     const client = this.store.getClient(clientId);
     if (!client) {
-      return { ok: false, page: "Cliente desconocido. Vuelva a añadir el conector desde Claude para que se registre de nuevo." };
+      return { ok: false, page: "Cliente desconocido. Elimine el conector en Claude y vuelva a añadirlo dejando VACÍOS los campos «OAuth Client ID» y «OAuth Client Secret» de la configuración avanzada: Claude se registra solo (registro dinámico). El id de instancia (p. ej. cadm) va solo en la URL." };
     }
     let redirectUri = params.get("redirect_uri") ?? "";
     if (redirectUri === "" && client.redirectUris.length === 1) redirectUri = client.redirectUris[0] as string;

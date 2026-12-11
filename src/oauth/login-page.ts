@@ -27,9 +27,6 @@ const STYLE = `
   :root { color-scheme: light dark; }
   body { font-family: system-ui, -apple-system, sans-serif; margin: 0; min-height: 100vh; display: grid;
          place-items: center; background: #f4f4f5; color: #18181b; }
-  @media (prefers-color-scheme: dark) { body { background: #18181b; color: #f4f4f5; }
-    .card { background: #27272a; border-color: #3f3f46; } input { background: #18181b; color: #f4f4f5; border-color: #52525b; }
-    .muted { color: #a1a1aa; } }
   .card { background: #fff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 28px; width: min(380px, 90vw); }
   h1 { font-size: 1.25rem; margin: 0 0 4px; }
   .muted { color: #52525b; font-size: .875rem; margin: 0 0 20px; line-height: 1.4; }
@@ -42,6 +39,10 @@ const STYLE = `
   button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
   .error { background: #fee2e2; color: #991b1b; border-radius: 8px; padding: 8px 10px; font-size: .875rem; margin-bottom: 8px; }
   code { font-size: .8rem; word-break: break-all; }
+  /* Al final: debe ganar a las reglas base de .card, input y .muted. */
+  @media (prefers-color-scheme: dark) { body { background: #18181b; color: #f4f4f5; }
+    .card { background: #27272a; border-color: #3f3f46; } input { background: #18181b; color: #f4f4f5; border-color: #52525b; }
+    .muted { color: #a1a1aa; } }
 `;
 
 export interface LoginPageOptions {
