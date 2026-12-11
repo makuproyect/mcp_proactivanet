@@ -50,6 +50,8 @@ const DEFAULT_REDIRECT_HOSTS = ["claude.ai", "claude.com", "localhost", "127.0.0
 export interface OAuthConfig {
   /** URL pública base, sin barra final (p. ej. https://mcp.example.com). Es el "issuer". */
   readonly issuer: string;
+  /** Solo para el log de arranque (nunca la contraseña). */
+  readonly user: string;
   readonly userDigest: Buffer;
   readonly passwordDigest: Buffer;
   readonly storePath: string;
@@ -67,8 +69,9 @@ function isLoopbackHost(hostname: string): boolean {
 /** null si OAuth no está configurado. Lanza si la configuración es incompleta o insegura. */
 export function loadOAuthConfig(env: Env): OAuthConfig | null {
   const issuerRaw = env.OAUTH_ISSUER?.trim();
-  const user = env.OAUTH_USER;
-  const password = env.OAUTH_PASSWORD;
+  // trim: un espacio o \r al final de la línea del fichero de entorno haría imposible el login.
+  const user = env.OAUTH_USER?.trim();
+  const password = env.OAUTH_PASSWORD?.trim();
   if (!issuerRaw && !user && !password) return null;
   if (!issuerRaw || !user || !password) {
     throw new Error("OAuth: defina las tres variables OAUTH_ISSUER, OAUTH_USER y OAUTH_PASSWORD (o ninguna).");
@@ -91,6 +94,7 @@ export function loadOAuthConfig(env: Env): OAuthConfig | null {
   const hosts = env.OAUTH_ALLOWED_REDIRECT_HOSTS?.trim();
   return {
     issuer: issuerUrl.origin,
+    user,
     userDigest: sha256(user),
     passwordDigest: sha256(password),
     storePath: env.OAUTH_STORE_PATH?.trim() || "data/oauth.json",
@@ -501,8 +505,9 @@ export class OAuthServer {
   }
 
   private credentialsOk(user: string, password: string): boolean {
-    const userOk = timingSafeEqual(sha256(user), this.config.userDigest);
-    const passwordOk = timingSafeEqual(sha256(password), this.config.passwordDigest);
+    // trim: espacios al copiar y pegar en el formulario (las contraseñas generadas no los llevan).
+    const userOk = timingSafeEqual(sha256(user.trim()), this.config.userDigest);
+    const passwordOk = timingSafeEqual(sha256(password.trim()), this.config.passwordDigest);
     return userOk && passwordOk;
   }
 

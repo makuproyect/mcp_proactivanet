@@ -184,3 +184,11 @@ test("cliente confidencial: el token exige client_secret", async () => {
     server.close();
   }
 });
+
+test("loadOAuthConfig ignora espacios y \\r al final de usuario y contraseña", () => {
+  const a = loadOAuthConfig({ OAUTH_ISSUER: "https://mcp.example.com", OAUTH_USER: "cadm ", OAUTH_PASSWORD: "clave-larga-de-prueba\r" });
+  const b = loadOAuthConfig({ OAUTH_ISSUER: "https://mcp.example.com", OAUTH_USER: "cadm", OAUTH_PASSWORD: "clave-larga-de-prueba" });
+  assert.equal(a?.user, "cadm");
+  assert.deepEqual(a?.userDigest, b?.userDigest);
+  assert.deepEqual(a?.passwordDigest, b?.passwordDigest);
+});

@@ -702,7 +702,7 @@ async function main(): Promise<void> {
         return match !== null && instances.has(match[1] as string);
       },
     });
-    console.error(`OAuth habilitado (issuer ${oauthConfig.issuer}): conectores personalizados de Claude con login.`);
+    console.error(`OAuth habilitado (issuer ${oauthConfig.issuer}, usuario "${oauthConfig.user}"): conectores personalizados de Claude con login.`);
   }
 
   await startHttp({ legacyClient, instances, secrets, envInstanceIds, adminStore, adminAuth, mcpAuth, oauth });
