@@ -1,0 +1,410 @@
+# Manual de implementación — MCP Proactivanet
+
+Este manual documenta, con capturas reales, qué hace cada parte del repositorio, cómo
+se verificó, y cómo instalarlo paso a paso en cada entorno de despliegue soportado.
+
+> **Nota sobre las capturas**: las de esta sección (build, tests, generador, sesión MCP)
+> son ejecuciones reales de este repositorio, hechas en el momento de escribir este
+> manual. Las de **IIS** (sección 6) no pudieron capturarse en vivo porque este
+> repositorio se desarrolló en un entorno Linux sin interfaz gráfica de Windows; esa
+> sección describe los mismos pasos con el mismo nivel de detalle, con los comandos
+> exactos a ejecutar, pero sin captura de pantalla real de IIS Manager. Se recomienda
+> añadir esas capturas la primera vez que se despliegue en un Windows Server real.
+
+## Índice
+
+0. [Qué es (y qué no es) este proyecto](#0-qué-es-y-qué-no-es-este-proyecto)
+1. [Arquitectura general](#1-arquitectura-general)
+2. [Qué hay en cada carpeta del repo](#2-qué-hay-en-cada-carpeta-del-repo)
+3. [El spec (`spec/swagger.json`) y el generador](#3-el-spec-specswaggerjson-y-el-generador)
+4. [El cliente HTTP y el servidor MCP](#4-el-cliente-http-y-el-servidor-mcp)
+5. [Despliegue con Docker](#5-despliegue-con-docker)
+6. [Despliegue en IIS (Windows Server)](#6-despliegue-en-iis-windows-server)
+7. [Variables de entorno — referencia completa](#7-variables-de-entorno--referencia-completa)
+8. [Actualizar cuando Proactivanet publique un API nuevo](#8-actualizar-cuando-proactivanet-publique-un-api-nuevo)
+9. [Seguridad](#9-seguridad)
+10. [Limitaciones conocidas](#10-limitaciones-conocidas)
+11. [Resolución de problemas](#11-resolución-de-problemas)
+
+---
+
+## 0. Qué es (y qué no es) este proyecto
+
+**Este MCP no añade ninguna funcionalidad nueva a Proactivanet.** Es una capa de
+traducción: expone, 1 a 1, las mismas 680 operaciones que ya existen hoy en la API REST
+oficial (419 endpoints × sus métodos HTTP). No crea campos, no cambia reglas de
+negocio, no agrega permisos. Lo único que cambia es **cómo se opera**: en vez de que un
+desarrollador escriba código contra cada endpoint, un modelo de lenguaje (LLM) puede
+invocar esas mismas operaciones de forma conversacional, con validación de parámetros y
+manejo de errores ya resueltos.
+
+Por eso, **los límites de este MCP son exactamente los límites de la API de Proactivanet
+hoy**, ni más ni menos:
+
+- Si un dato no se puede leer o escribir por API, tampoco se puede por MCP.
+- Si el técnico cuyo token se usa no tiene permiso sobre una entidad, la llamada falla
+  igual que fallaría llamando directamente a la API (401/403).
+- Las cuotas, límites de volumen/concurrencia y bloqueos (`429`, `503`) que documenta el
+  propio swagger de Proactivanet aplican igual aquí — el cliente HTTP los respeta, no
+  los evita.
+- La única limitación que **no viene de la API, sino de esta implementación concreta**,
+  es la de las 9 tools de subida de adjuntos (multipart), ver
+  [sección 10](#10-limitaciones-conocidas): esa sí es una pieza pendiente de construir
+  aquí, no una restricción de Proactivanet.
+
+### ¿Hay una interfaz web para configurarlo?
+
+**No, hoy no existe.** Toda la configuración (token, host, base path, puerto, etc.) se
+hace por variables de entorno:
+
+- En Docker: editando el fichero `.env` antes de `docker compose up`.
+- En IIS: editando el fichero de configuración fuera del repositorio que carga el
+  servicio de Windows (ver `deploy/iis/README.md`).
+- En stdio local: variables de entorno del proceso que lanza el cliente MCP.
+
+No hay ningún panel, formulario ni dashboard donde cambiar esto desde un navegador — es
+edición de texto plano en un fichero, y reiniciar el proceso/contenedor/servicio para
+que tome efecto. Si se quiere una interfaz web de configuración (por ejemplo, para que
+alguien sin acceso a la consola del servidor pueda rotar el token o cambiar el host),
+**eso es una funcionalidad nueva, no construida todavía**, y habría que definir su
+alcance (¿solo editar variables?, ¿gestión de varios tokens/instancias?, ¿quién puede
+acceder a ella y cómo se protege a su vez ese panel?) antes de implementarla.
+
+---
+
+## 1. Arquitectura general
+
+![Arquitectura](images/00-arquitectura.png)
+
+El flujo tiene dos partes claramente separadas:
+
+- **Generación (fila superior, offline)**: `spec/swagger.json` (el contrato oficial que
+  exporta Proactivanet) se procesa una vez con el generador y produce
+  `src/tools/generated/`: 680 definiciones de *tools* MCP (419 endpoints del swagger,
+  varios métodos HTTP por endpoint), agrupadas en 88 ficheros por entidad/tag
+  (CIs, Incidents, RFCs, Problems, Technicians, etc.).
+
+- **Ejecución (fila inferior, en producción)**: el servidor MCP carga esas 680 tools,
+  las expone a un cliente MCP (Claude u otro LLM) por `stdio` o por HTTP, valida los
+  argumentos de cada llamada y los traduce a una petición real contra la API REST de
+  Proactivanet a través del cliente HTTP.
+
+El mismo servidor se puede **empaquetar y ejecutar de tres formas** (no son excluyentes,
+son alternativas): como proceso directo por `stdio` (para Claude Desktop/Code locales),
+como contenedor Docker en modo HTTP, o como servicio de Windows detrás de IIS.
+
+---
+
+## 2. Qué hay en cada carpeta del repo
+
+```
+spec/                   Contrato de la API (fuente de verdad)
+  swagger.json            Swagger 2.0 exportado desde Proactivanet: 419 paths, 327 definitions
+  README.md                Cómo reemplazarlo cuando Proactivanet publique una versión nueva
+
+src/
+  generator/
+    generate-tools.ts      Lee spec/swagger.json y escribe src/tools/generated/
+  tools/
+    types.ts                Interfaz ToolDefinition (contrato entre el generador y el servidor)
+    generated/              SALIDA DEL GENERADOR — no editar a mano. 88 ficheros + index.ts
+  client/
+    proactivanet-client.ts  Cliente HTTP genérico: arma la petición, headers, token
+    errors.ts                ProactivanetApiError / ClientError / NetworkError
+    proactivanet-client.test.ts   16 tests (node:test), sin red real
+  server.ts                 Entrypoint: registra las 680 tools en un servidor MCP
+
+Dockerfile                Build multi-stage para desplegar como contenedor
+docker-compose.yml         Servicio Docker en modo HTTP, con healthcheck
+.dockerignore / .env.example   Soporte del despliegue Docker
+
+deploy/iis/
+  web.config                Configuración de IIS (ARR reverse proxy hacia Node)
+  README.md                  Pasos completos de instalación en Windows Server
+  .env.example                Plantilla de variables para ese entorno
+
+docs/
+  MANUAL_IMPLEMENTACION.md  Este documento
+  images/                     Capturas y diagramas usados aquí
+
+package.json / package-lock.json / tsconfig.json   Proyecto Node.js/TypeScript (ESM, Node ≥20)
+README.md                 Resumen rápido del repo (este manual entra en más detalle)
+```
+
+---
+
+## 3. El spec (`spec/swagger.json`) y el generador
+
+### Qué es
+
+`spec/swagger.json` es la exportación oficial del contrato de la API REST de
+Proactivanet (Administración → Gestión de accesos → API REST). Es Swagger 2.0, con:
+
+- **419 paths** (rutas), cada una con uno o varios métodos HTTP → **680 operaciones**.
+- **327 definitions** (modelos de datos, ej. `Models.UserAuth`, `KeyValuePair<Guid,PatchDocumentJSON>`).
+- **88 tags** (entidades de negocio: `CIs`, `Incidents`, `RFCs`, `Problems`, `Technicians`, `Auth`...).
+- Seguridad declarada como `apiKey` en un header llamado `Authorization` (no es OAuth2
+  Bearer estándar, aunque el nombre del header coincida).
+
+### Qué hace el generador
+
+`src/generator/generate-tools.ts` lee ese JSON y, por cada operación, produce una
+`ToolDefinition` (ver `src/tools/types.ts`) con: nombre único, descripción, método,
+path, y un JSON Schema de entrada derivado de los parámetros `path`/`query`/`body`
+del swagger (excluyendo `Authorization` y `Accept-Language`, que gestiona el servidor,
+no el LLM).
+
+Se ejecuta con:
+
+```bash
+npm run generate
+```
+
+![npm run generate](images/03-generate.png)
+
+El generador es **determinista**: ejecutarlo dos veces sobre el mismo swagger produce
+exactamente el mismo contenido en `src/tools/generated/` (verificado). Por eso esos
+ficheros sí se versionan en git, aunque sean "generados": así no hace falta ejecutar
+el generador en cada despliegue, solo cuando cambia `spec/swagger.json`.
+
+Decisiones de mapeo que tomó el generador (documentadas también en los mensajes de
+commit correspondientes):
+
+- Nombres: usa el `operationId` del swagger cuando es significativo; si es genérico
+  (`*_DefaultAction`) o se repite, deriva el nombre de `tag + método + path`.
+- Parámetros `array` en query sin `items` definido: se tipan como array de strings,
+  con el `enum` (si existe) movido a `items.enum`.
+- Los 9 endpoints de subida de ficheros (`.../attachments`) se marcan con
+  `contentType: "multipart/form-data"` — ver [limitaciones](#10-limitaciones-conocidas).
+- Las propiedades `readOnly` del swagger se excluyen del body (las genera el servidor).
+
+---
+
+## 4. El cliente HTTP y el servidor MCP
+
+### Compilar y testear
+
+```bash
+npm ci
+npm run build
+```
+
+![npm run build](images/01-build.png)
+
+```bash
+npm test
+```
+
+![npm test](images/02-test.png)
+
+Los 16 tests del cliente HTTP (`src/client/proactivanet-client.test.ts`) cubren, sin
+red real (usan un `fetch` simulado): construcción de la URL con parámetros de ruta y
+query, envío de JSON, el prefijo configurable del token, errores 400/401/429 (con
+`Retry-After`)/503, que una redirección no se sigue, y — el más importante — que **el
+token nunca aparece en ningún mensaje de error ni en el cuerpo de respuesta capturado**.
+
+### Arrancar el servidor y probarlo por stdio
+
+```bash
+PROACTIVANET_TOKEN=un-token-valido node dist/server.js
+```
+
+Sin transporte HTTP (por defecto), el servidor habla el protocolo MCP por `stdio`: lee
+peticiones JSON-RPC de `stdin` y responde por `stdout`; cualquier log de diagnóstico va
+a `stderr`, nunca a `stdout` (si no, rompería el protocolo). Así se ve una sesión real
+contra el servidor (con un token de prueba, sin red):
+
+![Sesión MCP por stdio](images/04-server-stdio.png)
+
+Se observa: el `initialize` del protocolo, una llamada a una tool con un parámetro
+obligatorio ausente (devuelve error claro, no una excepción), una tool inexistente
+(error estándar MCP `-32602`), y que el token de prueba no aparece en ninguna salida.
+
+### Modo HTTP
+
+Con `MCP_TRANSPORT=http`, el mismo servidor expone:
+
+- `GET /health` → `200 {"status":"ok"}`
+- `POST /mcp` → protocolo MCP sobre HTTP (Streamable HTTP), usado por Docker e IIS.
+
+Este modo **no tiene autenticación propia**: quien alcance el puerto puede operar con
+el token configurado en el servidor. Ver [seguridad](#9-seguridad).
+
+---
+
+## 5. Despliegue con Docker
+
+### Paso a paso
+
+```bash
+cp .env.example .env
+```
+
+Edita `.env` y rellena `PROACTIVANET_TOKEN` (y `PROACTIVANET_BASE_PATH` si vas a
+producción: `/proactivanet` en vez de `/panet`). El resto de variables ya traen un
+default razonable.
+
+```bash
+docker compose up -d --build
+```
+
+Esto construye la imagen (`Dockerfile`, multi-stage: una etapa compila TypeScript con
+las dependencias de desarrollo, la etapa final solo copia `dist/` y las dependencias de
+producción, y corre como usuario no root) y levanta el contenedor en modo HTTP, puerto
+`3000` por defecto.
+
+Verificar que está arriba:
+
+```bash
+curl http://localhost:3000/health
+# {"status":"ok"}
+```
+
+Ver logs:
+
+```bash
+docker compose logs -f
+```
+
+Parar:
+
+```bash
+docker compose down
+```
+
+### Qué hace cada fichero
+
+- **`Dockerfile`**: build multi-stage. La imagen final no contiene `spec/`, `src/` ni
+  dependencias de desarrollo — solo `dist/` compilado y lo necesario para ejecutarlo.
+- **`docker-compose.yml`**: `PROACTIVANET_TOKEN` es obligatorio (`${PROACTIVANET_TOKEN:?...}`,
+  Compose se niega a arrancar sin él), healthcheck contra `/health` usando el propio
+  Node (la imagen alpine no trae `curl`/`wget`), `init: true` para que `docker stop`
+  cierre el proceso limpio (el servidor no gestiona `SIGTERM` por sí mismo).
+- **`.dockerignore`**: excluye `spec/`, `*.md`, `.git`, `node_modules`, `.env` — nada de
+  eso hace falta dentro de la imagen ni debe poder filtrarse a ella.
+
+Verificado en este repositorio: build real de la imagen, arranque con un token de
+prueba, `GET /health` → 200, `POST /mcp` con `initialize` → responde con las 680 tools,
+y sin token el proceso termina con un mensaje de error claro.
+
+---
+
+## 6. Despliegue en IIS (Windows Server)
+
+> Documentado con el mismo detalle que Docker, pero **sin capturas reales** de IIS
+> Manager: este repositorio se desarrolló en un contenedor Linux sin GUI de Windows.
+> Los comandos y la configuración (`deploy/iis/web.config`) sí se verificaron (XML
+> válido, build real), pero no el comportamiento de IIS/ARR en un Windows Server real.
+
+### Por qué reverse proxy y no iisnode
+
+Se eligió que IIS actúe solo como **reverse proxy** (módulo ARR + URL Rewrite) hacia un
+proceso Node independiente, en vez de `iisnode` (que aloja Node directamente dentro de
+IIS). Motivo: `iisnode` tiene mantenimiento limitado y bufferiza las respuestas, lo cual
+rompe el streaming que usa el transporte HTTP del SDK MCP (Server-Sent Events). Con ARR
+configurado con `responseBufferLimit="0"`, las respuestas llegan al cliente tal cual las
+emite Node.
+
+### Pasos (resumen — el detalle completo con cada comando está en `deploy/iis/README.md`)
+
+1. **Instalar Node.js 22 LTS** en el servidor.
+2. **Obtener el código y compilarlo**: `git clone`, `npm ci`, `npm run build`.
+3. **Crear el fichero de configuración con el token**, fuera del repositorio (con ACL
+   restringida por SID), para no dejar el secreto en el árbol de archivos desplegado.
+4. **Probar el proceso a mano** antes de convertirlo en servicio (`node --env-file=... dist/server.js`,
+   confirmar `GET /health`).
+5. **Registrar el servicio de Windows con NSSM**, apuntando a `node dist/server.js`,
+   con `MCP_TRANSPORT=http`, `MCP_HOST=127.0.0.1` y el resto de variables.
+6. **Instalar IIS + los módulos ARR y URL Rewrite** (enlaces de descarga de Microsoft
+   en el README de `deploy/iis/`).
+7. **Crear el sitio en IIS**: una carpeta vacía que solo contiene `deploy/iis/web.config`,
+   con un pool sin runtime administrado (el sitio no ejecuta código .NET, solo reenvía).
+8. **Verificar**: `Invoke-RestMethod` contra `/health` y un `initialize` MCP contra `/mcp`
+   desde el dominio público del sitio.
+9. **Actualizar** cuando cambie el código o el swagger: parar el servicio, `git pull`,
+   `npm ci`, `npm run build`, reiniciar el servicio.
+
+El documento completo (`deploy/iis/README.md`) incluye los comandos PowerShell/NSSM
+exactos, la gestión de HTTPS, una sección de seguridad y una de resolución de problemas
+propia de IIS/ARR.
+
+**Pendiente de verificar en un Windows Server real** (listado también en ese README):
+que ARR acepte `web.config` con los módulos instalados, que el streaming SSE no se
+corte, la sintaxis exacta de los comandos NSSM/`icacls`/`New-Website` tal como se
+ejecutarían allí, y el comportamiento de reinicio automático del servicio.
+
+---
+
+## 7. Variables de entorno — referencia completa
+
+| Variable | Obligatoria | Default | Dónde se usa | Descripción |
+|---|---|---|---|---|
+| `PROACTIVANET_TOKEN` | **Sí** | — | cliente HTTP | Token de la API. Sin él, el proceso no arranca. |
+| `PROACTIVANET_HOST` | No | `celsoalexdiaz.proactivanet.com` | cliente HTTP | Host de la instancia de Proactivanet. |
+| `PROACTIVANET_BASE_PATH` | No | `/panet` | cliente HTTP | `/panet` = demo, `/proactivanet` = producción. |
+| `PROACTIVANET_SCHEME` | No | `https` | cliente HTTP | `http` solo para pruebas locales. |
+| `PROACTIVANET_TOKEN_PREFIX` | No | *(vacío)* | cliente HTTP | Texto antepuesto al token en `Authorization` (apiKey, no Bearer estándar). |
+| `PROACTIVANET_ACCEPT_LANGUAGE` | No | `es` | cliente HTTP | Header `Accept-Language` de cada petición. |
+| `MCP_TRANSPORT` | No | `stdio` | servidor | `http` para Docker/IIS; cualquier otro valor (u omitido) usa stdio. |
+| `MCP_HOST` | No | `127.0.0.1` | servidor (modo http) | Debe ser `0.0.0.0` dentro de un contenedor para ser alcanzable. |
+| `PORT` | No | `3000` | servidor (modo http) | Puerto del endpoint `/mcp` y `/health`. |
+
+El token (y en general cualquier secreto) **nunca se pega en texto plano** en chats,
+commits o logs: en Docker se inyecta vía `.env` (ignorado por git), y en IIS vía el
+fichero de configuración fuera del repositorio que describe `deploy/iis/README.md`.
+
+---
+
+## 8. Actualizar cuando Proactivanet publique un API nuevo
+
+1. Exportar el swagger actualizado (Administración → Gestión de accesos → API REST).
+2. Reemplazar `spec/swagger.json` con el nuevo export completo (no editar a mano).
+3. `npm run generate` y revisar el diff de `src/tools/generated/` antes de hacer commit.
+4. `npm run build && npm test`.
+5. Redeploy:
+   - Docker: `docker compose up -d --build`.
+   - IIS: parar el servicio NSSM, `git pull`, `npm ci`, `npm run build`, reiniciar el servicio.
+
+---
+
+## 9. Seguridad
+
+- El modo HTTP (Docker/IIS) **no tiene autenticación propia** en `/mcp`. Cualquiera que
+  alcance ese puerto puede operar la API de Proactivanet con el token configurado en el
+  servidor. Debe quedar detrás de una red protegida (VPN, IP allowlist) o un proxy con
+  su propia autenticación — nunca expuesto directo a Internet.
+- El token nunca se loguea: verificado con tests automáticos (`proactivanet-client.test.ts`)
+  y con una sesión MCP real (sección 4) en la que un token de prueba no aparece en
+  ninguna salida de `stdout`/`stderr`.
+- `spec/swagger.json` y el código fuente no entran en la imagen Docker final ni se
+  exponen por HTTP; solo viaja el `dist/` compilado.
+
+---
+
+## 10. Limitaciones conocidas
+
+- **Subida de adjuntos (`multipart/form-data`)**: 9 de las 680 tools corresponden a
+  endpoints de subida de ficheros (`CIs`, `Customers`, `Devices`, `Incidents`, `Kbs`,
+  `Mobiles`, `Pcs`, `Problems`, `RFCs`). El cliente HTTP actual solo envía JSON, así que
+  esas 9 tools fallarán con error de validación hasta que se añada soporte multipart al
+  cliente.
+- **Una sola instancia de Proactivanet por proceso**: el servidor crea un único cliente
+  HTTP a partir de las variables de entorno al arrancar. Para hablar con dos instancias
+  distintas (p. ej. demo y producción) a la vez, hoy se despliegan dos procesos/contenedores
+  separados, cada uno con su propio `.env` — no hay multiplexado dentro de un mismo
+  servidor todavía.
+- **Validación en vivo pendiente**: todo lo documentado aquí se probó con tokens de
+  prueba, sin red hacia `celsoalexdiaz.proactivanet.com`. La primera llamada real con un
+  token válido debe hacerse con cuidado (empezar por operaciones `GET` de solo lectura).
+
+---
+
+## 11. Resolución de problemas
+
+| Síntoma | Causa probable | Solución |
+|---|---|---|
+| El proceso termina al arrancar con "Falta PROACTIVANET_TOKEN" | No se definió la variable | Definirla en `.env` (Docker) o en el fichero de configuración del servicio (IIS) |
+| `npm run build` falla con errores de TypeScript | `node_modules` desactualizado o corrupto | `rm -rf node_modules && npm ci` |
+| `docker build` falla en `npm ci` con errores de TLS/certificado | Proxy de red que intercepta TLS (típico de sandboxes/CI) | No ocurre en un host normal con salida directa a npm registry; si el host sí tiene un proxy TLS, inyectar su CA (`NODE_EXTRA_CA_CERTS`) en el build |
+| Respuesta HTTP se corta o llega bufferizada (modo HTTP / IIS) | ARR sin `responseBufferLimit="0"` o usando iisnode | Usar la configuración de `deploy/iis/web.config` tal cual, no iisnode |
+| Una tool de subida de adjuntos falla con error de validación | Limitación conocida: sin soporte multipart | Ver [sección 10](#10-limitaciones-conocidas) |

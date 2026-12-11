@@ -4,6 +4,12 @@ Servidor [MCP](https://modelcontextprotocol.io) que expone el API REST de Proact
 (419 endpoints / 680 operaciones, generadas desde su swagger) como *tools* invocables
 por un LLM (Claude u otro cliente compatible con MCP).
 
+No añade funcionalidad nueva a Proactivanet: traduce 1 a 1 las operaciones que ya
+existen en su API para que un LLM pueda invocarlas. Sus límites son los de esa API.
+
+📘 **Manual completo con capturas, arquitectura y pasos de instalación**:
+[`docs/MANUAL_IMPLEMENTACION.md`](docs/MANUAL_IMPLEMENTACION.md)
+
 ## Estructura del repo
 
 ```
