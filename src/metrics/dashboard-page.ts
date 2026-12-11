@@ -401,7 +401,10 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     var total = s.hits + s.misses;
     setText("cache-stats", s.entries + " entradas · " + fmtBytes(s.bytes) + " · aciertos " + s.hits + "/" + total +
       (total > 0 ? " (" + fmtPct(s.hits / total) + ")" : "") + " · TTL " + describeTtl(s));
-    help.textContent = "Solo consultas GET correctas. Una escritura (crear, editar, borrar) desde el MCP vacía la caché de esa instancia" +
+    var reasons = s.missReasons ? Object.keys(s.missReasons).filter(function (k) { return s.missReasons[k] > 0; })
+      .map(function (k) { return k + " " + s.missReasons[k]; }) : [];
+    help.textContent = (reasons.length > 0 ? "Consultas que fueron a la API: " + reasons.join(" · ") + ". " : "") +
+      "Solo consultas GET correctas. Una escritura desde el MCP borra la caché de su recurso, de los recursos relacionados y lo que contenga el id modificado; los catálogos se conservan" +
       (s.invalidations > 0 ? " (" + s.invalidations + " entradas invalidadas así)" : "") +
       ". Los cambios hechos fuera del MCP pueden tardar en verse hasta el TTL de su tipo: operativo (tickets), inventario (PCs, CIs, usuarios...) o catálogo (tipos, estados, categorías...).";
     setRows("t-cache", c.entries);

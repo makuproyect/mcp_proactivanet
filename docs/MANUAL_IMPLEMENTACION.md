@@ -221,9 +221,13 @@ instancia, endpoint y parámetros) repetida dentro de ese plazo se responde desd
 (`src/cache/response-cache.ts`):
 
 - Solo respuestas GET correctas; los errores nunca se guardan.
-- Cualquier escritura correcta desde el MCP (POST/PUT/PATCH/DELETE) vacía la caché de esa
-  instancia. Los cambios hechos fuera del MCP (consola, otros usuarios) pueden tardar hasta el
-  TTL en verse.
+- Una escritura correcta desde el MCP (POST/PUT/PATCH/DELETE) borra la caché de su recurso, de
+  los recursos de su mismo ámbito (tickets; inventario; CMDB/servicios/contratos) y cualquier
+  entrada cuya ruta contenga el id modificado. Los catálogos (tipos, estados, prioridades...) se
+  conservan, salvo que la escritura sea en el propio catálogo (entonces se vacía la instancia).
+  Los cambios hechos fuera del MCP (consola, otros usuarios) pueden tardar hasta el TTL en verse.
+- El dashboard clasifica cada consulta que fue a la API: nueva, caducada, invalidada por
+  escritura u otros parámetros (mismo endpoint con otro limit, filtro o campos).
 - El resultado de la tool lo avisa al LLM con una línea `[Caché] Respuesta guardada hace N s`.
 - Límites: `CACHE_MAX_ENTRIES` (500) y `CACHE_MAX_MB` (20), con descarte LRU. Solo memoria.
 - El plazo depende de cuánto cambia cada tipo de elemento (clasificado por recurso del swagger):

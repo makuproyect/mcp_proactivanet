@@ -251,8 +251,8 @@ export function createMcpServer(
         if (isGet && !Buffer.isBuffer(data)) {
           cache.set(cacheInstance, tool.name, endpoint, { status, data, pagination, originalMs: elapsedSince(startedAt) }, tool.tag);
         }
-        // Una escritura puede cambiar cualquier listado de la instancia: se vacía su caché.
-        if (!isGet) cache.invalidateInstance(cacheInstance);
+        // Una escritura invalida su recurso, los de su ámbito y lo que contenga el id escrito.
+        if (!isGet) cache.invalidateForWrite(cacheInstance, tool.tag, Object.values(pathParams));
       }
       if (memoKey) recentServerErrors.delete(memoKey);
       recordCall({

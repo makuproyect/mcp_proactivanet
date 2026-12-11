@@ -16,10 +16,14 @@
  *
  * Reglas:
  * - Solo GET con respuesta correcta. Los errores nunca se guardan.
- * - Cualquier escritura correcta (POST/PUT/PATCH/DELETE) en una instancia vacía la caché de esa
- *   instancia: así nunca se sirve una lista anterior a un cambio hecho por el propio MCP. Los
- *   cambios hechos por otros (consola de Proactivanet, otros usuarios) pueden tardar hasta el TTL
- *   en verse.
+ * - Una escritura correcta (POST/PUT/PATCH/DELETE) desde el MCP borra (ver invalidateForWrite):
+ *   las entradas de su recurso, las de los recursos de su mismo ámbito (WRITE_SCOPES) y cualquier
+ *   entrada cuya ruta contenga el id escrito. Los catálogos de otros recursos se conservan. Una
+ *   escritura en un catálogo o en un recurso sin ámbito vacía la instancia entera. Así no se sirve
+ *   nada que el propio MCP haya podido cambiar. Los cambios hechos por otros (consola, otros
+ *   usuarios) pueden tardar hasta el TTL en verse.
+ * - Cada fallo de caché se clasifica (nueva, caducada, invalidada, otros parámetros) para el
+ *   dashboard: explica por qué una consulta fue a la API.
  * - Límites: CACHE_MAX_ENTRIES (default 500) y CACHE_MAX_MB (default 20). Al superarlos se
  *   descartan las entradas usadas hace más tiempo (LRU).
  * - Solo memoria: un reinicio la vacía. Nunca se escribe en disco.
@@ -44,6 +48,7 @@ export interface CachedResponse {
 interface Entry {
   readonly instance: string;
   readonly tool: string;
+  readonly tag: string;
   /** Método + ruta con valores + query, para mostrar (p. ej. "GET /api/Pcs?$limit=1"). */
   readonly endpoint: string;
   readonly response: CachedResponse;
@@ -80,6 +85,8 @@ export interface CacheStats {
   bytes: number;
   hits: number;
   misses: number;
+  /** Fallos por motivo: por qué la consulta tuvo que ir a la API. */
+  missReasons: Record<MissReason, number>;
   /** Entradas borradas por escrituras en la instancia. */
   invalidations: number;
   /** Vaciados manuales desde el dashboard. */
@@ -110,6 +117,31 @@ const CACHE_CLASSES: Readonly<Record<string, CacheClass>> = Object.fromEntries([
   ["Auth", "sin cache" as const],
 ]);
 
+/**
+ * Ámbitos de escritura: una escritura en un recurso invalida también los recursos de sus ámbitos,
+ * porque sus respuestas incluyen datos relacionados (p. ej. las incidencias de un usuario, el
+ * software de un PC). Conservador: ante la duda, el recurso va en el ámbito.
+ */
+const WRITE_SCOPES: ReadonlyArray<readonly string[]> = [
+  // Tickets y conocimiento
+  ["Incidents", "Problems", "RFCs", "TasksMilestones", "QuickIssues", "Kbs", "Users", "Technicians", "Groups", "Customers"],
+  // Inventario de hardware y software
+  ["Pcs", "Devices", "Mobiles", "Software", "SoftwareCategories", "HardwareClassifications", "WindowsKBs",
+    "WindowsUpdates", "Logins", "InventoryEvents", "NetDiscover", "SDPackages", "Users", "CIs", "DBMS", "Clusters", "Suppliers", "Locations"],
+  // CMDB, servicios, contratos y riesgos
+  ["CIs", "Portfolio", "Classifications", "Categories", "Contracts", "Suppliers", "Customers", "Risks", "Threats",
+    "MTAs", "DRPs", "AvailabilityViews", "CapacityViews", "Pcs", "Devices", "Mobiles"],
+];
+
+/** Recursos cuya caché invalida una escritura en `tag`, o null = toda la instancia. */
+export function tagsInvalidatedBy(tag: string): Set<string> | null {
+  const scopes = WRITE_SCOPES.filter((scope) => scope.includes(tag));
+  if (scopes.length === 0 || cacheClassOf(tag) === "catalogo") return null;
+  return new Set(scopes.flat());
+}
+
+export type MissReason = "nueva" | "caducada" | "invalidada por escritura" | "otros parámetros";
+
 export function cacheClassOf(tag: string): CacheClass {
   return CACHE_CLASSES[tag] ?? "operativo";
 }
@@ -138,6 +170,15 @@ export class ResponseCache {
   private totalBytes = 0;
   private hits = 0;
   private misses = 0;
+  private readonly missReasons: Record<MissReason, number> = {
+    "nueva": 0, "caducada": 0, "invalidada por escritura": 0, "otros parámetros": 0,
+  };
+  /** Claves borradas por escrituras (para clasificar el siguiente fallo). Acotado. */
+  private readonly invalidatedKeys = new Set<string>();
+  /** Claves que caducaron (idem). Acotado. */
+  private readonly expiredKeys = new Set<string>();
+  /** "instancia + método + ruta sin query" de lo guardado: detecta "otros parámetros". */
+  private readonly seenPaths = new Set<string>();
   private invalidations = 0;
   private clears = 0;
   private readonly sinceTs = Date.now();
@@ -201,8 +242,12 @@ export class ResponseCache {
     const entry = this.entries.get(key);
     const now = this.now();
     if (!entry || entry.expiresAt <= now) {
-      if (entry) this.delete(key, entry);
+      if (entry) {
+        this.delete(key, entry);
+        remember(this.expiredKeys, key);
+      }
       this.misses++;
+      this.missReasons[this.missReason(instance, endpoint, key)]++;
       return undefined;
     }
     // LRU: reinsertar la mueve al final del orden de inserción del Map.
@@ -215,6 +260,13 @@ export class ResponseCache {
   }
 
   /** `tag`: recurso del swagger (decide el TTL, ver ttlFor). */
+  private missReason(instance: string, endpoint: string, key: string): MissReason {
+    if (this.invalidatedKeys.delete(key)) return "invalidada por escritura";
+    if (this.expiredKeys.delete(key)) return "caducada";
+    if (this.seenPaths.has(pathKey(instance, endpoint))) return "otros parámetros";
+    return "nueva";
+  }
+
   set(instance: string, tool: string, endpoint: string, response: CachedResponse, tag = ""): void {
     if (!this.enabled) return;
     const { seconds, cacheClass } = this.ttlFor(tag);
@@ -226,22 +278,44 @@ export class ResponseCache {
     if (previous) this.delete(key, previous);
     const now = this.now();
     this.entries.set(key, {
-      instance, tool, endpoint, response, bytes, ttlSeconds: seconds, cacheClass,
+      instance, tool, tag, endpoint, response, bytes, ttlSeconds: seconds, cacheClass,
       storedAt: now,
       expiresAt: now + seconds * 1000,
       hits: 0,
       lastHitAt: null,
     });
     this.totalBytes += bytes;
+    this.invalidatedKeys.delete(key);
+    this.expiredKeys.delete(key);
+    remember(this.seenPaths, pathKey(instance, endpoint));
     this.evict();
   }
 
   /** Vacía las entradas de una instancia (tras una escritura). Devuelve cuántas borró. */
   invalidateInstance(instance: string): number {
+    return this.invalidateWhere((entry) => entry.instance === instance);
+  }
+
+  /**
+   * Tras una escritura correcta en `tag` con los ids de su ruta: borra las entradas de los recursos
+   * de su ámbito (tagsInvalidatedBy) y las que contienen alguno de esos ids. Devuelve cuántas borró.
+   */
+  invalidateForWrite(instance: string, tag: string, ids: ReadonlyArray<string | number>): number {
+    const tags = tagsInvalidatedBy(tag);
+    if (tags === null) return this.invalidateInstance(instance);
+    const idTexts = ids.map((id) => encodeURIComponent(String(id)).toLowerCase()).filter((id) => id.length >= 8);
+    return this.invalidateWhere((entry) => entry.instance === instance && (
+      tags.has(entry.tag) || entry.tag === "" ||
+      idTexts.some((id) => entry.endpoint.toLowerCase().includes(id))
+    ));
+  }
+
+  private invalidateWhere(match: (entry: Entry) => boolean): number {
     let removed = 0;
     for (const [key, entry] of this.entries) {
-      if (entry.instance === instance) {
+      if (match(entry)) {
         this.delete(key, entry);
+        remember(this.invalidatedKeys, key);
         removed++;
       }
     }
@@ -301,11 +375,30 @@ export class ResponseCache {
       bytes: live.reduce((sum, e) => sum + e.bytes, 0),
       hits: this.hits,
       misses: this.misses,
+      missReasons: { ...this.missReasons },
       invalidations: this.invalidations,
       clears: this.clears,
       sinceTs: this.sinceTs,
     };
   }
+}
+
+const MAX_TRACKED_KEYS = 2000;
+
+/** Añade a un Set acotado (descarta los más antiguos). */
+function remember(set: Set<string>, key: string): void {
+  set.delete(key);
+  set.add(key);
+  if (set.size > MAX_TRACKED_KEYS) {
+    const oldest = set.values().next().value;
+    if (oldest !== undefined) set.delete(oldest);
+  }
+}
+
+/** "instancia + GET /api/Pcs" sin query: identifica el endpoint con independencia de los parámetros. */
+function pathKey(instance: string, endpoint: string): string {
+  const q = endpoint.indexOf("?");
+  return `${instance}\u0000${q >= 0 ? endpoint.slice(0, q) : endpoint}`;
 }
 
 /** Texto del endpoint con valores, para clave y para mostrar: "GET /api/Pcs/123?$limit=1&$sort=Name". */

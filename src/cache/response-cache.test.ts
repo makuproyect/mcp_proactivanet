@@ -94,3 +94,47 @@ test("CACHE_TTL_SECONDS=0 apaga todo y los ajustes mal escritos se rechazan", ()
   assert.equal(off.ttlFor("Priorities").seconds, 0);
   assert.throws(() => ResponseCache.fromEnv({ CACHE_TTL_SECONDS: "60", CACHE_TTL_OVERRIDES: "Incidents:15" }), /Tag=segundos/);
 });
+
+test("escritura selectiva: conserva catálogos y recursos de otro ámbito; borra su ámbito y el id escrito", () => {
+  const cache = ResponseCache.fromEnv({ CACHE_TTL_SECONDS: "60" });
+  const r = { status: 200, data: [1] };
+  const id = "3fa85f64-5717-4562-b3fc-2c963f66afa6";
+  cache.set("a", "priorities_get", "GET /api/Priorities", r, "Priorities");
+  cache.set("a", "mobiles_get", "GET /api/Mobiles?$limit=50", r, "Mobiles");
+  cache.set("a", "devices_get", "GET /api/Devices", r, "Devices");
+  cache.set("a", "incidents_get", "GET /api/Incidents", r, "Incidents");
+  cache.set("a", "kbs_get_by_id", `GET /api/Kbs/${id}`, r, "Kbs");
+  cache.set("b", "mobiles_get", "GET /api/Mobiles?$limit=50", r, "Mobiles");
+
+  // PATCH a un móvil: cae el ámbito inventario (Mobiles, Devices) y nada más.
+  assert.equal(cache.invalidateForWrite("a", "Mobiles", ["0d6c04f6-a708-49a0-962a-45d0cbb3bef4"]), 2);
+  assert.ok(cache.get("a", "GET /api/Priorities"));
+  assert.ok(cache.get("a", "GET /api/Incidents"));
+  assert.ok(cache.get("b", "GET /api/Mobiles?$limit=50"), "otra instancia intacta");
+  assert.equal(cache.get("a", "GET /api/Devices"), undefined);
+
+  // Escritura en un recurso de otro ámbito cuya ruta lleva un id cacheado: borra esa entrada.
+  cache.invalidateForWrite("a", "Risks", [id]);
+  assert.equal(cache.get("a", `GET /api/Kbs/${id}`), undefined);
+
+  // Escritura en un catálogo: toda la instancia.
+  cache.invalidateForWrite("a", "Priorities", []);
+  assert.equal(cache.get("a", "GET /api/Priorities"), undefined);
+});
+
+test("motivo de cada fallo de caché", () => {
+  const c = clock();
+  const cache = new ResponseCache(60, 500, 20 * 1024 * 1024, c.now);
+  const r = { status: 200, data: [1] };
+  cache.get("a", "GET /api/Incidents");                     // nueva
+  cache.set("a", "t", "GET /api/Incidents", r, "Incidents");
+  cache.get("a", "GET /api/Incidents?$limit=5");            // otros parámetros
+  cache.invalidateForWrite("a", "Incidents", []);
+  cache.get("a", "GET /api/Incidents");                     // invalidada por escritura
+  cache.set("a", "t", "GET /api/Incidents", r, "Incidents");
+  c.advance(61_000);
+  cache.get("a", "GET /api/Incidents");                     // caducada
+  assert.deepEqual(cache.stats().missReasons, {
+    "nueva": 1, "otros parámetros": 1, "invalidada por escritura": 1, "caducada": 1,
+  });
+});
