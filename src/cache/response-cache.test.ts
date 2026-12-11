@@ -70,7 +70,7 @@ test("TTL según el tipo de elemento: operativo, inventario, catálogo, ajustes 
   const cache = ResponseCache.fromEnv({ CACHE_TTL_SECONDS: "60", CACHE_TTL_OVERRIDES: "Incidents=15, pcs=900" });
   (cache as unknown as { now: () => number }).now = () => now;
   assert.deepEqual(cache.ttlFor("Problems"), { seconds: 60, cacheClass: "operativo" });
-  assert.deepEqual(cache.ttlFor("Devices"), { seconds: 300, cacheClass: "inventario" });
+  assert.deepEqual(cache.ttlFor("Devices"), { seconds: 900, cacheClass: "inventario" });
   assert.deepEqual(cache.ttlFor("Priorities"), { seconds: 1800, cacheClass: "catalogo" });
   assert.deepEqual(cache.ttlFor("Incidents"), { seconds: 15, cacheClass: "ajuste" });
   assert.deepEqual(cache.ttlFor("Pcs"), { seconds: 900, cacheClass: "ajuste" });
@@ -137,4 +137,31 @@ test("motivo de cada fallo de caché", () => {
   assert.deepEqual(cache.stats().missReasons, {
     "nueva": 1, "otros parámetros": 1, "invalidada por escritura": 1, "caducada": 1,
   });
+});
+
+test("histórico: archivados y cerrados con TTL largo; lo archivado sobrevive a escrituras del ámbito", async () => {
+  const { historyKind } = await import("./response-cache.js");
+  assert.equal(historyKind("GET /api/Incidents?$limit=100&Archived=true"), "archivado");
+  assert.equal(historyKind("GET /api/Problems?Status=ClosedAndSolved,ClosedNotSolved"), "cerrados");
+  assert.equal(historyKind("GET /api/Incidents?Status=Closed,Assigned"), undefined);
+  assert.equal(historyKind("GET /api/Incidents"), undefined);
+
+  const c = clock();
+  const cache = new ResponseCache(60, 500, 50 * 1024 * 1024, c.now);
+  const r = { status: 200, data: [1] };
+  const archived = "GET /api/Incidents?Archived=true";
+  const closed = "GET /api/Incidents?Status=Closed";
+  cache.set("a", "incidents_get", archived, r, "Incidents");
+  cache.set("a", "incidents_get", closed, r, "Incidents");
+  cache.set("a", "incidents_get", "GET /api/Incidents", r, "Incidents");
+  c.advance(30 * 60_000);
+  assert.ok(cache.get("a", archived), "sigue a los 30 min");
+  assert.ok(cache.get("a", closed));
+  assert.equal(cache.get("a", "GET /api/Incidents"), undefined, "lo operativo caducó");
+  assert.match(cache.list().find((e) => e.endpoint === archived)?.cacheClass ?? "", /histórico/);
+
+  // PATCH a otra incidencia: cae la lista de cerradas, no la de archivadas.
+  cache.invalidateForWrite("a", "Incidents", ["0d6c04f6-a708-49a0-962a-45d0cbb3bef4"]);
+  assert.ok(cache.get("a", archived));
+  assert.equal(cache.get("a", closed), undefined);
 });

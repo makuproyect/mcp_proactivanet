@@ -600,7 +600,7 @@ async function main(): Promise<void> {
     {
       const t = responseCache.ttlSummary();
       const extra = Object.entries(t.overrides).map(([k, v]) => `${k}=${v}`).join(", ");
-      console.error(`Caché de consultas GET activada: operativo ${t.operativo} s, inventario ${t.inventario} s, catálogo ${t.catalogo} s${extra ? ` (ajustes: ${extra})` : ""}; máx. ${responseCache.maxEntries} entradas.`);
+      console.error(`Caché de consultas GET activada: operativo ${t.operativo} s, inventario ${t.inventario} s, catálogo ${t.catalogo} s, histórico ${t.historico} s${extra ? ` (ajustes: ${extra})` : ""}; máx. ${responseCache.maxEntries} entradas.`);
     }
   }
 

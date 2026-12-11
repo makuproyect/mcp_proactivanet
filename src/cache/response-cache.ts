@@ -8,9 +8,13 @@
  * El plazo depende de cuánto cambia cada tipo de elemento (tag del swagger, ver CACHE_CLASSES):
  * - operativo (incidencias, problemas, cambios, tareas...): CACHE_TTL_SECONDS.
  * - inventario (PCs, dispositivos, software, CIs, usuarios...; cambian con cada inventario):
- *   CACHE_TTL_INVENTORY_SECONDS (default 300).
+ *   CACHE_TTL_INVENTORY_SECONDS (default 900). Incluye la vista completa de PCs y dispositivos.
  * - catálogo (tipos, estados, prioridades, categorías, campos personalizados, ubicaciones...;
  *   configuración que casi nunca cambia): CACHE_TTL_CATALOG_SECONDS (default 1800).
+ * - histórico: listados de tickets archivados (Archived=true) o solo en estados finales
+ *   (Status=Closed, Rejected...): CACHE_TTL_HISTORY_SECONDS (default 3600). Lo archivado además
+ *   sobrevive a las escrituras de su ámbito (solo cae si la escritura lleva su id); las listas
+ *   de cerrados sí se invalidan (cerrar un ticket desde el MCP las cambia).
  * - CACHE_TTL_OVERRIDES="Incidents=15,Pcs=900,Auth=0": segundos por tag; 0 = no cachear ese tag.
  * Con CACHE_TTL_SECONDS=0 (o sin definir) la caché está apagada entera, sean cuales sean las demás.
  *
@@ -54,6 +58,8 @@ interface Entry {
   readonly response: CachedResponse;
   readonly ttlSeconds: number;
   readonly cacheClass: string;
+  /** Archivado: no lo borran las escrituras del ámbito, solo las que llevan su id. */
+  readonly durable: boolean;
   readonly bytes: number;
   readonly storedAt: number;
   readonly expiresAt: number;
@@ -78,7 +84,7 @@ export interface CacheEntryView {
 export interface CacheStats {
   enabled: boolean;
   ttlSeconds: number;
-  ttlByClass: { operativo: number; inventario: number; catalogo: number; overrides: Record<string, number> };
+  ttlByClass: { operativo: number; inventario: number; catalogo: number; historico: number; overrides: Record<string, number> };
   maxEntries: number;
   maxBytes: number;
   entries: number;
@@ -94,7 +100,27 @@ export interface CacheStats {
   sinceTs: number;
 }
 
-export type CacheClass = "operativo" | "inventario" | "catalogo" | "sin cache";
+export type CacheClass = "operativo" | "inventario" | "catalogo" | "histórico" | "sin cache";
+
+/** Estados finales de incidencias, problemas y cambios (filtro Status). */
+const FINAL_STATUSES = new Set(["closed", "rejected", "closedandsolved", "closednotsolved"]);
+
+/**
+ * Consulta de histórico: "archivado" (Archived=true) o "cerrados" (Status solo con estados
+ * finales y sin pedir archivados=false explícito). undefined si no lo es.
+ */
+export function historyKind(endpoint: string): "archivado" | "cerrados" | undefined {
+  const q = endpoint.indexOf("?");
+  if (!endpoint.startsWith("GET ") || q < 0) return undefined;
+  const params = new URLSearchParams(endpoint.slice(q + 1));
+  if ((params.get("Archived") ?? "").toLowerCase() === "true") return "archivado";
+  const status = params.get("Status");
+  if (status) {
+    const values = status.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+    if (values.length > 0 && values.every((v) => FINAL_STATUSES.has(v))) return "cerrados";
+  }
+  return undefined;
+}
 
 /** Tags (recursos del swagger) por clase. Los que no aparecen son "operativo". */
 const CACHE_CLASSES: Readonly<Record<string, CacheClass>> = Object.fromEntries([
@@ -187,11 +213,12 @@ export class ResponseCache {
     /** TTL de la clase "operativo" (CACHE_TTL_SECONDS). 0 = caché apagada. */
     readonly ttlSeconds: number,
     readonly maxEntries = 500,
-    readonly maxBytes = 20 * 1024 * 1024,
+    readonly maxBytes = 50 * 1024 * 1024,
     private readonly now: () => number = Date.now,
-    readonly inventoryTtlSeconds = 300,
+    readonly inventoryTtlSeconds = 900,
     readonly catalogTtlSeconds = 1800,
     private readonly overrides: ReadonlyMap<string, number> = new Map(),
+    readonly historyTtlSeconds = 3600,
   ) {}
 
   /** TTL en segundos para un tag (recurso) y su clase. 0 = no se cachea. */
@@ -208,11 +235,12 @@ export class ResponseCache {
   }
 
   /** Resumen de TTL por clase y ajustes, para el log de arranque y el dashboard. */
-  ttlSummary(): { operativo: number; inventario: number; catalogo: number; overrides: Record<string, number> } {
+  ttlSummary(): { operativo: number; inventario: number; catalogo: number; historico: number; overrides: Record<string, number> } {
     return {
       operativo: this.ttlSeconds,
       inventario: this.inventoryTtlSeconds,
       catalogo: this.catalogTtlSeconds,
+      historico: this.historyTtlSeconds,
       overrides: Object.fromEntries(this.overrides),
     };
   }
@@ -221,10 +249,11 @@ export class ResponseCache {
   static fromEnv(env: Env): ResponseCache {
     const ttl = positiveInt(env.CACHE_TTL_SECONDS, 0, "CACHE_TTL_SECONDS");
     const maxEntries = Math.max(1, positiveInt(env.CACHE_MAX_ENTRIES, 500, "CACHE_MAX_ENTRIES"));
-    const maxMb = Math.max(1, positiveInt(env.CACHE_MAX_MB, 20, "CACHE_MAX_MB"));
-    const inventory = positiveInt(env.CACHE_TTL_INVENTORY_SECONDS, 300, "CACHE_TTL_INVENTORY_SECONDS");
+    const maxMb = Math.max(1, positiveInt(env.CACHE_MAX_MB, 50, "CACHE_MAX_MB"));
+    const inventory = positiveInt(env.CACHE_TTL_INVENTORY_SECONDS, 900, "CACHE_TTL_INVENTORY_SECONDS");
     const catalog = positiveInt(env.CACHE_TTL_CATALOG_SECONDS, 1800, "CACHE_TTL_CATALOG_SECONDS");
-    return new ResponseCache(ttl, maxEntries, maxMb * 1024 * 1024, Date.now, inventory, catalog, parseOverrides(env.CACHE_TTL_OVERRIDES));
+    const history = positiveInt(env.CACHE_TTL_HISTORY_SECONDS, 3600, "CACHE_TTL_HISTORY_SECONDS");
+    return new ResponseCache(ttl, maxEntries, maxMb * 1024 * 1024, Date.now, inventory, catalog, parseOverrides(env.CACHE_TTL_OVERRIDES), history);
   }
 
   get enabled(): boolean {
@@ -269,16 +298,23 @@ export class ResponseCache {
 
   set(instance: string, tool: string, endpoint: string, response: CachedResponse, tag = ""): void {
     if (!this.enabled) return;
-    const { seconds, cacheClass } = this.ttlFor(tag);
-    if (seconds <= 0) return;
+    let { seconds, cacheClass } = this.ttlFor(tag) as { seconds: number; cacheClass: string };
+    if (seconds <= 0) return; // recurso sin caché (Auth o ajuste a 0)
+    const history = historyKind(endpoint);
+    if (history && this.historyTtlSeconds > 0) {
+      seconds = this.historyTtlSeconds;
+      cacheClass = `histórico (${history})`;
+    }
     const bytes = Buffer.byteLength(JSON.stringify(response.data ?? null), "utf8") + endpoint.length;
-    if (bytes > this.maxBytes / 4) return; // una sola respuesta enorme no debe vaciar el resto
+    // Una sola respuesta enorme no debe ocupar más de la mitad (p. ej. una página de 1000 PCs con
+    // todos sus campos cabe con el límite por defecto de 50 MB).
+    if (bytes > this.maxBytes / 2) return;
     const key = ResponseCache.key(instance, endpoint);
     const previous = this.entries.get(key);
     if (previous) this.delete(key, previous);
     const now = this.now();
     this.entries.set(key, {
-      instance, tool, tag, endpoint, response, bytes, ttlSeconds: seconds, cacheClass,
+      instance, tool, tag, endpoint, response, bytes, ttlSeconds: seconds, cacheClass, durable: history === "archivado",
       storedAt: now,
       expiresAt: now + seconds * 1000,
       hits: 0,
@@ -305,7 +341,7 @@ export class ResponseCache {
     if (tags === null) return this.invalidateInstance(instance);
     const idTexts = ids.map((id) => encodeURIComponent(String(id)).toLowerCase()).filter((id) => id.length >= 8);
     return this.invalidateWhere((entry) => entry.instance === instance && (
-      tags.has(entry.tag) || entry.tag === "" ||
+      ((tags.has(entry.tag) || entry.tag === "") && !entry.durable) ||
       idTexts.some((id) => entry.endpoint.toLowerCase().includes(id))
     ));
   }

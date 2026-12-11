@@ -413,7 +413,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   function describeTtl(s) {
     var t = s.ttlByClass;
     if (!t) return s.ttlSeconds + " s";
-    var text = "operativo " + t.operativo + " s, inventario " + t.inventario + " s, catálogo " + t.catalogo + " s";
+    var text = "operativo " + t.operativo + " s, inventario " + t.inventario + " s, catálogo " + t.catalogo + " s" + (t.historico !== undefined ? ", histórico " + t.historico + " s" : "");
     var extra = Object.keys(t.overrides || {}).map(function (k) { return k + "=" + t.overrides[k]; });
     return extra.length > 0 ? text + " (ajustes: " + extra.join(", ") + ")" : text;
   }

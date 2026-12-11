@@ -229,13 +229,14 @@ instancia, endpoint y parámetros) repetida dentro de ese plazo se responde desd
 - El dashboard clasifica cada consulta que fue a la API: nueva, caducada, invalidada por
   escritura u otros parámetros (mismo endpoint con otro limit, filtro o campos).
 - El resultado de la tool lo avisa al LLM con una línea `[Caché] Respuesta guardada hace N s`.
-- Límites: `CACHE_MAX_ENTRIES` (500) y `CACHE_MAX_MB` (20), con descarte LRU. Solo memoria.
+- Límites: `CACHE_MAX_ENTRIES` (500) y `CACHE_MAX_MB` (50), con descarte LRU. Solo memoria.
 - El plazo depende de cuánto cambia cada tipo de elemento (clasificado por recurso del swagger):
 
   | Tipo | Ejemplos | Plazo |
   |---|---|---|
   | operativo | Incidents, Problems, RFCs, TasksMilestones, QuickIssues | `CACHE_TTL_SECONDS` |
-  | inventario | Pcs, Devices, Software, CIs, Users, Contracts, Suppliers | `CACHE_TTL_INVENTORY_SECONDS` (300) |
+  | inventario | Pcs, Devices, Software, CIs, Users, Contracts, Suppliers | `CACHE_TTL_INVENTORY_SECONDS` (900) |
+  | histórico | Incidents/Problems/RFCs con `Archived=true` o solo estados finales (`Status=Closed`...) | `CACHE_TTL_HISTORY_SECONDS` (3600) |
   | catálogo | Types, Status, Priorities, Categories, CustomFields, Locations, SLAs | `CACHE_TTL_CATALOG_SECONDS` (1800) |
   | sin caché | Auth | — |
 
