@@ -226,6 +226,19 @@ instancia, endpoint y parámetros) repetida dentro de ese plazo se responde desd
   TTL en verse.
 - El resultado de la tool lo avisa al LLM con una línea `[Caché] Respuesta guardada hace N s`.
 - Límites: `CACHE_MAX_ENTRIES` (500) y `CACHE_MAX_MB` (20), con descarte LRU. Solo memoria.
+- El plazo depende de cuánto cambia cada tipo de elemento (clasificado por recurso del swagger):
+
+  | Tipo | Ejemplos | Plazo |
+  |---|---|---|
+  | operativo | Incidents, Problems, RFCs, TasksMilestones, QuickIssues | `CACHE_TTL_SECONDS` |
+  | inventario | Pcs, Devices, Software, CIs, Users, Contracts, Suppliers | `CACHE_TTL_INVENTORY_SECONDS` (300) |
+  | catálogo | Types, Status, Priorities, Categories, CustomFields, Locations, SLAs | `CACHE_TTL_CATALOG_SECONDS` (1800) |
+  | sin caché | Auth | — |
+
+  `CACHE_TTL_OVERRIDES=Incidents=15,Pcs=900` ajusta recursos concretos (0 = no cachear). Con
+  `CACHE_TTL_SECONDS` vacío o 0 la caché está apagada entera. La tabla de caché del dashboard
+  muestra el tipo y el TTL de cada entrada. Si se cambia un catálogo desde la consola de
+  Proactivanet, se puede ver al instante pulsando «Vaciar caché».
 
 **Errores internos de Proactivanet (5xx).** Algunos endpoints fallan en el propio Proactivanet
 para registros concretos. Por ejemplo, `GET /api/Incidents/{id}/sources` responde `500 "El objeto

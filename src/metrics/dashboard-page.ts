@@ -365,6 +365,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     { key: "endpoint", label: "Endpoint (con parámetros)", firstDir: "asc", value: function (c) { return c.endpoint; }, text: function (c) { return c.endpoint; }, cls: function () { return "mono"; } },
     { key: "tool", label: "Tool", firstDir: "asc", value: function (c) { return c.tool; }, text: function (c) { return c.tool; } },
     { key: "instance", label: "Instancia", firstDir: "asc", value: function (c) { return c.instance; }, text: function (c) { return orDash(c.instance); } },
+    { key: "cacheClass", label: "Tipo (TTL)", firstDir: "asc", value: function (c) { return c.cacheClass; }, text: function (c) { return orDash(c.cacheClass) + " (" + c.ttlSeconds + " s)"; } },
     { key: "storedAt", label: "Guardada", value: function (c) { return c.storedAt; }, text: function (c) { return fmtTime(c.storedAt); } },
     { key: "expiresAt", label: "Caduca en", num: true, firstDir: "asc", value: function (c) { return c.expiresAt; }, text: function (c) { return Math.max(0, Math.round((c.expiresAt - Date.now()) / 1000)) + " s"; } },
     { key: "hits", label: "Aciertos", num: true, value: function (c) { return c.hits; }, text: function (c) { return String(c.hits); } },
@@ -399,11 +400,19 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     btn.style.display = "";
     var total = s.hits + s.misses;
     setText("cache-stats", s.entries + " entradas · " + fmtBytes(s.bytes) + " · aciertos " + s.hits + "/" + total +
-      (total > 0 ? " (" + fmtPct(s.hits / total) + ")" : "") + " · TTL " + s.ttlSeconds + " s");
+      (total > 0 ? " (" + fmtPct(s.hits / total) + ")" : "") + " · TTL " + describeTtl(s));
     help.textContent = "Solo consultas GET correctas. Una escritura (crear, editar, borrar) desde el MCP vacía la caché de esa instancia" +
       (s.invalidations > 0 ? " (" + s.invalidations + " entradas invalidadas así)" : "") +
-      ". Los cambios hechos fuera del MCP pueden tardar hasta " + s.ttlSeconds + " s en verse.";
+      ". Los cambios hechos fuera del MCP pueden tardar en verse hasta el TTL de su tipo: operativo (tickets), inventario (PCs, CIs, usuarios...) o catálogo (tipos, estados, categorías...).";
     setRows("t-cache", c.entries);
+  }
+
+  function describeTtl(s) {
+    var t = s.ttlByClass;
+    if (!t) return s.ttlSeconds + " s";
+    var text = "operativo " + t.operativo + " s, inventario " + t.inventario + " s, catálogo " + t.catalogo + " s";
+    var extra = Object.keys(t.overrides || {}).map(function (k) { return k + "=" + t.overrides[k]; });
+    return extra.length > 0 ? text + " (ajustes: " + extra.join(", ") + ")" : text;
   }
 
   function setBanner(message) {

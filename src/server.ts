@@ -308,7 +308,7 @@ export function createMcpServer(
           console.error(`PATCH ${tool.name}: la API rechazó {operations: [...]}; reintento con el array sin envolver: ${worked ? "aceptado" : "también rechazado"}.`);
         }));
         if (isGet && !Buffer.isBuffer(data)) {
-          cache.set(cacheInstance, tool.name, endpoint, { status, data, pagination, originalMs: elapsedSince(startedAt) });
+          cache.set(cacheInstance, tool.name, endpoint, { status, data, pagination, originalMs: elapsedSince(startedAt) }, tool.tag);
         }
         // Una escritura puede cambiar cualquier listado de la instancia: se vacía su caché.
         if (!isGet) cache.invalidateInstance(cacheInstance);
@@ -329,7 +329,7 @@ export function createMcpServer(
       const notes: string[] = [];
       if (hit) {
         notes.push(
-          `[Caché] Respuesta guardada hace ${Math.round(hit.ageMs / 1000)} s (caché de ${cache.ttlSeconds} s): ` +
+          `[Caché] Respuesta guardada hace ${Math.round(hit.ageMs / 1000)} s (caché de ${hit.ttlSeconds} s para este tipo de elemento): ` +
             "puede no incluir cambios hechos fuera de este MCP en ese intervalo.",
         );
       }
@@ -651,7 +651,11 @@ async function main(): Promise<void> {
   // Lanza si CACHE_* no son números válidos.
   responseCache = ResponseCache.fromEnv(process.env);
   if (responseCache.enabled) {
-    console.error(`Caché de consultas GET activada: ${responseCache.ttlSeconds} s (máx. ${responseCache.maxEntries} entradas).`);
+    {
+      const t = responseCache.ttlSummary();
+      const extra = Object.entries(t.overrides).map(([k, v]) => `${k}=${v}`).join(", ");
+      console.error(`Caché de consultas GET activada: operativo ${t.operativo} s, inventario ${t.inventario} s, catálogo ${t.catalogo} s${extra ? ` (ajustes: ${extra})` : ""}; máx. ${responseCache.maxEntries} entradas.`);
+    }
   }
 
   // Métricas: carga el histórico (METRICS_LOG_PATH) antes de atender llamadas. No lanza.

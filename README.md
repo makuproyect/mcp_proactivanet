@@ -139,6 +139,7 @@ multi-tenant también se pueden gestionar desde el panel `/admin`, ver más abaj
 | `OAUTH_ISSUER` / `OAUTH_USER` / `OAUTH_PASSWORD` | No | *(deshabilitado)* | Las tres activan OAuth: conector personalizado en el chat de Claude (claude.ai/app) con pantalla de login. Ver `deploy/npm/README.md` |
 | `DASHBOARD_USER` / `DASHBOARD_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan `/dashboard` con Basic Auth. Solo en modo `http` |
 | `CACHE_TTL_SECONDS` | No | *(desactivada)* | Caché de consultas GET en memoria, en segundos (p. ej. `60`). Se ve y se vacía en `/dashboard` |
+| `CACHE_TTL_INVENTORY_SECONDS` / `CACHE_TTL_CATALOG_SECONDS` | No | `300` / `1800` | Plazo de caché para inventario (PCs, CIs...) y catálogos (tipos, estados...). `CACHE_TTL_OVERRIDES=Incidents=15,Pcs=900` ajusta por recurso |
 | `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | Fichero JSONL donde se añaden las métricas. Contiene IPs: protegerlo |
 | `PROACTIVANET_INSTANCES` | No | *(instancia única)* | Lista `demo,prod` → sirve varios Proactivanet por URL (`/mcp/<id>`). Ver sección de abajo |
 | `ADMIN_USER` / `ADMIN_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan el panel `/admin` (dar de alta/editar/borrar instancias desde el navegador) |

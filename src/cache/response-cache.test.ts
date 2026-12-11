@@ -64,3 +64,33 @@ test("describeEndpoint: ruta con valores y query ordenada", () => {
 test("variables inválidas: no arranca", () => {
   assert.throws(() => ResponseCache.fromEnv({ CACHE_TTL_SECONDS: "abc" }), /CACHE_TTL_SECONDS/);
 });
+
+test("TTL según el tipo de elemento: operativo, inventario, catálogo, ajustes y sin caché", () => {
+  let now = 1_000_000;
+  const cache = ResponseCache.fromEnv({ CACHE_TTL_SECONDS: "60", CACHE_TTL_OVERRIDES: "Incidents=15, pcs=900" });
+  (cache as unknown as { now: () => number }).now = () => now;
+  assert.deepEqual(cache.ttlFor("Problems"), { seconds: 60, cacheClass: "operativo" });
+  assert.deepEqual(cache.ttlFor("Devices"), { seconds: 300, cacheClass: "inventario" });
+  assert.deepEqual(cache.ttlFor("Priorities"), { seconds: 1800, cacheClass: "catalogo" });
+  assert.deepEqual(cache.ttlFor("Incidents"), { seconds: 15, cacheClass: "ajuste" });
+  assert.deepEqual(cache.ttlFor("Pcs"), { seconds: 900, cacheClass: "ajuste" });
+  assert.equal(cache.ttlFor("Auth").seconds, 0);
+
+  const r = { status: 200, data: [1] };
+  cache.set("a", "priorities_get", "GET /api/Priorities", r, "Priorities");
+  cache.set("a", "problems_get", "GET /api/Problems", r, "Problems");
+  cache.set("a", "auth_get", "GET /api/Auth", r, "Auth");
+  assert.equal(cache.get("a", "GET /api/Auth"), undefined);
+  now += 61_000;
+  assert.equal(cache.get("a", "GET /api/Problems"), undefined);
+  assert.equal(cache.get("a", "GET /api/Priorities")?.ttlSeconds, 1800);
+  // Una escritura sigue vaciando todo, también los catálogos.
+  cache.invalidateInstance("a");
+  assert.equal(cache.get("a", "GET /api/Priorities"), undefined);
+});
+
+test("CACHE_TTL_SECONDS=0 apaga todo y los ajustes mal escritos se rechazan", () => {
+  const off = ResponseCache.fromEnv({ CACHE_TTL_CATALOG_SECONDS: "3600" });
+  assert.equal(off.ttlFor("Priorities").seconds, 0);
+  assert.throws(() => ResponseCache.fromEnv({ CACHE_TTL_SECONDS: "60", CACHE_TTL_OVERRIDES: "Incidents:15" }), /Tag=segundos/);
+});
