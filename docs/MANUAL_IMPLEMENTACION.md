@@ -227,6 +227,19 @@ instancia, endpoint y parámetros) repetida dentro de ese plazo se responde desd
 - El resultado de la tool lo avisa al LLM con una línea `[Caché] Respuesta guardada hace N s`.
 - Límites: `CACHE_MAX_ENTRIES` (500) y `CACHE_MAX_MB` (20), con descarte LRU. Solo memoria.
 
+**Errores internos de Proactivanet (5xx).** Algunos endpoints fallan en el propio Proactivanet
+para registros concretos. Por ejemplo, `GET /api/Incidents/{id}/sources` responde `500 "El objeto
+que acepta valores Null debe tener un valor"`, una excepción de .NET al leer un campo vacío de
+ese registro. No depende de los parámetros que envía el MCP: el endpoint solo exige el id. Para
+que el LLM no lo reintente en bucle:
+- El mensaje de error le indica que no repita la llamada, que continúe con los demás registros y
+  que informe de cuál falló.
+- Si repite la misma consulta GET en menos de 60 s, se le devuelve el mismo error sin volver a
+  llamar a la API. En el dashboard aparece como "error (repetido)". No aplica a `503`
+  (sobrecarga, sí tiene sentido reintentar más tarde) ni a escrituras.
+- El dashboard muestra la **ruta real con el id** (columna "Ruta (con id)"), sin querystring,
+  para identificar el registro que falla y reportarlo a Proactivanet.
+
 **Depuración desde el dashboard** (sección 12):
 - Filtro **Desde** para todo el panel, con botones *Todo*, *Última hora*, *Últimos 15 min* y
   *Desde ahora*. Este último sirve para comprobar si un error deja de aparecer después de un

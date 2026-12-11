@@ -199,6 +199,26 @@ function describeError(err: unknown, secrets: readonly string[]): string {
 /** Caché de respuestas GET (desactivada salvo CACHE_TTL_SECONDS > 0). La sustituye main(). */
 let responseCache = new ResponseCache(0);
 
+/**
+ * Errores 5xx recientes de consultas GET, por instancia + endpoint. Si el LLM repite la misma
+ * consulta que acaba de fallar con un error interno de Proactivanet, se le devuelve el mismo error
+ * sin volver a llamar a la API (reintentarla no lo arregla y solo carga el servidor). Siempre
+ * activo, independiente de CACHE_TTL_SECONDS. No aplica a 503 (sobrecarga, sí tiene sentido
+ * reintentar más tarde) ni a escrituras.
+ */
+const SERVER_ERROR_MEMO_MS = 60_000;
+const recentServerErrors = new Map<string, { message: string; status: number; at: number }>();
+
+function rememberServerError(key: string, status: number, message: string): void {
+  if (recentServerErrors.size >= 500) recentServerErrors.clear();
+  recentServerErrors.set(key, { message, status, at: Date.now() });
+}
+
+const SERVER_ERROR_HINT =
+  " Es un error interno de Proactivanet al procesar este registro concreto: reintentar la misma " +
+  "llamada no lo resuelve. No la repita; continúe con los demás registros e informe al usuario de " +
+  "cuál falló. Si necesita ese dato, puede probar a pedir menos campos con el parámetro fields.";
+
 export interface McpServerOptions {
   /** IP del cliente para las métricas. Solo se informa en modo HTTP; en stdio es null. */
   clientIp?: string | null;
@@ -248,6 +268,8 @@ export function createMcpServer(
       instance: options.instanceId,
     };
     const startedAt = performance.now();
+    let target: string | undefined;
+    let memoKey: string | undefined;
 
     try {
       const args = request.params.arguments ?? {};
@@ -262,7 +284,17 @@ export function createMcpServer(
       const cache = responseCache;
       const cacheInstance = options.instanceId ?? "";
       const endpoint = describeEndpoint(params.method, tool.path, pathParams, query);
+      target = describeEndpoint(params.method, tool.path, pathParams, {}).slice(params.method.length + 1);
       const isGet = params.method === "GET";
+      if (isGet) memoKey = `${cacheInstance}\u0000${endpoint}`;
+
+      const memo = memoKey ? recentServerErrors.get(memoKey) : undefined;
+      if (memo && Date.now() - memo.at < SERVER_ERROR_MEMO_MS) {
+        const ago = Math.round((Date.now() - memo.at) / 1000);
+        const message = `${memo.message} (Misma consulta falló hace ${ago} s; no se volvió a llamar a la API.)`;
+        recordCall({ ...metricBase, target, durationMs: elapsedSince(startedAt), outcome: "error", httpStatus: memo.status, errorMessage: message, cached: true });
+        return errorResult(message);
+      }
       const hit = isGet ? cache.get(cacheInstance, endpoint) : undefined;
 
       let status: number;
@@ -276,7 +308,8 @@ export function createMcpServer(
         // Una escritura puede cambiar cualquier listado de la instancia: se vacía su caché.
         if (!isGet) cache.invalidateInstance(cacheInstance);
       }
-      recordCall({ ...metricBase, durationMs: elapsedSince(startedAt), outcome: "ok", httpStatus: status, cached: hit !== undefined });
+      if (memoKey) recentServerErrors.delete(memoKey);
+      recordCall({ ...metricBase, target, durationMs: elapsedSince(startedAt), outcome: "ok", httpStatus: status, cached: hit !== undefined });
 
       const offsetParam = tool.parameters.find((p) => p.apiName === "$offset");
       const pageSummary = describePagination(
@@ -314,7 +347,7 @@ export function createMcpServer(
       // no lo reintente ni lo cuente como error.
       const isList = tool.method === "get" && tool.parameters.some((p) => p.apiName === "$limit");
       if (isList && err instanceof ProactivanetApiError && err.status === 404 && /no data found/i.test(err.rawBody ?? err.message)) {
-        recordCall({ ...metricBase, durationMs: elapsedSince(startedAt), outcome: "ok", httpStatus: 404 });
+        recordCall({ ...metricBase, target, durationMs: elapsedSince(startedAt), outcome: "ok", httpStatus: 404 });
         return {
           content: [
             { type: "text", text: "[Paginación] devueltos=0; no hay más páginas." },
@@ -322,9 +355,14 @@ export function createMcpServer(
           ],
         };
       }
-      const message = describeError(err, secrets);
+      let message = describeError(err, secrets);
+      if (err instanceof ProactivanetApiError && err.status >= 500 && err.status !== 503) {
+        message += SERVER_ERROR_HINT;
+        if (memoKey) rememberServerError(memoKey, err.status, message);
+      }
       recordCall({
         ...metricBase,
+        target,
         durationMs: elapsedSince(startedAt),
         outcome: "error",
         httpStatus: err instanceof ProactivanetApiError ? err.status : undefined,

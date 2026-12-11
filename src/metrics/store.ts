@@ -43,6 +43,12 @@ export interface MetricEvent {
   instance?: string;
   /** true si se respondió desde la caché de consultas (sin llamar a Proactivanet). */
   cached?: boolean;
+  /**
+   * Ruta real llamada, con los valores de los parámetros de ruta pero SIN querystring
+   * (p. ej. "/api/Incidents/7c1e.../sources"). Sirve para saber qué registro falla. Los ids de
+   * Proactivanet son GUID; los filtros de búsqueda (que pueden llevar nombres) no se guardan.
+   */
+  target?: string;
 }
 
 export interface MetricsInitResult {
@@ -177,6 +183,7 @@ function toStoredEvent(input: MetricEvent): MetricEvent {
     event.instance = sanitizeText(String(input.instance), MAX_INSTANCE_LENGTH);
   }
   if (input.cached === true) event.cached = true;
+  if (input.target !== undefined) event.target = sanitizeText(String(input.target), MAX_PATH_LENGTH);
   return event;
 }
 
@@ -318,7 +325,7 @@ export function getSummary(sinceTs?: number): MetricsSummary & { cachedCalls: nu
     uniqueIps: ips.size,
     callsByTool,
     callsByInstance,
-    cachedCalls: all.filter((e) => e.cached).length,
+    cachedCalls: all.filter((e) => e.cached && e.outcome === "ok").length,
   };
 }
 

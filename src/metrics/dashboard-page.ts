@@ -331,7 +331,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     }), t.columns.length);
   }
 
-  function resultText(e) { return e.outcome === "error" ? "error" : (e.cached ? "ok (caché)" : "ok"); }
+  function resultText(e) { return e.outcome === "error" ? (e.cached ? "error (repetido)" : "error") : (e.cached ? "ok (caché)" : "ok"); }
   function resultCls(e) { return e.outcome === "error" ? "tag-err" : (e.cached ? "tag-cache" : "tag-ok"); }
 
   var COL = {
@@ -342,12 +342,13 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     http: { key: "httpStatus", label: "HTTP", num: true, value: function (e) { return e.httpStatus; }, text: function (e) { return orDash(e.httpStatus); } },
     msg: { key: "errorMessage", label: "Mensaje", firstDir: "asc", value: function (e) { return e.errorMessage; }, text: function (e) { return orDash(e.errorMessage); }, cls: function () { return "msg"; } },
     ip: { key: "clientIp", label: "IP", firstDir: "asc", value: function (e) { return e.clientIp; }, text: function (e) { return orDash(e.clientIp); } },
+    target: { key: "target", label: "Ruta (con id)", firstDir: "asc", value: function (e) { return e.target; }, text: function (e) { return orDash(e.target); }, cls: function () { return "mono"; } },
     inst: { key: "instance", label: "Instancia", firstDir: "asc", value: function (e) { return e.instance; }, text: function (e) { return orDash(e.instance); } }
   };
 
-  defineTable("t-calls", [COL.time, COL.tool, COL.dur, COL.result, COL.http, COL.msg, COL.ip, COL.inst], "ts", "desc");
+  defineTable("t-calls", [COL.time, COL.tool, COL.target, COL.dur, COL.result, COL.http, COL.msg, COL.ip, COL.inst], "ts", "desc");
   defineTable("t-slowest", [COL.time, COL.tool, COL.dur, COL.result, COL.http, COL.ip, COL.inst], "durationMs", "desc");
-  defineTable("t-errors", [COL.time, COL.tool, COL.http, COL.msg, COL.ip, COL.inst], "ts", "desc");
+  defineTable("t-errors", [COL.time, COL.tool, COL.target, COL.http, COL.msg, COL.ip, COL.inst], "ts", "desc");
   defineTable("t-ips", [
     { key: "ip", label: "IP", firstDir: "asc", value: function (r) { return r.ip; }, text: function (r) { return r.ip; } },
     { key: "calls", label: "Llamadas", num: true, value: function (r) { return r.calls; }, text: function (r) { return String(r.calls); } },
