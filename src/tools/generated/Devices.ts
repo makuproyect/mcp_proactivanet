@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const DevicesTools: ToolDefinition[] = [
   {
     "name": "devices_get_classifications_by_id",
-    "description": "Obtiene las clasificaciones de un dispositivo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las clasificaciones de un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Devices",
     "method": "get",
     "path": "/api/Devices/{entity_id}/classifications",
@@ -143,7 +143,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_post_classifications_by_id",
-    "description": "Añade una clasificación a un dispositivo",
+    "description": "Añade una clasificación a un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "post",
     "path": "/api/Devices/{entity_id}/classifications",
@@ -198,7 +198,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_delete_classifications_by_id_by_child_id",
-    "description": "Elimina una clasificación de un dispositivo",
+    "description": "Elimina una clasificación de un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "delete",
     "path": "/api/Devices/{entity_id}/classifications/{childId}",
@@ -238,7 +238,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_get_connections_by_id",
-    "description": "Obtiene las conexiones de red de un dispositivo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las conexiones de red de un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Devices",
     "method": "get",
     "path": "/api/Devices/{entity_id}/connections",
@@ -373,7 +373,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_post_connections_by_id",
-    "description": "Añade una conexión de red a un dispositivo",
+    "description": "Añade una conexión de red a un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "post",
     "path": "/api/Devices/{entity_id}/connections",
@@ -452,7 +452,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_get_connections_by_id_by_child_id",
-    "description": "Obtiene una conexión de red de un dispositivo",
+    "description": "Obtiene una conexión de red de un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "get",
     "path": "/api/Devices/{entity_id}/connections/{childId}",
@@ -516,7 +516,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_put_connections_by_id_by_child_id",
-    "description": "Modifica el valor de una conexión de red de un dispositivo",
+    "description": "Modifica el valor de una conexión de red de un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "put",
     "path": "/api/Devices/{entity_id}/connections/{childId}",
@@ -606,7 +606,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_patch_connections_by_id_by_child_id",
-    "description": "Modifica el valor de una conexión de red de un dispositivo",
+    "description": "Modifica el valor de una conexión de red de un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "patch",
     "path": "/api/Devices/{entity_id}/connections/{childId}",
@@ -698,7 +698,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_delete_connections_by_id_by_child_id",
-    "description": "Elimina una conexión de red de un dispositivo",
+    "description": "Elimina una conexión de red de un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "delete",
     "path": "/api/Devices/{entity_id}/connections/{childId}",
@@ -738,7 +738,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_events",
-    "description": "Obtiene los últimos 10 eventos de un dispositivo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los últimos 10 eventos de un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Devices",
     "method": "get",
     "path": "/api/Devices/{entity_id}/events",
@@ -903,7 +903,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_get_attachments_by_id",
-    "description": "Obtiene los anexos de un dispositivo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los anexos de un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Devices",
     "method": "get",
     "path": "/api/Devices/{entity_id}/attachments",
@@ -1050,7 +1050,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_post_attachments_by_id",
-    "description": "Crea un anexo para un dispositivo",
+    "description": "Crea un anexo para un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "post",
     "path": "/api/Devices/{entity_id}/attachments",
@@ -1135,7 +1135,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_get_attachments_by_id_by_child_id",
-    "description": "Obtiene el anexo de un dispositivo",
+    "description": "Obtiene el anexo de un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "get",
     "path": "/api/Devices/{entity_id}/attachments/{childId}",
@@ -1200,7 +1200,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_delete_attachments_by_id_by_child_id",
-    "description": "Borra un anexo de un dispositivo",
+    "description": "Borra un anexo de un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "delete",
     "path": "/api/Devices/{entity_id}/attachments/{childId}",
@@ -1240,7 +1240,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Devices",
     "method": "get",
     "path": "/api/Devices/{entity_id}/customFields",
@@ -1368,7 +1368,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "put",
     "path": "/api/Devices/{entity_id}/customFields",
@@ -1428,7 +1428,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "patch",
     "path": "/api/Devices/{entity_id}/customFields",
@@ -1527,7 +1527,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "get",
     "path": "/api/Devices/{entity_id}/customFields/{childId}",
@@ -1590,7 +1590,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "put",
     "path": "/api/Devices/{entity_id}/customFields/{childId}",
@@ -1651,7 +1651,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "patch",
     "path": "/api/Devices/{entity_id}/customFields/{childId}",
@@ -1743,7 +1743,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_get_by_id",
-    "description": "Obtiene un dispositivo",
+    "description": "Obtiene un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "get",
     "path": "/api/Devices/{entity_id}",
@@ -1824,7 +1824,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_put_by_id",
-    "description": "Modifica un dispositivo",
+    "description": "Modifica un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "put",
     "path": "/api/Devices/{entity_id}",
@@ -1961,7 +1961,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_patch_by_id",
-    "description": "Modifica un dispositivo",
+    "description": "Modifica un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "patch",
     "path": "/api/Devices/{entity_id}",
@@ -2042,7 +2042,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_delete_by_id",
-    "description": "Borra un dispositivo",
+    "description": "Borra un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "delete",
     "path": "/api/Devices/{entity_id}",
@@ -2071,7 +2071,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_get",
-    "description": "Obtiene todos los dispositivos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los dispositivos\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Devices",
     "method": "get",
     "path": "/api/Devices",
@@ -2486,7 +2486,7 @@ export const DevicesTools: ToolDefinition[] = [
   },
   {
     "name": "devices_post",
-    "description": "Creación de un dispositivo",
+    "description": "Creación de un dispositivo\n\nRecurso Devices: Dispositivos de hardware que no son PCs (impresoras, switches, monitores, SAIs...): clasificaciones, conexiones, eventos, adjuntos y campos personalizados. La API no permite modificar aquí los móviles (use Mobiles) ni los dispositivos apilados (stack).",
     "tag": "Devices",
     "method": "post",
     "path": "/api/Devices",

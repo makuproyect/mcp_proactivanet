@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const DBMSTools: ToolDefinition[] = [
   {
     "name": "dbms_get_databases_by_id",
-    "description": "Obtiene las bases de datos de un SGBD\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las bases de datos de un SGBD\n\nRecurso DBMS: Sistemas gestores de bases de datos (SGBD) inventariados y sus bases de datos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DBMS",
     "method": "get",
     "path": "/api/DBMS/{entity_id}/databases",
@@ -214,7 +214,7 @@ export const DBMSTools: ToolDefinition[] = [
   },
   {
     "name": "dbms_get_databases_by_id_by_child_id",
-    "description": "Obtiene una base de datos de un SGBD",
+    "description": "Obtiene una base de datos de un SGBD\n\nRecurso DBMS: Sistemas gestores de bases de datos (SGBD) inventariados y sus bases de datos.",
     "tag": "DBMS",
     "method": "get",
     "path": "/api/DBMS/{entity_id}/databases/{childId}",
@@ -285,7 +285,7 @@ export const DBMSTools: ToolDefinition[] = [
   },
   {
     "name": "dbms_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso DBMS: Sistemas gestores de bases de datos (SGBD) inventariados y sus bases de datos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DBMS",
     "method": "get",
     "path": "/api/DBMS/{entity_id}/customFields",
@@ -413,7 +413,7 @@ export const DBMSTools: ToolDefinition[] = [
   },
   {
     "name": "dbms_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso DBMS: Sistemas gestores de bases de datos (SGBD) inventariados y sus bases de datos.",
     "tag": "DBMS",
     "method": "put",
     "path": "/api/DBMS/{entity_id}/customFields",
@@ -473,7 +473,7 @@ export const DBMSTools: ToolDefinition[] = [
   },
   {
     "name": "dbms_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso DBMS: Sistemas gestores de bases de datos (SGBD) inventariados y sus bases de datos.",
     "tag": "DBMS",
     "method": "patch",
     "path": "/api/DBMS/{entity_id}/customFields",
@@ -572,7 +572,7 @@ export const DBMSTools: ToolDefinition[] = [
   },
   {
     "name": "dbms_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso DBMS: Sistemas gestores de bases de datos (SGBD) inventariados y sus bases de datos.",
     "tag": "DBMS",
     "method": "get",
     "path": "/api/DBMS/{entity_id}/customFields/{childId}",
@@ -635,7 +635,7 @@ export const DBMSTools: ToolDefinition[] = [
   },
   {
     "name": "dbms_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso DBMS: Sistemas gestores de bases de datos (SGBD) inventariados y sus bases de datos.",
     "tag": "DBMS",
     "method": "put",
     "path": "/api/DBMS/{entity_id}/customFields/{childId}",
@@ -696,7 +696,7 @@ export const DBMSTools: ToolDefinition[] = [
   },
   {
     "name": "dbms_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso DBMS: Sistemas gestores de bases de datos (SGBD) inventariados y sus bases de datos.",
     "tag": "DBMS",
     "method": "patch",
     "path": "/api/DBMS/{entity_id}/customFields/{childId}",
@@ -788,7 +788,7 @@ export const DBMSTools: ToolDefinition[] = [
   },
   {
     "name": "dbms_get_by_id",
-    "description": "Obtiene un SGBD",
+    "description": "Obtiene un SGBD\n\nRecurso DBMS: Sistemas gestores de bases de datos (SGBD) inventariados y sus bases de datos.",
     "tag": "DBMS",
     "method": "get",
     "path": "/api/DBMS/{entity_id}",
@@ -850,7 +850,7 @@ export const DBMSTools: ToolDefinition[] = [
   },
   {
     "name": "dbms_get",
-    "description": "Obtiene todos los SGBDs\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los SGBDs\n\nRecurso DBMS: Sistemas gestores de bases de datos (SGBD) inventariados y sus bases de datos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DBMS",
     "method": "get",
     "path": "/api/DBMS",

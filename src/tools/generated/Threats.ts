@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ThreatsTools: ToolDefinition[] = [
   {
     "name": "threats_related_risks",
-    "description": "Obtiene los riesgos relacionados con la amenaza\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los riesgos relacionados con la amenaza\n\nRecurso Threats: Amenazas (gestión de riesgos): riesgos relacionados y acciones mitigadoras.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Threats",
     "method": "get",
     "path": "/api/Threats/{entity_id}/relatedRisks",
@@ -142,7 +142,7 @@ export const ThreatsTools: ToolDefinition[] = [
   },
   {
     "name": "threats_mtas",
-    "description": "Obtiene las MTAs de la amenaza\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las MTAs de la amenaza\n\nRecurso Threats: Amenazas (gestión de riesgos): riesgos relacionados y acciones mitigadoras.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Threats",
     "method": "get",
     "path": "/api/Threats/{entity_id}/MTAs",
@@ -297,7 +297,7 @@ export const ThreatsTools: ToolDefinition[] = [
   },
   {
     "name": "threats_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Threats: Amenazas (gestión de riesgos): riesgos relacionados y acciones mitigadoras.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Threats",
     "method": "get",
     "path": "/api/Threats/{entity_id}/customFields",
@@ -425,7 +425,7 @@ export const ThreatsTools: ToolDefinition[] = [
   },
   {
     "name": "threats_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Threats: Amenazas (gestión de riesgos): riesgos relacionados y acciones mitigadoras.",
     "tag": "Threats",
     "method": "put",
     "path": "/api/Threats/{entity_id}/customFields",
@@ -485,7 +485,7 @@ export const ThreatsTools: ToolDefinition[] = [
   },
   {
     "name": "threats_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Threats: Amenazas (gestión de riesgos): riesgos relacionados y acciones mitigadoras.",
     "tag": "Threats",
     "method": "patch",
     "path": "/api/Threats/{entity_id}/customFields",
@@ -584,7 +584,7 @@ export const ThreatsTools: ToolDefinition[] = [
   },
   {
     "name": "threats_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Threats: Amenazas (gestión de riesgos): riesgos relacionados y acciones mitigadoras.",
     "tag": "Threats",
     "method": "get",
     "path": "/api/Threats/{entity_id}/customFields/{childId}",
@@ -647,7 +647,7 @@ export const ThreatsTools: ToolDefinition[] = [
   },
   {
     "name": "threats_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Threats: Amenazas (gestión de riesgos): riesgos relacionados y acciones mitigadoras.",
     "tag": "Threats",
     "method": "put",
     "path": "/api/Threats/{entity_id}/customFields/{childId}",
@@ -708,7 +708,7 @@ export const ThreatsTools: ToolDefinition[] = [
   },
   {
     "name": "threats_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Threats: Amenazas (gestión de riesgos): riesgos relacionados y acciones mitigadoras.",
     "tag": "Threats",
     "method": "patch",
     "path": "/api/Threats/{entity_id}/customFields/{childId}",
@@ -800,7 +800,7 @@ export const ThreatsTools: ToolDefinition[] = [
   },
   {
     "name": "threats_get_by_id",
-    "description": "Obtiene una amenaza",
+    "description": "Obtiene una amenaza\n\nRecurso Threats: Amenazas (gestión de riesgos): riesgos relacionados y acciones mitigadoras.",
     "tag": "Threats",
     "method": "get",
     "path": "/api/Threats/{entity_id}",
@@ -860,7 +860,7 @@ export const ThreatsTools: ToolDefinition[] = [
   },
   {
     "name": "threats_get",
-    "description": "Obtiene todas las amenazas\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las amenazas\n\nRecurso Threats: Amenazas (gestión de riesgos): riesgos relacionados y acciones mitigadoras.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Threats",
     "method": "get",
     "path": "/api/Threats",

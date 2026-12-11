@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ClustersTools: ToolDefinition[] = [
   {
     "name": "clusters_nodes",
-    "description": "Obtiene los nodos de un clúster\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los nodos de un clúster\n\nRecurso Clusters: Clústeres de servidores y sus nodos. Solo lectura.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Clusters",
     "method": "get",
     "path": "/api/Clusters/{entity_id}/nodes",
@@ -115,7 +115,7 @@ export const ClustersTools: ToolDefinition[] = [
   },
   {
     "name": "clusters_get",
-    "description": "Obtiene todos los clústeres\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los clústeres\n\nRecurso Clusters: Clústeres de servidores y sus nodos. Solo lectura.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Clusters",
     "method": "get",
     "path": "/api/Clusters",
@@ -279,7 +279,7 @@ export const ClustersTools: ToolDefinition[] = [
   },
   {
     "name": "clusters_get_by_id",
-    "description": "Obtiene un clúster",
+    "description": "Obtiene un clúster\n\nRecurso Clusters: Clústeres de servidores y sus nodos. Solo lectura.",
     "tag": "Clusters",
     "method": "get",
     "path": "/api/Clusters/{entity_id}",

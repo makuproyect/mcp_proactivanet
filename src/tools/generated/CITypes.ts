@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const CITypesTools: ToolDefinition[] = [
   {
     "name": "citypes_get_by_id",
-    "description": "Obtiene los datos de un tipo de CI",
+    "description": "Obtiene los datos de un tipo de CI\n\nRecurso CITypes: Tipos de CI de la CMDB (PanCMDBCITypes_id). Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "CITypes",
     "method": "get",
     "path": "/api/CITypes/{entity_id}",
@@ -59,7 +59,7 @@ export const CITypesTools: ToolDefinition[] = [
   },
   {
     "name": "citypes_get",
-    "description": "Obtiene todos los tipos de CI\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los tipos de CI\n\nRecurso CITypes: Tipos de CI de la CMDB (PanCMDBCITypes_id). Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CITypes",
     "method": "get",
     "path": "/api/CITypes",

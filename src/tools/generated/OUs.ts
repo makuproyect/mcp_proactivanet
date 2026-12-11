@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const OUsTools: ToolDefinition[] = [
   {
     "name": "ous_get_by_id",
-    "description": "Obtiene una OU",
+    "description": "Obtiene una OU\n\nRecurso OUs: Unidades organizativas (OU) de Active Directory. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "OUs",
     "method": "get",
     "path": "/api/OUs/{entity_id}",
@@ -61,7 +61,7 @@ export const OUsTools: ToolDefinition[] = [
   },
   {
     "name": "ous_get",
-    "description": "Obtiene todas las OUs\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las OUs\n\nRecurso OUs: Unidades organizativas (OU) de Active Directory. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "OUs",
     "method": "get",
     "path": "/api/OUs",

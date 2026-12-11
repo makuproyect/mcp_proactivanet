@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ContractsCurrenciesTools: ToolDefinition[] = [
   {
     "name": "contracts_currencies_get_by_id",
-    "description": "Obtiene la moneda de un contrato",
+    "description": "Obtiene la moneda de un contrato\n\nRecurso ContractsCurrencies: Monedas de los contratos. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "ContractsCurrencies",
     "method": "get",
     "path": "/api/ContractsCurrencies/{entity_id}",
@@ -59,7 +59,7 @@ export const ContractsCurrenciesTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_currencies_get",
-    "description": "Obtiene las monedas de los contratos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las monedas de los contratos\n\nRecurso ContractsCurrencies: Monedas de los contratos. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "ContractsCurrencies",
     "method": "get",
     "path": "/api/ContractsCurrencies",

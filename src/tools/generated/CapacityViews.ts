@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const CapacityViewsTools: ToolDefinition[] = [
   {
     "name": "capacity_views_triggers",
-    "description": "Obtiene los triggers dependientes de la vista\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los triggers dependientes de la vista\n\nRecurso CapacityViews: Vistas de capacidad (monitorización de uso de recursos): dependencias entre vistas, disparadores e histórico.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CapacityViews",
     "method": "get",
     "path": "/api/CapacityViews/{entity_id}/triggers",
@@ -168,7 +168,7 @@ export const CapacityViewsTools: ToolDefinition[] = [
   },
   {
     "name": "capacity_views_dependent_views",
-    "description": "Obtiene las vistas dependientes de la vista\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las vistas dependientes de la vista\n\nRecurso CapacityViews: Vistas de capacidad (monitorización de uso de recursos): dependencias entre vistas, disparadores e histórico.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CapacityViews",
     "method": "get",
     "path": "/api/CapacityViews/{entity_id}/dependentViews",
@@ -340,7 +340,7 @@ export const CapacityViewsTools: ToolDefinition[] = [
   },
   {
     "name": "capacity_views_views_it_depends_on",
-    "description": "Obtiene las vistas de las que depende la vista\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las vistas de las que depende la vista\n\nRecurso CapacityViews: Vistas de capacidad (monitorización de uso de recursos): dependencias entre vistas, disparadores e histórico.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CapacityViews",
     "method": "get",
     "path": "/api/CapacityViews/{entity_id}/viewsItDependsOn",
@@ -512,7 +512,7 @@ export const CapacityViewsTools: ToolDefinition[] = [
   },
   {
     "name": "capacity_views_issue_history",
-    "description": "Obtiene el histórico de capacidad comprometida de la vista\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene el histórico de capacidad comprometida de la vista\n\nRecurso CapacityViews: Vistas de capacidad (monitorización de uso de recursos): dependencias entre vistas, disparadores e histórico.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CapacityViews",
     "method": "get",
     "path": "/api/CapacityViews/{entity_id}/issueHistory",
@@ -689,7 +689,7 @@ export const CapacityViewsTools: ToolDefinition[] = [
   },
   {
     "name": "capacity_views_get_by_id",
-    "description": "Obtiene una vista de tipo capacidad",
+    "description": "Obtiene una vista de tipo capacidad\n\nRecurso CapacityViews: Vistas de capacidad (monitorización de uso de recursos): dependencias entre vistas, disparadores e histórico.",
     "tag": "CapacityViews",
     "method": "get",
     "path": "/api/CapacityViews/{entity_id}",
@@ -744,7 +744,7 @@ export const CapacityViewsTools: ToolDefinition[] = [
   },
   {
     "name": "capacity_views_put_by_id",
-    "description": "Modifica una vista de tipo capacidad",
+    "description": "Modifica una vista de tipo capacidad\n\nRecurso CapacityViews: Vistas de capacidad (monitorización de uso de recursos): dependencias entre vistas, disparadores e histórico.",
     "tag": "CapacityViews",
     "method": "put",
     "path": "/api/CapacityViews/{entity_id}",
@@ -815,7 +815,7 @@ export const CapacityViewsTools: ToolDefinition[] = [
   },
   {
     "name": "capacity_views_patch_by_id",
-    "description": "Modifica una vista de tipo capacidad",
+    "description": "Modifica una vista de tipo capacidad\n\nRecurso CapacityViews: Vistas de capacidad (monitorización de uso de recursos): dependencias entre vistas, disparadores e histórico.",
     "tag": "CapacityViews",
     "method": "patch",
     "path": "/api/CapacityViews/{entity_id}",
@@ -896,7 +896,7 @@ export const CapacityViewsTools: ToolDefinition[] = [
   },
   {
     "name": "capacity_views_get",
-    "description": "Obtiene todas las vistas de tipo capacidad\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las vistas de tipo capacidad\n\nRecurso CapacityViews: Vistas de capacidad (monitorización de uso de recursos): dependencias entre vistas, disparadores e histórico.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CapacityViews",
     "method": "get",
     "path": "/api/CapacityViews",

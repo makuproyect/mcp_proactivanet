@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const CustomFieldsTools: ToolDefinition[] = [
   {
     "name": "custom_fields_get_values_by_id",
-    "description": "Obtiene todos los valores de un campo personalizado de tipo lista avanzada\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los valores de un campo personalizado de tipo lista avanzada\n\nRecurso CustomFields: Definición de los campos personalizados (tipo, valores de lista). Los VALORES de cada elemento se leen y escriben en el subrecurso customFields de ese elemento.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CustomFields",
     "method": "get",
     "path": "/api/CustomFields/{entity_id}/values",
@@ -133,7 +133,7 @@ export const CustomFieldsTools: ToolDefinition[] = [
   },
   {
     "name": "custom_fields_post_values_by_id",
-    "description": "Crea un valor concreto de un campo personalizado de tipo lista avanzada",
+    "description": "Crea un valor concreto de un campo personalizado de tipo lista avanzada\n\nRecurso CustomFields: Definición de los campos personalizados (tipo, valores de lista). Los VALORES de cada elemento se leen y escriben en el subrecurso customFields de ese elemento.",
     "tag": "CustomFields",
     "method": "post",
     "path": "/api/CustomFields/{entity_id}/values",
@@ -202,7 +202,7 @@ export const CustomFieldsTools: ToolDefinition[] = [
   },
   {
     "name": "custom_fields_get_values_by_id_by_child_id",
-    "description": "Obtiene un valor concreto de un campo personalizado de tipo lista avanzada",
+    "description": "Obtiene un valor concreto de un campo personalizado de tipo lista avanzada\n\nRecurso CustomFields: Definición de los campos personalizados (tipo, valores de lista). Los VALORES de cada elemento se leen y escriben en el subrecurso customFields de ese elemento.",
     "tag": "CustomFields",
     "method": "get",
     "path": "/api/CustomFields/{entity_id}/values/{childId}",
@@ -265,7 +265,7 @@ export const CustomFieldsTools: ToolDefinition[] = [
   },
   {
     "name": "custom_fields_put_values_by_id_by_child_id",
-    "description": "Modifica un valor concreto de un campo personalizado de tipo lista avanzada",
+    "description": "Modifica un valor concreto de un campo personalizado de tipo lista avanzada\n\nRecurso CustomFields: Definición de los campos personalizados (tipo, valores de lista). Los VALORES de cada elemento se leen y escriben en el subrecurso customFields de ese elemento.",
     "tag": "CustomFields",
     "method": "put",
     "path": "/api/CustomFields/{entity_id}/values/{childId}",
@@ -342,7 +342,7 @@ export const CustomFieldsTools: ToolDefinition[] = [
   },
   {
     "name": "custom_fields_patch_values_by_id_by_child_id",
-    "description": "Modifica un valor concreto de un campo personalizado de tipo lista avanzada",
+    "description": "Modifica un valor concreto de un campo personalizado de tipo lista avanzada\n\nRecurso CustomFields: Definición de los campos personalizados (tipo, valores de lista). Los VALORES de cada elemento se leen y escriben en el subrecurso customFields de ese elemento.",
     "tag": "CustomFields",
     "method": "patch",
     "path": "/api/CustomFields/{entity_id}/values/{childId}",
@@ -434,7 +434,7 @@ export const CustomFieldsTools: ToolDefinition[] = [
   },
   {
     "name": "custom_fields_delete_values_by_id_by_child_id",
-    "description": "Elimina un valor concreto de un campo personalizado de tipo lista avanzada",
+    "description": "Elimina un valor concreto de un campo personalizado de tipo lista avanzada\n\nRecurso CustomFields: Definición de los campos personalizados (tipo, valores de lista). Los VALORES de cada elemento se leen y escriben en el subrecurso customFields de ese elemento.",
     "tag": "CustomFields",
     "method": "delete",
     "path": "/api/CustomFields/{entity_id}/values/{childId}",
@@ -474,7 +474,7 @@ export const CustomFieldsTools: ToolDefinition[] = [
   },
   {
     "name": "custom_fields_get_by_id",
-    "description": "Obtiene un campo personalizado",
+    "description": "Obtiene un campo personalizado\n\nRecurso CustomFields: Definición de los campos personalizados (tipo, valores de lista). Los VALORES de cada elemento se leen y escriben en el subrecurso customFields de ese elemento.",
     "tag": "CustomFields",
     "method": "get",
     "path": "/api/CustomFields/{entity_id}",
@@ -532,7 +532,7 @@ export const CustomFieldsTools: ToolDefinition[] = [
   },
   {
     "name": "custom_fields_get",
-    "description": "Obtiene todos los campos personalizados\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los campos personalizados\n\nRecurso CustomFields: Definición de los campos personalizados (tipo, valores de lista). Los VALORES de cada elemento se leen y escriben en el subrecurso customFields de ese elemento.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CustomFields",
     "method": "get",
     "path": "/api/CustomFields",

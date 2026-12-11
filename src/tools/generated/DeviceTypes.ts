@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const DeviceTypesTools: ToolDefinition[] = [
   {
     "name": "device_types_status",
-    "description": "Obtiene los estados de hardware disponibles para un tipo de dispositivo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los estados de hardware disponibles para un tipo de dispositivo\n\nRecurso DeviceTypes: Tipos de dispositivo (PanDeviceTypes_id) y los estados de hardware que admite cada uno. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DeviceTypes",
     "method": "get",
     "path": "/api/DeviceTypes/{entity_id}/status",
@@ -188,7 +188,7 @@ export const DeviceTypesTools: ToolDefinition[] = [
   },
   {
     "name": "device_types_get_by_id",
-    "description": "Obtiene un tipo de dispositivo",
+    "description": "Obtiene un tipo de dispositivo\n\nRecurso DeviceTypes: Tipos de dispositivo (PanDeviceTypes_id) y los estados de hardware que admite cada uno. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "DeviceTypes",
     "method": "get",
     "path": "/api/DeviceTypes/{entity_id}",
@@ -238,7 +238,7 @@ export const DeviceTypesTools: ToolDefinition[] = [
   },
   {
     "name": "device_types_get",
-    "description": "Obtiene todos los tipos de dispositivos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los tipos de dispositivos\n\nRecurso DeviceTypes: Tipos de dispositivo (PanDeviceTypes_id) y los estados de hardware que admite cada uno. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DeviceTypes",
     "method": "get",
     "path": "/api/DeviceTypes",

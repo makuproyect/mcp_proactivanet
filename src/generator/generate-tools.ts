@@ -19,6 +19,7 @@
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { TAG_DESCRIPTIONS } from "./tag-descriptions.js";
 import {
   CUSTOM_FIELDS_PATCH_DEFINITION,
   CUSTOM_FIELDS_PATCH_ITEM_SCHEMA,
@@ -466,9 +467,15 @@ function buildTool(
     .filter((t, i, arr) => arr.indexOf(t) === i)
     .join("\n\n") || `${method.toUpperCase()} ${path}`;
   const paginated = parameters.some((p) => p.apiName === "$limit");
-  const fullDescription = paginated
-    ? `${description}\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.`
-    : description;
+  const tagDescription = TAG_DESCRIPTIONS[tag];
+  if (!tagDescription) warnings.messages.push(`Recurso "${tag}" sin descripción en tag-descriptions.ts`);
+  const fullDescription = [
+    description,
+    tagDescription ? `Recurso ${tag}: ${tagDescription}` : undefined,
+    paginated
+      ? "Listado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1."
+      : undefined,
+  ].filter(Boolean).join("\n\n");
 
   return {
     name,

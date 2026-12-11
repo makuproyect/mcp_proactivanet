@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const SDPackagesTools: ToolDefinition[] = [
   {
     "name": "sdpackages_distributions",
-    "description": "Obtiene los comandos de distribucion de software pendientes\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los comandos de distribucion de software pendientes\n\nRecurso SDPackages: Unidades de lanzamiento (paquetes de distribución de software) y sus distribuciones a equipos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SDPackages",
     "method": "get",
     "path": "/api/SDPackages/{entity_id}/distributions",
@@ -125,7 +125,7 @@ export const SDPackagesTools: ToolDefinition[] = [
   },
   {
     "name": "sdpackages_get_copyfiles_by_id",
-    "description": "Obtiene los comandos de copia de fichero desde repositorio pendientes\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los comandos de copia de fichero desde repositorio pendientes\n\nRecurso SDPackages: Unidades de lanzamiento (paquetes de distribución de software) y sus distribuciones a equipos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SDPackages",
     "method": "get",
     "path": "/api/SDPackages/{entity_id}/copyfiles",
@@ -244,7 +244,7 @@ export const SDPackagesTools: ToolDefinition[] = [
   },
   {
     "name": "sdpackages_post_copyfiles_by_id",
-    "description": "Crea un comando del Agente win32 de copia de ficheros de repositorio",
+    "description": "Crea un comando del Agente win32 de copia de ficheros de repositorio\n\nRecurso SDPackages: Unidades de lanzamiento (paquetes de distribución de software) y sus distribuciones a equipos.",
     "tag": "SDPackages",
     "method": "post",
     "path": "/api/SDPackages/{entity_id}/copyfiles",
@@ -311,7 +311,7 @@ export const SDPackagesTools: ToolDefinition[] = [
   },
   {
     "name": "sdpackages_distribution",
-    "description": "Crea un comando del Agente win32 de distribucion de software",
+    "description": "Crea un comando del Agente win32 de distribucion de software\n\nRecurso SDPackages: Unidades de lanzamiento (paquetes de distribución de software) y sus distribuciones a equipos.",
     "tag": "SDPackages",
     "method": "post",
     "path": "/api/SDPackages/{entity_id}/distribution",
@@ -378,7 +378,7 @@ export const SDPackagesTools: ToolDefinition[] = [
   },
   {
     "name": "sdpackages_get",
-    "description": "Obtiene todas las unidades de lanzamiento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las unidades de lanzamiento\n\nRecurso SDPackages: Unidades de lanzamiento (paquetes de distribución de software) y sus distribuciones a equipos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SDPackages",
     "method": "get",
     "path": "/api/SDPackages",
@@ -520,7 +520,7 @@ export const SDPackagesTools: ToolDefinition[] = [
   },
   {
     "name": "sdpackages_get_by_id",
-    "description": "Obiene una unidad de lanzamiento",
+    "description": "Obiene una unidad de lanzamiento\n\nRecurso SDPackages: Unidades de lanzamiento (paquetes de distribución de software) y sus distribuciones a equipos.",
     "tag": "SDPackages",
     "method": "get",
     "path": "/api/SDPackages/{entity_id}",

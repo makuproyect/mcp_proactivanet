@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const LoginsTools: ToolDefinition[] = [
   {
     "name": "logins_get_by_id",
-    "description": "Obtiene un login",
+    "description": "Obtiene un login\n\nRecurso Logins: Inicios de sesión de usuarios en los equipos inventariados (quién usó qué equipo y cuándo). Solo lectura.",
     "tag": "Logins",
     "method": "get",
     "path": "/api/Logins/{entity_id}",
@@ -63,7 +63,7 @@ export const LoginsTools: ToolDefinition[] = [
   },
   {
     "name": "logins_get",
-    "description": "Obtiene todos los logins\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los logins\n\nRecurso Logins: Inicios de sesión de usuarios en los equipos inventariados (quién usó qué equipo y cuándo). Solo lectura.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Logins",
     "method": "get",
     "path": "/api/Logins",

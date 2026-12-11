@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ImpactsTools: ToolDefinition[] = [
   {
     "name": "impacts_get_by_id",
-    "description": "Obtiene un impacto",
+    "description": "Obtiene un impacto\n\nRecurso Impacts: Impactos de los tickets. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "Impacts",
     "method": "get",
     "path": "/api/Impacts/{entity_id}",
@@ -58,7 +58,7 @@ export const ImpactsTools: ToolDefinition[] = [
   },
   {
     "name": "impacts_get",
-    "description": "Obtiene todos los impactos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los impactos\n\nRecurso Impacts: Impactos de los tickets. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Impacts",
     "method": "get",
     "path": "/api/Impacts",

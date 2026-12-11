@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const CMDBStatusTools: ToolDefinition[] = [
   {
     "name": "cmdbstatus_get_by_id",
-    "description": "Obtiene un estado de la CMDB",
+    "description": "Obtiene un estado de la CMDB\n\nRecurso CMDBStatus: Estados de los CI de la CMDB (PanCMDBStatus_id). Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "CMDBStatus",
     "method": "get",
     "path": "/api/CMDBStatus/{entity_id}",
@@ -57,7 +57,7 @@ export const CMDBStatusTools: ToolDefinition[] = [
   },
   {
     "name": "cmdbstatus_get",
-    "description": "Obtiene todos los estados de la CMDB\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los estados de la CMDB\n\nRecurso CMDBStatus: Estados de los CI de la CMDB (PanCMDBStatus_id). Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CMDBStatus",
     "method": "get",
     "path": "/api/CMDBStatus",

@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const SuppliersTypesTools: ToolDefinition[] = [
   {
     "name": "suppliers_types_get_by_id",
-    "description": "Obtiene un tipo de proveedor",
+    "description": "Obtiene un tipo de proveedor\n\nRecurso SuppliersTypes: Tipos de proveedor. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "SuppliersTypes",
     "method": "get",
     "path": "/api/SuppliersTypes/{entity_id}",
@@ -58,7 +58,7 @@ export const SuppliersTypesTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_types_get",
-    "description": "Obtiene todos los tipos de proveedor\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los tipos de proveedor\n\nRecurso SuppliersTypes: Tipos de proveedor. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SuppliersTypes",
     "method": "get",
     "path": "/api/SuppliersTypes",

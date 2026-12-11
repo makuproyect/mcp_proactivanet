@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const CloudInstancesTools: ToolDefinition[] = [
   {
     "name": "cloud_instances_get",
-    "description": "Obtiene todas las instancias IaaS\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las instancias IaaS\n\nRecurso CloudInstances: Instancias de nube IaaS (máquinas virtuales en la nube). Solo lectura.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CloudInstances",
     "method": "get",
     "path": "/api/CloudInstances",
@@ -305,7 +305,7 @@ export const CloudInstancesTools: ToolDefinition[] = [
   },
   {
     "name": "cloud_instances_get_by_id",
-    "description": "Obtiene una instancia IaaS",
+    "description": "Obtiene una instancia IaaS\n\nRecurso CloudInstances: Instancias de nube IaaS (máquinas virtuales en la nube). Solo lectura.",
     "tag": "CloudInstances",
     "method": "get",
     "path": "/api/CloudInstances/{entity_id}",

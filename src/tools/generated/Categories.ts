@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const CategoriesTools: ToolDefinition[] = [
   {
     "name": "categories_search",
-    "description": "Busca categorías por criterios complejos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Busca categorías por criterios complejos.\n\nRecurso Categories: Categorías del catálogo de servicios y su visibilidad por cliente; incluye búsqueda por criterios (categories_search).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Categories",
     "method": "post",
     "path": "/api/Categories/search",
@@ -201,7 +201,7 @@ export const CategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "categories_post_customer_visibility_by_id",
-    "description": "Restringe visibilidad de una categoría a un cliente.",
+    "description": "Restringe visibilidad de una categoría a un cliente.\n\nRecurso Categories: Categorías del catálogo de servicios y su visibilidad por cliente; incluye búsqueda por criterios (categories_search).",
     "tag": "Categories",
     "method": "post",
     "path": "/api/Categories/{entity_id}/customerVisibility",
@@ -241,7 +241,7 @@ export const CategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "categories_delete_customer_visibility_by_id",
-    "description": "Elimina restricción de visibilidad de una categoría a un cliente.",
+    "description": "Elimina restricción de visibilidad de una categoría a un cliente.\n\nRecurso Categories: Categorías del catálogo de servicios y su visibilidad por cliente; incluye búsqueda por criterios (categories_search).",
     "tag": "Categories",
     "method": "delete",
     "path": "/api/Categories/{entity_id}/customerVisibility",
@@ -281,7 +281,7 @@ export const CategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "categories_get_by_id",
-    "description": "Obtiene una categoría",
+    "description": "Obtiene una categoría\n\nRecurso Categories: Categorías del catálogo de servicios y su visibilidad por cliente; incluye búsqueda por criterios (categories_search).",
     "tag": "Categories",
     "method": "get",
     "path": "/api/Categories/{entity_id}",
@@ -341,7 +341,7 @@ export const CategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "categories_get",
-    "description": "Obtiene todas las categorías\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las categorías\n\nRecurso Categories: Categorías del catálogo de servicios y su visibilidad por cliente; incluye búsqueda por criterios (categories_search).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Categories",
     "method": "get",
     "path": "/api/Categories",
@@ -531,7 +531,7 @@ export const CategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "categories_post",
-    "description": "Creación de una categoria",
+    "description": "Creación de una categoria\n\nRecurso Categories: Categorías del catálogo de servicios y su visibilidad por cliente; incluye búsqueda por criterios (categories_search).",
     "tag": "Categories",
     "method": "post",
     "path": "/api/Categories",

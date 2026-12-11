@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const PrioritiesTools: ToolDefinition[] = [
   {
     "name": "priorities_get_by_id",
-    "description": "Obtiene una prioridad",
+    "description": "Obtiene una prioridad\n\nRecurso Priorities: Prioridades de los tickets. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "Priorities",
     "method": "get",
     "path": "/api/Priorities/{entity_id}",
@@ -58,7 +58,7 @@ export const PrioritiesTools: ToolDefinition[] = [
   },
   {
     "name": "priorities_get",
-    "description": "Obtiene todas las prioridades\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las prioridades\n\nRecurso Priorities: Prioridades de los tickets. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Priorities",
     "method": "get",
     "path": "/api/Priorities",

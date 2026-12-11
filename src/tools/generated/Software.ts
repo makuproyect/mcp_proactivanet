@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const SoftwareTools: ToolDefinition[] = [
   {
     "name": "software_classifications",
-    "description": "Obtiene las clasificaciones de un software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las clasificaciones de un software\n\nRecurso Software: Software detectado en el inventario: versiones, clasificaciones y en qué PCs y dispositivos está instalado.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Software",
     "method": "get",
     "path": "/api/Software/{entity_id}/classifications",
@@ -254,7 +254,7 @@ export const SoftwareTools: ToolDefinition[] = [
   },
   {
     "name": "software_get_pcs_by_id",
-    "description": "Obtiene los pcs que tienen instalado un software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los pcs que tienen instalado un software\n\nRecurso Software: Software detectado en el inventario: versiones, clasificaciones y en qué PCs y dispositivos está instalado.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Software",
     "method": "get",
     "path": "/api/Software/{entity_id}/pcs",
@@ -409,7 +409,7 @@ export const SoftwareTools: ToolDefinition[] = [
   },
   {
     "name": "software_delete_pcs_by_id_by_child_id",
-    "description": "Desinstala un software de un pc sin generar eventos de desinstalación",
+    "description": "Desinstala un software de un pc sin generar eventos de desinstalación\n\nRecurso Software: Software detectado en el inventario: versiones, clasificaciones y en qué PCs y dispositivos está instalado.",
     "tag": "Software",
     "method": "delete",
     "path": "/api/Software/{entity_id}/pcs/{childId}",
@@ -449,7 +449,7 @@ export const SoftwareTools: ToolDefinition[] = [
   },
   {
     "name": "software_devices",
-    "description": "Obtiene los dispositivos que tienen instalado un software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los dispositivos que tienen instalado un software\n\nRecurso Software: Software detectado en el inventario: versiones, clasificaciones y en qué PCs y dispositivos está instalado.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Software",
     "method": "get",
     "path": "/api/Software/{entity_id}/devices",
@@ -604,7 +604,7 @@ export const SoftwareTools: ToolDefinition[] = [
   },
   {
     "name": "software_versions",
-    "description": "Obtiene las versiones de un software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las versiones de un software\n\nRecurso Software: Software detectado en el inventario: versiones, clasificaciones y en qué PCs y dispositivos está instalado.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Software",
     "method": "get",
     "path": "/api/Software/{entity_id}/versions",
@@ -722,7 +722,7 @@ export const SoftwareTools: ToolDefinition[] = [
   },
   {
     "name": "software_get_by_id",
-    "description": "Obtiene un software",
+    "description": "Obtiene un software\n\nRecurso Software: Software detectado en el inventario: versiones, clasificaciones y en qué PCs y dispositivos está instalado.",
     "tag": "Software",
     "method": "get",
     "path": "/api/Software/{entity_id}",
@@ -786,7 +786,7 @@ export const SoftwareTools: ToolDefinition[] = [
   },
   {
     "name": "software_get",
-    "description": "Obtiene todos los softwares\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los softwares\n\nRecurso Software: Software detectado en el inventario: versiones, clasificaciones y en qué PCs y dispositivos está instalado.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Software",
     "method": "get",
     "path": "/api/Software",

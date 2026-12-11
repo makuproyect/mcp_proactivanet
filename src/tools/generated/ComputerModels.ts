@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ComputerModelsTools: ToolDefinition[] = [
   {
     "name": "computer_models_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso ComputerModels: Modelos de PC (fabricante y modelo) con campos personalizados.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "ComputerModels",
     "method": "get",
     "path": "/api/ComputerModels/{entity_id}/customFields",
@@ -134,7 +134,7 @@ export const ComputerModelsTools: ToolDefinition[] = [
   },
   {
     "name": "computer_models_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso ComputerModels: Modelos de PC (fabricante y modelo) con campos personalizados.",
     "tag": "ComputerModels",
     "method": "put",
     "path": "/api/ComputerModels/{entity_id}/customFields",
@@ -194,7 +194,7 @@ export const ComputerModelsTools: ToolDefinition[] = [
   },
   {
     "name": "computer_models_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso ComputerModels: Modelos de PC (fabricante y modelo) con campos personalizados.",
     "tag": "ComputerModels",
     "method": "patch",
     "path": "/api/ComputerModels/{entity_id}/customFields",
@@ -293,7 +293,7 @@ export const ComputerModelsTools: ToolDefinition[] = [
   },
   {
     "name": "computer_models_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso ComputerModels: Modelos de PC (fabricante y modelo) con campos personalizados.",
     "tag": "ComputerModels",
     "method": "get",
     "path": "/api/ComputerModels/{entity_id}/customFields/{childId}",
@@ -356,7 +356,7 @@ export const ComputerModelsTools: ToolDefinition[] = [
   },
   {
     "name": "computer_models_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso ComputerModels: Modelos de PC (fabricante y modelo) con campos personalizados.",
     "tag": "ComputerModels",
     "method": "put",
     "path": "/api/ComputerModels/{entity_id}/customFields/{childId}",
@@ -417,7 +417,7 @@ export const ComputerModelsTools: ToolDefinition[] = [
   },
   {
     "name": "computer_models_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso ComputerModels: Modelos de PC (fabricante y modelo) con campos personalizados.",
     "tag": "ComputerModels",
     "method": "patch",
     "path": "/api/ComputerModels/{entity_id}/customFields/{childId}",
@@ -509,7 +509,7 @@ export const ComputerModelsTools: ToolDefinition[] = [
   },
   {
     "name": "computer_models_get_by_id",
-    "description": "Obtiene un modelo de pc",
+    "description": "Obtiene un modelo de pc\n\nRecurso ComputerModels: Modelos de PC (fabricante y modelo) con campos personalizados.",
     "tag": "ComputerModels",
     "method": "get",
     "path": "/api/ComputerModels/{entity_id}",
@@ -564,7 +564,7 @@ export const ComputerModelsTools: ToolDefinition[] = [
   },
   {
     "name": "computer_models_put_by_id",
-    "description": "Modifica un modelo de pc",
+    "description": "Modifica un modelo de pc\n\nRecurso ComputerModels: Modelos de PC (fabricante y modelo) con campos personalizados.",
     "tag": "ComputerModels",
     "method": "put",
     "path": "/api/ComputerModels/{entity_id}",
@@ -643,7 +643,7 @@ export const ComputerModelsTools: ToolDefinition[] = [
   },
   {
     "name": "computer_models_patch_by_id",
-    "description": "Modifica un modelo de pc",
+    "description": "Modifica un modelo de pc\n\nRecurso ComputerModels: Modelos de PC (fabricante y modelo) con campos personalizados.",
     "tag": "ComputerModels",
     "method": "patch",
     "path": "/api/ComputerModels/{entity_id}",
@@ -724,7 +724,7 @@ export const ComputerModelsTools: ToolDefinition[] = [
   },
   {
     "name": "computer_models_get",
-    "description": "Obtiene todos los modelos de pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los modelos de pc\n\nRecurso ComputerModels: Modelos de PC (fabricante y modelo) con campos personalizados.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "ComputerModels",
     "method": "get",
     "path": "/api/ComputerModels",
@@ -867,7 +867,7 @@ export const ComputerModelsTools: ToolDefinition[] = [
   },
   {
     "name": "computer_models_post",
-    "description": "Creación de un modelo de pc",
+    "description": "Creación de un modelo de pc\n\nRecurso ComputerModels: Modelos de PC (fabricante y modelo) con campos personalizados.",
     "tag": "ComputerModels",
     "method": "post",
     "path": "/api/ComputerModels",

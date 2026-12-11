@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const HardwareStatusTools: ToolDefinition[] = [
   {
     "name": "hardware_status_devicetypes",
-    "description": "Obtiene los tipos de dispositivos configurados para un estado de hardware con limitación por tipo de dispositivo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los tipos de dispositivos configurados para un estado de hardware con limitación por tipo de dispositivo\n\nRecurso HardwareStatus: Estados de hardware (en uso, en almacén, de baja...) por tipo de dispositivo. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "HardwareStatus",
     "method": "get",
     "path": "/api/HardwareStatus/{entity_id}/devicetypes",
@@ -114,7 +114,7 @@ export const HardwareStatusTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_status_get_by_id",
-    "description": "Obtiene un estado de hardware",
+    "description": "Obtiene un estado de hardware\n\nRecurso HardwareStatus: Estados de hardware (en uso, en almacén, de baja...) por tipo de dispositivo. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "HardwareStatus",
     "method": "get",
     "path": "/api/HardwareStatus/{entity_id}",
@@ -171,7 +171,7 @@ export const HardwareStatusTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_status_get",
-    "description": "Obtiene todos los estados de hardware\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los estados de hardware\n\nRecurso HardwareStatus: Estados de hardware (en uso, en almacén, de baja...) por tipo de dispositivo. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "HardwareStatus",
     "method": "get",
     "path": "/api/HardwareStatus",

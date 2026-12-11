@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const IncidentsTools: ToolDefinition[] = [
   {
     "name": "incidents_get_users_by_id",
-    "description": "Obtiene los usuarios notificados de una incidencia\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los usuarios notificados de una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/users",
@@ -160,7 +160,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_post_users_by_id",
-    "description": "Creación de un usuario notificado",
+    "description": "Creación de un usuario notificado\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "post",
     "path": "/api/Incidents/{entity_id}/users",
@@ -234,7 +234,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_comments_by_id",
-    "description": "Obtiene los comentarios de la incidencia\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los comentarios de la incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/comments",
@@ -430,7 +430,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_post_comments_by_id",
-    "description": "Crea un comentario para una incidencia",
+    "description": "Crea un comentario para una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "post",
     "path": "/api/Incidents/{entity_id}/comments",
@@ -502,7 +502,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_comments_by_id_by_child_id",
-    "description": "Obtiene un comentario de la incidencia",
+    "description": "Obtiene un comentario de la incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/comments/{childId}",
@@ -572,7 +572,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_annotations",
-    "description": "Crea una anotación para una incidencia",
+    "description": "Crea una anotación para una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "post",
     "path": "/api/Incidents/{entity_id}/annotations",
@@ -670,7 +670,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_attachments_by_id",
-    "description": "Obtiene los anexos de una incidencia\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los anexos de una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/attachments",
@@ -854,7 +854,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_post_attachments_by_id",
-    "description": "Crea un anexo para una incidencia",
+    "description": "Crea un anexo para una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "post",
     "path": "/api/Incidents/{entity_id}/attachments",
@@ -955,7 +955,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_attachments_by_id_by_child_id",
-    "description": "Obtiene el anexo de una incidencia",
+    "description": "Obtiene el anexo de una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/attachments/{childId}",
@@ -1024,7 +1024,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_delete_attachments_by_id_by_child_id",
-    "description": "Borra un anexo para una incidencia",
+    "description": "Borra un anexo para una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "delete",
     "path": "/api/Incidents/{entity_id}/attachments/{childId}",
@@ -1064,7 +1064,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_approvals_by_id",
-    "description": "Obtiene las autorizaciones de las incidencias\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las autorizaciones de las incidencias\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/approvals",
@@ -1255,7 +1255,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_post_approvals_by_id",
-    "description": "Crea una autorizacion manual",
+    "description": "Crea una autorizacion manual\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "post",
     "path": "/api/Incidents/{entity_id}/approvals",
@@ -1317,7 +1317,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_delete_approvals_by_id_by_child_id",
-    "description": "Borra una autorizacion manual",
+    "description": "Borra una autorizacion manual\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "delete",
     "path": "/api/Incidents/{entity_id}/approvals/{childId}",
@@ -1357,7 +1357,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_change_sub_status",
-    "description": "Cambia el subestado de una incidencia",
+    "description": "Cambia el subestado de una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "put",
     "path": "/api/Incidents/{entity_id}/changeSubStatus",
@@ -1419,7 +1419,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_close",
-    "description": "Cierra una incidencia",
+    "description": "Cierra una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "put",
     "path": "/api/Incidents/{entity_id}/close",
@@ -1479,7 +1479,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_reject",
-    "description": "Rechaza una incidencia",
+    "description": "Rechaza una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "put",
     "path": "/api/Incidents/{entity_id}/reject",
@@ -1539,7 +1539,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_escale",
-    "description": "Escala una incidencia en estado \"nueva\" o \"asignada\"",
+    "description": "Escala una incidencia en estado \"nueva\" o \"asignada\"\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "put",
     "path": "/api/Incidents/{entity_id}/escale",
@@ -1609,7 +1609,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_solve",
-    "description": "Soluciona una incidencia en estado \"asignada\"",
+    "description": "Soluciona una incidencia en estado \"asignada\"\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "put",
     "path": "/api/Incidents/{entity_id}/solve",
@@ -1676,7 +1676,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_sources_by_id",
-    "description": "Obtiene las fuentes de la incidencia\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las fuentes de la incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/sources",
@@ -1865,7 +1865,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_post_sources_by_id",
-    "description": "Asocia un elemento a la lista de fuentes de la incidencia / petición",
+    "description": "Asocia un elemento a la lista de fuentes de la incidencia / petición\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "post",
     "path": "/api/Incidents/{entity_id}/sources",
@@ -1946,7 +1946,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_delete_sources_by_id_by_child_id",
-    "description": "Elimina una fuente de la incidencia",
+    "description": "Elimina una fuente de la incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "delete",
     "path": "/api/Incidents/{entity_id}/sources/{childId}",
@@ -1985,7 +1985,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_related_elements_by_id",
-    "description": "Obtiene los elementos relacionados con la incidencia / petición\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los elementos relacionados con la incidencia / petición\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/relatedElements",
@@ -2142,7 +2142,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_post_related_elements_by_id",
-    "description": "Asocia un elemento a la lista de elementos relacionados de la incidencia / petición",
+    "description": "Asocia un elemento a la lista de elementos relacionados de la incidencia / petición\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "post",
     "path": "/api/Incidents/{entity_id}/relatedElements",
@@ -2221,7 +2221,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_put_related_elements_by_id_by_child_id",
-    "description": "Modifica los datos de un elemento relacionado de la incidencia / petición",
+    "description": "Modifica los datos de un elemento relacionado de la incidencia / petición\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "put",
     "path": "/api/Incidents/{entity_id}/relatedElements/{childId}",
@@ -2285,7 +2285,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_delete_related_elements_by_id_by_child_id",
-    "description": "Elimina un elemento relacionado de la incidencia / petición",
+    "description": "Elimina un elemento relacionado de la incidencia / petición\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "delete",
     "path": "/api/Incidents/{entity_id}/relatedElements/{childId}",
@@ -2325,7 +2325,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_related_manual_elements_by_id",
-    "description": "Obtiene los elementos relacionados manualmente con la incidencia / petición\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los elementos relacionados manualmente con la incidencia / petición\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/relatedManualElements",
@@ -2471,7 +2471,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_post_related_manual_elements_by_id",
-    "description": "Asocia un elemento manual la lista de elementos relacionados de la incidencia / petición",
+    "description": "Asocia un elemento manual la lista de elementos relacionados de la incidencia / petición\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "post",
     "path": "/api/Incidents/{entity_id}/relatedManualElements",
@@ -2545,7 +2545,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_put_related_manual_elements_by_id_by_child_id",
-    "description": "Modifica los datos de un elemento relacionado de la incidencia / petición",
+    "description": "Modifica los datos de un elemento relacionado de la incidencia / petición\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "put",
     "path": "/api/Incidents/{entity_id}/relatedManualElements/{childId}",
@@ -2630,7 +2630,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_delete_related_manual_elements_by_id_by_child_id",
-    "description": "Elimina un elemento relacionado de la incidencia / petición",
+    "description": "Elimina un elemento relacionado de la incidencia / petición\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "delete",
     "path": "/api/Incidents/{entity_id}/relatedManualElements/{childId}",
@@ -2670,7 +2670,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_approve",
-    "description": "Autoriza o rechaza una incidencia",
+    "description": "Autoriza o rechaza una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "put",
     "path": "/api/Incidents/{entity_id}/approve",
@@ -2745,7 +2745,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_activities_by_id",
-    "description": "Obtiene las actividades de la incidencia / petición\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las actividades de la incidencia / petición\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/activities",
@@ -2932,7 +2932,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_post_activities_by_id",
-    "description": "Crea una actividad para una incidencia",
+    "description": "Crea una actividad para una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "post",
     "path": "/api/Incidents/{entity_id}/activities",
@@ -3018,7 +3018,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_activities_by_id_by_child_id",
-    "description": "Obtiene una actividad de la incidencia",
+    "description": "Obtiene una actividad de la incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/activities/{childId}",
@@ -3087,7 +3087,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_put_activities_by_id_by_child_id",
-    "description": "Modifica una actividad",
+    "description": "Modifica una actividad\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "put",
     "path": "/api/Incidents/{entity_id}/activities/{childId}",
@@ -3184,7 +3184,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_patch_activities_by_id_by_child_id",
-    "description": "Modifica una actividad",
+    "description": "Modifica una actividad\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "patch",
     "path": "/api/Incidents/{entity_id}/activities/{childId}",
@@ -3276,7 +3276,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_delete_activities_by_id_by_child_id",
-    "description": "Borra una actividad de una incidencia",
+    "description": "Borra una actividad de una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "delete",
     "path": "/api/Incidents/{entity_id}/activities/{childId}",
@@ -3316,7 +3316,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/customFields",
@@ -3444,7 +3444,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "put",
     "path": "/api/Incidents/{entity_id}/customFields",
@@ -3504,7 +3504,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "patch",
     "path": "/api/Incidents/{entity_id}/customFields",
@@ -3603,7 +3603,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/customFields/{childId}",
@@ -3666,7 +3666,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "put",
     "path": "/api/Incidents/{entity_id}/customFields/{childId}",
@@ -3727,7 +3727,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "patch",
     "path": "/api/Incidents/{entity_id}/customFields/{childId}",
@@ -3819,7 +3819,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get",
-    "description": "Obtiene todas las incidencias\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las incidencias\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents",
@@ -4326,7 +4326,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_post",
-    "description": "Creación de una incidencia",
+    "description": "Creación de una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "post",
     "path": "/api/Incidents",
@@ -4456,7 +4456,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_by_id",
-    "description": "Obtiene los datos de una incidencia",
+    "description": "Obtiene los datos de una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}",
@@ -4541,7 +4541,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_put_by_id",
-    "description": "Modifica una incidencia",
+    "description": "Modifica una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "put",
     "path": "/api/Incidents/{entity_id}",
@@ -4668,7 +4668,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_patch_by_id",
-    "description": "Modifica una incidencia",
+    "description": "Modifica una incidencia\n\nRecurso Incidents: Incidencias y peticiones del Service Desk. Ciclo de vida con acciones propias (cambio de subestado, cierre, rechazo, aprobaciones), comentarios, anotaciones, adjuntos, usuarios afectados y campos personalizados. Tipos en Types, estados en Status, prioridades en Priorities.",
     "tag": "Incidents",
     "method": "patch",
     "path": "/api/Incidents/{entity_id}",

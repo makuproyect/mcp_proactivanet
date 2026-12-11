@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const CustomersTools: ToolDefinition[] = [
   {
     "name": "customers_get_attachments_by_id",
-    "description": "Obtiene los anexos de un cliente\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los anexos de un cliente\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Customers",
     "method": "get",
     "path": "/api/Customers/{entity_id}/attachments",
@@ -153,7 +153,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_post_attachments_by_id",
-    "description": "Crea un anexo para un cliente",
+    "description": "Crea un anexo para un cliente\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.",
     "tag": "Customers",
     "method": "post",
     "path": "/api/Customers/{entity_id}/attachments",
@@ -238,7 +238,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_get_attachments_by_id_by_child_id",
-    "description": "Obtiene el anexo de un cliente",
+    "description": "Obtiene el anexo de un cliente\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.",
     "tag": "Customers",
     "method": "get",
     "path": "/api/Customers/{entity_id}/attachments/{childId}",
@@ -303,7 +303,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_delete_attachments_by_id_by_child_id",
-    "description": "Borra un anexo para un cliente",
+    "description": "Borra un anexo para un cliente\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.",
     "tag": "Customers",
     "method": "delete",
     "path": "/api/Customers/{entity_id}/attachments/{childId}",
@@ -343,7 +343,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_get_calculation_rules_by_id",
-    "description": "Obtiene las reglas de cálculo automático de un cliente\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las reglas de cálculo automático de un cliente\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Customers",
     "method": "get",
     "path": "/api/Customers/{entity_id}/calculationRules",
@@ -433,7 +433,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_post_calculation_rules_by_id",
-    "description": "Asigna una regla de cálculo automático a un cliente",
+    "description": "Asigna una regla de cálculo automático a un cliente\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.",
     "tag": "Customers",
     "method": "post",
     "path": "/api/Customers/{entity_id}/calculationRules",
@@ -488,7 +488,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_delete_calculation_rules_by_id_by_child_id",
-    "description": "Elimina una regla de cálculo automático de un cliente",
+    "description": "Elimina una regla de cálculo automático de un cliente\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.",
     "tag": "Customers",
     "method": "delete",
     "path": "/api/Customers/{entity_id}/calculationRules/{childId}",
@@ -528,7 +528,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Customers",
     "method": "get",
     "path": "/api/Customers/{entity_id}/customFields",
@@ -656,7 +656,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.",
     "tag": "Customers",
     "method": "put",
     "path": "/api/Customers/{entity_id}/customFields",
@@ -716,7 +716,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.",
     "tag": "Customers",
     "method": "patch",
     "path": "/api/Customers/{entity_id}/customFields",
@@ -815,7 +815,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.",
     "tag": "Customers",
     "method": "get",
     "path": "/api/Customers/{entity_id}/customFields/{childId}",
@@ -878,7 +878,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.",
     "tag": "Customers",
     "method": "put",
     "path": "/api/Customers/{entity_id}/customFields/{childId}",
@@ -939,7 +939,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.",
     "tag": "Customers",
     "method": "patch",
     "path": "/api/Customers/{entity_id}/customFields/{childId}",
@@ -1031,7 +1031,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_get_by_id",
-    "description": "Obtiene un cliente",
+    "description": "Obtiene un cliente\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.",
     "tag": "Customers",
     "method": "get",
     "path": "/api/Customers/{entity_id}",
@@ -1088,7 +1088,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_put_by_id",
-    "description": "Modifica un cliente",
+    "description": "Modifica un cliente\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.",
     "tag": "Customers",
     "method": "put",
     "path": "/api/Customers/{entity_id}",
@@ -1187,7 +1187,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_patch_by_id",
-    "description": "Modifica un cliente",
+    "description": "Modifica un cliente\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.",
     "tag": "Customers",
     "method": "patch",
     "path": "/api/Customers/{entity_id}",
@@ -1268,7 +1268,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_get",
-    "description": "Obtiene todos los clientes\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los clientes\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Customers",
     "method": "get",
     "path": "/api/Customers",
@@ -1430,7 +1430,7 @@ export const CustomersTools: ToolDefinition[] = [
   },
   {
     "name": "customers_post",
-    "description": "Creación de un cliente",
+    "description": "Creación de un cliente\n\nRecurso Customers: Clientes (organizaciones atendidas): adjuntos, reglas de cálculo y campos personalizados.",
     "tag": "Customers",
     "method": "post",
     "path": "/api/Customers",

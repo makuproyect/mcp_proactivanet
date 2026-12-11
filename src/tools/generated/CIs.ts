@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const CIsTools: ToolDefinition[] = [
   {
     "name": "cis_get_relations_by_id",
-    "description": "Obtiene las relaciones de un CI\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las relaciones de un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CIs",
     "method": "get",
     "path": "/api/CIs/{entity_id}/relations",
@@ -145,7 +145,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_post_relations_by_id",
-    "description": "Crea una relación para un CI",
+    "description": "Crea una relación para un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "post",
     "path": "/api/CIs/{entity_id}/relations",
@@ -229,7 +229,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_get_relations_by_id_by_child_id",
-    "description": "Obtiene una relación de un CI",
+    "description": "Obtiene una relación de un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "get",
     "path": "/api/CIs/{entity_id}/relations/{childId}",
@@ -293,7 +293,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_put_relations_by_id_by_child_id",
-    "description": "Modifica una relación de un CI",
+    "description": "Modifica una relación de un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "put",
     "path": "/api/CIs/{entity_id}/relations/{childId}",
@@ -389,7 +389,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_patch_relations_by_id_by_child_id",
-    "description": "Modifica una relación de un CI",
+    "description": "Modifica una relación de un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "patch",
     "path": "/api/CIs/{entity_id}/relations/{childId}",
@@ -481,7 +481,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_delete_relations_by_id_by_child_id",
-    "description": "Elimina una relación de un CI",
+    "description": "Elimina una relación de un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "delete",
     "path": "/api/CIs/{entity_id}/relations/{childId}",
@@ -543,7 +543,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_get_attachments_by_id",
-    "description": "Obtiene los anexos de un CI\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los anexos de un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CIs",
     "method": "get",
     "path": "/api/CIs/{entity_id}/attachments",
@@ -699,7 +699,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_post_attachments_by_id",
-    "description": "Crea un anexo para un CI",
+    "description": "Crea un anexo para un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "post",
     "path": "/api/CIs/{entity_id}/attachments",
@@ -790,7 +790,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_get_attachments_by_id_by_child_id",
-    "description": "Obtiene el anexo de un CI",
+    "description": "Obtiene el anexo de un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "get",
     "path": "/api/CIs/{entity_id}/attachments/{childId}",
@@ -856,7 +856,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_delete_attachments_by_id_by_child_id",
-    "description": "Borra un anexo de un CI",
+    "description": "Borra un anexo de un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "delete",
     "path": "/api/CIs/{entity_id}/attachments/{childId}",
@@ -896,7 +896,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_baseline",
-    "description": "Establece la línea base de un CI",
+    "description": "Establece la línea base de un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "put",
     "path": "/api/CIs/{entity_id}/baseline",
@@ -959,7 +959,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CIs",
     "method": "get",
     "path": "/api/CIs/{entity_id}/customFields",
@@ -1087,7 +1087,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "put",
     "path": "/api/CIs/{entity_id}/customFields",
@@ -1147,7 +1147,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "patch",
     "path": "/api/CIs/{entity_id}/customFields",
@@ -1246,7 +1246,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "get",
     "path": "/api/CIs/{entity_id}/customFields/{childId}",
@@ -1309,7 +1309,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "put",
     "path": "/api/CIs/{entity_id}/customFields/{childId}",
@@ -1370,7 +1370,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "patch",
     "path": "/api/CIs/{entity_id}/customFields/{childId}",
@@ -1462,7 +1462,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_get_by_id",
-    "description": "Obtiene un CI",
+    "description": "Obtiene un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "get",
     "path": "/api/CIs/{entity_id}",
@@ -1528,7 +1528,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_put_by_id",
-    "description": "Modifica un CI",
+    "description": "Modifica un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "put",
     "path": "/api/CIs/{entity_id}",
@@ -1636,7 +1636,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_patch_by_id",
-    "description": "Modifica un CI",
+    "description": "Modifica un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "patch",
     "path": "/api/CIs/{entity_id}",
@@ -1717,7 +1717,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_delete_by_id",
-    "description": "Elimina un CI",
+    "description": "Elimina un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "delete",
     "path": "/api/CIs/{entity_id}",
@@ -1746,7 +1746,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_get",
-    "description": "Obtiene todos los CIs\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los CIs\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CIs",
     "method": "get",
     "path": "/api/CIs",
@@ -2039,7 +2039,7 @@ export const CIsTools: ToolDefinition[] = [
   },
   {
     "name": "cis_post",
-    "description": "Creación de un CI",
+    "description": "Creación de un CI\n\nRecurso CIs: Elementos de configuración (CI) de la CMDB: relaciones entre CIs, línea base, adjuntos y campos personalizados. Tipos en CITypes, estados en CMDBStatus, tipos de relación en CMDBRelationTypes.",
     "tag": "CIs",
     "method": "post",
     "path": "/api/CIs",

@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const InventoryEventsTools: ToolDefinition[] = [
   {
     "name": "inventory_events_get_by_id",
-    "description": "Obtiene un evento del inventario",
+    "description": "Obtiene un evento del inventario\n\nRecurso InventoryEvents: Eventos del inventario (cambios detectados en los equipos: hardware, software...). Solo lectura.",
     "tag": "InventoryEvents",
     "method": "get",
     "path": "/api/InventoryEvents/{entity_id}",
@@ -64,7 +64,7 @@ export const InventoryEventsTools: ToolDefinition[] = [
   },
   {
     "name": "inventory_events_get",
-    "description": "Obtiene todos los eventos del inventario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los eventos del inventario\n\nRecurso InventoryEvents: Eventos del inventario (cambios detectados en los equipos: hardware, software...). Solo lectura.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "InventoryEvents",
     "method": "get",
     "path": "/api/InventoryEvents",

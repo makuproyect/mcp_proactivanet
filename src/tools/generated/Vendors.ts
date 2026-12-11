@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const VendorsTools: ToolDefinition[] = [
   {
     "name": "vendors_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Vendors: Fabricantes de hardware y software (PanVendors_id).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Vendors",
     "method": "get",
     "path": "/api/Vendors/{entity_id}/customFields",
@@ -134,7 +134,7 @@ export const VendorsTools: ToolDefinition[] = [
   },
   {
     "name": "vendors_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Vendors: Fabricantes de hardware y software (PanVendors_id).",
     "tag": "Vendors",
     "method": "put",
     "path": "/api/Vendors/{entity_id}/customFields",
@@ -194,7 +194,7 @@ export const VendorsTools: ToolDefinition[] = [
   },
   {
     "name": "vendors_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Vendors: Fabricantes de hardware y software (PanVendors_id).",
     "tag": "Vendors",
     "method": "patch",
     "path": "/api/Vendors/{entity_id}/customFields",
@@ -293,7 +293,7 @@ export const VendorsTools: ToolDefinition[] = [
   },
   {
     "name": "vendors_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Vendors: Fabricantes de hardware y software (PanVendors_id).",
     "tag": "Vendors",
     "method": "get",
     "path": "/api/Vendors/{entity_id}/customFields/{childId}",
@@ -356,7 +356,7 @@ export const VendorsTools: ToolDefinition[] = [
   },
   {
     "name": "vendors_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Vendors: Fabricantes de hardware y software (PanVendors_id).",
     "tag": "Vendors",
     "method": "put",
     "path": "/api/Vendors/{entity_id}/customFields/{childId}",
@@ -417,7 +417,7 @@ export const VendorsTools: ToolDefinition[] = [
   },
   {
     "name": "vendors_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Vendors: Fabricantes de hardware y software (PanVendors_id).",
     "tag": "Vendors",
     "method": "patch",
     "path": "/api/Vendors/{entity_id}/customFields/{childId}",
@@ -509,7 +509,7 @@ export const VendorsTools: ToolDefinition[] = [
   },
   {
     "name": "vendors_get_by_id",
-    "description": "Obtiene un fabricante",
+    "description": "Obtiene un fabricante\n\nRecurso Vendors: Fabricantes de hardware y software (PanVendors_id).",
     "tag": "Vendors",
     "method": "get",
     "path": "/api/Vendors/{entity_id}",
@@ -561,7 +561,7 @@ export const VendorsTools: ToolDefinition[] = [
   },
   {
     "name": "vendors_put_by_id",
-    "description": "Modifica un fabricante",
+    "description": "Modifica un fabricante\n\nRecurso Vendors: Fabricantes de hardware y software (PanVendors_id).",
     "tag": "Vendors",
     "method": "put",
     "path": "/api/Vendors/{entity_id}",
@@ -635,7 +635,7 @@ export const VendorsTools: ToolDefinition[] = [
   },
   {
     "name": "vendors_patch_by_id",
-    "description": "Modifica un fabricante",
+    "description": "Modifica un fabricante\n\nRecurso Vendors: Fabricantes de hardware y software (PanVendors_id).",
     "tag": "Vendors",
     "method": "patch",
     "path": "/api/Vendors/{entity_id}",
@@ -716,7 +716,7 @@ export const VendorsTools: ToolDefinition[] = [
   },
   {
     "name": "vendors_get",
-    "description": "Obtiene todos los fabricantes\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los fabricantes\n\nRecurso Vendors: Fabricantes de hardware y software (PanVendors_id).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Vendors",
     "method": "get",
     "path": "/api/Vendors",
@@ -830,7 +830,7 @@ export const VendorsTools: ToolDefinition[] = [
   },
   {
     "name": "vendors_post",
-    "description": "Creación de un fabricante",
+    "description": "Creación de un fabricante\n\nRecurso Vendors: Fabricantes de hardware y software (PanVendors_id).",
     "tag": "Vendors",
     "method": "post",
     "path": "/api/Vendors",

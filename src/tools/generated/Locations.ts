@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const LocationsTools: ToolDefinition[] = [
   {
     "name": "locations_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Locations: Localizaciones (sedes, edificios, plantas): jerarquía usada por PCs, dispositivos, usuarios y tickets.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Locations",
     "method": "get",
     "path": "/api/Locations/{entity_id}/customFields",
@@ -134,7 +134,7 @@ export const LocationsTools: ToolDefinition[] = [
   },
   {
     "name": "locations_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Locations: Localizaciones (sedes, edificios, plantas): jerarquía usada por PCs, dispositivos, usuarios y tickets.",
     "tag": "Locations",
     "method": "put",
     "path": "/api/Locations/{entity_id}/customFields",
@@ -194,7 +194,7 @@ export const LocationsTools: ToolDefinition[] = [
   },
   {
     "name": "locations_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Locations: Localizaciones (sedes, edificios, plantas): jerarquía usada por PCs, dispositivos, usuarios y tickets.",
     "tag": "Locations",
     "method": "patch",
     "path": "/api/Locations/{entity_id}/customFields",
@@ -293,7 +293,7 @@ export const LocationsTools: ToolDefinition[] = [
   },
   {
     "name": "locations_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Locations: Localizaciones (sedes, edificios, plantas): jerarquía usada por PCs, dispositivos, usuarios y tickets.",
     "tag": "Locations",
     "method": "get",
     "path": "/api/Locations/{entity_id}/customFields/{childId}",
@@ -356,7 +356,7 @@ export const LocationsTools: ToolDefinition[] = [
   },
   {
     "name": "locations_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Locations: Localizaciones (sedes, edificios, plantas): jerarquía usada por PCs, dispositivos, usuarios y tickets.",
     "tag": "Locations",
     "method": "put",
     "path": "/api/Locations/{entity_id}/customFields/{childId}",
@@ -417,7 +417,7 @@ export const LocationsTools: ToolDefinition[] = [
   },
   {
     "name": "locations_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Locations: Localizaciones (sedes, edificios, plantas): jerarquía usada por PCs, dispositivos, usuarios y tickets.",
     "tag": "Locations",
     "method": "patch",
     "path": "/api/Locations/{entity_id}/customFields/{childId}",
@@ -509,7 +509,7 @@ export const LocationsTools: ToolDefinition[] = [
   },
   {
     "name": "locations_get_by_id",
-    "description": "Obtiene una localización",
+    "description": "Obtiene una localización\n\nRecurso Locations: Localizaciones (sedes, edificios, plantas): jerarquía usada por PCs, dispositivos, usuarios y tickets.",
     "tag": "Locations",
     "method": "get",
     "path": "/api/Locations/{entity_id}",
@@ -565,7 +565,7 @@ export const LocationsTools: ToolDefinition[] = [
   },
   {
     "name": "locations_put_by_id",
-    "description": "Modifica una localización",
+    "description": "Modifica una localización\n\nRecurso Locations: Localizaciones (sedes, edificios, plantas): jerarquía usada por PCs, dispositivos, usuarios y tickets.",
     "tag": "Locations",
     "method": "put",
     "path": "/api/Locations/{entity_id}",
@@ -651,7 +651,7 @@ export const LocationsTools: ToolDefinition[] = [
   },
   {
     "name": "locations_patch_by_id",
-    "description": "Modifica una localización",
+    "description": "Modifica una localización\n\nRecurso Locations: Localizaciones (sedes, edificios, plantas): jerarquía usada por PCs, dispositivos, usuarios y tickets.",
     "tag": "Locations",
     "method": "patch",
     "path": "/api/Locations/{entity_id}",
@@ -732,7 +732,7 @@ export const LocationsTools: ToolDefinition[] = [
   },
   {
     "name": "locations_delete_by_id",
-    "description": "Elimina una localización",
+    "description": "Elimina una localización\n\nRecurso Locations: Localizaciones (sedes, edificios, plantas): jerarquía usada por PCs, dispositivos, usuarios y tickets.",
     "tag": "Locations",
     "method": "delete",
     "path": "/api/Locations/{entity_id}",
@@ -761,7 +761,7 @@ export const LocationsTools: ToolDefinition[] = [
   },
   {
     "name": "locations_get",
-    "description": "Obtiene todas las localizaciones\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las localizaciones\n\nRecurso Locations: Localizaciones (sedes, edificios, plantas): jerarquía usada por PCs, dispositivos, usuarios y tickets.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Locations",
     "method": "get",
     "path": "/api/Locations",
@@ -925,7 +925,7 @@ export const LocationsTools: ToolDefinition[] = [
   },
   {
     "name": "locations_post",
-    "description": "Creación de una localización",
+    "description": "Creación de una localización\n\nRecurso Locations: Localizaciones (sedes, edificios, plantas): jerarquía usada por PCs, dispositivos, usuarios y tickets.",
     "tag": "Locations",
     "method": "post",
     "path": "/api/Locations",

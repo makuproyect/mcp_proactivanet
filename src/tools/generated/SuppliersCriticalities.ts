@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const SuppliersCriticalitiesTools: ToolDefinition[] = [
   {
     "name": "suppliers_criticalities_get_by_id",
-    "description": "Obtiene la criticidad de un proveedor",
+    "description": "Obtiene la criticidad de un proveedor\n\nRecurso SuppliersCriticalities: Criticidades de proveedores. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "SuppliersCriticalities",
     "method": "get",
     "path": "/api/SuppliersCriticalities/{entity_id}",
@@ -58,7 +58,7 @@ export const SuppliersCriticalitiesTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_criticalities_get",
-    "description": "Obtiene las criticidades de proveedores\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las criticidades de proveedores\n\nRecurso SuppliersCriticalities: Criticidades de proveedores. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SuppliersCriticalities",
     "method": "get",
     "path": "/api/SuppliersCriticalities",

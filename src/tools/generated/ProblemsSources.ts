@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ProblemsSourcesTools: ToolDefinition[] = [
   {
     "name": "problems_sources_get_by_id",
-    "description": "Obtiene un origen",
+    "description": "Obtiene un origen\n\nRecurso ProblemsSources: Orígenes de los problemas. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "ProblemsSources",
     "method": "get",
     "path": "/api/ProblemsSources/{entity_id}",
@@ -58,7 +58,7 @@ export const ProblemsSourcesTools: ToolDefinition[] = [
   },
   {
     "name": "problems_sources_get",
-    "description": "Obtiene todos los orígenes\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los orígenes\n\nRecurso ProblemsSources: Orígenes de los problemas. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "ProblemsSources",
     "method": "get",
     "path": "/api/ProblemsSources",

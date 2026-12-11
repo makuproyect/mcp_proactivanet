@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const CloudRegionsTools: ToolDefinition[] = [
   {
     "name": "cloud_regions_get",
-    "description": "Obtiene todas las regiones IaaS\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las regiones IaaS\n\nRecurso CloudRegions: Regiones de nube IaaS. Solo lectura.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CloudRegions",
     "method": "get",
     "path": "/api/CloudRegions",
@@ -122,7 +122,7 @@ export const CloudRegionsTools: ToolDefinition[] = [
   },
   {
     "name": "cloud_regions_get_by_id",
-    "description": "Obtiene una región IaaS",
+    "description": "Obtiene una región IaaS\n\nRecurso CloudRegions: Regiones de nube IaaS. Solo lectura.",
     "tag": "CloudRegions",
     "method": "get",
     "path": "/api/CloudRegions/{entity_id}",

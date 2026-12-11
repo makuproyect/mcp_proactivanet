@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const CalendarsTools: ToolDefinition[] = [
   {
     "name": "calendars_get_holidays_by_id",
-    "description": "Obtiene los festivos de un calendario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los festivos de un calendario\n\nRecurso Calendars: Calendarios laborables y festivos (usados por los SLA). Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Calendars",
     "method": "get",
     "path": "/api/Calendars/{entity_id}/holidays",
@@ -125,7 +125,7 @@ export const CalendarsTools: ToolDefinition[] = [
   },
   {
     "name": "calendars_get_holidays_by_id_by_child_id",
-    "description": "Obtiene un festivo para un determinado calendario",
+    "description": "Obtiene un festivo para un determinado calendario\n\nRecurso Calendars: Calendarios laborables y festivos (usados por los SLA). Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "Calendars",
     "method": "get",
     "path": "/api/Calendars/{entity_id}/holidays/{childId}",
@@ -187,7 +187,7 @@ export const CalendarsTools: ToolDefinition[] = [
   },
   {
     "name": "calendars_get_by_id",
-    "description": "Obtiene un calendario",
+    "description": "Obtiene un calendario\n\nRecurso Calendars: Calendarios laborables y festivos (usados por los SLA). Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "Calendars",
     "method": "get",
     "path": "/api/Calendars/{entity_id}",
@@ -239,7 +239,7 @@ export const CalendarsTools: ToolDefinition[] = [
   },
   {
     "name": "calendars_get",
-    "description": "Obtiene todos los calendarios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los calendarios\n\nRecurso Calendars: Calendarios laborables y festivos (usados por los SLA). Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Calendars",
     "method": "get",
     "path": "/api/Calendars",

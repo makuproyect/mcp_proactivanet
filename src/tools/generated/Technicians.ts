@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const TechniciansTools: ToolDefinition[] = [
   {
     "name": "technicians_get_groups_by_id",
-    "description": "Obtiene los grupos a los que pertenece el técnico\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los grupos a los que pertenece el técnico\n\nRecurso Technicians: Técnicos (usuarios del Service Desk que atienden tickets) y sus grupos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Technicians",
     "method": "get",
     "path": "/api/Technicians/{entity_id}/groups",
@@ -141,7 +141,7 @@ export const TechniciansTools: ToolDefinition[] = [
   },
   {
     "name": "technicians_post_groups_by_id",
-    "description": "Asigna un grupo a un técnico",
+    "description": "Asigna un grupo a un técnico\n\nRecurso Technicians: Técnicos (usuarios del Service Desk que atienden tickets) y sus grupos.",
     "tag": "Technicians",
     "method": "post",
     "path": "/api/Technicians/{entity_id}/groups",
@@ -196,7 +196,7 @@ export const TechniciansTools: ToolDefinition[] = [
   },
   {
     "name": "technicians_delete_groups_by_id_by_child_id",
-    "description": "Elimina un grupo de un técnico",
+    "description": "Elimina un grupo de un técnico\n\nRecurso Technicians: Técnicos (usuarios del Service Desk que atienden tickets) y sus grupos.",
     "tag": "Technicians",
     "method": "delete",
     "path": "/api/Technicians/{entity_id}/groups/{childId}",
@@ -236,7 +236,7 @@ export const TechniciansTools: ToolDefinition[] = [
   },
   {
     "name": "technicians_get_by_id",
-    "description": "Obtiene un técnico",
+    "description": "Obtiene un técnico\n\nRecurso Technicians: Técnicos (usuarios del Service Desk que atienden tickets) y sus grupos.",
     "tag": "Technicians",
     "method": "get",
     "path": "/api/Technicians/{entity_id}",
@@ -293,7 +293,7 @@ export const TechniciansTools: ToolDefinition[] = [
   },
   {
     "name": "technicians_put_by_id",
-    "description": "Modifica un técnico",
+    "description": "Modifica un técnico\n\nRecurso Technicians: Técnicos (usuarios del Service Desk que atienden tickets) y sus grupos.",
     "tag": "Technicians",
     "method": "put",
     "path": "/api/Technicians/{entity_id}",
@@ -389,7 +389,7 @@ export const TechniciansTools: ToolDefinition[] = [
   },
   {
     "name": "technicians_patch_by_id",
-    "description": "Modifica un técnico",
+    "description": "Modifica un técnico\n\nRecurso Technicians: Técnicos (usuarios del Service Desk que atienden tickets) y sus grupos.",
     "tag": "Technicians",
     "method": "patch",
     "path": "/api/Technicians/{entity_id}",
@@ -470,7 +470,7 @@ export const TechniciansTools: ToolDefinition[] = [
   },
   {
     "name": "technicians_get",
-    "description": "Obtiene todos los técnicos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los técnicos\n\nRecurso Technicians: Técnicos (usuarios del Service Desk que atienden tickets) y sus grupos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Technicians",
     "method": "get",
     "path": "/api/Technicians",
@@ -629,7 +629,7 @@ export const TechniciansTools: ToolDefinition[] = [
   },
   {
     "name": "technicians_post",
-    "description": "Creación de un técnico",
+    "description": "Creación de un técnico\n\nRecurso Technicians: Técnicos (usuarios del Service Desk que atienden tickets) y sus grupos.",
     "tag": "Technicians",
     "method": "post",
     "path": "/api/Technicians",

@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const RolesTools: ToolDefinition[] = [
   {
     "name": "roles_get_by_id",
-    "description": "Obtiene un rol",
+    "description": "Obtiene un rol\n\nRecurso Roles: Roles de permisos de los técnicos. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "Roles",
     "method": "get",
     "path": "/api/Roles/{entity_id}",
@@ -59,7 +59,7 @@ export const RolesTools: ToolDefinition[] = [
   },
   {
     "name": "roles_get",
-    "description": "Obtiene todos los roles\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los roles\n\nRecurso Roles: Roles de permisos de los técnicos. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Roles",
     "method": "get",
     "path": "/api/Roles",

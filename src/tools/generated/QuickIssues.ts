@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const QuickIssuesTools: ToolDefinition[] = [
   {
     "name": "quick_issues_get_by_id",
-    "description": "Obtiene una plantilla para la creación de incidencias",
+    "description": "Obtiene una plantilla para la creación de incidencias\n\nRecurso QuickIssues: Plantillas para crear incidencias rápidamente (valores predefinidos para incidents_post).",
     "tag": "QuickIssues",
     "method": "get",
     "path": "/api/QuickIssues/{entity_id}",
@@ -62,7 +62,7 @@ export const QuickIssuesTools: ToolDefinition[] = [
   },
   {
     "name": "quick_issues_get",
-    "description": "Obtiene todas las plantillas para la creación de incidencias\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las plantillas para la creación de incidencias\n\nRecurso QuickIssues: Plantillas para crear incidencias rápidamente (valores predefinidos para incidents_post).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "QuickIssues",
     "method": "get",
     "path": "/api/QuickIssues",

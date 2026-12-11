@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const MTAsTools: ToolDefinition[] = [
   {
     "name": "mtas_related_risks",
-    "description": "Obtiene los riesgos relacionados con la acción mitigadora\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los riesgos relacionados con la acción mitigadora\n\nRecurso MTAs: Acciones mitigadoras de riesgos y amenazas.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "MTAs",
     "method": "get",
     "path": "/api/MTAs/{entity_id}/relatedRisks",
@@ -199,7 +199,7 @@ export const MTAsTools: ToolDefinition[] = [
   },
   {
     "name": "mtas_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso MTAs: Acciones mitigadoras de riesgos y amenazas.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "MTAs",
     "method": "get",
     "path": "/api/MTAs/{entity_id}/customFields",
@@ -327,7 +327,7 @@ export const MTAsTools: ToolDefinition[] = [
   },
   {
     "name": "mtas_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso MTAs: Acciones mitigadoras de riesgos y amenazas.",
     "tag": "MTAs",
     "method": "put",
     "path": "/api/MTAs/{entity_id}/customFields",
@@ -387,7 +387,7 @@ export const MTAsTools: ToolDefinition[] = [
   },
   {
     "name": "mtas_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso MTAs: Acciones mitigadoras de riesgos y amenazas.",
     "tag": "MTAs",
     "method": "patch",
     "path": "/api/MTAs/{entity_id}/customFields",
@@ -486,7 +486,7 @@ export const MTAsTools: ToolDefinition[] = [
   },
   {
     "name": "mtas_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso MTAs: Acciones mitigadoras de riesgos y amenazas.",
     "tag": "MTAs",
     "method": "get",
     "path": "/api/MTAs/{entity_id}/customFields/{childId}",
@@ -549,7 +549,7 @@ export const MTAsTools: ToolDefinition[] = [
   },
   {
     "name": "mtas_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso MTAs: Acciones mitigadoras de riesgos y amenazas.",
     "tag": "MTAs",
     "method": "put",
     "path": "/api/MTAs/{entity_id}/customFields/{childId}",
@@ -610,7 +610,7 @@ export const MTAsTools: ToolDefinition[] = [
   },
   {
     "name": "mtas_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso MTAs: Acciones mitigadoras de riesgos y amenazas.",
     "tag": "MTAs",
     "method": "patch",
     "path": "/api/MTAs/{entity_id}/customFields/{childId}",
@@ -702,7 +702,7 @@ export const MTAsTools: ToolDefinition[] = [
   },
   {
     "name": "mtas_get_by_id",
-    "description": "Obtiene una acción mitigadora",
+    "description": "Obtiene una acción mitigadora\n\nRecurso MTAs: Acciones mitigadoras de riesgos y amenazas.",
     "tag": "MTAs",
     "method": "get",
     "path": "/api/MTAs/{entity_id}",
@@ -773,7 +773,7 @@ export const MTAsTools: ToolDefinition[] = [
   },
   {
     "name": "mtas_get",
-    "description": "Obtiene todas las acciones mitigadoras\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las acciones mitigadoras\n\nRecurso MTAs: Acciones mitigadoras de riesgos y amenazas.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "MTAs",
     "method": "get",
     "path": "/api/MTAs",

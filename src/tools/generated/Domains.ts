@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const DomainsTools: ToolDefinition[] = [
   {
     "name": "domains_get",
-    "description": "Obtiene todos los dominios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los dominios\n\nRecurso Domains: Dominios de red / Active Directory. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Domains",
     "method": "get",
     "path": "/api/Domains",
@@ -161,7 +161,7 @@ export const DomainsTools: ToolDefinition[] = [
   },
   {
     "name": "domains_post",
-    "description": "Creación de un dominio",
+    "description": "Creación de un dominio\n\nRecurso Domains: Dominios de red / Active Directory. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "Domains",
     "method": "post",
     "path": "/api/Domains",
@@ -222,7 +222,7 @@ export const DomainsTools: ToolDefinition[] = [
   },
   {
     "name": "domains_get_by_id",
-    "description": "Obtiene los datos de un dominio",
+    "description": "Obtiene los datos de un dominio\n\nRecurso Domains: Dominios de red / Active Directory. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "Domains",
     "method": "get",
     "path": "/api/Domains/{entity_id}",

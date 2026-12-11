@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ClassificationsTools: ToolDefinition[] = [
   {
     "name": "classifications_portfolio",
-    "description": "Obtiene los servicios vinculados a una clasificación\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los servicios vinculados a una clasificación\n\nRecurso Classifications: Clasificaciones de servicios del portafolio.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Classifications",
     "method": "get",
     "path": "/api/Classifications/{entity_id}/portfolio",
@@ -152,7 +152,7 @@ export const ClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "classifications_get_by_id",
-    "description": "Obtiene una clasificación de servicios",
+    "description": "Obtiene una clasificación de servicios\n\nRecurso Classifications: Clasificaciones de servicios del portafolio.",
     "tag": "Classifications",
     "method": "get",
     "path": "/api/Classifications/{entity_id}",
@@ -206,7 +206,7 @@ export const ClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "classifications_get",
-    "description": "Obtiene todas las clasificaciones de servicios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las clasificaciones de servicios\n\nRecurso Classifications: Clasificaciones de servicios del portafolio.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Classifications",
     "method": "get",
     "path": "/api/Classifications",
@@ -340,7 +340,7 @@ export const ClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "classifications_post",
-    "description": "Creación de una clasificación",
+    "description": "Creación de una clasificación\n\nRecurso Classifications: Clasificaciones de servicios del portafolio.",
     "tag": "Classifications",
     "method": "post",
     "path": "/api/Classifications",

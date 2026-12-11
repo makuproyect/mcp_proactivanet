@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const CloudAvailabilityZonesTools: ToolDefinition[] = [
   {
     "name": "cloud_availability_zones_get",
-    "description": "Obtiene todas las zonas de disponibilidad IaaS\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las zonas de disponibilidad IaaS\n\nRecurso CloudAvailabilityZones: Zonas de disponibilidad de nube IaaS. Solo lectura.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CloudAvailabilityZones",
     "method": "get",
     "path": "/api/CloudAvailabilityZones",
@@ -132,7 +132,7 @@ export const CloudAvailabilityZonesTools: ToolDefinition[] = [
   },
   {
     "name": "cloud_availability_zones_get_by_id",
-    "description": "Obtiene una zona de disponibilidad IaaS",
+    "description": "Obtiene una zona de disponibilidad IaaS\n\nRecurso CloudAvailabilityZones: Zonas de disponibilidad de nube IaaS. Solo lectura.",
     "tag": "CloudAvailabilityZones",
     "method": "get",
     "path": "/api/CloudAvailabilityZones/{entity_id}",

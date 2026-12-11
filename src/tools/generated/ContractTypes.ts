@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ContractTypesTools: ToolDefinition[] = [
   {
     "name": "contract_types_get_by_id",
-    "description": "Obtiene un tipo de contrato",
+    "description": "Obtiene un tipo de contrato\n\nRecurso ContractTypes: Tipos de contrato. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "ContractTypes",
     "method": "get",
     "path": "/api/ContractTypes/{entity_id}",
@@ -59,7 +59,7 @@ export const ContractTypesTools: ToolDefinition[] = [
   },
   {
     "name": "contract_types_get",
-    "description": "Obtiene los tipos de contrato\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los tipos de contrato\n\nRecurso ContractTypes: Tipos de contrato. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "ContractTypes",
     "method": "get",
     "path": "/api/ContractTypes",

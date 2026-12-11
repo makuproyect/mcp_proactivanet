@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const RuleSetsTools: ToolDefinition[] = [
   {
     "name": "rule_sets_get",
-    "description": "Obtiene todas las reglas de negocio\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las reglas de negocio\n\nRecurso RuleSets: Reglas de negocio configuradas. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RuleSets",
     "method": "get",
     "path": "/api/RuleSets",

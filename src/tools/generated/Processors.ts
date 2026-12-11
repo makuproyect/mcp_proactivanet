@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ProcessorsTools: ToolDefinition[] = [
   {
     "name": "processors_get_by_id",
-    "description": "Obtiene un procesador",
+    "description": "Obtiene un procesador\n\nRecurso Processors: Modelos de procesador del inventario.",
     "tag": "Processors",
     "method": "get",
     "path": "/api/Processors/{entity_id}",
@@ -67,7 +67,7 @@ export const ProcessorsTools: ToolDefinition[] = [
   },
   {
     "name": "processors_put_by_id",
-    "description": "Modifica un procesador",
+    "description": "Modifica un procesador\n\nRecurso Processors: Modelos de procesador del inventario.",
     "tag": "Processors",
     "method": "put",
     "path": "/api/Processors/{entity_id}",
@@ -173,7 +173,7 @@ export const ProcessorsTools: ToolDefinition[] = [
   },
   {
     "name": "processors_patch_by_id",
-    "description": "Modifica un procesador",
+    "description": "Modifica un procesador\n\nRecurso Processors: Modelos de procesador del inventario.",
     "tag": "Processors",
     "method": "patch",
     "path": "/api/Processors/{entity_id}",
@@ -254,7 +254,7 @@ export const ProcessorsTools: ToolDefinition[] = [
   },
   {
     "name": "processors_get",
-    "description": "Obtiene todos los procesadores\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los procesadores\n\nRecurso Processors: Modelos de procesador del inventario.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Processors",
     "method": "get",
     "path": "/api/Processors",
@@ -456,7 +456,7 @@ export const ProcessorsTools: ToolDefinition[] = [
   },
   {
     "name": "processors_post",
-    "description": "Creación de un procesador",
+    "description": "Creación de un procesador\n\nRecurso Processors: Modelos de procesador del inventario.",
     "tag": "Processors",
     "method": "post",
     "path": "/api/Processors",

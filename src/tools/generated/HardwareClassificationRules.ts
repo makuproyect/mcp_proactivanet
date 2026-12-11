@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const HardwareClassificationRulesTools: ToolDefinition[] = [
   {
     "name": "hardware_classification_rules_get_by_id",
-    "description": "Obtiene los datos de una regla de clasificación automática",
+    "description": "Obtiene los datos de una regla de clasificación automática\n\nRecurso HardwareClassificationRules: Reglas de clasificación automática de hardware.",
     "tag": "HardwareClassificationRules",
     "method": "get",
     "path": "/api/HardwareClassificationRules/{entity_id}",
@@ -71,7 +71,7 @@ export const HardwareClassificationRulesTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classification_rules_delete_by_id",
-    "description": "Elimina una regla de clasificación automática",
+    "description": "Elimina una regla de clasificación automática\n\nRecurso HardwareClassificationRules: Reglas de clasificación automática de hardware.",
     "tag": "HardwareClassificationRules",
     "method": "delete",
     "path": "/api/HardwareClassificationRules/{entity_id}",
@@ -100,7 +100,7 @@ export const HardwareClassificationRulesTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classification_rules_get",
-    "description": "Obtiene los datos de todas las reglas de clasificación automática\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los datos de todas las reglas de clasificación automática\n\nRecurso HardwareClassificationRules: Reglas de clasificación automática de hardware.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "HardwareClassificationRules",
     "method": "get",
     "path": "/api/HardwareClassificationRules",
@@ -389,7 +389,7 @@ export const HardwareClassificationRulesTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classification_rules_post",
-    "description": "Creación de una regla de clasificación automática",
+    "description": "Creación de una regla de clasificación automática\n\nRecurso HardwareClassificationRules: Reglas de clasificación automática de hardware.",
     "tag": "HardwareClassificationRules",
     "method": "post",
     "path": "/api/HardwareClassificationRules",

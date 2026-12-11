@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const WindowsKBsTools: ToolDefinition[] = [
   {
     "name": "windows_kbs_patches",
-    "description": "Obtiene los parches vinculados a un determinado tópico de seguridad de Windows\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los parches vinculados a un determinado tópico de seguridad de Windows\n\nRecurso WindowsKBs: Tópicos de seguridad de Windows (KB de Microsoft) y en qué PCs están instalados.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "WindowsKBs",
     "method": "get",
     "path": "/api/WindowsKBs/{entity_id}/patches",
@@ -278,7 +278,7 @@ export const WindowsKBsTools: ToolDefinition[] = [
   },
   {
     "name": "windows_kbs_pcs",
-    "description": "Obtiene los PCs con algún parche pendiente de instalar de un determinado tópico de seguridad de Windows\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los PCs con algún parche pendiente de instalar de un determinado tópico de seguridad de Windows\n\nRecurso WindowsKBs: Tópicos de seguridad de Windows (KB de Microsoft) y en qué PCs están instalados.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "WindowsKBs",
     "method": "get",
     "path": "/api/WindowsKBs/{entity_id}/pcs",
@@ -1081,7 +1081,7 @@ export const WindowsKBsTools: ToolDefinition[] = [
   },
   {
     "name": "windows_kbs_get_by_id",
-    "description": "Obtiene un tópico de seguridad de Windows",
+    "description": "Obtiene un tópico de seguridad de Windows\n\nRecurso WindowsKBs: Tópicos de seguridad de Windows (KB de Microsoft) y en qué PCs están instalados.",
     "tag": "WindowsKBs",
     "method": "get",
     "path": "/api/WindowsKBs/{entity_id}",
@@ -1134,7 +1134,7 @@ export const WindowsKBsTools: ToolDefinition[] = [
   },
   {
     "name": "windows_kbs_get",
-    "description": "Obtiene todos los tópicos de seguridad de Windows\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los tópicos de seguridad de Windows\n\nRecurso WindowsKBs: Tópicos de seguridad de Windows (KB de Microsoft) y en qué PCs están instalados.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "WindowsKBs",
     "method": "get",
     "path": "/api/WindowsKBs",

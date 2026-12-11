@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const DeviceModelsTools: ToolDefinition[] = [
   {
     "name": "device_models_get_by_id",
-    "description": "Obtiene un modelo de dispositivo",
+    "description": "Obtiene un modelo de dispositivo\n\nRecurso DeviceModels: Modelos de dispositivos (fabricante, tipo, si es apilable).",
     "tag": "DeviceModels",
     "method": "get",
     "path": "/api/DeviceModels/{entity_id}",
@@ -61,7 +61,7 @@ export const DeviceModelsTools: ToolDefinition[] = [
   },
   {
     "name": "device_models_put_by_id",
-    "description": "Modifica un modelo de dispositivo",
+    "description": "Modifica un modelo de dispositivo\n\nRecurso DeviceModels: Modelos de dispositivos (fabricante, tipo, si es apilable).",
     "tag": "DeviceModels",
     "method": "put",
     "path": "/api/DeviceModels/{entity_id}",
@@ -132,7 +132,7 @@ export const DeviceModelsTools: ToolDefinition[] = [
   },
   {
     "name": "device_models_patch_by_id",
-    "description": "Modifica un modelo de dispositivo",
+    "description": "Modifica un modelo de dispositivo\n\nRecurso DeviceModels: Modelos de dispositivos (fabricante, tipo, si es apilable).",
     "tag": "DeviceModels",
     "method": "patch",
     "path": "/api/DeviceModels/{entity_id}",
@@ -213,7 +213,7 @@ export const DeviceModelsTools: ToolDefinition[] = [
   },
   {
     "name": "device_models_get",
-    "description": "Obtiene todos los modelos de dispositivos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los modelos de dispositivos\n\nRecurso DeviceModels: Modelos de dispositivos (fabricante, tipo, si es apilable).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DeviceModels",
     "method": "get",
     "path": "/api/DeviceModels",
@@ -356,7 +356,7 @@ export const DeviceModelsTools: ToolDefinition[] = [
   },
   {
     "name": "device_models_post",
-    "description": "Creación de un modelo de dispositivo",
+    "description": "Creación de un modelo de dispositivo\n\nRecurso DeviceModels: Modelos de dispositivos (fabricante, tipo, si es apilable).",
     "tag": "DeviceModels",
     "method": "post",
     "path": "/api/DeviceModels",

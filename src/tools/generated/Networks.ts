@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const NetworksTools: ToolDefinition[] = [
   {
     "name": "networks_get_by_id",
-    "description": "GET /api/Networks/{entity_id}",
+    "description": "GET /api/Networks/{entity_id}\n\nRecurso Networks: Redes (subredes) detectadas. Solo lectura.",
     "tag": "Networks",
     "method": "get",
     "path": "/api/Networks/{entity_id}",
@@ -65,7 +65,7 @@ export const NetworksTools: ToolDefinition[] = [
   },
   {
     "name": "networks_get",
-    "description": "Obtiene todas las redes detectadas\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las redes detectadas\n\nRecurso Networks: Redes (subredes) detectadas. Solo lectura.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Networks",
     "method": "get",
     "path": "/api/Networks",

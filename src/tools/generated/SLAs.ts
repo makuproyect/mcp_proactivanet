@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const SLAsTools: ToolDefinition[] = [
   {
     "name": "slas_get_by_id",
-    "description": "Obtiene un SLA",
+    "description": "Obtiene un SLA\n\nRecurso SLAs: Acuerdos de nivel de servicio. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "SLAs",
     "method": "get",
     "path": "/api/SLAs/{entity_id}",
@@ -60,7 +60,7 @@ export const SLAsTools: ToolDefinition[] = [
   },
   {
     "name": "slas_get",
-    "description": "Obtiene todos los SLAs\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los SLAs\n\nRecurso SLAs: Acuerdos de nivel de servicio. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SLAs",
     "method": "get",
     "path": "/api/SLAs",

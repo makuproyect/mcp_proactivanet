@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const MobilesTools: ToolDefinition[] = [
   {
     "name": "mobiles_get_classifications_by_id",
-    "description": "Obtiene las clasificaciones de un dispositivo móvil\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las clasificaciones de un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles/{entity_id}/classifications",
@@ -143,7 +143,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_post_classifications_by_id",
-    "description": "Añade una clasificación a un dispositivo móvil",
+    "description": "Añade una clasificación a un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "post",
     "path": "/api/Mobiles/{entity_id}/classifications",
@@ -198,7 +198,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_delete_classifications_by_id_by_child_id",
-    "description": "Elimina una clasificación de un dispositivo móvil",
+    "description": "Elimina una clasificación de un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "delete",
     "path": "/api/Mobiles/{entity_id}/classifications/{childId}",
@@ -238,7 +238,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_events",
-    "description": "Obtiene los últimos 10 eventos de un dispositivo móvil\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los últimos 10 eventos de un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles/{entity_id}/events",
@@ -403,7 +403,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_get_sims_by_id",
-    "description": "Obtiene los operadores telefónicos / SIMs de un dispositivo móvil\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los operadores telefónicos / SIMs de un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles/{entity_id}/SIMs",
@@ -529,7 +529,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_post_sims_by_id",
-    "description": "Añade un operador telefónico / SIM a un dispositivo móvil",
+    "description": "Añade un operador telefónico / SIM a un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "post",
     "path": "/api/Mobiles/{entity_id}/SIMs",
@@ -600,7 +600,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_get_sims_by_id_by_child_id",
-    "description": "Obtiene un operador telefónico / SIM de un dispositivo móvil",
+    "description": "Obtiene un operador telefónico / SIM de un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles/{entity_id}/SIMs/{childId}",
@@ -663,7 +663,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_put_sims_by_id_by_child_id",
-    "description": "Modifica un operador telefónico / SIM de un dispositivo móvil",
+    "description": "Modifica un operador telefónico / SIM de un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "put",
     "path": "/api/Mobiles/{entity_id}/SIMs/{childId}",
@@ -745,7 +745,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_patch_sims_by_id_by_child_id",
-    "description": "Modifica un operador telefónico / SIM de un dispositivo móvil",
+    "description": "Modifica un operador telefónico / SIM de un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "patch",
     "path": "/api/Mobiles/{entity_id}/SIMs/{childId}",
@@ -837,7 +837,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_delete_sims_by_id_by_child_id",
-    "description": "Elimina un operador telefónico / SIM de un dispositivo móvil",
+    "description": "Elimina un operador telefónico / SIM de un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "delete",
     "path": "/api/Mobiles/{entity_id}/SIMs/{childId}",
@@ -877,7 +877,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_get_attachments_by_id",
-    "description": "Obtiene los anexos de un dispositivo móvil\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los anexos de un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles/{entity_id}/attachments",
@@ -1024,7 +1024,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_post_attachments_by_id",
-    "description": "Crea un anexo para un dispositivo móvil",
+    "description": "Crea un anexo para un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "post",
     "path": "/api/Mobiles/{entity_id}/attachments",
@@ -1109,7 +1109,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_get_attachments_by_id_by_child_id",
-    "description": "Obtiene el anexo de un dispositivo móvil",
+    "description": "Obtiene el anexo de un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles/{entity_id}/attachments/{childId}",
@@ -1174,7 +1174,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_delete_attachments_by_id_by_child_id",
-    "description": "Borra un anexo de un dispositivo móvil",
+    "description": "Borra un anexo de un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "delete",
     "path": "/api/Mobiles/{entity_id}/attachments/{childId}",
@@ -1214,7 +1214,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles/{entity_id}/customFields",
@@ -1342,7 +1342,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "put",
     "path": "/api/Mobiles/{entity_id}/customFields",
@@ -1402,7 +1402,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "patch",
     "path": "/api/Mobiles/{entity_id}/customFields",
@@ -1501,7 +1501,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles/{entity_id}/customFields/{childId}",
@@ -1564,7 +1564,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "put",
     "path": "/api/Mobiles/{entity_id}/customFields/{childId}",
@@ -1625,7 +1625,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "patch",
     "path": "/api/Mobiles/{entity_id}/customFields/{childId}",
@@ -1717,7 +1717,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_get_by_id",
-    "description": "Obtiene un dispositivo móvil",
+    "description": "Obtiene un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles/{entity_id}",
@@ -1821,7 +1821,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_put_by_id",
-    "description": "Modifica un dispositivo móvil",
+    "description": "Modifica un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "put",
     "path": "/api/Mobiles/{entity_id}",
@@ -1973,7 +1973,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_patch_by_id",
-    "description": "Modifica un dispositivo móvil",
+    "description": "Modifica un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "patch",
     "path": "/api/Mobiles/{entity_id}",
@@ -2054,7 +2054,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_delete_by_id",
-    "description": "Borra un dispositivo movil",
+    "description": "Borra un dispositivo movil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "delete",
     "path": "/api/Mobiles/{entity_id}",
@@ -2083,7 +2083,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_get",
-    "description": "Obtiene todos los dispositivos móviles\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los dispositivos móviles\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles",
@@ -2751,7 +2751,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_post",
-    "description": "Creación de un dispositivo móvil",
+    "description": "Creación de un dispositivo móvil\n\nRecurso Mobiles: Dispositivos móviles (teléfonos, tabletas): clasificaciones, eventos, SIMs, adjuntos y campos personalizados. Se modifican aquí, no en Devices.",
     "tag": "Mobiles",
     "method": "post",
     "path": "/api/Mobiles",

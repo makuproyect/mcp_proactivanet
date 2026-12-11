@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const RisksTools: ToolDefinition[] = [
   {
     "name": "risks_related_portfolios",
-    "description": "Obtiene los servicios relacionados con el riesgo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los servicios relacionados con el riesgo\n\nRecurso Risks: Riesgos (gestión de riesgos): servicios, cambios y CIs afectados, y acciones mitigadoras (MTAs).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Risks",
     "method": "get",
     "path": "/api/Risks/{entity_id}/relatedPortfolios",
@@ -161,7 +161,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_related_rfcs",
-    "description": "Obtiene los RFCs relacionados con el riesgo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los RFCs relacionados con el riesgo\n\nRecurso Risks: Riesgos (gestión de riesgos): servicios, cambios y CIs afectados, y acciones mitigadoras (MTAs).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Risks",
     "method": "get",
     "path": "/api/Risks/{entity_id}/relatedRFCs",
@@ -316,7 +316,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_related_cis",
-    "description": "Obtiene los CI relacionados con el riesgo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los CI relacionados con el riesgo\n\nRecurso Risks: Riesgos (gestión de riesgos): servicios, cambios y CIs afectados, y acciones mitigadoras (MTAs).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Risks",
     "method": "get",
     "path": "/api/Risks/{entity_id}/relatedCIs",
@@ -480,7 +480,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_mtas",
-    "description": "Obtiene las MTAs del riesgo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las MTAs del riesgo\n\nRecurso Risks: Riesgos (gestión de riesgos): servicios, cambios y CIs afectados, y acciones mitigadoras (MTAs).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Risks",
     "method": "get",
     "path": "/api/Risks/{entity_id}/MTAs",
@@ -673,7 +673,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Risks: Riesgos (gestión de riesgos): servicios, cambios y CIs afectados, y acciones mitigadoras (MTAs).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Risks",
     "method": "get",
     "path": "/api/Risks/{entity_id}/customFields",
@@ -801,7 +801,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Risks: Riesgos (gestión de riesgos): servicios, cambios y CIs afectados, y acciones mitigadoras (MTAs).",
     "tag": "Risks",
     "method": "put",
     "path": "/api/Risks/{entity_id}/customFields",
@@ -861,7 +861,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Risks: Riesgos (gestión de riesgos): servicios, cambios y CIs afectados, y acciones mitigadoras (MTAs).",
     "tag": "Risks",
     "method": "patch",
     "path": "/api/Risks/{entity_id}/customFields",
@@ -960,7 +960,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Risks: Riesgos (gestión de riesgos): servicios, cambios y CIs afectados, y acciones mitigadoras (MTAs).",
     "tag": "Risks",
     "method": "get",
     "path": "/api/Risks/{entity_id}/customFields/{childId}",
@@ -1023,7 +1023,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Risks: Riesgos (gestión de riesgos): servicios, cambios y CIs afectados, y acciones mitigadoras (MTAs).",
     "tag": "Risks",
     "method": "put",
     "path": "/api/Risks/{entity_id}/customFields/{childId}",
@@ -1084,7 +1084,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Risks: Riesgos (gestión de riesgos): servicios, cambios y CIs afectados, y acciones mitigadoras (MTAs).",
     "tag": "Risks",
     "method": "patch",
     "path": "/api/Risks/{entity_id}/customFields/{childId}",
@@ -1176,7 +1176,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_get_by_id",
-    "description": "Obtiene un riesgo",
+    "description": "Obtiene un riesgo\n\nRecurso Risks: Riesgos (gestión de riesgos): servicios, cambios y CIs afectados, y acciones mitigadoras (MTAs).",
     "tag": "Risks",
     "method": "get",
     "path": "/api/Risks/{entity_id}",
@@ -1240,7 +1240,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_get",
-    "description": "Obtiene todos los riesgos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los riesgos\n\nRecurso Risks: Riesgos (gestión de riesgos): servicios, cambios y CIs afectados, y acciones mitigadoras (MTAs).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Risks",
     "method": "get",
     "path": "/api/Risks",

@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ContractsCriticalitiesTools: ToolDefinition[] = [
   {
     "name": "contracts_criticalities_get_by_id",
-    "description": "Obtiene la criticidad de un contrato",
+    "description": "Obtiene la criticidad de un contrato\n\nRecurso ContractsCriticalities: Criticidades de contratos. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "ContractsCriticalities",
     "method": "get",
     "path": "/api/ContractsCriticalities/{entity_id}",
@@ -58,7 +58,7 @@ export const ContractsCriticalitiesTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_criticalities_get",
-    "description": "Obtiene las criticidades de contratos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las criticidades de contratos\n\nRecurso ContractsCriticalities: Criticidades de contratos. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "ContractsCriticalities",
     "method": "get",
     "path": "/api/ContractsCriticalities",

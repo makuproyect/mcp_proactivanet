@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ContractsTools: ToolDefinition[] = [
   {
     "name": "contracts_approve",
-    "description": "Aprueba un contrato",
+    "description": "Aprueba un contrato\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
     "tag": "Contracts",
     "method": "put",
     "path": "/api/Contracts/{entity_id}/approve",
@@ -76,7 +76,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_reject",
-    "description": "Rechaza un contrato",
+    "description": "Rechaza un contrato\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
     "tag": "Contracts",
     "method": "put",
     "path": "/api/Contracts/{entity_id}/reject",
@@ -135,7 +135,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_finish",
-    "description": "Finaliza un contrato",
+    "description": "Finaliza un contrato\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
     "tag": "Contracts",
     "method": "put",
     "path": "/api/Contracts/{entity_id}/finish",
@@ -194,7 +194,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_post_related_contracts_by_id",
-    "description": "Relaciona dos contratos",
+    "description": "Relaciona dos contratos\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
     "tag": "Contracts",
     "method": "post",
     "path": "/api/Contracts/{entity_id}/relatedContracts",
@@ -255,7 +255,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_delete_related_contracts_by_id_by_child_id",
-    "description": "Elimina la relación entre dos contratos",
+    "description": "Elimina la relación entre dos contratos\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
     "tag": "Contracts",
     "method": "delete",
     "path": "/api/Contracts/{entity_id}/relatedContracts/{childId}",
@@ -295,7 +295,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Contracts",
     "method": "get",
     "path": "/api/Contracts/{entity_id}/customFields",
@@ -423,7 +423,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
     "tag": "Contracts",
     "method": "put",
     "path": "/api/Contracts/{entity_id}/customFields",
@@ -483,7 +483,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
     "tag": "Contracts",
     "method": "patch",
     "path": "/api/Contracts/{entity_id}/customFields",
@@ -582,7 +582,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
     "tag": "Contracts",
     "method": "get",
     "path": "/api/Contracts/{entity_id}/customFields/{childId}",
@@ -645,7 +645,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
     "tag": "Contracts",
     "method": "put",
     "path": "/api/Contracts/{entity_id}/customFields/{childId}",
@@ -706,7 +706,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
     "tag": "Contracts",
     "method": "patch",
     "path": "/api/Contracts/{entity_id}/customFields/{childId}",
@@ -798,7 +798,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_get_by_id",
-    "description": "Obtiene un contrato",
+    "description": "Obtiene un contrato\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
     "tag": "Contracts",
     "method": "get",
     "path": "/api/Contracts/{entity_id}",
@@ -872,7 +872,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_put_by_id",
-    "description": "Modifica un contrato",
+    "description": "Modifica un contrato\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
     "tag": "Contracts",
     "method": "put",
     "path": "/api/Contracts/{entity_id}",
@@ -1009,7 +1009,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_patch_by_id",
-    "description": "Modifica un contrato",
+    "description": "Modifica un contrato\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
     "tag": "Contracts",
     "method": "patch",
     "path": "/api/Contracts/{entity_id}",
@@ -1090,7 +1090,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_get",
-    "description": "Obtiene todos los contratos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los contratos\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Contracts",
     "method": "get",
     "path": "/api/Contracts",
@@ -1427,7 +1427,7 @@ export const ContractsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_post",
-    "description": "Crea un contrato",
+    "description": "Crea un contrato\n\nRecurso Contracts: Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
     "tag": "Contracts",
     "method": "post",
     "path": "/api/Contracts",

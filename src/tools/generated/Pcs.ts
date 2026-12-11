@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const PcsTools: ToolDefinition[] = [
   {
     "name": "pcs_delete_related_users_by_id_by_child_id",
-    "description": "Elimina un usuario relacionado de un pc",
+    "description": "Elimina un usuario relacionado de un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "delete",
     "path": "/api/Pcs/{entity_id}/relatedUsers/{childId}",
@@ -46,7 +46,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_related_users_by_id",
-    "description": "Obtiene los usuarios relacionados de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los usuarios relacionados de un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/relatedUsers",
@@ -302,7 +302,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_post_related_users_by_id",
-    "description": "Añade un usuario relacionado a un pc",
+    "description": "Añade un usuario relacionado a un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "post",
     "path": "/api/Pcs/{entity_id}/relatedUsers",
@@ -342,7 +342,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_by_id",
-    "description": "Obtiene los adaptadores de red de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los adaptadores de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters",
@@ -566,7 +566,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_post_network_adapters_by_id",
-    "description": "Añade un adaptador de red a un PC",
+    "description": "Añade un adaptador de red a un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "post",
     "path": "/api/Pcs/{entity_id}/networkAdapters",
@@ -668,7 +668,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_by_id_by_child_id",
-    "description": "Obtiene un adaptador de red de un PC",
+    "description": "Obtiene un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}",
@@ -740,7 +740,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_put_network_adapters_by_id_by_child_id",
-    "description": "Modifica el valor de un adaptador de red de un PC",
+    "description": "Modifica el valor de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "put",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}",
@@ -853,7 +853,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_patch_network_adapters_by_id_by_child_id",
-    "description": "Modifica el valor de un adaptador de red de un PC",
+    "description": "Modifica el valor de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "patch",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}",
@@ -945,7 +945,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_delete_network_adapters_by_id_by_child_id",
-    "description": "Elimina un adaptador de red de un PC",
+    "description": "Elimina un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "delete",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}",
@@ -985,7 +985,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_copyfiles_by_id",
-    "description": "Obtiene los comandos de copia desde repositorio pendientes del agente Win32\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los comandos de copia desde repositorio pendientes del agente Win32\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/copyfiles",
@@ -1104,7 +1104,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_post_copyfiles_by_id",
-    "description": "Crea un comando del Agente win32 de copia de ficheros de repositorio",
+    "description": "Crea un comando del Agente win32 de copia de ficheros de repositorio\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "post",
     "path": "/api/Pcs/{entity_id}/copyfiles",
@@ -1171,7 +1171,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_distribution",
-    "description": "Crea un comando del Agente win32 de distribucion de software",
+    "description": "Crea un comando del Agente win32 de distribucion de software\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "post",
     "path": "/api/Pcs/{entity_id}/distribution",
@@ -1238,7 +1238,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_attachments_by_id",
-    "description": "Obtiene los anexos de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los anexos de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/attachments",
@@ -1385,7 +1385,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_post_attachments_by_id",
-    "description": "Crea un anexo para un PC",
+    "description": "Crea un anexo para un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "post",
     "path": "/api/Pcs/{entity_id}/attachments",
@@ -1470,7 +1470,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_attachments_by_id_by_child_id",
-    "description": "Obtiene el anexo de un PC",
+    "description": "Obtiene el anexo de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/attachments/{childId}",
@@ -1535,7 +1535,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_delete_attachments_by_id_by_child_id",
-    "description": "Borra un anexo de un PC",
+    "description": "Borra un anexo de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "delete",
     "path": "/api/Pcs/{entity_id}/attachments/{childId}",
@@ -1575,7 +1575,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_suppliers_elements_by_id",
-    "description": "Obtiene otros proveedores y contratos de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene otros proveedores y contratos de un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/suppliersElements",
@@ -1717,7 +1717,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_post_suppliers_elements_by_id",
-    "description": "Añade un proveedor o contrato a un pc",
+    "description": "Añade un proveedor o contrato a un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "post",
     "path": "/api/Pcs/{entity_id}/suppliersElements",
@@ -1777,7 +1777,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_delete_suppliers_elements_by_id",
-    "description": "Elimina un proveedor o contrato de un pc",
+    "description": "Elimina un proveedor o contrato de un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "delete",
     "path": "/api/Pcs/{entity_id}/suppliersElements",
@@ -1837,7 +1837,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_distributions",
-    "description": "Obtiene los comandos de distribucion de software pendientes del agente Win32\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los comandos de distribucion de software pendientes del agente Win32\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/distributions",
@@ -1956,7 +1956,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_commands",
-    "description": "Obtiene todos los comandos pendientes del agente Win32\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los comandos pendientes del agente Win32\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/commands",
@@ -2056,7 +2056,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_logins",
-    "description": "Obtiene todos los logins de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los logins de un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/logins",
@@ -2230,7 +2230,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_software_by_id",
-    "description": "Obtiene el software de tipo aplicación de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene el software de tipo aplicación de un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/software",
@@ -2432,7 +2432,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_delete_software_by_id_by_child_id",
-    "description": "Desinstala un software de un pc sin generar eventos de desinstalación",
+    "description": "Desinstala un software de un pc sin generar eventos de desinstalación\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "delete",
     "path": "/api/Pcs/{entity_id}/software/{childId}",
@@ -2472,7 +2472,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_components",
-    "description": "Obtiene el software de tipo componente de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene el software de tipo componente de un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/components",
@@ -2645,7 +2645,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_patches",
-    "description": "Obtiene el software de tipo parche de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene el software de tipo parche de un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/patches",
@@ -2782,7 +2782,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_services",
-    "description": "Obtiene todos los servicios de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los servicios de un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/services",
@@ -2972,7 +2972,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_server_roles",
-    "description": "Obtiene todos los roles de un servidor Windows\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los roles de un servidor Windows\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/serverRoles",
@@ -3090,7 +3090,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_windows_updates_pending",
-    "description": "Obtiene todos los Windows Updates pendientes de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los Windows Updates pendientes de un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/windowsUpdatesPending",
@@ -3323,7 +3323,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_events",
-    "description": "Obtiene los últimos 10 eventos de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los últimos 10 eventos de un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/events",
@@ -3488,7 +3488,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_classifications_by_id",
-    "description": "Obtiene las clasificaciones de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las clasificaciones de un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/classifications",
@@ -3625,7 +3625,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_post_classifications_by_id",
-    "description": "Añade una clasificación a un pc",
+    "description": "Añade una clasificación a un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "post",
     "path": "/api/Pcs/{entity_id}/classifications",
@@ -3680,7 +3680,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_delete_classifications_by_id_by_child_id",
-    "description": "Elimina una clasificación de un pc",
+    "description": "Elimina una clasificación de un pc\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "delete",
     "path": "/api/Pcs/{entity_id}/classifications/{childId}",
@@ -3720,7 +3720,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/customFields",
@@ -3848,7 +3848,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "put",
     "path": "/api/Pcs/{entity_id}/customFields",
@@ -3908,7 +3908,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "patch",
     "path": "/api/Pcs/{entity_id}/customFields",
@@ -4007,7 +4007,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/customFields/{childId}",
@@ -4070,7 +4070,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "put",
     "path": "/api/Pcs/{entity_id}/customFields/{childId}",
@@ -4131,7 +4131,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "patch",
     "path": "/api/Pcs/{entity_id}/customFields/{childId}",
@@ -4223,7 +4223,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get",
-    "description": "Obtiene todos los PCs\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los PCs\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs",
@@ -5014,7 +5014,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_post",
-    "description": "Creación de un PC",
+    "description": "Creación de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "post",
     "path": "/api/Pcs",
@@ -5174,7 +5174,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_by_id",
-    "description": "Obtiene un PC",
+    "description": "Obtiene un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}",
@@ -5293,7 +5293,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_put_by_id",
-    "description": "Modifica un PC",
+    "description": "Modifica un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "put",
     "path": "/api/Pcs/{entity_id}",
@@ -5464,7 +5464,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_patch_by_id",
-    "description": "Modifica un PC",
+    "description": "Modifica un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "patch",
     "path": "/api/Pcs/{entity_id}",
@@ -5545,7 +5545,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_delete_by_id",
-    "description": "Elimina un PC",
+    "description": "Elimina un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "delete",
     "path": "/api/Pcs/{entity_id}",
@@ -5574,7 +5574,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_ips_by_id_by_child_id",
-    "description": "Obtiene los datos de las IPs de un adaptador de red de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los datos de las IPs de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/ips",
@@ -5693,7 +5693,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_post_network_adapters_ips_by_id_by_child_id",
-    "description": "Añade una IP a un adaptador de red de un PC",
+    "description": "Añade una IP a un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "post",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/ips",
@@ -5766,7 +5766,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_ips_by_id_by_child_id_by_child2_id",
-    "description": "Obtiene los datos de una IP de un adaptador de red de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los datos de una IP de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/ips/{child2Id}",
@@ -5871,7 +5871,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_put_network_adapters_ips_by_id_by_child_id_by_child2_id",
-    "description": "Modifica el valor de una IP de un adaptador de red de un PC",
+    "description": "Modifica el valor de una IP de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "put",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/ips/{child2Id}",
@@ -5954,7 +5954,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_patch_network_adapters_ips_by_id_by_child_id_by_child2_id",
-    "description": "Modifica el valor de una IP de un adaptador de red de un PC",
+    "description": "Modifica el valor de una IP de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "patch",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/ips/{child2Id}",
@@ -6057,7 +6057,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_delete_network_adapters_ips",
-    "description": "Elimina una IP de un adaptador de red de un PC",
+    "description": "Elimina una IP de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "delete",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/ips/{child2Id}",
@@ -6108,7 +6108,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_dnss_by_id_by_child_id",
-    "description": "Obtiene los datos de los servidores DNS de un adaptador de red de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los datos de los servidores DNS de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/dnss",
@@ -6218,7 +6218,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_post_network_adapters_dnss_by_id_by_child_id",
-    "description": "Añade un servidor DNS a un adaptador de red de un PC",
+    "description": "Añade un servidor DNS a un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "post",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/dnss",
@@ -6285,7 +6285,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_dnss_by_id_by_child_id_by_child2_id",
-    "description": "Obtiene los datos de un servidor DNS de un adaptador de red de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los datos de un servidor DNS de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/dnss/{child2Id}",
@@ -6389,7 +6389,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_put_network_adapters_dnss_by_id_by_child_id_by_child2_id",
-    "description": "Modifica el valor de un servidor DNS de un adaptador de red de un PC",
+    "description": "Modifica el valor de un servidor DNS de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "put",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/dnss/{child2Id}",
@@ -6466,7 +6466,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_patch_network_adapters_dnss_by_id_by_child_id_by_child2_id",
-    "description": "Modifica el valor de un servidor DNS de un adaptador de red de un PC",
+    "description": "Modifica el valor de un servidor DNS de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "patch",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/dnss/{child2Id}",
@@ -6569,7 +6569,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_delete_network_adapters_dnss",
-    "description": "Elimina un servidor DNS de un adaptador de red de un PC",
+    "description": "Elimina un servidor DNS de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "delete",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/dnss/{child2Id}",
@@ -6620,7 +6620,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_gateways_by_id_by_child_id",
-    "description": "Obtiene los datos de los gateways de un adaptador de red de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los datos de los gateways de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/gateways",
@@ -6739,7 +6739,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_post_network_adapters_gateways_by_id_by_child_id",
-    "description": "Añade un gateway a un adaptador de red de un PC",
+    "description": "Añade un gateway a un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "post",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/gateways",
@@ -6810,7 +6810,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_gateways_by_id_by_child_id_by_child2_id",
-    "description": "Obtiene los datos de un gateway de un adaptador de red de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los datos de un gateway de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/gateways/{child2Id}",
@@ -6915,7 +6915,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_put_network_adapters_gateways_by_id_by_child_id_by_child2_id",
-    "description": "Modifica el valor de un gateway de un adaptador de red de un PC",
+    "description": "Modifica el valor de un gateway de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "put",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/gateways/{child2Id}",
@@ -6996,7 +6996,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_patch_network_adapters_gateways_by_id_by_child_id_by_child2_id",
-    "description": "Modifica el valor de un gateway de un adaptador de red de un PC",
+    "description": "Modifica el valor de un gateway de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "patch",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/gateways/{child2Id}",
@@ -7099,7 +7099,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_delete_network_adapters_gateways",
-    "description": "Elimina un gateway de un adaptador de red de un PC",
+    "description": "Elimina un gateway de un adaptador de red de un PC\n\nRecurso Pcs: PCs y servidores inventariados por el agente de Proactivanet: hardware, software instalado, adaptadores de red, usuarios relacionados, proveedores, distribución de software y comandos remotos. Los móviles están en Mobiles y el resto de hardware en Devices.",
     "tag": "Pcs",
     "method": "delete",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/gateways/{child2Id}",

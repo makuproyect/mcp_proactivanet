@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const OSFamiliesTools: ToolDefinition[] = [
   {
     "name": "osfamilies_get_by_id",
-    "description": "Obtiene una familia de sistemas operativos",
+    "description": "Obtiene una familia de sistemas operativos\n\nRecurso OSFamilies: Familias de sistemas operativos (Windows, Linux, macOS...).",
     "tag": "OSFamilies",
     "method": "get",
     "path": "/api/OSFamilies/{entity_id}",
@@ -62,7 +62,7 @@ export const OSFamiliesTools: ToolDefinition[] = [
   },
   {
     "name": "osfamilies_put_by_id",
-    "description": "Modifica una familia de sistemas operativos",
+    "description": "Modifica una familia de sistemas operativos\n\nRecurso OSFamilies: Familias de sistemas operativos (Windows, Linux, macOS...).",
     "tag": "OSFamilies",
     "method": "put",
     "path": "/api/OSFamilies/{entity_id}",
@@ -150,7 +150,7 @@ export const OSFamiliesTools: ToolDefinition[] = [
   },
   {
     "name": "osfamilies_patch_by_id",
-    "description": "Modifica un modelo de familia de sistema operativo",
+    "description": "Modifica un modelo de familia de sistema operativo\n\nRecurso OSFamilies: Familias de sistemas operativos (Windows, Linux, macOS...).",
     "tag": "OSFamilies",
     "method": "patch",
     "path": "/api/OSFamilies/{entity_id}",
@@ -231,7 +231,7 @@ export const OSFamiliesTools: ToolDefinition[] = [
   },
   {
     "name": "osfamilies_get",
-    "description": "Obtiene todas las familias de sistemas operativos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las familias de sistemas operativos\n\nRecurso OSFamilies: Familias de sistemas operativos (Windows, Linux, macOS...).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "OSFamilies",
     "method": "get",
     "path": "/api/OSFamilies",
@@ -399,7 +399,7 @@ export const OSFamiliesTools: ToolDefinition[] = [
   },
   {
     "name": "osfamilies_post",
-    "description": "Creación de una familia de sistemas operativos",
+    "description": "Creación de una familia de sistemas operativos\n\nRecurso OSFamilies: Familias de sistemas operativos (Windows, Linux, macOS...).",
     "tag": "OSFamilies",
     "method": "post",
     "path": "/api/OSFamilies",

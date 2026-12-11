@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ProblemsTools: ToolDefinition[] = [
   {
     "name": "problems_change_sub_status",
-    "description": "Cambia el subestado de un problema",
+    "description": "Cambia el subestado de un problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "put",
     "path": "/api/Problems/{entity_id}/changeSubStatus",
@@ -64,7 +64,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_escale",
-    "description": "Escala un problema en estado \"nuevo\" o \"asignado\"",
+    "description": "Escala un problema en estado \"nuevo\" o \"asignado\"\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "put",
     "path": "/api/Problems/{entity_id}/escale",
@@ -129,7 +129,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_reject",
-    "description": "Rechaza un problema",
+    "description": "Rechaza un problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "put",
     "path": "/api/Problems/{entity_id}/reject",
@@ -184,7 +184,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_set_known_error",
-    "description": "Establece un problema como un error conocido",
+    "description": "Establece un problema como un error conocido\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "put",
     "path": "/api/Problems/{entity_id}/setKnownError",
@@ -247,7 +247,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_solve",
-    "description": "Soluciona un problema en estado \"error conocido\"",
+    "description": "Soluciona un problema en estado \"error conocido\"\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "put",
     "path": "/api/Problems/{entity_id}/solve",
@@ -312,7 +312,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_close",
-    "description": "Cierra un problema",
+    "description": "Cierra un problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "put",
     "path": "/api/Problems/{entity_id}/close",
@@ -381,7 +381,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_related_elements",
-    "description": "Obtiene los elementos relacionados con el problema\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los elementos relacionados con el problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems/{entity_id}/relatedElements",
@@ -538,7 +538,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_related_manual_elements",
-    "description": "Obtiene los elementos relacionados manualmente con el problema\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los elementos relacionados manualmente con el problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems/{entity_id}/relatedManualElements",
@@ -684,7 +684,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_get_attachments_by_id",
-    "description": "Obtiene los anexos de un problema\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los anexos de un problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems/{entity_id}/attachments",
@@ -831,7 +831,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_post_attachments_by_id",
-    "description": "Crea un anexo para un problema",
+    "description": "Crea un anexo para un problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "post",
     "path": "/api/Problems/{entity_id}/attachments",
@@ -913,7 +913,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_get_attachments_by_id_by_child_id",
-    "description": "Obtiene el anexo de un problema",
+    "description": "Obtiene el anexo de un problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems/{entity_id}/attachments/{childId}",
@@ -978,7 +978,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_delete_attachments_by_id_by_child_id",
-    "description": "Borra un anexo de un problema",
+    "description": "Borra un anexo de un problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "delete",
     "path": "/api/Problems/{entity_id}/attachments/{childId}",
@@ -1018,7 +1018,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_get_annotations_by_id",
-    "description": "Obtiene todas las anotaciones de un problema\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las anotaciones de un problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems/{entity_id}/annotations",
@@ -1167,7 +1167,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_post_annotations_by_id",
-    "description": "Crea una anotación para un problema",
+    "description": "Crea una anotación para un problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "post",
     "path": "/api/Problems/{entity_id}/annotations",
@@ -1249,7 +1249,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_get_annotations_by_id_by_child_id",
-    "description": "Obtiene una anotación de un problema",
+    "description": "Obtiene una anotación de un problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems/{entity_id}/annotations/{childId}",
@@ -1314,7 +1314,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems/{entity_id}/customFields",
@@ -1442,7 +1442,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "put",
     "path": "/api/Problems/{entity_id}/customFields",
@@ -1502,7 +1502,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "patch",
     "path": "/api/Problems/{entity_id}/customFields",
@@ -1601,7 +1601,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems/{entity_id}/customFields/{childId}",
@@ -1664,7 +1664,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "put",
     "path": "/api/Problems/{entity_id}/customFields/{childId}",
@@ -1725,7 +1725,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "patch",
     "path": "/api/Problems/{entity_id}/customFields/{childId}",
@@ -1817,7 +1817,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_get_by_id",
-    "description": "Obtiene un problema",
+    "description": "Obtiene un problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems/{entity_id}",
@@ -1892,7 +1892,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_put_by_id",
-    "description": "Modifica un problema",
+    "description": "Modifica un problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "put",
     "path": "/api/Problems/{entity_id}",
@@ -1965,7 +1965,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_patch_by_id",
-    "description": "Modifica un problema",
+    "description": "Modifica un problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "patch",
     "path": "/api/Problems/{entity_id}",
@@ -2046,7 +2046,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_get",
-    "description": "Obtiene todos los problemas\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los problemas\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems",
@@ -2400,7 +2400,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_post",
-    "description": "Creación de un problema",
+    "description": "Creación de un problema\n\nRecurso Problems: Problemas (causa raíz de incidencias). Ciclo de vida con acciones propias (escalar, error conocido, resolver, cerrar, rechazar) y relación con incidencias, CIs y otros elementos.",
     "tag": "Problems",
     "method": "post",
     "path": "/api/Problems",

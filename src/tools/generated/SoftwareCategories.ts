@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const SoftwareCategoriesTools: ToolDefinition[] = [
   {
     "name": "software_categories_software",
-    "description": "Obtiene el software de una clasificación de software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene el software de una clasificación de software\n\nRecurso SoftwareCategories: Clasificaciones de software: agrupan software y los PCs y dispositivos que lo tienen.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SoftwareCategories",
     "method": "get",
     "path": "/api/SoftwareCategories/{entity_id}/software",
@@ -278,7 +278,7 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "software_categories_pcs",
-    "description": "Obtiene los PCs con software de una clasificación de software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los PCs con software de una clasificación de software\n\nRecurso SoftwareCategories: Clasificaciones de software: agrupan software y los PCs y dispositivos que lo tienen.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SoftwareCategories",
     "method": "get",
     "path": "/api/SoftwareCategories/{entity_id}/pcs",
@@ -1081,7 +1081,7 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "software_categories_devices",
-    "description": "Obtiene los dispositivos con software de una clasificación de software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los dispositivos con software de una clasificación de software\n\nRecurso SoftwareCategories: Clasificaciones de software: agrupan software y los PCs y dispositivos que lo tienen.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SoftwareCategories",
     "method": "get",
     "path": "/api/SoftwareCategories/{entity_id}/devices",
@@ -1508,7 +1508,7 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "software_categories_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso SoftwareCategories: Clasificaciones de software: agrupan software y los PCs y dispositivos que lo tienen.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SoftwareCategories",
     "method": "get",
     "path": "/api/SoftwareCategories/{entity_id}/customFields",
@@ -1636,7 +1636,7 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "software_categories_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso SoftwareCategories: Clasificaciones de software: agrupan software y los PCs y dispositivos que lo tienen.",
     "tag": "SoftwareCategories",
     "method": "put",
     "path": "/api/SoftwareCategories/{entity_id}/customFields",
@@ -1696,7 +1696,7 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "software_categories_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso SoftwareCategories: Clasificaciones de software: agrupan software y los PCs y dispositivos que lo tienen.",
     "tag": "SoftwareCategories",
     "method": "patch",
     "path": "/api/SoftwareCategories/{entity_id}/customFields",
@@ -1795,7 +1795,7 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "software_categories_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso SoftwareCategories: Clasificaciones de software: agrupan software y los PCs y dispositivos que lo tienen.",
     "tag": "SoftwareCategories",
     "method": "get",
     "path": "/api/SoftwareCategories/{entity_id}/customFields/{childId}",
@@ -1858,7 +1858,7 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "software_categories_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso SoftwareCategories: Clasificaciones de software: agrupan software y los PCs y dispositivos que lo tienen.",
     "tag": "SoftwareCategories",
     "method": "put",
     "path": "/api/SoftwareCategories/{entity_id}/customFields/{childId}",
@@ -1919,7 +1919,7 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "software_categories_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso SoftwareCategories: Clasificaciones de software: agrupan software y los PCs y dispositivos que lo tienen.",
     "tag": "SoftwareCategories",
     "method": "patch",
     "path": "/api/SoftwareCategories/{entity_id}/customFields/{childId}",
@@ -2011,7 +2011,7 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "software_categories_get",
-    "description": "Obtiene todas las clasificaciones de software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las clasificaciones de software\n\nRecurso SoftwareCategories: Clasificaciones de software: agrupan software y los PCs y dispositivos que lo tienen.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SoftwareCategories",
     "method": "get",
     "path": "/api/SoftwareCategories",
@@ -2247,7 +2247,7 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "software_categories_get_by_id",
-    "description": "Obtiene una clasificación de software",
+    "description": "Obtiene una clasificación de software\n\nRecurso SoftwareCategories: Clasificaciones de software: agrupan software y los PCs y dispositivos que lo tienen.",
     "tag": "SoftwareCategories",
     "method": "get",
     "path": "/api/SoftwareCategories/{entity_id}",

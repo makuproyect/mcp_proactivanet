@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const RFCsTools: ToolDefinition[] = [
   {
     "name": "rfcs_related_elements",
-    "description": "Obtiene los elementos relacionados con el RFC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los elementos relacionados con el RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/relatedElements",
@@ -163,7 +163,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_related_manual_elements",
-    "description": "Obtiene los elementos relacionados manualmente con el RFC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los elementos relacionados manualmente con el RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/relatedManualElements",
@@ -309,7 +309,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_change_sub_status",
-    "description": "Cambia el subestado de un RFC",
+    "description": "Cambia el subestado de un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "put",
     "path": "/api/RFCs/{entity_id}/changeSubStatus",
@@ -367,7 +367,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_reject",
-    "description": "Rechaza un RFC",
+    "description": "Rechaza un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "put",
     "path": "/api/RFCs/{entity_id}/reject",
@@ -422,7 +422,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_escale",
-    "description": "Escala un RFC en estado \"nuevo\", \"aceptado\" o \"aceptado urgente\"",
+    "description": "Escala un RFC en estado \"nuevo\", \"aceptado\" o \"aceptado urgente\"\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "put",
     "path": "/api/RFCs/{entity_id}/escale",
@@ -487,7 +487,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_investigate",
-    "description": "Pasa al CAB/ECAB un RFC en estado \"aceptado\" o \"aceptado urgente\"",
+    "description": "Pasa al CAB/ECAB un RFC en estado \"aceptado\" o \"aceptado urgente\"\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "put",
     "path": "/api/RFCs/{entity_id}/investigate",
@@ -546,7 +546,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_authorize",
-    "description": "Permite autorizar o rechazar un RFC",
+    "description": "Permite autorizar o rechazar un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "put",
     "path": "/api/RFCs/{entity_id}/authorize",
@@ -619,7 +619,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_plan",
-    "description": "Planifica un RFC en estado \"autorizado\"",
+    "description": "Planifica un RFC en estado \"autorizado\"\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "put",
     "path": "/api/RFCs/{entity_id}/plan",
@@ -693,7 +693,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_implement",
-    "description": "Implementa un RFC en estado \"planificado\"",
+    "description": "Implementa un RFC en estado \"planificado\"\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "put",
     "path": "/api/RFCs/{entity_id}/implement",
@@ -766,7 +766,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_close",
-    "description": "Cierra un RFC",
+    "description": "Cierra un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "put",
     "path": "/api/RFCs/{entity_id}/close",
@@ -847,7 +847,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get_attachments_by_id",
-    "description": "Obtiene los anexos de un RFC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los anexos de un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/attachments",
@@ -994,7 +994,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_post_attachments_by_id",
-    "description": "Crea un anexo para un RFC",
+    "description": "Crea un anexo para un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "post",
     "path": "/api/RFCs/{entity_id}/attachments",
@@ -1076,7 +1076,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get_attachments_by_id_by_child_id",
-    "description": "Obtiene el anexo de un RFC",
+    "description": "Obtiene el anexo de un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/attachments/{childId}",
@@ -1141,7 +1141,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_delete_attachments_by_id_by_child_id",
-    "description": "Borra un anexo para un RFC",
+    "description": "Borra un anexo para un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "delete",
     "path": "/api/RFCs/{entity_id}/attachments/{childId}",
@@ -1181,7 +1181,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get_tasks_milestones_by_id",
-    "description": "Obtiene todas las tareas/hitos de un RFC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las tareas/hitos de un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/tasksMilestones",
@@ -1444,7 +1444,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get_tasks_milestones_by_id_by_child_id",
-    "description": "Obtiene una tarea/hito de un RFC",
+    "description": "Obtiene una tarea/hito de un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/tasksMilestones/{childId}",
@@ -1519,7 +1519,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get_annotations_by_id",
-    "description": "Obtiene todas las anotaciones de un RFC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las anotaciones de un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/annotations",
@@ -1688,7 +1688,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_post_annotations_by_id",
-    "description": "Crea una anotación para un RFC",
+    "description": "Crea una anotación para un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "post",
     "path": "/api/RFCs/{entity_id}/annotations",
@@ -1784,7 +1784,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get_annotations_by_id_by_child_id",
-    "description": "Obtiene una anotación de un RFC",
+    "description": "Obtiene una anotación de un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/annotations/{childId}",
@@ -1851,7 +1851,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/customFields",
@@ -1979,7 +1979,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "put",
     "path": "/api/RFCs/{entity_id}/customFields",
@@ -2039,7 +2039,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "patch",
     "path": "/api/RFCs/{entity_id}/customFields",
@@ -2138,7 +2138,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/customFields/{childId}",
@@ -2201,7 +2201,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "put",
     "path": "/api/RFCs/{entity_id}/customFields/{childId}",
@@ -2262,7 +2262,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "patch",
     "path": "/api/RFCs/{entity_id}/customFields/{childId}",
@@ -2354,7 +2354,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get_by_id",
-    "description": "Obtiene un RFC",
+    "description": "Obtiene un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}",
@@ -2436,7 +2436,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_put_by_id",
-    "description": "Modifica un RFC",
+    "description": "Modifica un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "put",
     "path": "/api/RFCs/{entity_id}",
@@ -2494,7 +2494,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_patch_by_id",
-    "description": "Modifica un RFC",
+    "description": "Modifica un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "patch",
     "path": "/api/RFCs/{entity_id}",
@@ -2575,7 +2575,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get",
-    "description": "Obtiene todos los RFCs\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los RFCs\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs",
@@ -3022,7 +3022,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_post",
-    "description": "Creación de un RFC",
+    "description": "Creación de un RFC\n\nRecurso RFCs: Cambios (RFC). Ciclo de vida con acciones propias (investigar, autorizar, planificar, escalar, rechazar...), CAB en RFCsCABs, orígenes en RFCsSources y relación con CIs y otros elementos.",
     "tag": "RFCs",
     "method": "post",
     "path": "/api/RFCs",

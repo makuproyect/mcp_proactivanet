@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const NetDiscoverTools: ToolDefinition[] = [
   {
     "name": "net_discover_get_by_id",
-    "description": "GET /api/NetDiscover/{entity_id}",
+    "description": "GET /api/NetDiscover/{entity_id}\n\nRecurso NetDiscover: Activos detectados por el descubrimiento de red (aún sin inventariar con agente). Solo lectura.",
     "tag": "NetDiscover",
     "method": "get",
     "path": "/api/NetDiscover/{entity_id}",
@@ -66,7 +66,7 @@ export const NetDiscoverTools: ToolDefinition[] = [
   },
   {
     "name": "net_discover_get",
-    "description": "Obtiene todos los activos detectados en la red\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los activos detectados en la red\n\nRecurso NetDiscover: Activos detectados por el descubrimiento de red (aún sin inventariar con agente). Solo lectura.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "NetDiscover",
     "method": "get",
     "path": "/api/NetDiscover",

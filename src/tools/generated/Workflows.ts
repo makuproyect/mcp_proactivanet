@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const WorkflowsTools: ToolDefinition[] = [
   {
     "name": "workflows_get_by_id",
-    "description": "Obtiene un workflow",
+    "description": "Obtiene un workflow\n\nRecurso Workflows: Flujos de trabajo de los tickets. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "Workflows",
     "method": "get",
     "path": "/api/Workflows/{entity_id}",
@@ -59,7 +59,7 @@ export const WorkflowsTools: ToolDefinition[] = [
   },
   {
     "name": "workflows_get",
-    "description": "Obtiene todos los workflows\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los workflows\n\nRecurso Workflows: Flujos de trabajo de los tickets. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Workflows",
     "method": "get",
     "path": "/api/Workflows",

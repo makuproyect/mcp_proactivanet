@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const AuthTools: ToolDefinition[] = [
   {
     "name": "auth_info",
-    "description": "Obtiene los datos del usuario en sesión",
+    "description": "Obtiene los datos del usuario en sesión\n\nRecurso Auth: Sesión de la API: datos del usuario autenticado, login y tokens. No es necesario para usar las demás tools (el MCP ya se autentica).",
     "tag": "Auth",
     "method": "get",
     "path": "/api/auth/info",
@@ -21,7 +21,7 @@ export const AuthTools: ToolDefinition[] = [
   },
   {
     "name": "auth_login",
-    "description": "Realiza el login en la API mediante usuario y constraseña",
+    "description": "Realiza el login en la API mediante usuario y constraseña\n\nRecurso Auth: Sesión de la API: datos del usuario autenticado, login y tokens. No es necesario para usar las demás tools (el MCP ya se autentica).",
     "tag": "Auth",
     "method": "post",
     "path": "/api/auth/login",
@@ -63,7 +63,7 @@ export const AuthTools: ToolDefinition[] = [
   },
   {
     "name": "auth_tokens",
-    "description": "Lista todos los tokens en uso de la API\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Lista todos los tokens en uso de la API\n\nRecurso Auth: Sesión de la API: datos del usuario autenticado, login y tokens. No es necesario para usar las demás tools (el MCP ya se autentica).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Auth",
     "method": "get",
     "path": "/api/auth/tokens",

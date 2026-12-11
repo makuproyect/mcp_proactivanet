@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const UrgenciesTools: ToolDefinition[] = [
   {
     "name": "urgencies_get_by_id",
-    "description": "Obtiene una urgencia",
+    "description": "Obtiene una urgencia\n\nRecurso Urgencies: Urgencias de los tickets. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "Urgencies",
     "method": "get",
     "path": "/api/Urgencies/{entity_id}",
@@ -58,7 +58,7 @@ export const UrgenciesTools: ToolDefinition[] = [
   },
   {
     "name": "urgencies_get",
-    "description": "Obtiene todas las urgencias\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las urgencias\n\nRecurso Urgencies: Urgencias de los tickets. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Urgencies",
     "method": "get",
     "path": "/api/Urgencies",

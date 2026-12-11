@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const MetricsTools: ToolDefinition[] = [
   {
     "name": "metrics_metric_data",
-    "description": "Obtiene los datos de una métrica",
+    "description": "Obtiene los datos de una métrica\n\nRecurso Metrics: Métricas de monitorización y sus datos. Solo lectura.",
     "tag": "Metrics",
     "method": "get",
     "path": "/api/Metrics/{entity_id}/metricData",
@@ -34,7 +34,7 @@ export const MetricsTools: ToolDefinition[] = [
   },
   {
     "name": "metrics_get_by_id",
-    "description": "Obtiene una metrica",
+    "description": "Obtiene una metrica\n\nRecurso Metrics: Métricas de monitorización y sus datos. Solo lectura.",
     "tag": "Metrics",
     "method": "get",
     "path": "/api/Metrics/{entity_id}",
@@ -89,7 +89,7 @@ export const MetricsTools: ToolDefinition[] = [
   },
   {
     "name": "metrics_get",
-    "description": "Obtiene todos las metricas\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos las metricas\n\nRecurso Metrics: Métricas de monitorización y sus datos. Solo lectura.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Metrics",
     "method": "get",
     "path": "/api/Metrics",

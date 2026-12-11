@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const SuppliersTools: ToolDefinition[] = [
   {
     "name": "suppliers_accept",
-    "description": "Acepta un proveedor",
+    "description": "Acepta un proveedor\n\nRecurso Suppliers: Proveedores: alta, aceptación, rechazo y retirada, y campos personalizados. Se relacionan con PCs y otros elementos.",
     "tag": "Suppliers",
     "method": "put",
     "path": "/api/Suppliers/{entity_id}/accept",
@@ -76,7 +76,7 @@ export const SuppliersTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_reject",
-    "description": "Rechaza un proveedor",
+    "description": "Rechaza un proveedor\n\nRecurso Suppliers: Proveedores: alta, aceptación, rechazo y retirada, y campos personalizados. Se relacionan con PCs y otros elementos.",
     "tag": "Suppliers",
     "method": "put",
     "path": "/api/Suppliers/{entity_id}/reject",
@@ -135,7 +135,7 @@ export const SuppliersTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_retire",
-    "description": "Retira un proveedor",
+    "description": "Retira un proveedor\n\nRecurso Suppliers: Proveedores: alta, aceptación, rechazo y retirada, y campos personalizados. Se relacionan con PCs y otros elementos.",
     "tag": "Suppliers",
     "method": "put",
     "path": "/api/Suppliers/{entity_id}/retire",
@@ -199,7 +199,7 @@ export const SuppliersTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Suppliers: Proveedores: alta, aceptación, rechazo y retirada, y campos personalizados. Se relacionan con PCs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Suppliers",
     "method": "get",
     "path": "/api/Suppliers/{entity_id}/customFields",
@@ -327,7 +327,7 @@ export const SuppliersTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Suppliers: Proveedores: alta, aceptación, rechazo y retirada, y campos personalizados. Se relacionan con PCs y otros elementos.",
     "tag": "Suppliers",
     "method": "put",
     "path": "/api/Suppliers/{entity_id}/customFields",
@@ -387,7 +387,7 @@ export const SuppliersTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Suppliers: Proveedores: alta, aceptación, rechazo y retirada, y campos personalizados. Se relacionan con PCs y otros elementos.",
     "tag": "Suppliers",
     "method": "patch",
     "path": "/api/Suppliers/{entity_id}/customFields",
@@ -486,7 +486,7 @@ export const SuppliersTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Suppliers: Proveedores: alta, aceptación, rechazo y retirada, y campos personalizados. Se relacionan con PCs y otros elementos.",
     "tag": "Suppliers",
     "method": "get",
     "path": "/api/Suppliers/{entity_id}/customFields/{childId}",
@@ -549,7 +549,7 @@ export const SuppliersTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Suppliers: Proveedores: alta, aceptación, rechazo y retirada, y campos personalizados. Se relacionan con PCs y otros elementos.",
     "tag": "Suppliers",
     "method": "put",
     "path": "/api/Suppliers/{entity_id}/customFields/{childId}",
@@ -610,7 +610,7 @@ export const SuppliersTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Suppliers: Proveedores: alta, aceptación, rechazo y retirada, y campos personalizados. Se relacionan con PCs y otros elementos.",
     "tag": "Suppliers",
     "method": "patch",
     "path": "/api/Suppliers/{entity_id}/customFields/{childId}",
@@ -702,7 +702,7 @@ export const SuppliersTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_get_by_id",
-    "description": "Obtiene un proveedor",
+    "description": "Obtiene un proveedor\n\nRecurso Suppliers: Proveedores: alta, aceptación, rechazo y retirada, y campos personalizados. Se relacionan con PCs y otros elementos.",
     "tag": "Suppliers",
     "method": "get",
     "path": "/api/Suppliers/{entity_id}",
@@ -760,7 +760,7 @@ export const SuppliersTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_put_by_id",
-    "description": "Modifica un proveedor",
+    "description": "Modifica un proveedor\n\nRecurso Suppliers: Proveedores: alta, aceptación, rechazo y retirada, y campos personalizados. Se relacionan con PCs y otros elementos.",
     "tag": "Suppliers",
     "method": "put",
     "path": "/api/Suppliers/{entity_id}",
@@ -839,7 +839,7 @@ export const SuppliersTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_patch_by_id",
-    "description": "Modifica un proveedor",
+    "description": "Modifica un proveedor\n\nRecurso Suppliers: Proveedores: alta, aceptación, rechazo y retirada, y campos personalizados. Se relacionan con PCs y otros elementos.",
     "tag": "Suppliers",
     "method": "patch",
     "path": "/api/Suppliers/{entity_id}",
@@ -920,7 +920,7 @@ export const SuppliersTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_get",
-    "description": "Obtiene todos los proveedores\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los proveedores\n\nRecurso Suppliers: Proveedores: alta, aceptación, rechazo y retirada, y campos personalizados. Se relacionan con PCs y otros elementos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Suppliers",
     "method": "get",
     "path": "/api/Suppliers",
@@ -1101,7 +1101,7 @@ export const SuppliersTools: ToolDefinition[] = [
   },
   {
     "name": "suppliers_post",
-    "description": "Creación de un proveedor",
+    "description": "Creación de un proveedor\n\nRecurso Suppliers: Proveedores: alta, aceptación, rechazo y retirada, y campos personalizados. Se relacionan con PCs y otros elementos.",
     "tag": "Suppliers",
     "method": "post",
     "path": "/api/Suppliers",

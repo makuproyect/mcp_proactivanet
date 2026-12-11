@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const UsersTools: ToolDefinition[] = [
   {
     "name": "users_assets",
-    "description": "Obtiene los activos de un usuario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los activos de un usuario\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/assets",
@@ -142,7 +142,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_incidents",
-    "description": "Obtiene los tickets relacionados del usuario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los tickets relacionados del usuario\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/incidents",
@@ -645,7 +645,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_quickissues",
-    "description": "Obtiene las plantillas de creación de incidencias disponibles para el usuario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las plantillas de creación de incidencias disponibles para el usuario\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/quickissues",
@@ -808,7 +808,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_kbs",
-    "description": "Obtiene los tópicos de la KB visibles para el usuario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los tópicos de la KB visibles para el usuario\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/kbs",
@@ -1077,7 +1077,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_types",
-    "description": "Obtiene los tipos de incidencias/peticiones visibles para el usuario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los tipos de incidencias/peticiones visibles para el usuario\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/types",
@@ -1267,7 +1267,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_rfcs",
-    "description": "Obtiene los RFCs relacionados del usuario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los RFCs relacionados del usuario\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/rfcs",
@@ -1754,7 +1754,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_profile_picture",
-    "description": "Obtiene la imagen de cabecera de un usuario",
+    "description": "Obtiene la imagen de cabecera de un usuario\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/profilePicture",
@@ -1804,7 +1804,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_authorize",
-    "description": "Autoriza un usuario como técnico",
+    "description": "Autoriza un usuario como técnico\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.",
     "tag": "Users",
     "method": "post",
     "path": "/api/Users/{entity_id}/authorize",
@@ -1833,7 +1833,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/customFields",
@@ -1961,7 +1961,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.",
     "tag": "Users",
     "method": "put",
     "path": "/api/Users/{entity_id}/customFields",
@@ -2021,7 +2021,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.",
     "tag": "Users",
     "method": "patch",
     "path": "/api/Users/{entity_id}/customFields",
@@ -2120,7 +2120,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/customFields/{childId}",
@@ -2183,7 +2183,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.",
     "tag": "Users",
     "method": "put",
     "path": "/api/Users/{entity_id}/customFields/{childId}",
@@ -2244,7 +2244,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.",
     "tag": "Users",
     "method": "patch",
     "path": "/api/Users/{entity_id}/customFields/{childId}",
@@ -2336,7 +2336,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_get_by_id",
-    "description": "Obtiene un usuario",
+    "description": "Obtiene un usuario\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}",
@@ -2402,7 +2402,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_put_by_id",
-    "description": "Modifica un usuario",
+    "description": "Modifica un usuario\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.",
     "tag": "Users",
     "method": "put",
     "path": "/api/Users/{entity_id}",
@@ -2541,7 +2541,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_patch_by_id",
-    "description": "Modifica un usuario",
+    "description": "Modifica un usuario\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.",
     "tag": "Users",
     "method": "patch",
     "path": "/api/Users/{entity_id}",
@@ -2622,7 +2622,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_get",
-    "description": "Obtiene todos los usuarios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los usuarios\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users",
@@ -2866,7 +2866,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_post",
-    "description": "Creación de un usuario",
+    "description": "Creación de un usuario\n\nRecurso Users: Usuarios finales (no técnicos): sus activos, incidencias, cambios, KB y plantillas visibles para ellos, foto de perfil.",
     "tag": "Users",
     "method": "post",
     "path": "/api/Users",

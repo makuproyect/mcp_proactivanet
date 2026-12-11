@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const TasksMilestonesTools: ToolDefinition[] = [
   {
     "name": "tasks_milestones_get",
-    "description": "Obtiene todas las tareas/hitos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las tareas/hitos\n\nRecurso TasksMilestones: Tareas e hitos de incidencias, problemas y cambios. Estados en TasksMilestonesStatus.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "TasksMilestones",
     "method": "get",
     "path": "/api/TasksMilestones",
@@ -257,7 +257,7 @@ export const TasksMilestonesTools: ToolDefinition[] = [
   },
   {
     "name": "tasks_milestones_get_by_id",
-    "description": "Obtiene una tarea/hito",
+    "description": "Obtiene una tarea/hito\n\nRecurso TasksMilestones: Tareas e hitos de incidencias, problemas y cambios. Estados en TasksMilestonesStatus.",
     "tag": "TasksMilestones",
     "method": "get",
     "path": "/api/TasksMilestones/{entity_id}",

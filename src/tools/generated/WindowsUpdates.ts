@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const WindowsUpdatesTools: ToolDefinition[] = [
   {
     "name": "windows_updates_pcs",
-    "description": "Obtiene los PCs con un determinado Windows Update pendiente de instalar\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los PCs con un determinado Windows Update pendiente de instalar\n\nRecurso WindowsUpdates: Actualizaciones de Windows pendientes y los PCs que las tienen pendientes.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "WindowsUpdates",
     "method": "get",
     "path": "/api/WindowsUpdates/{entity_id}/pcs",
@@ -809,7 +809,7 @@ export const WindowsUpdatesTools: ToolDefinition[] = [
   },
   {
     "name": "windows_updates_get_by_id",
-    "description": "Obtiene un Windows Update pendiente",
+    "description": "Obtiene un Windows Update pendiente\n\nRecurso WindowsUpdates: Actualizaciones de Windows pendientes y los PCs que las tienen pendientes.",
     "tag": "WindowsUpdates",
     "method": "get",
     "path": "/api/WindowsUpdates/{entity_id}",
@@ -872,7 +872,7 @@ export const WindowsUpdatesTools: ToolDefinition[] = [
   },
   {
     "name": "windows_updates_get",
-    "description": "Obtiene todos los Windows Updates pendientes\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los Windows Updates pendientes\n\nRecurso WindowsUpdates: Actualizaciones de Windows pendientes y los PCs que las tienen pendientes.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "WindowsUpdates",
     "method": "get",
     "path": "/api/WindowsUpdates",

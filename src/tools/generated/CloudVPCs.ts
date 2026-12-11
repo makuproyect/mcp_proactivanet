@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const CloudVPCsTools: ToolDefinition[] = [
   {
     "name": "cloud_vpcs_get",
-    "description": "Obtiene todas las VPCs IaaS\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las VPCs IaaS\n\nRecurso CloudVPCs: Redes virtuales (VPC) de nube IaaS. Solo lectura.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CloudVPCs",
     "method": "get",
     "path": "/api/CloudVPCs",
@@ -171,7 +171,7 @@ export const CloudVPCsTools: ToolDefinition[] = [
   },
   {
     "name": "cloud_vpcs_get_by_id",
-    "description": "Obtiene una VPC IaaS",
+    "description": "Obtiene una VPC IaaS\n\nRecurso CloudVPCs: Redes virtuales (VPC) de nube IaaS. Solo lectura.",
     "tag": "CloudVPCs",
     "method": "get",
     "path": "/api/CloudVPCs/{entity_id}",

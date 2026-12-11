@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const TableTools: ToolDefinition[] = [
   {
     "name": "table_data",
-    "description": "Obtiene los datos de una tabla/listado especifico de la aplicacion\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los datos de una tabla/listado especifico de la aplicacion\n\nRecurso Table: Datos de una tabla o listado específico de la aplicación (consulta genérica). Solo lectura.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Table",
     "method": "get",
     "path": "/api/table/data",

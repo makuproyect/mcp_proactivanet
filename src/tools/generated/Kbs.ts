@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const KbsTools: ToolDefinition[] = [
   {
     "name": "kbs_get_attachments_by_id",
-    "description": "Obtiene los anexos de un tópico de KB\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los anexos de un tópico de KB\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Kbs",
     "method": "get",
     "path": "/api/Kbs/{entity_id}/attachments",
@@ -162,7 +162,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_post_attachments_by_id",
-    "description": "Crea un anexo para un tópico de KB",
+    "description": "Crea un anexo para un tópico de KB\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.",
     "tag": "Kbs",
     "method": "post",
     "path": "/api/Kbs/{entity_id}/attachments",
@@ -247,7 +247,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_get_attachments_by_id_by_child_id",
-    "description": "Obtiene el anexo de un tópico de KB",
+    "description": "Obtiene el anexo de un tópico de KB\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.",
     "tag": "Kbs",
     "method": "get",
     "path": "/api/Kbs/{entity_id}/attachments/{childId}",
@@ -313,7 +313,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_delete_attachments_by_id_by_child_id",
-    "description": "Borra un anexo de un tópico de KB",
+    "description": "Borra un anexo de un tópico de KB\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.",
     "tag": "Kbs",
     "method": "delete",
     "path": "/api/Kbs/{entity_id}/attachments/{childId}",
@@ -353,7 +353,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_get_related_categories_by_id",
-    "description": "Obtiene las categorías secundarias del topico\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las categorías secundarias del topico\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Kbs",
     "method": "get",
     "path": "/api/Kbs/{entity_id}/relatedCategories",
@@ -472,7 +472,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_get_related_categories_by_id_by_child_id",
-    "description": "Obtiene una categoría secundaria del topico",
+    "description": "Obtiene una categoría secundaria del topico\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.",
     "tag": "Kbs",
     "method": "get",
     "path": "/api/Kbs/{entity_id}/relatedCategories/{childId}",
@@ -534,7 +534,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_get_related_kbs_by_id",
-    "description": "Obtiene los topicos de KB relacionados con un topico de KB\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los topicos de KB relacionados con un topico de KB\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Kbs",
     "method": "get",
     "path": "/api/Kbs/{entity_id}/relatedKbs",
@@ -643,7 +643,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_get_related_kbs_by_id_by_child_id",
-    "description": "Obtiene un topico KB relacionado con un topico de KB",
+    "description": "Obtiene un topico KB relacionado con un topico de KB\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.",
     "tag": "Kbs",
     "method": "get",
     "path": "/api/Kbs/{entity_id}/relatedKbs/{childId}",
@@ -704,7 +704,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_feedback",
-    "description": "Crear valoración en un tópico de la KB",
+    "description": "Crear valoración en un tópico de la KB\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.",
     "tag": "Kbs",
     "method": "post",
     "path": "/api/Kbs/{entity_id}/feedback",
@@ -789,7 +789,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Kbs",
     "method": "get",
     "path": "/api/Kbs/{entity_id}/customFields",
@@ -917,7 +917,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.",
     "tag": "Kbs",
     "method": "put",
     "path": "/api/Kbs/{entity_id}/customFields",
@@ -977,7 +977,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.",
     "tag": "Kbs",
     "method": "patch",
     "path": "/api/Kbs/{entity_id}/customFields",
@@ -1076,7 +1076,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.",
     "tag": "Kbs",
     "method": "get",
     "path": "/api/Kbs/{entity_id}/customFields/{childId}",
@@ -1139,7 +1139,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.",
     "tag": "Kbs",
     "method": "put",
     "path": "/api/Kbs/{entity_id}/customFields/{childId}",
@@ -1200,7 +1200,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.",
     "tag": "Kbs",
     "method": "patch",
     "path": "/api/Kbs/{entity_id}/customFields/{childId}",
@@ -1292,7 +1292,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_get_by_id",
-    "description": "Obtiene un topico de la KB",
+    "description": "Obtiene un topico de la KB\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.",
     "tag": "Kbs",
     "method": "get",
     "path": "/api/Kbs/{entity_id}",
@@ -1354,7 +1354,7 @@ export const KbsTools: ToolDefinition[] = [
   },
   {
     "name": "kbs_get",
-    "description": "Obtiene todos los topicos de la KB\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los topicos de la KB\n\nRecurso Kbs: Base de conocimiento (KB): artículos con categorías, artículos relacionados, valoraciones, adjuntos y campos personalizados. La descripción puede tener texto enriquecido.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Kbs",
     "method": "get",
     "path": "/api/Kbs",

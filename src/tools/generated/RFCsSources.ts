@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const RFCsSourcesTools: ToolDefinition[] = [
   {
     "name": "rfcs_sources_get_by_id",
-    "description": "Obtiene un origen de RFCs",
+    "description": "Obtiene un origen de RFCs\n\nRecurso RFCsSources: Orígenes de los cambios (RFC). Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "RFCsSources",
     "method": "get",
     "path": "/api/RFCsSources/{entity_id}",
@@ -58,7 +58,7 @@ export const RFCsSourcesTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_sources_get",
-    "description": "Obtiene todos los orígenes de RFCs\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los orígenes de RFCs\n\nRecurso RFCsSources: Orígenes de los cambios (RFC). Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCsSources",
     "method": "get",
     "path": "/api/RFCsSources",

@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const DRPsTools: ToolDefinition[] = [
   {
     "name": "drps_related_portfolios",
-    "description": "Obtiene los servicios relacionados con el DRP\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los servicios relacionados con el DRP\n\nRecurso DRPs: Planes de recuperación ante desastres (DRP): servicios y CIs cubiertos, actividades y equipos de trabajo.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DRPs",
     "method": "get",
     "path": "/api/DRPs/{entity_id}/relatedPortfolios",
@@ -163,7 +163,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_related_cis",
-    "description": "Obtiene los CI relacionados con el DRP\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los CI relacionados con el DRP\n\nRecurso DRPs: Planes de recuperación ante desastres (DRP): servicios y CIs cubiertos, actividades y equipos de trabajo.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DRPs",
     "method": "get",
     "path": "/api/DRPs/{entity_id}/relatedCIs",
@@ -329,7 +329,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_activities",
-    "description": "Obtiene las actividades del DRP\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las actividades del DRP\n\nRecurso DRPs: Planes de recuperación ante desastres (DRP): servicios y CIs cubiertos, actividades y equipos de trabajo.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DRPs",
     "method": "get",
     "path": "/api/DRPs/{entity_id}/activities",
@@ -466,7 +466,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_working_teams",
-    "description": "Obtiene las equipos de trabajo del DRP\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las equipos de trabajo del DRP\n\nRecurso DRPs: Planes de recuperación ante desastres (DRP): servicios y CIs cubiertos, actividades y equipos de trabajo.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DRPs",
     "method": "get",
     "path": "/api/DRPs/{entity_id}/workingTeams",
@@ -602,7 +602,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso DRPs: Planes de recuperación ante desastres (DRP): servicios y CIs cubiertos, actividades y equipos de trabajo.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DRPs",
     "method": "get",
     "path": "/api/DRPs/{entity_id}/customFields",
@@ -730,7 +730,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso DRPs: Planes de recuperación ante desastres (DRP): servicios y CIs cubiertos, actividades y equipos de trabajo.",
     "tag": "DRPs",
     "method": "put",
     "path": "/api/DRPs/{entity_id}/customFields",
@@ -790,7 +790,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso DRPs: Planes de recuperación ante desastres (DRP): servicios y CIs cubiertos, actividades y equipos de trabajo.",
     "tag": "DRPs",
     "method": "patch",
     "path": "/api/DRPs/{entity_id}/customFields",
@@ -889,7 +889,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso DRPs: Planes de recuperación ante desastres (DRP): servicios y CIs cubiertos, actividades y equipos de trabajo.",
     "tag": "DRPs",
     "method": "get",
     "path": "/api/DRPs/{entity_id}/customFields/{childId}",
@@ -952,7 +952,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso DRPs: Planes de recuperación ante desastres (DRP): servicios y CIs cubiertos, actividades y equipos de trabajo.",
     "tag": "DRPs",
     "method": "put",
     "path": "/api/DRPs/{entity_id}/customFields/{childId}",
@@ -1013,7 +1013,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso DRPs: Planes de recuperación ante desastres (DRP): servicios y CIs cubiertos, actividades y equipos de trabajo.",
     "tag": "DRPs",
     "method": "patch",
     "path": "/api/DRPs/{entity_id}/customFields/{childId}",
@@ -1105,7 +1105,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_get_by_id",
-    "description": "Obtiene un DRP",
+    "description": "Obtiene un DRP\n\nRecurso DRPs: Planes de recuperación ante desastres (DRP): servicios y CIs cubiertos, actividades y equipos de trabajo.",
     "tag": "DRPs",
     "method": "get",
     "path": "/api/DRPs/{entity_id}",
@@ -1163,7 +1163,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_get",
-    "description": "Obtiene todos los DRP\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los DRP\n\nRecurso DRPs: Planes de recuperación ante desastres (DRP): servicios y CIs cubiertos, actividades y equipos de trabajo.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DRPs",
     "method": "get",
     "path": "/api/DRPs",

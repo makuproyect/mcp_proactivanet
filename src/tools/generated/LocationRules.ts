@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const LocationRulesTools: ToolDefinition[] = [
   {
     "name": "location_rules_get_by_id",
-    "description": "Obtiene los datos de una regla de localización automática",
+    "description": "Obtiene los datos de una regla de localización automática\n\nRecurso LocationRules: Reglas de localización automática: asignan la localización de los equipos inventariados según criterios.",
     "tag": "LocationRules",
     "method": "get",
     "path": "/api/LocationRules/{entity_id}",
@@ -66,7 +66,7 @@ export const LocationRulesTools: ToolDefinition[] = [
   },
   {
     "name": "location_rules_put_by_id",
-    "description": "Modifica una regla de localización automática",
+    "description": "Modifica una regla de localización automática\n\nRecurso LocationRules: Reglas de localización automática: asignan la localización de los equipos inventariados según criterios.",
     "tag": "LocationRules",
     "method": "put",
     "path": "/api/LocationRules/{entity_id}",
@@ -199,7 +199,7 @@ export const LocationRulesTools: ToolDefinition[] = [
   },
   {
     "name": "location_rules_patch_by_id",
-    "description": "Modifica una regla de localización automática",
+    "description": "Modifica una regla de localización automática\n\nRecurso LocationRules: Reglas de localización automática: asignan la localización de los equipos inventariados según criterios.",
     "tag": "LocationRules",
     "method": "patch",
     "path": "/api/LocationRules/{entity_id}",
@@ -280,7 +280,7 @@ export const LocationRulesTools: ToolDefinition[] = [
   },
   {
     "name": "location_rules_delete_by_id",
-    "description": "Elimina una regla de localización automática",
+    "description": "Elimina una regla de localización automática\n\nRecurso LocationRules: Reglas de localización automática: asignan la localización de los equipos inventariados según criterios.",
     "tag": "LocationRules",
     "method": "delete",
     "path": "/api/LocationRules/{entity_id}",
@@ -309,7 +309,7 @@ export const LocationRulesTools: ToolDefinition[] = [
   },
   {
     "name": "location_rules_get",
-    "description": "Obtiene los datos de todas las reglas de localización automática\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los datos de todas las reglas de localización automática\n\nRecurso LocationRules: Reglas de localización automática: asignan la localización de los equipos inventariados según criterios.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "LocationRules",
     "method": "get",
     "path": "/api/LocationRules",
@@ -534,7 +534,7 @@ export const LocationRulesTools: ToolDefinition[] = [
   },
   {
     "name": "location_rules_post",
-    "description": "Creación de una regla de localización automática",
+    "description": "Creación de una regla de localización automática\n\nRecurso LocationRules: Reglas de localización automática: asignan la localización de los equipos inventariados según criterios.",
     "tag": "LocationRules",
     "method": "post",
     "path": "/api/LocationRules",

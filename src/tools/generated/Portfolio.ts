@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const PortfolioTools: ToolDefinition[] = [
   {
     "name": "portfolio_pipeline",
-    "description": "Pasa un servicio de estado nuevo a evaluación",
+    "description": "Pasa un servicio de estado nuevo a evaluación\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "put",
     "path": "/api/Portfolio/{entity_id}/pipeline",
@@ -76,7 +76,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_construction",
-    "description": "Pasa un servicio de estado evaluación o producción a construcción",
+    "description": "Pasa un servicio de estado evaluación o producción a construcción\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "put",
     "path": "/api/Portfolio/{entity_id}/construction",
@@ -145,7 +145,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_production",
-    "description": "Pasa un servicio de estado en construcción o retirado a producción",
+    "description": "Pasa un servicio de estado en construcción o retirado a producción\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "put",
     "path": "/api/Portfolio/{entity_id}/production",
@@ -204,7 +204,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_rejected",
-    "description": "Rechaza un servicio",
+    "description": "Rechaza un servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "put",
     "path": "/api/Portfolio/{entity_id}/rejected",
@@ -263,7 +263,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_retired",
-    "description": "Retira un servicio",
+    "description": "Retira un servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "put",
     "path": "/api/Portfolio/{entity_id}/retired",
@@ -322,7 +322,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_get_related_categories_by_id",
-    "description": "Obtiene las categorías relacionadas del servicio\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las categorías relacionadas del servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Portfolio",
     "method": "get",
     "path": "/api/Portfolio/{entity_id}/relatedCategories",
@@ -450,7 +450,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_post_related_categories_by_id",
-    "description": "Crea una categoría relacionada con el servicio",
+    "description": "Crea una categoría relacionada con el servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "post",
     "path": "/api/Portfolio/{entity_id}/relatedCategories",
@@ -509,7 +509,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_get_related_categories_by_id_by_child_id",
-    "description": "Obtiene una categoría relacionada del servicio",
+    "description": "Obtiene una categoría relacionada del servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "get",
     "path": "/api/Portfolio/{entity_id}/relatedCategories/{childId}",
@@ -572,7 +572,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_put_related_categories_by_id_by_child_id",
-    "description": "Modifica el valor de una categoría relacionada con el servicio",
+    "description": "Modifica el valor de una categoría relacionada con el servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "put",
     "path": "/api/Portfolio/{entity_id}/relatedCategories/{childId}",
@@ -637,7 +637,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_get_related_portfolios_by_id",
-    "description": "Obtiene los servicios relacionados con el servicio\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los servicios relacionados con el servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Portfolio",
     "method": "get",
     "path": "/api/Portfolio/{entity_id}/relatedPortfolios",
@@ -764,7 +764,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_post_related_portfolios_by_id",
-    "description": "Crea un servicio relacionado con el servicio",
+    "description": "Crea un servicio relacionado con el servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "post",
     "path": "/api/Portfolio/{entity_id}/relatedPortfolios",
@@ -834,7 +834,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_get_related_portfolios_by_id_by_child_id",
-    "description": "Obtiene un servicio relacionado con el servicio",
+    "description": "Obtiene un servicio relacionado con el servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "get",
     "path": "/api/Portfolio/{entity_id}/relatedPortfolios/{childId}",
@@ -896,7 +896,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_put_related_portfolios_by_id_by_child_id",
-    "description": "Modifica el valor de un servicio relacionado con el servicio",
+    "description": "Modifica el valor de un servicio relacionado con el servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "put",
     "path": "/api/Portfolio/{entity_id}/relatedPortfolios/{childId}",
@@ -971,7 +971,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_patch_related_portfolios_by_id_by_child_id",
-    "description": "Modifica el valor de un servicio relacionado con el servicio",
+    "description": "Modifica el valor de un servicio relacionado con el servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "patch",
     "path": "/api/Portfolio/{entity_id}/relatedPortfolios/{childId}",
@@ -1063,7 +1063,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_delete_related_portfolios_by_id_by_child_id",
-    "description": "Elimina un servicio relacionado con el servicio",
+    "description": "Elimina un servicio relacionado con el servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "delete",
     "path": "/api/Portfolio/{entity_id}/relatedPortfolios/{childId}",
@@ -1103,7 +1103,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_get_related_clasifications_by_id",
-    "description": "Obtiene las clasificaciones secundarias relacionadas al servicio\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las clasificaciones secundarias relacionadas al servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Portfolio",
     "method": "get",
     "path": "/api/Portfolio/{entity_id}/relatedClasifications",
@@ -1213,7 +1213,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_post_related_clasifications_by_id",
-    "description": "Crea una clasificación secundaria relacionada con el servicio",
+    "description": "Crea una clasificación secundaria relacionada con el servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "post",
     "path": "/api/Portfolio/{entity_id}/relatedClasifications",
@@ -1268,7 +1268,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_delete_related_clasifications_by_id_by_child_id",
-    "description": "Elimina una clasificación secundaria relacionada con el servicio",
+    "description": "Elimina una clasificación secundaria relacionada con el servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "delete",
     "path": "/api/Portfolio/{entity_id}/relatedClasifications/{childId}",
@@ -1308,7 +1308,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Portfolio",
     "method": "get",
     "path": "/api/Portfolio/{entity_id}/customFields",
@@ -1436,7 +1436,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "put",
     "path": "/api/Portfolio/{entity_id}/customFields",
@@ -1496,7 +1496,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "patch",
     "path": "/api/Portfolio/{entity_id}/customFields",
@@ -1595,7 +1595,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "get",
     "path": "/api/Portfolio/{entity_id}/customFields/{childId}",
@@ -1658,7 +1658,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "put",
     "path": "/api/Portfolio/{entity_id}/customFields/{childId}",
@@ -1719,7 +1719,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "patch",
     "path": "/api/Portfolio/{entity_id}/customFields/{childId}",
@@ -1811,7 +1811,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_get_by_id",
-    "description": "Obtiene un servicio",
+    "description": "Obtiene un servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "get",
     "path": "/api/Portfolio/{entity_id}",
@@ -1875,7 +1875,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_put_by_id",
-    "description": "Modifica un servicio",
+    "description": "Modifica un servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "put",
     "path": "/api/Portfolio/{entity_id}",
@@ -1985,7 +1985,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_patch_by_id",
-    "description": "Modifica un servicio",
+    "description": "Modifica un servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "patch",
     "path": "/api/Portfolio/{entity_id}",
@@ -2066,7 +2066,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_get",
-    "description": "Obtiene todos los servicios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los servicios\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Portfolio",
     "method": "get",
     "path": "/api/Portfolio",
@@ -2309,7 +2309,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_post",
-    "description": "Creación de un servicio",
+    "description": "Creación de un servicio\n\nRecurso Portfolio: Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
     "tag": "Portfolio",
     "method": "post",
     "path": "/api/Portfolio",

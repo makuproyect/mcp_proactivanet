@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const GroupsTools: ToolDefinition[] = [
   {
     "name": "groups_get_technicians_by_id",
-    "description": "Obtiene los técnicos que pertenecen al grupo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los técnicos que pertenecen al grupo\n\nRecurso Groups: Grupos de técnicos (colas de soporte): sus técnicos y roles.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Groups",
     "method": "get",
     "path": "/api/Groups/{entity_id}/technicians",
@@ -177,7 +177,7 @@ export const GroupsTools: ToolDefinition[] = [
   },
   {
     "name": "groups_post_technicians_by_id",
-    "description": "Asigna un técnico a un grupo",
+    "description": "Asigna un técnico a un grupo\n\nRecurso Groups: Grupos de técnicos (colas de soporte): sus técnicos y roles.",
     "tag": "Groups",
     "method": "post",
     "path": "/api/Groups/{entity_id}/technicians",
@@ -232,7 +232,7 @@ export const GroupsTools: ToolDefinition[] = [
   },
   {
     "name": "groups_delete_technicians_by_id_by_child_id",
-    "description": "Elimina un técnico de un grupo",
+    "description": "Elimina un técnico de un grupo\n\nRecurso Groups: Grupos de técnicos (colas de soporte): sus técnicos y roles.",
     "tag": "Groups",
     "method": "delete",
     "path": "/api/Groups/{entity_id}/technicians/{childId}",
@@ -272,7 +272,7 @@ export const GroupsTools: ToolDefinition[] = [
   },
   {
     "name": "groups_get_roles_by_id",
-    "description": "Obtiene los roles del grupo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los roles del grupo\n\nRecurso Groups: Grupos de técnicos (colas de soporte): sus técnicos y roles.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Groups",
     "method": "get",
     "path": "/api/Groups/{entity_id}/roles",
@@ -407,7 +407,7 @@ export const GroupsTools: ToolDefinition[] = [
   },
   {
     "name": "groups_post_roles_by_id",
-    "description": "Asigna un rol al grupo",
+    "description": "Asigna un rol al grupo\n\nRecurso Groups: Grupos de técnicos (colas de soporte): sus técnicos y roles.",
     "tag": "Groups",
     "method": "post",
     "path": "/api/Groups/{entity_id}/roles",
@@ -462,7 +462,7 @@ export const GroupsTools: ToolDefinition[] = [
   },
   {
     "name": "groups_delete_roles_by_id_by_child_id",
-    "description": "Elimina un rol del grupo",
+    "description": "Elimina un rol del grupo\n\nRecurso Groups: Grupos de técnicos (colas de soporte): sus técnicos y roles.",
     "tag": "Groups",
     "method": "delete",
     "path": "/api/Groups/{entity_id}/roles/{childId}",
@@ -502,7 +502,7 @@ export const GroupsTools: ToolDefinition[] = [
   },
   {
     "name": "groups_get_by_id",
-    "description": "Obtiene un grupo",
+    "description": "Obtiene un grupo\n\nRecurso Groups: Grupos de técnicos (colas de soporte): sus técnicos y roles.",
     "tag": "Groups",
     "method": "get",
     "path": "/api/Groups/{entity_id}",
@@ -555,7 +555,7 @@ export const GroupsTools: ToolDefinition[] = [
   },
   {
     "name": "groups_put_by_id",
-    "description": "Modifica un grupo",
+    "description": "Modifica un grupo\n\nRecurso Groups: Grupos de técnicos (colas de soporte): sus técnicos y roles.",
     "tag": "Groups",
     "method": "put",
     "path": "/api/Groups/{entity_id}",
@@ -627,7 +627,7 @@ export const GroupsTools: ToolDefinition[] = [
   },
   {
     "name": "groups_patch_by_id",
-    "description": "Modifica un grupo",
+    "description": "Modifica un grupo\n\nRecurso Groups: Grupos de técnicos (colas de soporte): sus técnicos y roles.",
     "tag": "Groups",
     "method": "patch",
     "path": "/api/Groups/{entity_id}",
@@ -708,7 +708,7 @@ export const GroupsTools: ToolDefinition[] = [
   },
   {
     "name": "groups_get",
-    "description": "Obtiene todos los grupos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los grupos\n\nRecurso Groups: Grupos de técnicos (colas de soporte): sus técnicos y roles.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Groups",
     "method": "get",
     "path": "/api/Groups",
@@ -831,7 +831,7 @@ export const GroupsTools: ToolDefinition[] = [
   },
   {
     "name": "groups_post",
-    "description": "Creación de un grupo",
+    "description": "Creación de un grupo\n\nRecurso Groups: Grupos de técnicos (colas de soporte): sus técnicos y roles.",
     "tag": "Groups",
     "method": "post",
     "path": "/api/Groups",

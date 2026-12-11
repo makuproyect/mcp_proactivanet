@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const StatusTools: ToolDefinition[] = [
   {
     "name": "status_get_by_id",
-    "description": "Obtiene un estado/subestado de Incidencias/Peticiones/Problemas/Cambios/Catálogo",
+    "description": "Obtiene un estado/subestado de Incidencias/Peticiones/Problemas/Cambios/Catálogo\n\nRecurso Status: Estados y subestados de incidencias, peticiones, problemas, cambios y catálogo. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "Status",
     "method": "get",
     "path": "/api/Status/{entity_id}",
@@ -63,7 +63,7 @@ export const StatusTools: ToolDefinition[] = [
   },
   {
     "name": "status_get",
-    "description": "Obtiene todos los estados/subestados de Incidencias/Peticiones/Problemas/Cambios/Catálogo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los estados/subestados de Incidencias/Peticiones/Problemas/Cambios/Catálogo\n\nRecurso Status: Estados y subestados de incidencias, peticiones, problemas, cambios y catálogo. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Status",
     "method": "get",
     "path": "/api/Status",

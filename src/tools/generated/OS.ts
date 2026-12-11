@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const OSTools: ToolDefinition[] = [
   {
     "name": "os_get_by_id",
-    "description": "Obtiene un sistema operativo",
+    "description": "Obtiene un sistema operativo\n\nRecurso OS: Sistemas operativos del inventario (versión y edición).",
     "tag": "OS",
     "method": "get",
     "path": "/api/OS/{entity_id}",
@@ -73,7 +73,7 @@ export const OSTools: ToolDefinition[] = [
   },
   {
     "name": "os_put_by_id",
-    "description": "Modifica un OS",
+    "description": "Modifica un OS\n\nRecurso OS: Sistemas operativos del inventario (versión y edición).",
     "tag": "OS",
     "method": "put",
     "path": "/api/OS/{entity_id}",
@@ -171,7 +171,7 @@ export const OSTools: ToolDefinition[] = [
   },
   {
     "name": "os_patch_by_id",
-    "description": "Modifica un OS",
+    "description": "Modifica un OS\n\nRecurso OS: Sistemas operativos del inventario (versión y edición).",
     "tag": "OS",
     "method": "patch",
     "path": "/api/OS/{entity_id}",
@@ -252,7 +252,7 @@ export const OSTools: ToolDefinition[] = [
   },
   {
     "name": "os_get",
-    "description": "Obtiene todos los sistemas operativos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los sistemas operativos\n\nRecurso OS: Sistemas operativos del inventario (versión y edición).\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "OS",
     "method": "get",
     "path": "/api/OS",
@@ -547,7 +547,7 @@ export const OSTools: ToolDefinition[] = [
   },
   {
     "name": "os_post",
-    "description": "Creación de un OS",
+    "description": "Creación de un OS\n\nRecurso OS: Sistemas operativos del inventario (versión y edición).",
     "tag": "OS",
     "method": "post",
     "path": "/api/OS",

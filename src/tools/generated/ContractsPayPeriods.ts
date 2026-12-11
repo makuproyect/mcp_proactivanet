@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ContractsPayPeriodsTools: ToolDefinition[] = [
   {
     "name": "contracts_pay_periods_get_by_id",
-    "description": "Obtiene la periodicidad de un contrato",
+    "description": "Obtiene la periodicidad de un contrato\n\nRecurso ContractsPayPeriods: Periodicidades de pago de los contratos. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "ContractsPayPeriods",
     "method": "get",
     "path": "/api/ContractsPayPeriods/{entity_id}",
@@ -58,7 +58,7 @@ export const ContractsPayPeriodsTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_pay_periods_get",
-    "description": "Obtiene las periodicidades de contratos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene las periodicidades de contratos\n\nRecurso ContractsPayPeriods: Periodicidades de pago de los contratos. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "ContractsPayPeriods",
     "method": "get",
     "path": "/api/ContractsPayPeriods",

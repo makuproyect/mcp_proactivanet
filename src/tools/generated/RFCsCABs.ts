@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const RFCsCABsTools: ToolDefinition[] = [
   {
     "name": "rfcs_cabs_get_by_id",
-    "description": "Obtiene un CAB / ECAB de RFCs",
+    "description": "Obtiene un CAB / ECAB de RFCs\n\nRecurso RFCsCABs: Comités de cambios (CAB / ECAB) de los RFC. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "RFCsCABs",
     "method": "get",
     "path": "/api/RFCsCABs/{entity_id}",
@@ -58,7 +58,7 @@ export const RFCsCABsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_cabs_get",
-    "description": "Obtiene todos los CABs / ECABs de RFCs\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los CABs / ECABs de RFCs\n\nRecurso RFCsCABs: Comités de cambios (CAB / ECAB) de los RFC. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCsCABs",
     "method": "get",
     "path": "/api/RFCsCABs",

@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const HardwareClassificationsTools: ToolDefinition[] = [
   {
     "name": "hardware_classifications_pcs",
-    "description": "Obtiene los PCs de una clasificación de hardware\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los PCs de una clasificación de hardware\n\nRecurso HardwareClassifications: Clasificaciones de hardware: agrupan PCs y dispositivos (consulta de sus miembros) y tienen campos personalizados.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "HardwareClassifications",
     "method": "get",
     "path": "/api/HardwareClassifications/{entity_id}/pcs",
@@ -809,7 +809,7 @@ export const HardwareClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classifications_devices",
-    "description": "Obtiene los dispositivos de una clasificación de hardware\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los dispositivos de una clasificación de hardware\n\nRecurso HardwareClassifications: Clasificaciones de hardware: agrupan PCs y dispositivos (consulta de sus miembros) y tienen campos personalizados.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "HardwareClassifications",
     "method": "get",
     "path": "/api/HardwareClassifications/{entity_id}/devices",
@@ -1236,7 +1236,7 @@ export const HardwareClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classifications_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene los campos personalizados del elemento\n\nRecurso HardwareClassifications: Clasificaciones de hardware: agrupan PCs y dispositivos (consulta de sus miembros) y tienen campos personalizados.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "HardwareClassifications",
     "method": "get",
     "path": "/api/HardwareClassifications/{entity_id}/customFields",
@@ -1364,7 +1364,7 @@ export const HardwareClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classifications_put_custom_fields_by_id",
-    "description": "Modifica los valores de una lista de campos personalizados de un elemento",
+    "description": "Modifica los valores de una lista de campos personalizados de un elemento\n\nRecurso HardwareClassifications: Clasificaciones de hardware: agrupan PCs y dispositivos (consulta de sus miembros) y tienen campos personalizados.",
     "tag": "HardwareClassifications",
     "method": "put",
     "path": "/api/HardwareClassifications/{entity_id}/customFields",
@@ -1424,7 +1424,7 @@ export const HardwareClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classifications_patch_custom_fields_by_id",
-    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento",
+    "description": "Realiza una operación concreta a los valores de los campos personalizados indicados de un elemento\n\nRecurso HardwareClassifications: Clasificaciones de hardware: agrupan PCs y dispositivos (consulta de sus miembros) y tienen campos personalizados.",
     "tag": "HardwareClassifications",
     "method": "patch",
     "path": "/api/HardwareClassifications/{entity_id}/customFields",
@@ -1523,7 +1523,7 @@ export const HardwareClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classifications_get_custom_fields_by_id_by_child_id",
-    "description": "Obtiene un campo personalizado de un elemento",
+    "description": "Obtiene un campo personalizado de un elemento\n\nRecurso HardwareClassifications: Clasificaciones de hardware: agrupan PCs y dispositivos (consulta de sus miembros) y tienen campos personalizados.",
     "tag": "HardwareClassifications",
     "method": "get",
     "path": "/api/HardwareClassifications/{entity_id}/customFields/{childId}",
@@ -1586,7 +1586,7 @@ export const HardwareClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classifications_put_custom_fields_by_id_by_child_id",
-    "description": "Modifica el valor del campo personalizado de un elemento",
+    "description": "Modifica el valor del campo personalizado de un elemento\n\nRecurso HardwareClassifications: Clasificaciones de hardware: agrupan PCs y dispositivos (consulta de sus miembros) y tienen campos personalizados.",
     "tag": "HardwareClassifications",
     "method": "put",
     "path": "/api/HardwareClassifications/{entity_id}/customFields/{childId}",
@@ -1647,7 +1647,7 @@ export const HardwareClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classifications_patch_custom_fields_by_id_by_child_id",
-    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento",
+    "description": "Realiza una operación concreta al valor de un campo personalizado de un elemento\n\nRecurso HardwareClassifications: Clasificaciones de hardware: agrupan PCs y dispositivos (consulta de sus miembros) y tienen campos personalizados.",
     "tag": "HardwareClassifications",
     "method": "patch",
     "path": "/api/HardwareClassifications/{entity_id}/customFields/{childId}",
@@ -1739,7 +1739,7 @@ export const HardwareClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classifications_get_by_id",
-    "description": "Obtiene una clasificación de hardware",
+    "description": "Obtiene una clasificación de hardware\n\nRecurso HardwareClassifications: Clasificaciones de hardware: agrupan PCs y dispositivos (consulta de sus miembros) y tienen campos personalizados.",
     "tag": "HardwareClassifications",
     "method": "get",
     "path": "/api/HardwareClassifications/{entity_id}",
@@ -1792,7 +1792,7 @@ export const HardwareClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classifications_put_by_id",
-    "description": "Modifica una clasificación hardware",
+    "description": "Modifica una clasificación hardware\n\nRecurso HardwareClassifications: Clasificaciones de hardware: agrupan PCs y dispositivos (consulta de sus miembros) y tienen campos personalizados.",
     "tag": "HardwareClassifications",
     "method": "put",
     "path": "/api/HardwareClassifications/{entity_id}",
@@ -1857,7 +1857,7 @@ export const HardwareClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classifications_patch_by_id",
-    "description": "Modifica una clasificación hardware",
+    "description": "Modifica una clasificación hardware\n\nRecurso HardwareClassifications: Clasificaciones de hardware: agrupan PCs y dispositivos (consulta de sus miembros) y tienen campos personalizados.",
     "tag": "HardwareClassifications",
     "method": "patch",
     "path": "/api/HardwareClassifications/{entity_id}",
@@ -1938,7 +1938,7 @@ export const HardwareClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classifications_delete_by_id",
-    "description": "Elimina una clasificación de hardware",
+    "description": "Elimina una clasificación de hardware\n\nRecurso HardwareClassifications: Clasificaciones de hardware: agrupan PCs y dispositivos (consulta de sus miembros) y tienen campos personalizados.",
     "tag": "HardwareClassifications",
     "method": "delete",
     "path": "/api/HardwareClassifications/{entity_id}",
@@ -1967,7 +1967,7 @@ export const HardwareClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classifications_get",
-    "description": "Obtiene todas las clasificaciones de hardware\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todas las clasificaciones de hardware\n\nRecurso HardwareClassifications: Clasificaciones de hardware: agrupan PCs y dispositivos (consulta de sus miembros) y tienen campos personalizados.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "HardwareClassifications",
     "method": "get",
     "path": "/api/HardwareClassifications",
@@ -2092,7 +2092,7 @@ export const HardwareClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classifications_post",
-    "description": "Creación de una clasificación de hardware",
+    "description": "Creación de una clasificación de hardware\n\nRecurso HardwareClassifications: Clasificaciones de hardware: agrupan PCs y dispositivos (consulta de sus miembros) y tienen campos personalizados.",
     "tag": "HardwareClassifications",
     "method": "post",
     "path": "/api/HardwareClassifications",

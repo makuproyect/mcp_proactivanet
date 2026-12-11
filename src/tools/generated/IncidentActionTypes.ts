@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const IncidentActionTypesTools: ToolDefinition[] = [
   {
     "name": "incident_action_types_get_by_id",
-    "description": "Obtiene un tipo de acción de incidencias / peticiones",
+    "description": "Obtiene un tipo de acción de incidencias / peticiones\n\nRecurso IncidentActionTypes: Tipos de acción de incidencias y peticiones. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.",
     "tag": "IncidentActionTypes",
     "method": "get",
     "path": "/api/IncidentActionTypes/{entity_id}",
@@ -59,7 +59,7 @@ export const IncidentActionTypesTools: ToolDefinition[] = [
   },
   {
     "name": "incident_action_types_get",
-    "description": "Obtiene todos los tipos de acción de incidencias / peticiones\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
+    "description": "Obtiene todos los tipos de acción de incidencias / peticiones\n\nRecurso IncidentActionTypes: Tipos de acción de incidencias y peticiones. Catálogo de configuración (cambia poco): úselo para traducir ids a nombres o elegir valores válidos al crear o filtrar.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "IncidentActionTypes",
     "method": "get",
     "path": "/api/IncidentActionTypes",
