@@ -86,14 +86,19 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   </div>
   <br>
 
+  <section class="panel" id="instances-panel" style="display:none">
+    <h2>Llamadas por instancia</h2>
+    <table><thead><tr><th>Instancia</th><th class="num">Llamadas</th></tr></thead><tbody id="instances"></tbody></table>
+  </section>
+
   <section class="panel">
     <h2>Las 20 llamadas más lentas</h2>
-    <table><thead><tr><th>Hora</th><th>Tool</th><th class="num">Duración</th><th>Resultado</th><th class="num">HTTP</th><th>IP</th></tr></thead><tbody id="slowest"></tbody></table>
+    <table><thead><tr><th>Hora</th><th>Tool</th><th class="num">Duración</th><th>Resultado</th><th class="num">HTTP</th><th>IP</th><th>Instancia</th></tr></thead><tbody id="slowest"></tbody></table>
   </section>
 
   <section class="panel">
     <h2>Últimos 50 errores</h2>
-    <table><thead><tr><th>Hora</th><th>Tool</th><th class="num">HTTP</th><th>Mensaje</th><th>IP</th></tr></thead><tbody id="errors"></tbody></table>
+    <table><thead><tr><th>Hora</th><th>Tool</th><th class="num">HTTP</th><th>Mensaje</th><th>IP</th><th>Instancia</th></tr></thead><tbody id="errors"></tbody></table>
   </section>
 
   <p class="muted">Los resúmenes, tablas y rankings usan los últimos eventos en memoria (hasta 2000, incluido el histórico cargado del fichero de métricas al arrancar). Sin IP = llamada por stdio.</p>
@@ -158,6 +163,15 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     fillBody(byId("tools"), s.callsByTool.map(function (t) {
       return [cell(t.tool), cell(String(t.count), "num")];
     }), 2);
+    var panel = byId("instances-panel");
+    if (s.callsByInstance && s.callsByInstance.length > 0) {
+      panel.style.display = "";
+      fillBody(byId("instances"), s.callsByInstance.map(function (i) {
+        return [cell(i.instance), cell(String(i.count), "num")];
+      }), 2);
+    } else {
+      panel.style.display = "none";
+    }
   }
 
   function renderChart(series) {
@@ -220,9 +234,10 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
         cell(fmtMs(e.durationMs), "num"),
         cell(e.outcome === "error" ? "error" : "ok", e.outcome === "error" ? "tag-err" : "tag-ok"),
         cell(orDash(e.httpStatus), "num"),
-        cell(orDash(e.clientIp))
+        cell(orDash(e.clientIp)),
+        cell(orDash(e.instance))
       ];
-    }), 6);
+    }), 7);
   }
 
   function renderErrors(list) {
@@ -232,9 +247,10 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
         cell(e.tool),
         cell(orDash(e.httpStatus), "num"),
         cell(orDash(e.errorMessage), "msg"),
-        cell(orDash(e.clientIp))
+        cell(orDash(e.clientIp)),
+        cell(orDash(e.instance))
       ];
-    }), 5);
+    }), 6);
   }
 
   function renderIps(list) {

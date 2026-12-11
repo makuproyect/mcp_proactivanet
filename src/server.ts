@@ -17,6 +17,14 @@
  *
  * Variables del cliente HTTP (PROACTIVANET_TOKEN, PROACTIVANET_HOST, ...): ver
  * src/client/proactivanet-client.ts. Sin PROACTIVANET_TOKEN el proceso termina al arrancar.
+ *
+ * Multi-instancia (varios Proactivanet bajo el mismo servidor/puerto, solo modo HTTP): si se
+ * define PROACTIVANET_INSTANCES (lista de ids separados por comas, p. ej. "demo,prod"), las
+ * tools se sirven en /mcp/<id> (y la salud en /health/<id>) en vez de /mcp. Cada id usa sus
+ * propias variables PROACTIVANET_<ID>_*; ver src/client/instances.ts. El identificador es solo
+ * una etiqueta de la URL: el token de cada instancia vive únicamente en variables de entorno del
+ * servidor, nunca en la URL. En stdio no tiene sentido (un proceso = un cliente MCP conectado),
+ * así que PROACTIVANET_INSTANCES con MCP_TRANSPORT=stdio hace que el proceso termine al arrancar.
  */
 
 import { readFileSync } from "node:fs";
@@ -47,6 +55,7 @@ import {
   ProactivanetNetworkError,
   redactSecrets,
 } from "./client/errors.js";
+import { buildInstanceRegistry, parseInstanceIds, type InstanceRegistry } from "./client/instances.js";
 import { allTools } from "./tools/generated/index.js";
 import type { ToolDefinition } from "./tools/types.js";
 import { handleDashboardRequest, loadDashboardAuth, type DashboardAuth } from "./metrics/dashboard.js";
@@ -167,6 +176,8 @@ function describeError(err: unknown, secrets: readonly string[]): string {
 export interface McpServerOptions {
   /** IP del cliente para las métricas. Solo se informa en modo HTTP; en stdio es null. */
   clientIp?: string | null;
+  /** Id de instancia (modo multi-instancia) para las métricas. undefined si no aplica. */
+  instanceId?: string;
 }
 
 function elapsedSince(start: number): number {
@@ -208,6 +219,7 @@ export function createMcpServer(
       method: tool.method.toUpperCase(),
       path: tool.path,
       clientIp: options.clientIp ?? null,
+      instance: options.instanceId,
     };
     const startedAt = performance.now();
 
@@ -252,6 +264,33 @@ async function startStdio(client: ProactivanetClient, secrets: readonly string[]
   console.error(`${SERVER_NAME} MCP v${SERVER_VERSION} listo por stdio (${allTools.length} tools).`);
 }
 
+/** Configuración de servicio HTTP: una sola instancia (comportamiento clásico) o varias por URL. */
+type HttpServing =
+  | { mode: "single"; client: ProactivanetClient; secrets: readonly string[] }
+  | { mode: "multi"; instances: InstanceRegistry["clients"]; secrets: readonly string[] };
+
+/** Arma el Server MCP y atiende una petición Streamable HTTP. Modo sin estado (ver cabecera del fichero). */
+async function serveMcp(
+  req: IncomingMessage,
+  res: ServerResponse,
+  client: ProactivanetClient,
+  secrets: readonly string[],
+  options: McpServerOptions,
+): Promise<void> {
+  const server = createMcpServer(client, secrets, options);
+  const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+  res.on("close", () => {
+    void transport.close();
+    void server.close();
+  });
+  await server.connect(transport);
+  await transport.handleRequest(req, res);
+}
+
+function sendHealthOk(res: ServerResponse): void {
+  res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ status: "ok" }));
+}
+
 function parsePort(raw: string): number {
   const port = Number(raw);
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
@@ -283,11 +322,13 @@ function clientIpOf(req: IncomingMessage): string | null {
   return remote ? normalizeIp(remote) : null;
 }
 
+const MCP_PATH_PATTERN = /^\/mcp\/([^/]+)$/;
+const HEALTH_PATH_PATTERN = /^\/health(?:\/([^/]+))?$/;
+
 async function handleHttpRequest(
   req: IncomingMessage,
   res: ServerResponse,
-  client: ProactivanetClient,
-  secrets: readonly string[],
+  serving: HttpServing,
   dashboardAuth: DashboardAuth | null,
 ): Promise<void> {
   const url = new URL(req.url ?? "/", "http://localhost");
@@ -295,27 +336,46 @@ async function handleHttpRequest(
   if (handleDashboardRequest(req, res, url, dashboardAuth)) {
     return;
   }
-  if (url.pathname === "/health" && req.method === "GET") {
-    res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ status: "ok" }));
+
+  if (serving.mode === "single") {
+    if (url.pathname === "/health" && req.method === "GET") {
+      sendHealthOk(res);
+      return;
+    }
+    if (url.pathname !== HTTP_PATH) {
+      res.writeHead(404).end();
+      return;
+    }
+    await serveMcp(req, res, serving.client, serving.secrets, { clientIp: clientIpOf(req) });
     return;
   }
-  if (url.pathname !== HTTP_PATH) {
+
+  // Modo multi-instancia: el id en la URL (/mcp/<id>, /health/<id>) solo selecciona qué cliente
+  // preconfigurado se usa. El id nunca es el token; el token sigue viviendo en variables de
+  // entorno del servidor (ver src/client/instances.ts).
+  const healthMatch = HEALTH_PATH_PATTERN.exec(url.pathname);
+  if (healthMatch && req.method === "GET") {
+    const id = healthMatch[1];
+    if (id !== undefined && !serving.instances.has(id)) {
+      res.writeHead(404).end();
+      return;
+    }
+    sendHealthOk(res);
+    return;
+  }
+  const mcpMatch = MCP_PATH_PATTERN.exec(url.pathname);
+  const client = mcpMatch ? serving.instances.get(mcpMatch[1] as string) : undefined;
+  if (!mcpMatch || !client) {
     res.writeHead(404).end();
     return;
   }
-
-  // Modo sin estado: cada petición usa su propio Server y transporte.
-  const server = createMcpServer(client, secrets, { clientIp: clientIpOf(req) });
-  const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
-  res.on("close", () => {
-    void transport.close();
-    void server.close();
+  await serveMcp(req, res, client, serving.secrets, {
+    clientIp: clientIpOf(req),
+    instanceId: mcpMatch[1],
   });
-  await server.connect(transport);
-  await transport.handleRequest(req, res);
 }
 
-function startHttp(client: ProactivanetClient, secrets: readonly string[]): Promise<void> {
+function startHttp(serving: HttpServing): Promise<void> {
   const port = parsePort(process.env.PORT?.trim() || "3000");
   const host = process.env.MCP_HOST?.trim() || "127.0.0.1";
   const dashboardAuth = loadDashboardAuth(process.env);
@@ -324,8 +384,8 @@ function startHttp(client: ProactivanetClient, secrets: readonly string[]): Prom
   }
 
   const httpServer = createHttpServer((req, res) => {
-    handleHttpRequest(req, res, client, secrets, dashboardAuth).catch((err: unknown) => {
-      console.error(`Error en petición HTTP: ${describeError(err, secrets)}`);
+    handleHttpRequest(req, res, serving, dashboardAuth).catch((err: unknown) => {
+      console.error(`Error en petición HTTP: ${describeError(err, serving.secrets)}`);
       if (!res.headersSent) {
         res
           .writeHead(500, { "Content-Type": "application/json" })
@@ -337,8 +397,12 @@ function startHttp(client: ProactivanetClient, secrets: readonly string[]): Prom
   return new Promise((resolve, reject) => {
     httpServer.once("error", reject);
     httpServer.listen(port, host, () => {
+      const routeDescription =
+        serving.mode === "single"
+          ? HTTP_PATH
+          : `/mcp/<id> (instancias: ${[...serving.instances.keys()].join(", ")})`;
       console.error(
-        `${SERVER_NAME} MCP v${SERVER_VERSION} escuchando por HTTP en http://${host}:${port}${HTTP_PATH} (${allTools.length} tools).`,
+        `${SERVER_NAME} MCP v${SERVER_VERSION} escuchando por HTTP en http://${host}:${port} — ${routeDescription} (${allTools.length} tools por instancia).`,
       );
       resolve();
     });
@@ -351,10 +415,31 @@ async function main(): Promise<void> {
     throw new Error(`MCP_TRANSPORT debe ser "stdio" o "http" (valor recibido: "${transportMode}").`);
   }
 
-  // Lanza ProactivanetClientError si falta PROACTIVANET_TOKEN o la configuración no es válida.
-  const client = createProactivanetClient();
-  const token = process.env.PROACTIVANET_TOKEN?.trim();
-  const secrets = token ? [token] : [];
+  // Lanza ProactivanetClientError si PROACTIVANET_INSTANCES trae un id inválido o repetido.
+  const instanceIds = parseInstanceIds(process.env.PROACTIVANET_INSTANCES);
+  if (instanceIds.length > 0 && transportMode !== "http") {
+    throw new Error(
+      "PROACTIVANET_INSTANCES requiere MCP_TRANSPORT=http: en stdio un proceso atiende a un único " +
+        "cliente MCP conectado, así que no hay URL con la que elegir instancia.",
+    );
+  }
+
+  // Lanza ProactivanetClientError si falta algún PROACTIVANET[_<ID>]_TOKEN o la configuración no es válida.
+  let serving: HttpServing | null = null;
+  let stdio: { client: ProactivanetClient; secrets: readonly string[] } | null = null;
+  if (instanceIds.length > 0) {
+    const registry = buildInstanceRegistry(instanceIds, process.env);
+    serving = { mode: "multi", instances: registry.clients, secrets: registry.secrets };
+  } else {
+    const client = createProactivanetClient();
+    const token = process.env.PROACTIVANET_TOKEN?.trim();
+    const secrets = token ? [token] : [];
+    if (transportMode === "http") {
+      serving = { mode: "single", client, secrets };
+    } else {
+      stdio = { client, secrets };
+    }
+  }
 
   // Métricas: carga el histórico (METRICS_LOG_PATH) antes de atender llamadas. No lanza.
   const metrics = await initMetrics(process.env);
@@ -362,10 +447,10 @@ async function main(): Promise<void> {
     `Métricas: ${metrics.loaded} eventos cargados; fichero ${metrics.logPath ?? "(solo memoria)"}.`,
   );
 
-  if (transportMode === "http") {
-    await startHttp(client, secrets);
-  } else {
-    await startStdio(client, secrets);
+  if (serving) {
+    await startHttp(serving);
+  } else if (stdio) {
+    await startStdio(stdio.client, stdio.secrets);
   }
 }
 

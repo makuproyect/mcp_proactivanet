@@ -26,6 +26,7 @@ se verificó, y cómo instalarlo paso a paso en cada entorno de despliegue sopor
 10. [Limitaciones conocidas](#10-limitaciones-conocidas)
 11. [Resolución de problemas](#11-resolución-de-problemas)
 12. [Dashboard de observabilidad (solo modo HTTP)](#12-dashboard-de-observabilidad-solo-modo-http)
+13. [Multi-instancia por URL (solo modo HTTP)](#13-multi-instancia-por-url-solo-modo-http)
 
 ---
 
@@ -352,6 +353,9 @@ ejecutarían allí, y el comportamiento de reinicio automático del servicio.
 | `DASHBOARD_USER` | No | *(vacío = dashboard deshabilitado)* | servidor (modo http) | Usuario de Basic Auth del dashboard. Debe definirse junto con `DASHBOARD_PASSWORD`. Ver [sección 12](#12-dashboard-de-observabilidad-solo-modo-http). |
 | `DASHBOARD_PASSWORD` | No | *(vacío = dashboard deshabilitado)* | servidor (modo http) | Contraseña de Basic Auth del dashboard. Ambas variables deben estar definidas, si no el dashboard queda apagado. |
 | `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | servidor (ambos modos) | Fichero JSONL donde se añade una línea por llamada a tool. Contiene IPs de clientes: protegerlo y definir retención. |
+| `PROACTIVANET_INSTANCES` | No | *(instancia única)* | servidor (modo http) | Lista de ids separados por comas (p. ej. `demo,prod`). Activa el modo multi-instancia: ver [sección 13](#13-multi-instancia-por-url-solo-modo-http). |
+| `PROACTIVANET_<ID>_TOKEN` | Sí, una por cada id de `PROACTIVANET_INSTANCES` | — | cliente HTTP (modo multi-instancia) | Token de esa instancia. Obligatoria por instancia; nunca hereda `PROACTIVANET_TOKEN`. |
+| `PROACTIVANET_<ID>_HOST` / `_BASE_PATH` / `_SCHEME` / `_TOKEN_PREFIX` / `_ACCEPT_LANGUAGE` | No | hereda el `PROACTIVANET_*` genérico de arriba | cliente HTTP (modo multi-instancia) | Igual que su homónima sin prefijo, pero solo para esa instancia. |
 
 El token (y en general cualquier secreto) **nunca se pega en texto plano** en chats,
 commits o logs: en Docker se inyecta vía `.env` (ignorado por git), y en IIS vía el
@@ -392,11 +396,10 @@ fichero de configuración fuera del repositorio que describe `deploy/iis/README.
   `Mobiles`, `Pcs`, `Problems`, `RFCs`). El cliente HTTP actual solo envía JSON, así que
   esas 9 tools fallarán con error de validación hasta que se añada soporte multipart al
   cliente.
-- **Una sola instancia de Proactivanet por proceso**: el servidor crea un único cliente
-  HTTP a partir de las variables de entorno al arrancar. Para hablar con dos instancias
-  distintas (p. ej. demo y producción) a la vez, hoy se despliegan dos procesos/contenedores
-  separados, cada uno con su propio `.env` — no hay multiplexado dentro de un mismo
-  servidor todavía.
+- **Una sola instancia de Proactivanet por proceso en modo `stdio`**: cada proceso stdio
+  atiende a un único cliente MCP conectado, con un único Proactivanet. En modo `http` esto
+  ya no aplica: `PROACTIVANET_INSTANCES` permite servir varias bajo el mismo puerto,
+  seleccionadas por URL (`/mcp/<id>`) — ver [sección 13](#13-multi-instancia-por-url-solo-modo-http).
 - **Validación en vivo pendiente**: todo lo documentado aquí se probó con tokens de
   prueba, sin red hacia `celsoalexdiaz.proactivanet.com`. La primera llamada real con un
   token válido debe hacerse con cuidado (empezar por operaciones `GET` de solo lectura).
@@ -523,6 +526,119 @@ del error se sanea otra vez (quita patrones tipo `Bearer ...` o `token=...`) ant
 - Dashboard e IPs: solo en modo HTTP. En stdio las llamadas se registran en el fichero, pero sin IP
   y sin vista.
 - Basic Auth sin HTTPS viaja sin cifrar (ver arriba).
+
+---
+
+## 13. Multi-instancia por URL (solo modo HTTP)
+
+### Qué es
+
+Sirve **varios Proactivanet bajo el mismo proceso y puerto**, seleccionados por un segmento de
+la URL: `POST /mcp/demo` y `POST /mcp/prod` en vez de `POST /mcp` (y `GET /health/demo`, `GET
+/health/prod` junto al `GET /health` general). Pensado para casos como el de este mismo
+proyecto: un Proactivanet con `/panet` (demo) y `/proactivanet` (producción), o varios clientes
+distintos, servidos todos desde un único despliegue en vez de uno por instancia.
+
+**Por qué por URL y no por parámetro de tool**: la alternativa de añadir un parámetro
+`instance` a cada tool obligaría a duplicar ese campo en las 680 tools generadas (y a que el
+LLM lo rellene en cada llamada). Seleccionar por URL no toca las tools: cada despliegue de
+`/mcp/<id>` es, para el cliente MCP que se conecta ahí, indistinguible de un servidor de
+instancia única.
+
+### Activación (apagado por defecto)
+
+Si `PROACTIVANET_INSTANCES` no está definida, nada cambia respecto al resto de este manual:
+se sigue sirviendo `/mcp` con las variables `PROACTIVANET_*` de siempre.
+
+```bash
+# .env (Docker) o fichero de configuración del servicio (IIS)
+PROACTIVANET_INSTANCES=demo,prod
+
+# Compartido por ambas instancias si no se sobrescribe por instancia:
+PROACTIVANET_HOST=celsoalexdiaz.proactivanet.com
+
+# Por instancia: PROACTIVANET_<ID>_* (el id en MAYÚSCULAS, guiones "-" -> "_").
+PROACTIVANET_DEMO_TOKEN=eyJ...           # obligatorio, sin fallback
+PROACTIVANET_DEMO_BASE_PATH=/panet
+PROACTIVANET_PROD_TOKEN=eyJ...           # obligatorio, sin fallback (aunque fuera el mismo valor que el de arriba)
+PROACTIVANET_PROD_BASE_PATH=/proactivanet
+```
+
+Reglas de los ids (`PROACTIVANET_INSTANCES=id1,id2,...`):
+
+- Minúsculas, dígitos y guiones; debe empezar por minúscula o dígito; máximo 32 caracteres
+  (p. ej. `demo`, `cliente-a`, `qa2`). Un id fuera de ese formato, o repetido en la lista,
+  hace que el proceso termine al arrancar con un mensaje que lo señala.
+- El id es **solo una etiqueta de la URL**, elegida por quien despliega. No es ni contiene el
+  token: el token real vive exclusivamente en `PROACTIVANET_<ID>_TOKEN`, una variable de
+  entorno del servidor que el cliente MCP nunca ve ni envía.
+
+Herencia de variables por instancia — cada una, si no se sobrescribe para un id concreto, toma
+el valor genérico `PROACTIVANET_*` (o su default) de la sección 7:
+
+| Variable por instancia | Obligatoria | Si falta |
+|---|---|---|
+| `PROACTIVANET_<ID>_TOKEN` | **Sí**, siempre | El proceso no arranca; el error nombra la instancia y la variable que falta. Nunca hereda `PROACTIVANET_TOKEN`: si dos instancias comparten token, hay que copiarlo explícitamente en cada `_TOKEN`. |
+| `PROACTIVANET_<ID>_HOST` | No | Hereda `PROACTIVANET_HOST`. |
+| `PROACTIVANET_<ID>_BASE_PATH` | No | Hereda `PROACTIVANET_BASE_PATH`. |
+| `PROACTIVANET_<ID>_SCHEME` | No | Hereda `PROACTIVANET_SCHEME`. |
+| `PROACTIVANET_<ID>_TOKEN_PREFIX` | No | Hereda `PROACTIVANET_TOKEN_PREFIX`. |
+| `PROACTIVANET_<ID>_ACCEPT_LANGUAGE` | No | Hereda `PROACTIVANET_ACCEPT_LANGUAGE`. |
+
+### Rutas
+
+| Ruta | Modo instancia única | Modo multi-instancia (`PROACTIVANET_INSTANCES` definida) |
+|---|---|---|
+| `POST /mcp` | Endpoint MCP | 404 (ambiguo: hay que indicar el id) |
+| `POST /mcp/<id>` | 404 | Endpoint MCP de la instancia `<id>`; 404 si `<id>` no está en la lista |
+| `GET /health` | 200 siempre que el proceso esté vivo | Igual: 200 siempre que el proceso esté vivo (no valida ninguna instancia en concreto) |
+| `GET /health/<id>` | 404 | 200 si `<id>` existe, 404 si no |
+| `GET /dashboard...` | Igual en ambos modos (ver sección 12); las métricas quedan etiquetadas con la instancia cuando aplica. | |
+
+### Comprobación rápida
+
+```bash
+MCP_TRANSPORT=http PROACTIVANET_INSTANCES=demo,prod \
+PROACTIVANET_HOST=celsoalexdiaz.proactivanet.com \
+PROACTIVANET_DEMO_TOKEN=... PROACTIVANET_DEMO_BASE_PATH=/panet \
+PROACTIVANET_PROD_TOKEN=... PROACTIVANET_PROD_BASE_PATH=/proactivanet \
+node dist/server.js
+# proactivanet MCP v... escuchando por HTTP en http://127.0.0.1:3000 — /mcp/<id> (instancias: demo, prod) ...
+
+curl -i http://127.0.0.1:3000/health/demo        # 200
+curl -i http://127.0.0.1:3000/health/otracosa     # 404
+curl -i -X POST http://127.0.0.1:3000/mcp         # 404 (hay que usar /mcp/demo o /mcp/prod)
+```
+
+Cada cliente MCP (Claude Desktop, otro LLM, etc.) apunta a la URL `/mcp/<id>` de la instancia
+que le corresponde, exactamente igual que apuntaría a `/mcp` en modo instancia única.
+
+### Docker e IIS
+
+- **Docker**: `docker-compose.yml` pasa todo `.env` al contenedor (`env_file`), así que
+  `PROACTIVANET_INSTANCES` y cada `PROACTIVANET_<ID>_*` se definen igual que cualquier otra
+  variable, sin tocar `docker-compose.yml`.
+- **IIS**: `deploy/iis/web.config` ya reenvía cualquier ruta bajo `/mcp`, `/health` y
+  `/dashboard` (con o sin un segmento extra) al proceso Node, así que `/mcp/<id>` y
+  `/health/<id>` funcionan sin cambios en el `web.config`; solo hay que añadir las variables al
+  fichero de entorno del servicio (ver `deploy/iis/.env.example`).
+
+### Por qué no en stdio
+
+En modo `stdio`, el proceso Node se lanza directamente como subproceso de un único cliente MCP
+(p. ej. Claude Desktop), comunicándose por `stdin`/`stdout` — no hay URL ni petición HTTP con la
+que elegir instancia. Definir `PROACTIVANET_INSTANCES` con `MCP_TRANSPORT=stdio` (u omitido, su
+default) hace que el proceso termine al arrancar con un mensaje explicándolo. Para varias
+instancias en stdio, la alternativa sigue siendo un proceso por instancia, cada uno con su
+propio `.env` apuntando a su Proactivanet — exactamente como antes de esta funcionalidad.
+
+### Qué no cambia
+
+- Las 680 tools son las mismas para todas las instancias: no se duplican ni llevan ningún
+  parámetro nuevo. Solo cambia, según la URL por la que entra la petición, a qué Proactivanet
+  apunta el cliente que la atiende.
+- Todo lo demás de este manual (seguridad, dashboard, límites de la API, actualización del
+  swagger) aplica igual, por instancia.
 - Tras un reinicio, la memoria solo recupera las últimas 2000 líneas del fichero.
 - Las llamadas a nombres de tool que no existen no se registran.
 - La gráfica muestra la última hora; el resto de vistas usan la ventana de 2000 eventos.

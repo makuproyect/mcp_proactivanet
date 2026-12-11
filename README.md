@@ -131,6 +131,7 @@ Configuración **solo por variables de entorno** (sin interfaz web, ver aviso ar
 | `PORT` / `MCP_HOST` | No | `3000` / `127.0.0.1` | Solo en modo `http` |
 | `DASHBOARD_USER` / `DASHBOARD_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan `/dashboard` con Basic Auth. Solo en modo `http` |
 | `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | Fichero JSONL donde se añaden las métricas. Contiene IPs: protegerlo |
+| `PROACTIVANET_INSTANCES` | No | *(instancia única)* | Lista `demo,prod` → sirve varios Proactivanet por URL (`/mcp/<id>`). Ver sección de abajo |
 
 > El token nunca se pega en texto plano (chat, commits, logs). En Docker va en `.env`
 > (ignorado por git); en IIS, en el fichero fuera del repo que describe `deploy/iis/README.md`.
@@ -158,13 +159,45 @@ responde 404, igual que cualquier ruta inexistente.
 > [!NOTE]
 > En stdio no hay IP de cliente ni dashboard. Detalle en el manual, sección 12.
 
+## 🧭 Multi-instancia por URL (solo modo HTTP)
+
+Opcional. Sirve **varios Proactivanet bajo el mismo proceso/puerto**, seleccionados por un
+segmento en la URL: `POST /mcp/demo` y `POST /mcp/prod` en vez de `POST /mcp` (y `GET
+/health/demo`, `GET /health/prod`). Útil, por ejemplo, para exponer a la vez la demo (`/panet`)
+y producción (`/proactivanet`) del mismo Proactivanet, o varios clientes distintos, sin levantar
+un proceso/contenedor por cada uno.
+
+```bash
+PROACTIVANET_INSTANCES=demo,prod
+PROACTIVANET_HOST=celsoalexdiaz.proactivanet.com   # compartido por ambas, si aplica
+PROACTIVANET_DEMO_TOKEN=...
+PROACTIVANET_DEMO_BASE_PATH=/panet
+PROACTIVANET_PROD_TOKEN=...
+PROACTIVANET_PROD_BASE_PATH=/proactivanet
+```
+
+- Si `PROACTIVANET_INSTANCES` **no** está definida, nada cambia: se sigue sirviendo `/mcp` con
+  las variables `PROACTIVANET_*` de siempre.
+- El id de la URL (`demo`, `prod`, ...) es solo una etiqueta elegida al desplegar. El token real
+  **nunca viaja en la URL**: vive únicamente en `PROACTIVANET_<ID>_TOKEN`, que es obligatoria
+  para cada instancia (no se reutiliza `PROACTIVANET_TOKEN` entre instancias, aunque sea el
+  mismo valor, para que compartir token sea una decisión explícita, no un olvido).
+- El resto de variables (`_HOST`, `_BASE_PATH`, `_SCHEME`, ...) heredan el valor genérico si no
+  se sobrescriben por instancia — por eso el ejemplo de arriba no repite `PROACTIVANET_HOST`.
+- El dashboard (si está activo) desglosa las llamadas por instancia.
+- No aplica a `MCP_TRANSPORT=stdio`: un proceso stdio atiende a un único cliente MCP conectado,
+  así que no hay URL con la que elegir instancia.
+
+Detalle y variables completas en el manual, sección 13.
+
 ## 🚧 Limitaciones conocidas
 
 - El modo HTTP no tiene autenticación propia: debe protegerse por red (VPN, IP
   allowlist) o detrás de un proxy con autenticación — nunca expuesto directo a Internet.
 - Las 9 operaciones de subida de adjuntos (`multipart/form-data`) no están soportadas
   todavía por el cliente HTTP (solo envía JSON).
-- Una sola instancia de Proactivanet por proceso (ver manual, sección 10).
+- Una sola instancia de Proactivanet por proceso en modo `stdio`. En modo `http` se pueden
+  servir varias bajo el mismo puerto por URL (`PROACTIVANET_INSTANCES`, ver más arriba).
 - Sin interfaz web de configuración (ver aviso arriba). El dashboard de métricas es solo de lectura.
 - Dashboard de métricas e IP de cliente: solo en modo HTTP (en stdio no hay IP ni dashboard).
 

@@ -39,6 +39,8 @@ export interface MetricEvent {
   errorMessage?: string;
   /** IP del cliente en modo HTTP; null en stdio. */
   clientIp?: string | null;
+  /** Id de instancia (modo multi-instancia, PROACTIVANET_INSTANCES); undefined en modo instancia única o stdio. */
+  instance?: string;
 }
 
 export interface MetricsInitResult {
@@ -74,6 +76,8 @@ export interface MetricsSummary {
   uniqueIps: number;
   /** Top 10 de tools por número de llamadas. */
   callsByTool: { tool: string; count: number }[];
+  /** Llamadas por instancia (modo multi-instancia); [] si no se usa PROACTIVANET_INSTANCES. */
+  callsByInstance: { instance: string; count: number }[];
 }
 
 export interface IpActivity {
@@ -91,6 +95,7 @@ const MAX_TOOL_LENGTH = 128;
 const MAX_PATH_LENGTH = 256;
 const MAX_METHOD_LENGTH = 16;
 const MAX_IP_LENGTH = 64;
+const MAX_INSTANCE_LENGTH = 40;
 const REDACTED = "[REDACTED]";
 
 /** Segunda capa de saneado: credenciales que pudieran colarse en un texto. */
@@ -165,6 +170,9 @@ function toStoredEvent(input: MetricEvent): MetricEvent {
   }
   if (input.clientIp !== undefined) {
     event.clientIp = input.clientIp === null ? null : sanitizeText(String(input.clientIp), MAX_IP_LENGTH);
+  }
+  if (input.instance !== undefined) {
+    event.instance = sanitizeText(String(input.instance), MAX_INSTANCE_LENGTH);
   }
   return event;
 }
@@ -273,15 +281,20 @@ export function getSummary(): MetricsSummary {
   const durations = all.map((e) => e.durationMs).sort((a, b) => a - b);
   const errorCount = all.filter((e) => e.outcome === "error").length;
   const perTool = new Map<string, number>();
+  const perInstance = new Map<string, number>();
   const ips = new Set<string>();
   for (const e of all) {
     perTool.set(e.tool, (perTool.get(e.tool) ?? 0) + 1);
     if (e.clientIp) ips.add(e.clientIp);
+    if (e.instance) perInstance.set(e.instance, (perInstance.get(e.instance) ?? 0) + 1);
   }
   const callsByTool = [...perTool.entries()]
     .map(([tool, count]) => ({ tool, count }))
     .sort((a, b) => b.count - a.count || a.tool.localeCompare(b.tool))
     .slice(0, 10);
+  const callsByInstance = [...perInstance.entries()]
+    .map(([instance, count]) => ({ instance, count }))
+    .sort((a, b) => b.count - a.count || a.instance.localeCompare(b.instance));
 
   return {
     windowStartTs: all[0]?.ts ?? null,
@@ -292,6 +305,7 @@ export function getSummary(): MetricsSummary {
     p95Ms: percentile(durations, 95),
     uniqueIps: ips.size,
     callsByTool,
+    callsByInstance,
   };
 }
 
