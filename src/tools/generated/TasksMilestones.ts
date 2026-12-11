@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const TasksMilestonesTools: ToolDefinition[] = [
   {
     "name": "tasks_milestones_get",
-    "description": "Obtiene todas las tareas/hitos",
+    "description": "Obtiene todas las tareas/hitos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "TasksMilestones",
     "method": "get",
     "path": "/api/TasksMilestones",
@@ -98,11 +98,14 @@ export const TasksMilestonesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

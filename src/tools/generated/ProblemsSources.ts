@@ -58,7 +58,7 @@ export const ProblemsSourcesTools: ToolDefinition[] = [
   },
   {
     "name": "problems_sources_get",
-    "description": "Obtiene todos los orígenes",
+    "description": "Obtiene todos los orígenes\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "ProblemsSources",
     "method": "get",
     "path": "/api/ProblemsSources",
@@ -88,11 +88,14 @@ export const ProblemsSourcesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const IncidentsTools: ToolDefinition[] = [
   {
     "name": "incidents_get_users_by_id",
-    "description": "Obtiene los usuarios notificados de una incidencia",
+    "description": "Obtiene los usuarios notificados de una incidencia\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/users",
@@ -50,11 +50,14 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -229,7 +232,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_comments_by_id",
-    "description": "Obtiene los comentarios de la incidencia",
+    "description": "Obtiene los comentarios de la incidencia\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/comments",
@@ -291,11 +294,14 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -656,7 +662,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_attachments_by_id",
-    "description": "Obtiene los anexos de una incidencia",
+    "description": "Obtiene los anexos de una incidencia\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/attachments",
@@ -712,11 +718,14 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1028,7 +1037,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_approvals_by_id",
-    "description": "Obtiene las autorizaciones de las incidencias",
+    "description": "Obtiene las autorizaciones de las incidencias\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/approvals",
@@ -1101,11 +1110,14 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1625,7 +1637,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_sources_by_id",
-    "description": "Obtiene las fuentes de la incidencia",
+    "description": "Obtiene las fuentes de la incidencia\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/sources",
@@ -1701,11 +1713,14 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1925,7 +1940,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_related_elements_by_id",
-    "description": "Obtiene los elementos relacionados con la incidencia / petición",
+    "description": "Obtiene los elementos relacionados con la incidencia / petición\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/relatedElements",
@@ -1983,11 +1998,14 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -2254,7 +2272,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_related_manual_elements_by_id",
-    "description": "Obtiene los elementos relacionados manualmente con la incidencia / petición",
+    "description": "Obtiene los elementos relacionados manualmente con la incidencia / petición\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/relatedManualElements",
@@ -2296,11 +2314,14 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -2647,7 +2668,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_activities_by_id",
-    "description": "Obtiene las actividades de la incidencia / petición",
+    "description": "Obtiene las actividades de la incidencia / petición\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/activities",
@@ -2706,11 +2727,14 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -3170,7 +3194,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento",
+    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents/{entity_id}/customFields",
@@ -3206,11 +3230,14 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -3580,7 +3607,7 @@ export const IncidentsTools: ToolDefinition[] = [
   },
   {
     "name": "incidents_get",
-    "description": "Obtiene todas las incidencias",
+    "description": "Obtiene todas las incidencias\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Incidents",
     "method": "get",
     "path": "/api/Incidents",
@@ -3770,11 +3797,14 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const SoftwareCategoriesTools: ToolDefinition[] = [
   {
     "name": "software_categories_software",
-    "description": "Obtiene el software de una clasificación de software",
+    "description": "Obtiene el software de una clasificación de software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SoftwareCategories",
     "method": "get",
     "path": "/api/SoftwareCategories/{entity_id}/software",
@@ -111,11 +111,14 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -275,7 +278,7 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "software_categories_pcs",
-    "description": "Obtiene los PCs con software de una clasificación de software",
+    "description": "Obtiene los PCs con software de una clasificación de software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SoftwareCategories",
     "method": "get",
     "path": "/api/SoftwareCategories/{entity_id}/pcs",
@@ -580,11 +583,14 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1075,7 +1081,7 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "software_categories_devices",
-    "description": "Obtiene los dispositivos con software de una clasificación de software",
+    "description": "Obtiene los dispositivos con software de una clasificación de software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SoftwareCategories",
     "method": "get",
     "path": "/api/SoftwareCategories/{entity_id}/devices",
@@ -1234,11 +1240,14 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1499,7 +1508,7 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "software_categories_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento",
+    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SoftwareCategories",
     "method": "get",
     "path": "/api/SoftwareCategories/{entity_id}/customFields",
@@ -1535,11 +1544,14 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1909,7 +1921,7 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "software_categories_get",
-    "description": "Obtiene todas las clasificaciones de software",
+    "description": "Obtiene todas las clasificaciones de software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SoftwareCategories",
     "method": "get",
     "path": "/api/SoftwareCategories",
@@ -1997,11 +2009,14 @@ export const SoftwareCategoriesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

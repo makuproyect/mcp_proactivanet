@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const WindowsUpdatesTools: ToolDefinition[] = [
   {
     "name": "windows_updates_pcs",
-    "description": "Obtiene los PCs con un determinado Windows Update pendiente de instalar",
+    "description": "Obtiene los PCs con un determinado Windows Update pendiente de instalar\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "WindowsUpdates",
     "method": "get",
     "path": "/api/WindowsUpdates/{entity_id}/pcs",
@@ -311,11 +311,14 @@ export const WindowsUpdatesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -869,7 +872,7 @@ export const WindowsUpdatesTools: ToolDefinition[] = [
   },
   {
     "name": "windows_updates_get",
-    "description": "Obtiene todos los Windows Updates pendientes",
+    "description": "Obtiene todos los Windows Updates pendientes\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "WindowsUpdates",
     "method": "get",
     "path": "/api/WindowsUpdates",
@@ -964,11 +967,14 @@ export const WindowsUpdatesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

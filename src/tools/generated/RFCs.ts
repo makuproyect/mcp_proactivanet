@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const RFCsTools: ToolDefinition[] = [
   {
     "name": "rfcs_related_elements",
-    "description": "Obtiene los elementos relacionados con el RFC",
+    "description": "Obtiene los elementos relacionados con el RFC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/relatedElements",
@@ -64,11 +64,14 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -160,7 +163,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_related_manual_elements",
-    "description": "Obtiene los elementos relacionados manualmente con el RFC",
+    "description": "Obtiene los elementos relacionados manualmente con el RFC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/relatedManualElements",
@@ -202,11 +205,14 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -825,7 +831,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get_attachments_by_id",
-    "description": "Obtiene los anexos de un RFC",
+    "description": "Obtiene los anexos de un RFC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/attachments",
@@ -868,11 +874,14 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1139,7 +1148,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get_tasks_milestones_by_id",
-    "description": "Obtiene todas las tareas/hitos de un RFC",
+    "description": "Obtiene todas las tareas/hitos de un RFC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/tasksMilestones",
@@ -1236,11 +1245,14 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1474,7 +1486,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get_annotations_by_id",
-    "description": "Obtiene todas las anotaciones de un RFC",
+    "description": "Obtiene todas las anotaciones de un RFC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/annotations",
@@ -1527,11 +1539,14 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1799,7 +1814,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento",
+    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs/{entity_id}/customFields",
@@ -1835,11 +1850,14 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -2391,7 +2409,7 @@ export const RFCsTools: ToolDefinition[] = [
   },
   {
     "name": "rfcs_get",
-    "description": "Obtiene todos los RFCs",
+    "description": "Obtiene todos los RFCs\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RFCs",
     "method": "get",
     "path": "/api/RFCs",
@@ -2570,11 +2588,14 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

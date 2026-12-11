@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const RuleSetsTools: ToolDefinition[] = [
   {
     "name": "rule_sets_get",
-    "description": "Obtiene todas las reglas de negocio",
+    "description": "Obtiene todas las reglas de negocio\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "RuleSets",
     "method": "get",
     "path": "/api/RuleSets",
@@ -36,11 +36,14 @@ export const RuleSetsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

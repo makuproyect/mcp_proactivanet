@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const LocationsTools: ToolDefinition[] = [
   {
     "name": "locations_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento",
+    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Locations",
     "method": "get",
     "path": "/api/Locations/{entity_id}/customFields",
@@ -42,11 +42,14 @@ export const LocationsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -627,7 +630,7 @@ export const LocationsTools: ToolDefinition[] = [
   },
   {
     "name": "locations_get",
-    "description": "Obtiene todas las localizaciones",
+    "description": "Obtiene todas las localizaciones\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Locations",
     "method": "get",
     "path": "/api/Locations",
@@ -681,11 +684,14 @@ export const LocationsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

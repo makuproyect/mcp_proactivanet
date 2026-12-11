@@ -369,7 +369,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_related_elements",
-    "description": "Obtiene los elementos relacionados con el problema",
+    "description": "Obtiene los elementos relacionados con el problema\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems/{entity_id}/relatedElements",
@@ -427,11 +427,14 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -523,7 +526,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_related_manual_elements",
-    "description": "Obtiene los elementos relacionados manualmente con el problema",
+    "description": "Obtiene los elementos relacionados manualmente con el problema\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems/{entity_id}/relatedManualElements",
@@ -565,11 +568,14 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -666,7 +672,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_get_attachments_by_id",
-    "description": "Obtiene los anexos de un problema",
+    "description": "Obtiene los anexos de un problema\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems/{entity_id}/attachments",
@@ -709,11 +715,14 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -980,7 +989,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_get_annotations_by_id",
-    "description": "Obtiene todas las anotaciones de un problema",
+    "description": "Obtiene todas las anotaciones de un problema\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems/{entity_id}/annotations",
@@ -1025,11 +1034,14 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1269,7 +1281,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento",
+    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems/{entity_id}/customFields",
@@ -1305,11 +1317,14 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1869,7 +1884,7 @@ export const ProblemsTools: ToolDefinition[] = [
   },
   {
     "name": "problems_get",
-    "description": "Obtiene todos los problemas",
+    "description": "Obtiene todos los problemas\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Problems",
     "method": "get",
     "path": "/api/Problems",
@@ -1999,11 +2014,14 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

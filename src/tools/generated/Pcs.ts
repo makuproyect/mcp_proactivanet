@@ -46,7 +46,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_related_users_by_id",
-    "description": "Obtiene los usuarios relacionados de un pc",
+    "description": "Obtiene los usuarios relacionados de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/relatedUsers",
@@ -126,11 +126,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -338,7 +341,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_by_id",
-    "description": "Obtiene los adaptadores de red de un PC",
+    "description": "Obtiene los adaptadores de red de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters",
@@ -415,11 +418,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -917,7 +923,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_copyfiles_by_id",
-    "description": "Obtiene los comandos de copia desde repositorio pendientes del agente Win32",
+    "description": "Obtiene los comandos de copia desde repositorio pendientes del agente Win32\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/copyfiles",
@@ -950,11 +956,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1163,7 +1172,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_attachments_by_id",
-    "description": "Obtiene los anexos de un PC",
+    "description": "Obtiene los anexos de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/attachments",
@@ -1206,11 +1215,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1480,7 +1492,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_suppliers_elements_by_id",
-    "description": "Obtiene otros proveedores y contratos de un pc",
+    "description": "Obtiene otros proveedores y contratos de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/suppliersElements",
@@ -1529,11 +1541,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1735,7 +1750,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_distributions",
-    "description": "Obtiene los comandos de distribucion de software pendientes del agente Win32",
+    "description": "Obtiene los comandos de distribucion de software pendientes del agente Win32\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/distributions",
@@ -1768,11 +1783,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1851,7 +1869,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_commands",
-    "description": "Obtiene todos los comandos pendientes del agente Win32",
+    "description": "Obtiene todos los comandos pendientes del agente Win32\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/commands",
@@ -1877,11 +1895,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1948,7 +1969,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_logins",
-    "description": "Obtiene todos los logins de un pc",
+    "description": "Obtiene todos los logins de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/logins",
@@ -2000,11 +2021,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -2119,7 +2143,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_software_by_id",
-    "description": "Obtiene el software de tipo aplicación de un pc",
+    "description": "Obtiene el software de tipo aplicación de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/software",
@@ -2191,11 +2215,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -2358,7 +2385,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_components",
-    "description": "Obtiene el software de tipo componente de un pc",
+    "description": "Obtiene el software de tipo componente de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/components",
@@ -2414,11 +2441,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -2528,7 +2558,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_patches",
-    "description": "Obtiene el software de tipo parche de un pc",
+    "description": "Obtiene el software de tipo parche de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/patches",
@@ -2572,11 +2602,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -2662,7 +2695,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_services",
-    "description": "Obtiene todos los servicios de un pc",
+    "description": "Obtiene todos los servicios de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/services",
@@ -2734,11 +2767,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -2849,7 +2885,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_server_roles",
-    "description": "Obtiene todos los roles de un servidor Windows",
+    "description": "Obtiene todos los roles de un servidor Windows\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/serverRoles",
@@ -2881,11 +2917,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -2964,7 +3003,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_windows_updates_pending",
-    "description": "Obtiene todos los Windows Updates pendientes de un pc",
+    "description": "Obtiene todos los Windows Updates pendientes de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/windowsUpdatesPending",
@@ -3049,11 +3088,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -3194,7 +3236,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_events",
-    "description": "Obtiene los últimos 10 eventos de un pc",
+    "description": "Obtiene los últimos 10 eventos de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/events",
@@ -3248,11 +3290,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -3356,7 +3401,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_classifications_by_id",
-    "description": "Obtiene las clasificaciones de un pc",
+    "description": "Obtiene las clasificaciones de un pc\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/classifications",
@@ -3395,11 +3440,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -3583,7 +3631,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento",
+    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/customFields",
@@ -3619,11 +3667,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -3993,7 +4044,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get",
-    "description": "Obtiene todos los PCs",
+    "description": "Obtiene todos los PCs\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs",
@@ -4293,11 +4344,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -5276,7 +5330,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_ips_by_id_by_child_id",
-    "description": "Obtiene los datos de las IPs de un adaptador de red de un PC",
+    "description": "Obtiene los datos de las IPs de un adaptador de red de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/ips",
@@ -5309,11 +5363,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -5459,7 +5516,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_ips_by_id_by_child_id_by_child2_id",
-    "description": "Obtiene los datos de una IP de un adaptador de red de un PC",
+    "description": "Obtiene los datos de una IP de un adaptador de red de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/ips/{child2Id}",
@@ -5487,11 +5544,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -5756,7 +5816,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_dnss_by_id_by_child_id",
-    "description": "Obtiene los datos de los servidores DNS de un adaptador de red de un PC",
+    "description": "Obtiene los datos de los servidores DNS de un adaptador de red de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/dnss",
@@ -5786,11 +5846,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -5926,7 +5989,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_dnss_by_id_by_child_id_by_child2_id",
-    "description": "Obtiene los datos de un servidor DNS de un adaptador de red de un PC",
+    "description": "Obtiene los datos de un servidor DNS de un adaptador de red de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/dnss/{child2Id}",
@@ -5954,11 +6017,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -6218,7 +6284,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_gateways_by_id_by_child_id",
-    "description": "Obtiene los datos de los gateways de un adaptador de red de un PC",
+    "description": "Obtiene los datos de los gateways de un adaptador de red de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/gateways",
@@ -6251,11 +6317,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -6401,7 +6470,7 @@ export const PcsTools: ToolDefinition[] = [
   },
   {
     "name": "pcs_get_network_adapters_gateways_by_id_by_child_id_by_child2_id",
-    "description": "Obtiene los datos de un gateway de un adaptador de red de un PC",
+    "description": "Obtiene los datos de un gateway de un adaptador de red de un PC\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Pcs",
     "method": "get",
     "path": "/api/Pcs/{entity_id}/networkAdapters/{childId}/gateways/{child2Id}",
@@ -6429,11 +6498,14 @@ export const PcsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

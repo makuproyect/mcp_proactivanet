@@ -64,7 +64,7 @@ export const InventoryEventsTools: ToolDefinition[] = [
   },
   {
     "name": "inventory_events_get",
-    "description": "Obtiene todos los eventos del inventario",
+    "description": "Obtiene todos los eventos del inventario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "InventoryEvents",
     "method": "get",
     "path": "/api/InventoryEvents",
@@ -131,11 +131,14 @@ export const InventoryEventsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

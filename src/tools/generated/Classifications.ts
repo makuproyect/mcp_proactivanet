@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ClassificationsTools: ToolDefinition[] = [
   {
     "name": "classifications_portfolio",
-    "description": "Obtiene los servicios vinculados a una clasificación",
+    "description": "Obtiene los servicios vinculados a una clasificación\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Classifications",
     "method": "get",
     "path": "/api/Classifications/{entity_id}/portfolio",
@@ -48,11 +48,14 @@ export const ClassificationsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -203,7 +206,7 @@ export const ClassificationsTools: ToolDefinition[] = [
   },
   {
     "name": "classifications_get",
-    "description": "Obtiene todas las clasificaciones de servicios",
+    "description": "Obtiene todas las clasificaciones de servicios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Classifications",
     "method": "get",
     "path": "/api/Classifications",
@@ -240,11 +243,14 @@ export const ClassificationsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

@@ -62,6 +62,65 @@ export interface CallOperationParams {
 export interface ProactivanetResponse<T = unknown> {
   status: number;
   data: T;
+  /** Datos de paginación de las cabeceras de la respuesta, si la API los envía (listados). */
+  pagination?: PaginationInfo;
+}
+
+/**
+ * Paginación según la documentación del API (swagger, "Paginación"):
+ * - Offset/Limit (por defecto): cabeceras X-Total-Count (total), X-Count (devueltos) y Link
+ *   (rel next/prev/first/last).
+ * - Range: cabecera Content-Range "items 1-10/40".
+ * Un 206 indica que la respuesta no incluye todos los elementos.
+ */
+export interface PaginationInfo {
+  /** Total de elementos que cumplen el filtro. */
+  total?: number;
+  /** Elementos devueltos en esta respuesta. */
+  count?: number;
+  /** Rango devuelto (modo Range). */
+  rangeStart?: number;
+  rangeEnd?: number;
+  /** Parámetros de la página siguiente, extraídos del Link rel="next" (sin el host). */
+  nextOffset?: number;
+  nextLimit?: number;
+}
+
+function intHeader(headers: Headers, name: string): number | undefined {
+  const raw = headers.get(name)?.trim();
+  if (!raw || !/^\d+$/.test(raw)) return undefined;
+  return Number(raw);
+}
+
+/** Lee la paginación de las cabeceras. Devuelve undefined si no hay ninguna. Exportada para tests. */
+export function parsePagination(headers: Headers): PaginationInfo | undefined {
+  const info: PaginationInfo = {};
+  const total = intHeader(headers, "x-total-count");
+  if (total !== undefined) info.total = total;
+  const count = intHeader(headers, "x-count");
+  if (count !== undefined) info.count = count;
+
+  const range = /^\s*items\s+(\d+)-(\d+)\/(\d+|\*)\s*$/i.exec(headers.get("content-range") ?? "");
+  if (range) {
+    info.rangeStart = Number(range[1]);
+    info.rangeEnd = Number(range[2]);
+    if (range[3] !== "*" && info.total === undefined) info.total = Number(range[3]);
+    if (info.count === undefined) info.count = info.rangeEnd - info.rangeStart + 1;
+  }
+
+  // Link: <http://.../api/x?$offset=15&$limit=5>; rel='next', <...>; rel='prev'
+  for (const part of (headers.get("link") ?? "").split(",")) {
+    const match = /<([^>]*)>\s*;\s*rel\s*=\s*["']?next["']?/i.exec(part);
+    if (!match) continue;
+    const query = (match[1] as string).split("?")[1] ?? "";
+    const params = new URLSearchParams(query);
+    const offset = params.get("$offset");
+    const limit = params.get("$limit");
+    if (offset !== null && /^\d+$/.test(offset)) info.nextOffset = Number(offset);
+    if (limit !== null && /^\d+$/.test(limit)) info.nextLimit = Number(limit);
+  }
+
+  return Object.keys(info).length > 0 ? info : undefined;
 }
 
 export interface ProactivanetConfig {
@@ -285,7 +344,8 @@ export function createProactivanetClient(
     }
 
     const data = (await parseSuccessBody(response)) as T;
-    return { status: response.status, data };
+    const pagination = parsePagination(response.headers);
+    return pagination ? { status: response.status, data, pagination } : { status: response.status, data };
   }
 
   return { config, callOperation };

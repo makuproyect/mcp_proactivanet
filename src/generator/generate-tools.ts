@@ -292,6 +292,14 @@ function buildTool(
       if (param.in === "formData") hasFormData = true;
       properties[propName] = paramSchema(param, builder);
     }
+    // Límites documentados del API (swagger, "Paginación"): $limit máximo 1000 por defecto. Sin
+    // esto el LLM pedía $limit mayores y recibía 400 "Maximum value allowed for $limit is 1000".
+    if (param.in === "query" && param.name === "$limit") {
+      Object.assign(properties[propName] as JsonSchema, { minimum: 1, maximum: 1000 });
+    }
+    if (param.in === "query" && param.name === "$offset") {
+      Object.assign(properties[propName] as JsonSchema, { minimum: 0 });
+    }
     if (param.in !== "body" && propName !== param.name) {
       const schema = properties[propName] as JsonSchema;
       const note = `(En la API: "${param.name}")`;
@@ -323,10 +331,14 @@ function buildTool(
     .filter((t): t is string => !!t)
     .filter((t, i, arr) => arr.indexOf(t) === i)
     .join("\n\n") || `${method.toUpperCase()} ${path}`;
+  const paginated = parameters.some((p) => p.apiName === "$limit");
+  const fullDescription = paginated
+    ? `${description}\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.`
+    : description;
 
   return {
     name,
-    description,
+    description: fullDescription,
     tag,
     method,
     path,

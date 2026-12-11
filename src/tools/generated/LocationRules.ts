@@ -268,7 +268,7 @@ export const LocationRulesTools: ToolDefinition[] = [
   },
   {
     "name": "location_rules_get",
-    "description": "Obtiene los datos de todas las reglas de localización automática",
+    "description": "Obtiene los datos de todas las reglas de localización automática\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "LocationRules",
     "method": "get",
     "path": "/api/LocationRules",
@@ -358,11 +358,14 @@ export const LocationRulesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

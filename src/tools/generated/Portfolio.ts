@@ -312,7 +312,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_get_related_categories_by_id",
-    "description": "Obtiene las categorías relacionadas del servicio",
+    "description": "Obtiene las categorías relacionadas del servicio\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Portfolio",
     "method": "get",
     "path": "/api/Portfolio/{entity_id}/relatedCategories",
@@ -348,11 +348,14 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -620,7 +623,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_get_related_portfolios_by_id",
-    "description": "Obtiene los servicios relacionados con el servicio",
+    "description": "Obtiene los servicios relacionados con el servicio\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Portfolio",
     "method": "get",
     "path": "/api/Portfolio/{entity_id}/relatedPortfolios",
@@ -660,11 +663,14 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1038,7 +1044,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_get_related_clasifications_by_id",
-    "description": "Obtiene las clasificaciones secundarias relacionadas al servicio",
+    "description": "Obtiene las clasificaciones secundarias relacionadas al servicio\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Portfolio",
     "method": "get",
     "path": "/api/Portfolio/{entity_id}/relatedClasifications",
@@ -1068,11 +1074,14 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1238,7 +1247,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento",
+    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Portfolio",
     "method": "get",
     "path": "/api/Portfolio/{entity_id}/customFields",
@@ -1274,11 +1283,14 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1860,7 +1872,7 @@ export const PortfolioTools: ToolDefinition[] = [
   },
   {
     "name": "portfolio_get",
-    "description": "Obtiene todos los servicios",
+    "description": "Obtiene todos los servicios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Portfolio",
     "method": "get",
     "path": "/api/Portfolio",
@@ -1945,11 +1957,14 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

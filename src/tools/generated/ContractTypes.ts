@@ -59,7 +59,7 @@ export const ContractTypesTools: ToolDefinition[] = [
   },
   {
     "name": "contract_types_get",
-    "description": "Obtiene los tipos de contrato",
+    "description": "Obtiene los tipos de contrato\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "ContractTypes",
     "method": "get",
     "path": "/api/ContractTypes",
@@ -100,11 +100,14 @@ export const ContractTypesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const WindowsKBsTools: ToolDefinition[] = [
   {
     "name": "windows_kbs_patches",
-    "description": "Obtiene los parches vinculados a un determinado tópico de seguridad de Windows",
+    "description": "Obtiene los parches vinculados a un determinado tópico de seguridad de Windows\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "WindowsKBs",
     "method": "get",
     "path": "/api/WindowsKBs/{entity_id}/patches",
@@ -111,11 +111,14 @@ export const WindowsKBsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -275,7 +278,7 @@ export const WindowsKBsTools: ToolDefinition[] = [
   },
   {
     "name": "windows_kbs_pcs",
-    "description": "Obtiene los PCs con algún parche pendiente de instalar de un determinado tópico de seguridad de Windows",
+    "description": "Obtiene los PCs con algún parche pendiente de instalar de un determinado tópico de seguridad de Windows\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "WindowsKBs",
     "method": "get",
     "path": "/api/WindowsKBs/{entity_id}/pcs",
@@ -580,11 +583,14 @@ export const WindowsKBsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1128,7 +1134,7 @@ export const WindowsKBsTools: ToolDefinition[] = [
   },
   {
     "name": "windows_kbs_get",
-    "description": "Obtiene todos los tópicos de seguridad de Windows",
+    "description": "Obtiene todos los tópicos de seguridad de Windows\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "WindowsKBs",
     "method": "get",
     "path": "/api/WindowsKBs",
@@ -1161,11 +1167,14 @@ export const WindowsKBsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

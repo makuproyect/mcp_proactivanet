@@ -59,7 +59,7 @@ export const IncidentActionTypesTools: ToolDefinition[] = [
   },
   {
     "name": "incident_action_types_get",
-    "description": "Obtiene todos los tipos de acción de incidencias / peticiones",
+    "description": "Obtiene todos los tipos de acción de incidencias / peticiones\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "IncidentActionTypes",
     "method": "get",
     "path": "/api/IncidentActionTypes",
@@ -113,11 +113,14 @@ export const IncidentActionTypesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

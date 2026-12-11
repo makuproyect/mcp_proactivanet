@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const SoftwareTools: ToolDefinition[] = [
   {
     "name": "software_classifications",
-    "description": "Obtiene las clasificaciones de un software",
+    "description": "Obtiene las clasificaciones de un software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Software",
     "method": "get",
     "path": "/api/Software/{entity_id}/classifications",
@@ -99,11 +99,14 @@ export const SoftwareTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -251,7 +254,7 @@ export const SoftwareTools: ToolDefinition[] = [
   },
   {
     "name": "software_get_pcs_by_id",
-    "description": "Obtiene los pcs que tienen instalado un software",
+    "description": "Obtiene los pcs que tienen instalado un software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Software",
     "method": "get",
     "path": "/api/Software/{entity_id}/pcs",
@@ -301,11 +304,14 @@ export const SoftwareTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -443,7 +449,7 @@ export const SoftwareTools: ToolDefinition[] = [
   },
   {
     "name": "software_devices",
-    "description": "Obtiene los dispositivos que tienen instalado un software",
+    "description": "Obtiene los dispositivos que tienen instalado un software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Software",
     "method": "get",
     "path": "/api/Software/{entity_id}/devices",
@@ -493,11 +499,14 @@ export const SoftwareTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -595,7 +604,7 @@ export const SoftwareTools: ToolDefinition[] = [
   },
   {
     "name": "software_versions",
-    "description": "Obtiene las versiones de un software",
+    "description": "Obtiene las versiones de un software\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Software",
     "method": "get",
     "path": "/api/Software/{entity_id}/versions",
@@ -627,11 +636,14 @@ export const SoftwareTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -774,7 +786,7 @@ export const SoftwareTools: ToolDefinition[] = [
   },
   {
     "name": "software_get",
-    "description": "Obtiene todos los softwares",
+    "description": "Obtiene todos los softwares\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Software",
     "method": "get",
     "path": "/api/Software",
@@ -874,11 +886,14 @@ export const SoftwareTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

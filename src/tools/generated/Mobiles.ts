@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const MobilesTools: ToolDefinition[] = [
   {
     "name": "mobiles_get_classifications_by_id",
-    "description": "Obtiene las clasificaciones de un dispositivo móvil",
+    "description": "Obtiene las clasificaciones de un dispositivo móvil\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles/{entity_id}/classifications",
@@ -45,11 +45,14 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -233,7 +236,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_events",
-    "description": "Obtiene los últimos 10 eventos de un dispositivo móvil",
+    "description": "Obtiene los últimos 10 eventos de un dispositivo móvil\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles/{entity_id}/events",
@@ -287,11 +290,14 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -395,7 +401,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_get_sims_by_id",
-    "description": "Obtiene los operadores telefónicos / SIMs de un dispositivo móvil",
+    "description": "Obtiene los operadores telefónicos / SIMs de un dispositivo móvil\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles/{entity_id}/SIMs",
@@ -429,11 +435,14 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -809,7 +818,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_get_attachments_by_id",
-    "description": "Obtiene los anexos de un dispositivo móvil",
+    "description": "Obtiene los anexos de un dispositivo móvil\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles/{entity_id}/attachments",
@@ -852,11 +861,14 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1126,7 +1138,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento",
+    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles/{entity_id}/customFields",
@@ -1162,11 +1174,14 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1847,7 +1862,7 @@ export const MobilesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_get",
-    "description": "Obtiene todos los dispositivos móviles",
+    "description": "Obtiene todos los dispositivos móviles\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Mobiles",
     "method": "get",
     "path": "/api/Mobiles",
@@ -2113,11 +2128,14 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

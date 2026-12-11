@@ -59,7 +59,7 @@ export const RolesTools: ToolDefinition[] = [
   },
   {
     "name": "roles_get",
-    "description": "Obtiene todos los roles",
+    "description": "Obtiene todos los roles\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Roles",
     "method": "get",
     "path": "/api/Roles",
@@ -91,11 +91,14 @@ export const RolesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ClustersTools: ToolDefinition[] = [
   {
     "name": "clusters_nodes",
-    "description": "Obtiene los nodos de un clúster",
+    "description": "Obtiene los nodos de un clúster\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Clusters",
     "method": "get",
     "path": "/api/Clusters/{entity_id}/nodes",
@@ -35,11 +35,14 @@ export const ClustersTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -112,7 +115,7 @@ export const ClustersTools: ToolDefinition[] = [
   },
   {
     "name": "clusters_get",
-    "description": "Obtiene todos los clústeres",
+    "description": "Obtiene todos los clústeres\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Clusters",
     "method": "get",
     "path": "/api/Clusters",
@@ -176,11 +179,14 @@ export const ClustersTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const UsersTools: ToolDefinition[] = [
   {
     "name": "users_assets",
-    "description": "Obtiene los activos de un usuario",
+    "description": "Obtiene los activos de un usuario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/assets",
@@ -49,11 +49,14 @@ export const UsersTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -139,7 +142,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_incidents",
-    "description": "Obtiene los tickets relacionados del usuario",
+    "description": "Obtiene los tickets relacionados del usuario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/incidents",
@@ -342,11 +345,14 @@ export const UsersTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -639,7 +645,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_quickissues",
-    "description": "Obtiene las plantillas de creación de incidencias disponibles para el usuario",
+    "description": "Obtiene las plantillas de creación de incidencias disponibles para el usuario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/quickissues",
@@ -686,11 +692,14 @@ export const UsersTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -799,7 +808,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_kbs",
-    "description": "Obtiene los tópicos de la KB visibles para el usuario",
+    "description": "Obtiene los tópicos de la KB visibles para el usuario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/kbs",
@@ -891,11 +900,14 @@ export const UsersTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1065,7 +1077,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_types",
-    "description": "Obtiene los tipos de incidencias/peticiones visibles para el usuario",
+    "description": "Obtiene los tipos de incidencias/peticiones visibles para el usuario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/types",
@@ -1121,11 +1133,14 @@ export const UsersTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1252,7 +1267,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_rfcs",
-    "description": "Obtiene los RFCs relacionados del usuario",
+    "description": "Obtiene los RFCs relacionados del usuario\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/rfcs",
@@ -1451,11 +1466,14 @@ export const UsersTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1815,7 +1833,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento",
+    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users/{entity_id}/customFields",
@@ -1851,11 +1869,14 @@ export const UsersTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -2450,7 +2471,7 @@ export const UsersTools: ToolDefinition[] = [
   },
   {
     "name": "users_get",
-    "description": "Obtiene todos los usuarios",
+    "description": "Obtiene todos los usuarios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Users",
     "method": "get",
     "path": "/api/Users",
@@ -2525,11 +2546,14 @@ export const UsersTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

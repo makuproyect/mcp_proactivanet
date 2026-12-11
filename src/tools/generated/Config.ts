@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const ConfigTools: ToolDefinition[] = [
   {
     "name": "config_get_portal_incidents",
-    "description": "Obtiene la configuración del módulo de incidencias del portal de usuarios",
+    "description": "Obtiene la configuración del módulo de incidencias del portal de usuarios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Config",
     "method": "get",
     "path": "/api/config/portal/incidents",
@@ -19,11 +19,14 @@ export const ConfigTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -109,7 +112,7 @@ export const ConfigTools: ToolDefinition[] = [
   },
   {
     "name": "config_get_portal_incidents_by_user_id",
-    "description": "Obtiene la configuración específica para un usuario del módulo de incidencias del portal de usuarios",
+    "description": "Obtiene la configuración específica para un usuario del módulo de incidencias del portal de usuarios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Config",
     "method": "get",
     "path": "/api/config/portal/incidents/{user_id}",
@@ -127,11 +130,14 @@ export const ConfigTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -224,7 +230,7 @@ export const ConfigTools: ToolDefinition[] = [
   },
   {
     "name": "config_get_portal_kbs",
-    "description": "Obtiene la configuración del módulo de KB del portal de usuarios",
+    "description": "Obtiene la configuración del módulo de KB del portal de usuarios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Config",
     "method": "get",
     "path": "/api/config/portal/kbs",
@@ -237,11 +243,14 @@ export const ConfigTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -292,7 +301,7 @@ export const ConfigTools: ToolDefinition[] = [
   },
   {
     "name": "config_get_portal_kbs_by_user_id",
-    "description": "Obtiene la configuración específica para un usuario del módulo de KB del portal de usuarios",
+    "description": "Obtiene la configuración específica para un usuario del módulo de KB del portal de usuarios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Config",
     "method": "get",
     "path": "/api/config/portal/kbs/{user_id}",
@@ -309,11 +318,14 @@ export const ConfigTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -371,7 +383,7 @@ export const ConfigTools: ToolDefinition[] = [
   },
   {
     "name": "config_get_portal_rfcs",
-    "description": "Obtiene la configuración del módulo de RFCs del portal de usuarios",
+    "description": "Obtiene la configuración del módulo de RFCs del portal de usuarios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Config",
     "method": "get",
     "path": "/api/config/portal/rfcs",
@@ -384,11 +396,14 @@ export const ConfigTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -441,7 +456,7 @@ export const ConfigTools: ToolDefinition[] = [
   },
   {
     "name": "config_get_portal_rfcs_by_user_id",
-    "description": "Obtiene la configuración específica para un usuario del módulo de RFCs del portal de usuarios",
+    "description": "Obtiene la configuración específica para un usuario del módulo de RFCs del portal de usuarios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Config",
     "method": "get",
     "path": "/api/config/portal/rfcs/{user_id}",
@@ -459,11 +474,14 @@ export const ConfigTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -523,7 +541,7 @@ export const ConfigTools: ToolDefinition[] = [
   },
   {
     "name": "config_get_portal_alerts",
-    "description": "Obtiene la configuración del módulo de alertas del portal de usuarios",
+    "description": "Obtiene la configuración del módulo de alertas del portal de usuarios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Config",
     "method": "get",
     "path": "/api/config/portal/alerts",
@@ -536,11 +554,14 @@ export const ConfigTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -590,7 +611,7 @@ export const ConfigTools: ToolDefinition[] = [
   },
   {
     "name": "config_get_portal_alerts_by_user_id",
-    "description": "Obtiene la configuración específica para un usuario del módulo de alertas del portal de usuarios",
+    "description": "Obtiene la configuración específica para un usuario del módulo de alertas del portal de usuarios\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Config",
     "method": "get",
     "path": "/api/config/portal/alerts/{user_id}",
@@ -608,11 +629,14 @@ export const ConfigTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -669,7 +693,7 @@ export const ConfigTools: ToolDefinition[] = [
   },
   {
     "name": "config_get_modules",
-    "description": "Obtener todos los módulos licenciables disponibles en la aplicación,instalados o no",
+    "description": "Obtener todos los módulos licenciables disponibles en la aplicación,instalados o no\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Config",
     "method": "get",
     "path": "/api/config/modules",
@@ -682,11 +706,14 @@ export const ConfigTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -738,7 +765,7 @@ export const ConfigTools: ToolDefinition[] = [
   },
   {
     "name": "config_get_modules_by_module_code",
-    "description": "Obtener un módulo licenciable en base a su código único",
+    "description": "Obtener un módulo licenciable en base a su código único\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Config",
     "method": "get",
     "path": "/api/config/modules/{module_code}",
@@ -755,11 +782,14 @@ export const ConfigTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

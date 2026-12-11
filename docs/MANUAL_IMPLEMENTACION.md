@@ -192,6 +192,33 @@ commit correspondientes):
   guarda en `apiName` del parámetro, que es el que el servidor envía a la API, y la descripción
   lo menciona (`(En la API: "$sort")`). `src/tools/schema-validity.test.ts` impide que vuelva a
   generarse un nombre inválido.
+- Paginación: en las tools de listado, `limit` declara `minimum: 1, maximum: 1000` (el máximo
+  por defecto del API) y `offset` declara `minimum: 0`. La descripción de la tool explica cómo
+  contar.
+
+### Paginación, conteos y caché
+
+La API devuelve el total de registros en cabeceras (`X-Total-Count`, `X-Count` y `Link` en
+modo Offset/Limit, o `Content-Range` en modo Range) y responde `206` cuando la página no trae
+todos. El cliente (`parsePagination`) lee esas cabeceras y el servidor (`src/tools/pagination.ts`)
+antepone al resultado de la tool una línea como:
+
+```
+[Paginación] total=720, devueltos=50, offset=0; siguiente página: offset=50, limit=50.
+```
+
+Así, para contar basta con una llamada con `limit=1`. Antes de este cambio el LLM no veía las
+cabeceras y recorría la lista a ciegas hasta dar con el final.
+
+Cuando un filtro o un offset no tiene resultados, la API de listados responde
+`404 "No data found on X with GET"`. El servidor lo convierte en un resultado vacío
+(`devueltos=0`), no en un error, y en el dashboard cuenta como `ok`.
+
+**No hay caché.** Cada llamada a una tool consulta Proactivanet en vivo, así que los datos
+siempre están al día. Si en la misma conversación se repite una pregunta, el LLM puede reutilizar
+lo que ya leyó, pero el servidor no guarda nada. Para depurar qué se consultó, el dashboard
+(sección 12) muestra cada llamada con su tool, duración, código HTTP e IP. No guarda parámetros
+ni respuestas, a propósito: pueden contener datos personales.
 
 ---
 

@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const SDPackagesTools: ToolDefinition[] = [
   {
     "name": "sdpackages_distributions",
-    "description": "Obtiene los comandos de distribucion de software pendientes",
+    "description": "Obtiene los comandos de distribucion de software pendientes\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SDPackages",
     "method": "get",
     "path": "/api/SDPackages/{entity_id}/distributions",
@@ -39,11 +39,14 @@ export const SDPackagesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -122,7 +125,7 @@ export const SDPackagesTools: ToolDefinition[] = [
   },
   {
     "name": "sdpackages_get_copyfiles_by_id",
-    "description": "Obtiene los comandos de copia de fichero desde repositorio pendientes",
+    "description": "Obtiene los comandos de copia de fichero desde repositorio pendientes\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SDPackages",
     "method": "get",
     "path": "/api/SDPackages/{entity_id}/copyfiles",
@@ -155,11 +158,14 @@ export const SDPackagesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -368,7 +374,7 @@ export const SDPackagesTools: ToolDefinition[] = [
   },
   {
     "name": "sdpackages_get",
-    "description": "Obtiene todas las unidades de lanzamiento",
+    "description": "Obtiene todas las unidades de lanzamiento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "SDPackages",
     "method": "get",
     "path": "/api/SDPackages",
@@ -412,11 +418,14 @@ export const SDPackagesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

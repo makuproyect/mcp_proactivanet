@@ -68,6 +68,7 @@ import {
 } from "./client/errors.js";
 import { buildClientForInstance, buildInstanceRegistry, parseInstanceIds } from "./client/instances.js";
 import { allTools } from "./tools/generated/index.js";
+import { describePagination } from "./tools/pagination.js";
 import type { ToolDefinition } from "./tools/types.js";
 import { handleDashboardRequest, loadDashboardAuth, type DashboardAuth } from "./metrics/dashboard.js";
 import { initMetrics, recordCall } from "./metrics/store.js";
@@ -172,6 +173,11 @@ function toMcpTool(tool: ToolDefinition): Tool {
   };
 }
 
+function numberArg(args: ToolArguments, name: string): number | undefined {
+  const value = args[name];
+  return typeof value === "number" && Number.isFinite(value) ? value : undefined;
+}
+
 function errorResult(message: string): CallToolResult {
   return { isError: true, content: [{ type: "text", text: message }] };
 }
@@ -238,7 +244,8 @@ export function createMcpServer(
     const startedAt = performance.now();
 
     try {
-      const { pathParams, query, body } = buildOperationInput(tool, request.params.arguments ?? {});
+      const args = request.params.arguments ?? {};
+      const { pathParams, query, body } = buildOperationInput(tool, args);
       const params: CallOperationParams = {
         method: tool.method.toUpperCase() as CallOperationParams["method"],
         path: tool.path,
@@ -246,17 +253,47 @@ export function createMcpServer(
         query,
         body,
       };
-      const { status, data } = await client.callOperation(params);
+      const { status, data, pagination } = await client.callOperation(params);
       recordCall({ ...metricBase, durationMs: elapsedSince(startedAt), outcome: "ok", httpStatus: status });
 
+      const offsetParam = tool.parameters.find((p) => p.apiName === "$offset");
+      const pageSummary = describePagination(
+        status,
+        pagination,
+        Array.isArray(data) ? data.length : undefined,
+        offsetParam ? numberArg(args, offsetParam.name) : undefined,
+      );
+      const withSummary = (text: string): CallToolResult => ({
+        content: pageSummary === null
+          ? [{ type: "text", text }]
+          : [{ type: "text", text: pageSummary }, { type: "text", text }],
+      });
+
       if (Buffer.isBuffer(data)) {
-        return { content: [{ type: "text", text: `Respuesta binaria de ${data.length} bytes (HTTP ${status}); no se muestra.` }] };
+        return withSummary(`Respuesta binaria de ${data.length} bytes (HTTP ${status}); no se muestra.`);
       }
       if (data === undefined) {
-        return { content: [{ type: "text", text: `Operación completada sin contenido (HTTP ${status}).` }] };
+        return withSummary(
+          tool.method === "get" && status === 204
+            ? "Sin elementos en este rango (HTTP 204)."
+            : `Operación completada sin contenido (HTTP ${status}).`,
+        );
       }
-      return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
+      return withSummary(JSON.stringify(data, null, 2));
     } catch (err) {
+      // En los listados, la API responde 404 "No data found on X with GET" cuando el filtro o el
+      // offset no tienen resultados. No es un fallo: se devuelve como lista vacía para que el LLM
+      // no lo reintente ni lo cuente como error.
+      const isList = tool.method === "get" && tool.parameters.some((p) => p.apiName === "$limit");
+      if (isList && err instanceof ProactivanetApiError && err.status === 404 && /no data found/i.test(err.rawBody ?? err.message)) {
+        recordCall({ ...metricBase, durationMs: elapsedSince(startedAt), outcome: "ok", httpStatus: 404 });
+        return {
+          content: [
+            { type: "text", text: "[Paginación] devueltos=0; no hay más páginas." },
+            { type: "text", text: "Sin resultados para este filtro o rango (la API respondió 404 \"No data found\")." },
+          ],
+        };
+      }
       const message = describeError(err, secrets);
       recordCall({
         ...metricBase,

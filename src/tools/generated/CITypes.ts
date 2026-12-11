@@ -59,7 +59,7 @@ export const CITypesTools: ToolDefinition[] = [
   },
   {
     "name": "citypes_get",
-    "description": "Obtiene todos los tipos de CI",
+    "description": "Obtiene todos los tipos de CI\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CITypes",
     "method": "get",
     "path": "/api/CITypes",
@@ -93,11 +93,14 @@ export const CITypesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

@@ -100,7 +100,7 @@ export const HardwareClassificationRulesTools: ToolDefinition[] = [
   },
   {
     "name": "hardware_classification_rules_get",
-    "description": "Obtiene los datos de todas las reglas de clasificación automática",
+    "description": "Obtiene los datos de todas las reglas de clasificación automática\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "HardwareClassificationRules",
     "method": "get",
     "path": "/api/HardwareClassificationRules",
@@ -223,11 +223,14 @@ export const HardwareClassificationRulesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

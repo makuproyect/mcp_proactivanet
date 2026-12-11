@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const AvailabilityViewsTools: ToolDefinition[] = [
   {
     "name": "availability_views_dependent_views",
-    "description": "Obtiene las vistas dependientes de la vista",
+    "description": "Obtiene las vistas dependientes de la vista\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "AvailabilityViews",
     "method": "get",
     "path": "/api/AvailabilityViews/{entity_id}/dependentViews",
@@ -66,11 +66,14 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -175,7 +178,7 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
   },
   {
     "name": "availability_views_views_it_depends_on",
-    "description": "Obtiene las vistas de las que depende la vista",
+    "description": "Obtiene las vistas de las que depende la vista\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "AvailabilityViews",
     "method": "get",
     "path": "/api/AvailabilityViews/{entity_id}/viewsItDependsOn",
@@ -235,11 +238,14 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -344,7 +350,7 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
   },
   {
     "name": "availability_views_triggers",
-    "description": "Obtiene los triggers dependientes de la vista",
+    "description": "Obtiene los triggers dependientes de la vista\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "AvailabilityViews",
     "method": "get",
     "path": "/api/AvailabilityViews/{entity_id}/triggers",
@@ -400,11 +406,14 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -503,7 +512,7 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
   },
   {
     "name": "availability_views_issue_history",
-    "description": "Obtiene el histórico de indisponibilidad de la vista",
+    "description": "Obtiene el histórico de indisponibilidad de la vista\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "AvailabilityViews",
     "method": "get",
     "path": "/api/AvailabilityViews/{entity_id}/issueHistory",
@@ -558,11 +567,14 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -841,7 +853,7 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
   },
   {
     "name": "availability_views_get",
-    "description": "Obtiene todas las vistas de tipo disponibilidad",
+    "description": "Obtiene todas las vistas de tipo disponibilidad\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "AvailabilityViews",
     "method": "get",
     "path": "/api/AvailabilityViews",
@@ -897,11 +909,14 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

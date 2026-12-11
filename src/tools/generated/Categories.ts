@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const CategoriesTools: ToolDefinition[] = [
   {
     "name": "categories_search",
-    "description": "Busca categorías por criterios complejos.",
+    "description": "Busca categorías por criterios complejos.\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Categories",
     "method": "post",
     "path": "/api/Categories/search",
@@ -22,11 +22,14 @@ export const CategoriesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -331,7 +334,7 @@ export const CategoriesTools: ToolDefinition[] = [
   },
   {
     "name": "categories_get",
-    "description": "Obtiene todas las categorías",
+    "description": "Obtiene todas las categorías\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Categories",
     "method": "get",
     "path": "/api/Categories",
@@ -388,11 +391,14 @@ export const CategoriesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

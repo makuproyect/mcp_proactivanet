@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const DRPsTools: ToolDefinition[] = [
   {
     "name": "drps_related_portfolios",
-    "description": "Obtiene los servicios relacionados con el DRP",
+    "description": "Obtiene los servicios relacionados con el DRP\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DRPs",
     "method": "get",
     "path": "/api/DRPs/{entity_id}/relatedPortfolios",
@@ -53,11 +53,14 @@ export const DRPsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -160,7 +163,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_related_cis",
-    "description": "Obtiene los CI relacionados con el DRP",
+    "description": "Obtiene los CI relacionados con el DRP\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DRPs",
     "method": "get",
     "path": "/api/DRPs/{entity_id}/relatedCIs",
@@ -210,11 +213,14 @@ export const DRPsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -323,7 +329,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_activities",
-    "description": "Obtiene las actividades del DRP",
+    "description": "Obtiene las actividades del DRP\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DRPs",
     "method": "get",
     "path": "/api/DRPs/{entity_id}/activities",
@@ -362,11 +368,14 @@ export const DRPsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -457,7 +466,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_working_teams",
-    "description": "Obtiene las equipos de trabajo del DRP",
+    "description": "Obtiene las equipos de trabajo del DRP\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DRPs",
     "method": "get",
     "path": "/api/DRPs/{entity_id}/workingTeams",
@@ -495,11 +504,14 @@ export const DRPsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -590,7 +602,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento",
+    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DRPs",
     "method": "get",
     "path": "/api/DRPs/{entity_id}/customFields",
@@ -626,11 +638,14 @@ export const DRPsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1058,7 +1073,7 @@ export const DRPsTools: ToolDefinition[] = [
   },
   {
     "name": "drps_get",
-    "description": "Obtiene todos los DRP",
+    "description": "Obtiene todos los DRP\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DRPs",
     "method": "get",
     "path": "/api/DRPs",
@@ -1122,11 +1137,14 @@ export const DRPsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

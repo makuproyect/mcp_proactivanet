@@ -62,7 +62,7 @@ export const QuickIssuesTools: ToolDefinition[] = [
   },
   {
     "name": "quick_issues_get",
-    "description": "Obtiene todas las plantillas para la creación de incidencias",
+    "description": "Obtiene todas las plantillas para la creación de incidencias\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "QuickIssues",
     "method": "get",
     "path": "/api/QuickIssues",
@@ -104,11 +104,14 @@ export const QuickIssuesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

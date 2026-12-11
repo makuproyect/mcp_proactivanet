@@ -56,7 +56,7 @@ export const MobilesPoliciesTools: ToolDefinition[] = [
   },
   {
     "name": "mobiles_policies_get",
-    "description": "Obtiene todas las políticas de dispositivos móviles",
+    "description": "Obtiene todas las políticas de dispositivos móviles\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "MobilesPolicies",
     "method": "get",
     "path": "/api/MobilesPolicies",
@@ -79,11 +79,14 @@ export const MobilesPoliciesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

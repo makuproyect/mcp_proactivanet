@@ -59,7 +59,7 @@ export const ContractsPayModesTools: ToolDefinition[] = [
   },
   {
     "name": "contracts_pay_modes_get",
-    "description": "Obtiene los modos de pago",
+    "description": "Obtiene los modos de pago\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "ContractsPayModes",
     "method": "get",
     "path": "/api/ContractsPayModes",
@@ -92,11 +92,14 @@ export const ContractsPayModesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

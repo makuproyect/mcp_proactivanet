@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const GroupsTools: ToolDefinition[] = [
   {
     "name": "groups_get_technicians_by_id",
-    "description": "Obtiene los técnicos que pertenecen al grupo",
+    "description": "Obtiene los técnicos que pertenecen al grupo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Groups",
     "method": "get",
     "path": "/api/Groups/{entity_id}/technicians",
@@ -55,11 +55,14 @@ export const GroupsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -267,7 +270,7 @@ export const GroupsTools: ToolDefinition[] = [
   },
   {
     "name": "groups_get_roles_by_id",
-    "description": "Obtiene los roles del grupo",
+    "description": "Obtiene los roles del grupo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Groups",
     "method": "get",
     "path": "/api/Groups/{entity_id}/roles",
@@ -304,11 +307,14 @@ export const GroupsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -654,7 +660,7 @@ export const GroupsTools: ToolDefinition[] = [
   },
   {
     "name": "groups_get",
-    "description": "Obtiene todos los grupos",
+    "description": "Obtiene todos los grupos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Groups",
     "method": "get",
     "path": "/api/Groups",
@@ -686,11 +692,14 @@ export const GroupsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const CMDBRelationTypesTools: ToolDefinition[] = [
   {
     "name": "cmdbrelation_types_cirestriction",
-    "description": "Obtiene los tipos de CI compatibles con una relación",
+    "description": "Obtiene los tipos de CI compatibles con una relación\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CMDBRelationTypes",
     "method": "get",
     "path": "/api/CMDBRelationTypes/{entity_id}/CIRestriction",
@@ -24,11 +24,14 @@ export const CMDBRelationTypesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -142,7 +145,7 @@ export const CMDBRelationTypesTools: ToolDefinition[] = [
   },
   {
     "name": "cmdbrelation_types_get",
-    "description": "Obtiene todos los tipos de relación de la CMDB",
+    "description": "Obtiene todos los tipos de relación de la CMDB\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "CMDBRelationTypes",
     "method": "get",
     "path": "/api/CMDBRelationTypes",
@@ -174,11 +177,14 @@ export const CMDBRelationTypesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

@@ -207,7 +207,7 @@ export const ProcessorsTools: ToolDefinition[] = [
   },
   {
     "name": "processors_get",
-    "description": "Obtiene todos los procesadores",
+    "description": "Obtiene todos los procesadores\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Processors",
     "method": "get",
     "path": "/api/Processors",
@@ -270,11 +270,14 @@ export const ProcessorsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

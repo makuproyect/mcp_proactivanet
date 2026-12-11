@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const MTAsTools: ToolDefinition[] = [
   {
     "name": "mtas_related_risks",
-    "description": "Obtiene los riesgos relacionados con la acción mitigadora",
+    "description": "Obtiene los riesgos relacionados con la acción mitigadora\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "MTAs",
     "method": "get",
     "path": "/api/MTAs/{entity_id}/relatedRisks",
@@ -65,11 +65,14 @@ export const MTAsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -196,7 +199,7 @@ export const MTAsTools: ToolDefinition[] = [
   },
   {
     "name": "mtas_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento",
+    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "MTAs",
     "method": "get",
     "path": "/api/MTAs/{entity_id}/customFields",
@@ -232,11 +235,14 @@ export const MTAsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -677,7 +683,7 @@ export const MTAsTools: ToolDefinition[] = [
   },
   {
     "name": "mtas_get",
-    "description": "Obtiene todas las acciones mitigadoras",
+    "description": "Obtiene todas las acciones mitigadoras\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "MTAs",
     "method": "get",
     "path": "/api/MTAs",
@@ -776,11 +782,14 @@ export const MTAsTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

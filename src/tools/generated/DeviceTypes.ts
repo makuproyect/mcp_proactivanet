@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const DeviceTypesTools: ToolDefinition[] = [
   {
     "name": "device_types_status",
-    "description": "Obtiene los estados de hardware disponibles para un tipo de dispositivo",
+    "description": "Obtiene los estados de hardware disponibles para un tipo de dispositivo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DeviceTypes",
     "method": "get",
     "path": "/api/DeviceTypes/{entity_id}/status",
@@ -65,11 +65,14 @@ export const DeviceTypesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -235,7 +238,7 @@ export const DeviceTypesTools: ToolDefinition[] = [
   },
   {
     "name": "device_types_get",
-    "description": "Obtiene todos los tipos de dispositivos",
+    "description": "Obtiene todos los tipos de dispositivos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "DeviceTypes",
     "method": "get",
     "path": "/api/DeviceTypes",
@@ -258,11 +261,14 @@ export const DeviceTypesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

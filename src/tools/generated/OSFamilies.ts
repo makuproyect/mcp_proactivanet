@@ -188,7 +188,7 @@ export const OSFamiliesTools: ToolDefinition[] = [
   },
   {
     "name": "osfamilies_get",
-    "description": "Obtiene todas las familias de sistemas operativos",
+    "description": "Obtiene todas las familias de sistemas operativos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "OSFamilies",
     "method": "get",
     "path": "/api/OSFamilies",
@@ -246,11 +246,14 @@ export const OSFamiliesTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

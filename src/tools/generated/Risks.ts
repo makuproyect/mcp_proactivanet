@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const RisksTools: ToolDefinition[] = [
   {
     "name": "risks_related_portfolios",
-    "description": "Obtiene los servicios relacionados con el riesgo",
+    "description": "Obtiene los servicios relacionados con el riesgo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Risks",
     "method": "get",
     "path": "/api/Risks/{entity_id}/relatedPortfolios",
@@ -51,11 +51,14 @@ export const RisksTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -158,7 +161,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_related_rfcs",
-    "description": "Obtiene los RFCs relacionados con el riesgo",
+    "description": "Obtiene los RFCs relacionados con el riesgo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Risks",
     "method": "get",
     "path": "/api/Risks/{entity_id}/relatedRFCs",
@@ -203,11 +206,14 @@ export const RisksTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -310,7 +316,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_related_cis",
-    "description": "Obtiene los CI relacionados con el riesgo",
+    "description": "Obtiene los CI relacionados con el riesgo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Risks",
     "method": "get",
     "path": "/api/Risks/{entity_id}/relatedCIs",
@@ -358,11 +364,14 @@ export const RisksTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -471,7 +480,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_mtas",
-    "description": "Obtiene las MTAs del riesgo",
+    "description": "Obtiene las MTAs del riesgo\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Risks",
     "method": "get",
     "path": "/api/Risks/{entity_id}/MTAs",
@@ -530,11 +539,14 @@ export const RisksTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -661,7 +673,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_get_custom_fields_by_id",
-    "description": "Obtiene los campos personalizados del elemento",
+    "description": "Obtiene los campos personalizados del elemento\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Risks",
     "method": "get",
     "path": "/api/Risks/{entity_id}/customFields",
@@ -697,11 +709,14 @@ export const RisksTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",
@@ -1135,7 +1150,7 @@ export const RisksTools: ToolDefinition[] = [
   },
   {
     "name": "risks_get",
-    "description": "Obtiene todos los riesgos",
+    "description": "Obtiene todos los riesgos\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Risks",
     "method": "get",
     "path": "/api/Risks",
@@ -1207,11 +1222,14 @@ export const RisksTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         },
         "fields": {
           "type": "array",

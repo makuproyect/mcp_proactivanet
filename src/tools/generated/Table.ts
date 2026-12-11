@@ -6,7 +6,7 @@ import type { ToolDefinition } from "../types.js";
 export const TableTools: ToolDefinition[] = [
   {
     "name": "table_data",
-    "description": "Obtiene los datos de una tabla/listado especifico de la aplicacion",
+    "description": "Obtiene los datos de una tabla/listado especifico de la aplicacion\n\nListado paginado (limit máx. 1000, offset). La respuesta empieza con una línea [Paginación] con el total de registros: para solo contar, use limit=1.",
     "tag": "Table",
     "method": "get",
     "path": "/api/table/data",
@@ -31,11 +31,14 @@ export const TableTools: ToolDefinition[] = [
         },
         "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")",
+          "minimum": 0
         },
         "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite (En la API: \"$limit\")"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")",
+          "minimum": 1,
+          "maximum": 1000
         }
       },
       "required": [
