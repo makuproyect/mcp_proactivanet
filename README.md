@@ -8,7 +8,9 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Tools](https://img.shields.io/badge/tools%20MCP-680-brightgreen)
 ![Endpoints](https://img.shields.io/badge/endpoints%20Proactivanet-419-blue)
-![Tests](https://img.shields.io/badge/tests-16%2F16%20✓-success)
+![Tests](https://img.shields.io/badge/tests-72%2F72%20✓-success)
+![OAuth](https://img.shields.io/badge/OAuth%202.1-conector%20Claude-6a4ce2)
+![Cache](https://img.shields.io/badge/caché-por%20tipo%20de%20elemento-00b894)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
 ![IIS](https://img.shields.io/badge/IIS-reverse%20proxy-5391FE?logo=windows&logoColor=white)
 
@@ -21,6 +23,17 @@
 Traduce **1 a 1** las 680 operaciones (419 endpoints) de la API REST de Proactivanet en
 *tools* que un LLM (Claude u otro cliente MCP) puede invocar de forma conversacional,
 con validación de parámetros y manejo de errores ya resueltos.
+
+Además de traducir, ayuda a que el LLM se equivoque menos y gaste menos llamadas:
+
+| | |
+|---|---|
+| ⚡ **Caché por tipo de elemento** | Tickets 60 s, inventario 15 min, catálogos 30 min, archivados/cerrados 1 h. Una escritura solo invalida lo relacionado. |
+| 🛑 **Errores repetidos** | Si la misma escritura acaba de fallar (mismo destino y datos), no se reenvía a la API: se devuelve el error con la explicación. |
+| 💡 **Pistas de error** | Errores de negocio conocidos (móviles, stacks, fases de Portfolio, categorías...) llegan al LLM con qué hacer en su lugar. |
+| 🧩 **Esquemas fieles a la API** | PATCH con el formato real, filtros con operadores (`>=,10`, `IN(a,b)`, `BETWEEN`), campos personalizados y adjuntos. |
+| 📊 **Dashboard** | Rendimiento, volumen, métodos, recursos, caché y errores, filtrable por fecha e instancia. |
+| 🔐 **OAuth 2.1** | Conector personalizado en el chat de Claude (web, escritorio y móvil) con pantalla de login propia. |
 
 > [!IMPORTANT]
 > **No añade ninguna funcionalidad nueva a Proactivanet.** Es una capa de traducción:
@@ -80,7 +93,24 @@ Para IIS (Windows Server): ver [`deploy/iis/README.md`](deploy/iis/README.md).
 
 ## 📸 Capturas reales
 
-<details open>
+> Capturas del dashboard tomadas con tráfico de prueba contra una API simulada (IPs anonimizadas).
+
+<p align="center"><img src="docs/images/10-dashboard-resumen.png" width="900" alt="Dashboard: indicadores de llamadas, éxito, latencia, registros, datos, caché y clientes; actividad por método HTTP"></p>
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/11-dashboard-recursos.png" alt="Recursos más consultados: llamadas, errores, latencia media y registros por recurso"></td>
+<td width="50%"><img src="docs/images/14-dashboard-metodos.png" alt="Métodos HTTP y reparto de respuestas: correctas, desde caché, rechazadas"></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/images/12-dashboard-cache.png" alt="Caché de consultas: entradas por endpoint con tipo y TTL, caducidad, aciertos y tamaño; consultas evitadas por tool y tiempo ahorrado"></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/images/15-dashboard-instancia.png" alt="Filtro por instancia: el dashboard muestra solo las llamadas de la instancia elegida"></td>
+</tr>
+</table>
+
+<details>
 <summary><b>Compilación y tests</b></summary>
 <br>
 <p align="center">
@@ -96,7 +126,7 @@ Para IIS (Windows Server): ver [`deploy/iis/README.md`](deploy/iis/README.md).
 </details>
 
 <details>
-<summary><b>16/16 tests del cliente HTTP</b></summary>
+<summary><b>Tests del cliente HTTP (captura inicial)</b></summary>
 <br>
 <p align="center"><img src="docs/images/02-test.png" width="620" alt="16 tests pasando: headers, errores 401/429/503, token nunca expuesto"></p>
 </details>
@@ -109,7 +139,10 @@ Para IIS (Windows Server): ver [`deploy/iis/README.md`](deploy/iis/README.md).
 spec/swagger.json           Contrato Swagger 2.0 exportado desde Proactivanet (fuente de verdad)
 src/generator/               Generador: lee spec/swagger.json y produce src/tools/generated/
 src/tools/generated/         Tools MCP generadas (NO editar a mano)
-src/client/                  Cliente HTTP genérico hacia la API de Proactivanet
+src/client/                  Cliente HTTP genérico hacia la API de Proactivanet (JSON y multipart)
+src/cache/                   Caché de consultas GET por tipo de elemento e invalidación selectiva
+src/metrics/                 Métricas en memoria + JSONL y el dashboard /dashboard
+src/tools/                   Formato PATCH, construcción de parámetros y pistas de error (error-hints.ts)
 src/server.ts                Entrypoint del servidor MCP (stdio y HTTP)
 Dockerfile, docker-compose.yml   Despliegue en Docker
 deploy/iis/                  Despliegue en IIS (Windows Server, reverse proxy vía ARR)
@@ -139,7 +172,8 @@ multi-tenant también se pueden gestionar desde el panel `/admin`, ver más abaj
 | `OAUTH_ISSUER` / `OAUTH_USER` / `OAUTH_PASSWORD` | No | *(deshabilitado)* | Las tres activan OAuth: conector personalizado en el chat de Claude (claude.ai/app) con pantalla de login. Ver `deploy/npm/README.md` |
 | `DASHBOARD_USER` / `DASHBOARD_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan `/dashboard` con Basic Auth. Solo en modo `http` |
 | `CACHE_TTL_SECONDS` | No | *(desactivada)* | Caché de consultas GET en memoria, en segundos (p. ej. `60`). Se ve y se vacía en `/dashboard` |
-| `CACHE_TTL_INVENTORY_SECONDS` / `CACHE_TTL_CATALOG_SECONDS` | No | `900` / `1800` | Plazo de caché para inventario (PCs, CIs...) y catálogos (tipos, estados...). Tickets archivados o cerrados: `CACHE_TTL_HISTORY_SECONDS` (3600). `CACHE_TTL_OVERRIDES=Incidents=15,Pcs=900` ajusta por recurso |
+| `CACHE_TTL_INVENTORY_SECONDS` / `CACHE_TTL_CATALOG_SECONDS` | No | `900` / `1800` | Plazo de caché para inventario (PCs, CIs...) y catálogos (tipos, estados...). Tickets archivados o cerrados: `CACHE_TTL_HISTORY_SECONDS` (3600). `CACHE_TTL_OVERRIDES=Incidents=15,Pcs=900` ajusta por recurso. Ver "Caché de consultas" |
+| `CACHE_MAX_MB` | No | `50` | Memoria máxima de la caché |
 | `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | Fichero JSONL donde se añaden las métricas. Contiene IPs: protegerlo |
 | `PROACTIVANET_INSTANCES` | No | *(instancia única)* | Lista `demo,prod` → sirve varios Proactivanet por URL (`/mcp/<id>`). Ver sección de abajo |
 | `ADMIN_USER` / `ADMIN_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan el panel `/admin` (dar de alta/editar/borrar instancias desde el navegador) |
@@ -163,13 +197,64 @@ Opcional. Con `MCP_TRANSPORT=http`, el mismo servidor sirve un panel **de solo l
 activa si defines **ambas** `DASHBOARD_USER` y `DASHBOARD_PASSWORD`. Si falta una, `/dashboard`
 responde 404, igual que cualquier ruta inexistente.
 
-- Número de llamadas, tasa de error, latencia p50/p95 y llamadas por minuto (última hora).
-- Las 20 llamadas más lentas, los últimos 50 errores (tool, hora, HTTP, mensaje e IP) y las IPs que más interactúan.
-- Solo metadatos: nunca se guardan el token, la cabecera `Authorization` ni los cuerpos de petición o respuesta.
-- Acceso con HTTP Basic Auth: ponlo siempre detrás de HTTPS (proxy o IIS), o las credenciales viajan sin cifrar.
+**Filtros** (en una sola barra, se recuerdan en el navegador):
+- **Desde**: fecha y hora, "última hora", "15 min" o "desde ahora" (útil para ver si un error vuelve a salir tras un cambio).
+- **Gráficos**: ventana de 1 h, 6 h o 24 h.
+- **Instancia**: todas o una sola (`cadm`, `rick`...). Filtra indicadores, gráficos, tablas y la caché.
+
+**Qué muestra**:
+- **Indicadores**: llamadas (a la API y resueltas sin llamar), % de éxito con estado, latencia p50/p95/p99, la llamada más lenta, registros obtenidos, datos recibidos, consultas desde caché y clientes.
+- **Actividad por método** (GET/POST/PUT/PATCH/DELETE apilados, con marca de errores), **latencia** media y p95, e histograma de tiempos.
+- **Métodos, respuestas, recursos e instancias** como barras con columnas alineadas: llamadas, errores (en rojo dentro de la barra), latencia media y registros.
+- **Tools** (uso, % de error, media, p95, registros), **registro de llamadas** con filtro "solo errores", las **20 más lentas**, los **últimos 50 errores** (con la ruta real y el mensaje) y las **IPs**.
+- **Caché**: cada entrada con su tipo y TTL, caducidad, aciertos y tamaño; por qué fueron a la API las que no se sirvieron de caché (nueva, caducada, invalidada por escritura, otros parámetros); botón **Vaciar caché**.
+- **Consultas evitadas** por tool y tiempo ahorrado (caché + errores repetidos no reenviados).
+
+Solo se guardan metadatos: nunca el token, la cabecera `Authorization` ni los cuerpos de petición
+o respuesta. Acceso con HTTP Basic Auth: ponlo siempre detrás de HTTPS (proxy o IIS).
 
 > [!NOTE]
 > En stdio no hay IP de cliente ni dashboard. Detalle en el manual, sección 12.
+
+## ⚡ Caché de consultas
+
+Se activa con `CACHE_TTL_SECONDS` (p. ej. `60`). Solo guarda **respuestas GET correctas**, en memoria
+y por instancia (máx. 500 entradas y `CACHE_MAX_MB`, 50 MB por defecto). Cada recurso tiene un plazo
+según lo a menudo que cambia:
+
+| Tipo | Plazo por defecto | Ejemplos | Variable |
+|---|---|---|---|
+| Operativo | `CACHE_TTL_SECONDS` | Incidencias, peticiones, problemas, cambios | `CACHE_TTL_SECONDS` |
+| Inventario | 15 min | PCs, dispositivos, móviles, CIs, usuarios, contratos, Portfolio | `CACHE_TTL_INVENTORY_SECONDS` |
+| Catálogo | 30 min | Categorías, tipos, estados, prioridades, clasificaciones | `CACHE_TTL_CATALOG_SECONDS` |
+| Histórico | 1 h | Listados con `Archived=true` o solo estados cerrados/rechazados | `CACHE_TTL_HISTORY_SECONDS` |
+| Sin caché | — | `Auth` | — |
+
+`CACHE_TTL_OVERRIDES=Incidents=15,Pcs=1800` ajusta el plazo de recursos concretos.
+
+**Invalidación selectiva**: una escritura correcta (POST/PUT/PATCH/DELETE) desde el MCP borra la caché
+de su recurso y de los relacionados (tickets entre sí, inventario entre sí, CMDB y servicios), más
+cualquier entrada cuya ruta contenga el id modificado. Los catálogos y lo archivado se conservan.
+Lo que se cambie desde la consola de Proactivanet no invalida la caché: se refresca al caducar.
+
+Al arrancar, el log muestra los plazos activos:
+
+```text
+Caché de consultas GET activada: operativo 60 s, inventario 900 s, catálogo 1800 s, histórico 3600 s; máx. 500 entradas.
+```
+
+## 💡 Ayudas para el LLM
+
+- **Formato PATCH**: se envía `{"operations":[{op, path, value}]}`; si la API lo rechaza por formato, se reintenta una vez como JSON Patch (array).
+- **Filtros**: los campos numéricos y de fecha aceptan operadores dentro del valor (`>=,10`, `<>,3`, `IN(a,b)`, `BETWEEN(a,b)`, `!null`; fechas `yyyy-mm-dd`). Los campos personalizados se filtran con `custom_field_filters`.
+- **Esquemas estrictos**: los cuerpos no admiten campos que la API no conoce (Proactivanet responde 400 si sobra alguno).
+- **Errores repetidos**: un GET con 5xx se recuerda 60 s; una escritura con 400/404/409/422 y los mismos datos, 5 min. Mientras, no se vuelve a llamar a la API.
+- **Pistas de error conocidas** (`src/tools/error-hints.ts`), por ejemplo:
+  - *Can not modify mobile devices* → usar `mobiles_get` / `mobiles_patch_by_id`; el id no es el mismo.
+  - *No data found on X with PATCH* → ese id no existe en X; no reutilizar ids entre recursos.
+  - *Portfolio does not exists or it's status is incompatible* → pasar las fases en orden: `portfolio_pipeline` → `portfolio_construction` → `portfolio_production`.
+  - *Two categories within the same route* → solo una categoría por rama del árbol.
+- **Adjuntos**: las operaciones `multipart/form-data` aceptan el fichero en base64 y su nombre.
 
 ## 🧭 Multi-instancia por URL (solo modo HTTP)
 
@@ -257,8 +342,7 @@ Alternativa sin NPM: [`deploy/nginx/`](deploy/nginx/README.md) (nginx + certbot 
   individuales; para los conectores del chat de Claude está OAuth, con un único usuario
   (`OAUTH_USER`). Sin `MCP_AUTH_TOKEN` ni OAuth, `/mcp` no tiene login (el servidor lo avisa al
   arrancar): no lo publique así.
-- Las 9 operaciones de subida de adjuntos (`multipart/form-data`) no están soportadas
-  todavía por el cliente HTTP (solo envía JSON).
+- La caché es en memoria: se pierde al reiniciar y no ve los cambios hechos fuera del MCP hasta que caduca.
 - Una sola instancia de Proactivanet por proceso en modo `stdio`. En modo `http` se pueden
   servir varias bajo el mismo puerto por URL (`PROACTIVANET_INSTANCES`, ver más arriba).
 - Sin interfaz web para el token/host de la instancia `/mcp` clásica (ver aviso arriba); solo las

@@ -53,10 +53,8 @@ hoy**, ni más ni menos:
 - Las cuotas, límites de volumen/concurrencia y bloqueos (`429`, `503`) que documenta el
   propio swagger de Proactivanet aplican igual aquí — el cliente HTTP los respeta, no
   los evita.
-- La única limitación que **no viene de la API, sino de esta implementación concreta**,
-  es la de las 9 tools de subida de adjuntos (multipart), ver
-  [sección 10](#10-limitaciones-conocidas): esa sí es una pieza pendiente de construir
-  aquí, no una restricción de Proactivanet.
+- Las 9 tools de subida de adjuntos (multipart) están soportadas: el fichero va en base64
+  y se envía como `multipart/form-data` real.
 
 ### ¿Hay una interfaz web para configurarlo?
 
@@ -183,7 +181,7 @@ commit correspondientes):
 - Parámetros `array` en query sin `items` definido: se tipan como array de strings,
   con el `enum` (si existe) movido a `items.enum`.
 - Los 9 endpoints de subida de ficheros (`.../attachments`) se marcan con
-  `contentType: "multipart/form-data"` — ver [limitaciones](#10-limitaciones-conocidas).
+  `contentType: "multipart/form-data"`; el servidor arma el multipart a partir del base64.
 - Las propiedades `readOnly` del swagger se excluyen del body (las genera el servidor).
 - Nombres de parámetro no válidos para los clientes MCP se renombran. La API de Claude solo
   acepta propiedades `^[a-zA-Z0-9_.-]{1,64}$` y **descarta la tool entera** si una no cumple.
@@ -506,11 +504,8 @@ fichero de configuración fuera del repositorio que describe `deploy/iis/README.
 
 ## 10. Limitaciones conocidas
 
-- **Subida de adjuntos (`multipart/form-data`)**: 9 de las 680 tools corresponden a
-  endpoints de subida de ficheros (`CIs`, `Customers`, `Devices`, `Incidents`, `Kbs`,
-  `Mobiles`, `Pcs`, `Problems`, `RFCs`). El cliente HTTP actual solo envía JSON, así que
-  esas 9 tools fallarán con error de validación hasta que se añada soporte multipart al
-  cliente.
+- **Caché en memoria**: se pierde al reiniciar y no ve los cambios hechos desde la consola de
+  Proactivanet hasta que caduca la entrada (ver sección 12, "Caché").
 - **Una sola instancia de Proactivanet por proceso en modo `stdio`**: cada proceso stdio
   atiende a un único cliente MCP conectado, con un único Proactivanet. En modo `http` esto
   ya no aplica: `PROACTIVANET_INSTANCES` permite servir varias bajo el mismo puerto,
@@ -529,7 +524,8 @@ fichero de configuración fuera del repositorio que describe `deploy/iis/README.
 | `npm run build` falla con errores de TypeScript | `node_modules` desactualizado o corrupto | `rm -rf node_modules && npm ci` |
 | `docker build` falla en `npm ci` con errores de TLS/certificado | Proxy de red que intercepta TLS (típico de sandboxes/CI) | No ocurre en un host normal con salida directa a npm registry; si el host sí tiene un proxy TLS, inyectar su CA (`NODE_EXTRA_CA_CERTS`) en el build |
 | Respuesta HTTP se corta o llega bufferizada (modo HTTP / IIS) | ARR sin `responseBufferLimit="0"` o usando iisnode | Usar la configuración de `deploy/iis/web.config` tal cual, no iisnode |
-| Una tool de subida de adjuntos falla con error de validación | Limitación conocida: sin soporte multipart | Ver [sección 10](#10-limitaciones-conocidas) |
+| Una tool de subida de adjuntos falla con error de validación | El fichero no está en base64 o falta su nombre | Enviar el contenido en base64 (sin o con prefijo `data:`) y el nombre en `<campo>_name` |
+| Se lee un dato antiguo tras cambiarlo en la consola | La respuesta salió de la caché | Esperar al TTL de su tipo, bajarlo con `CACHE_TTL_OVERRIDES` o usar "Vaciar caché" en `/dashboard` |
 | `/dashboard` responde 404 | Falta `DASHBOARD_USER` o `DASHBOARD_PASSWORD` (el dashboard queda apagado a propósito), o el proceso no está en `MCP_TRANSPORT=http` | Definir ambas variables y reiniciar el proceso |
 | `/dashboard` responde 401 con credenciales correctas | Usuario o contraseña distintos a las variables, o el proxy delante elimina la cabecera `Authorization` | Revisar ambas variables; comprobar que el proxy reenvía `Authorization` |
 | El dashboard no muestra el histórico tras reiniciar | `METRICS_LOG_PATH` apunta a otra ruta, o el contenedor no conserva `data/` | Fijar la ruta con un volumen persistente o revisar el log de arranque (`Métricas: N eventos cargados`) |
@@ -549,14 +545,43 @@ proceso lo lanza directamente el cliente MCP, sin red).
 
 ### Qué muestra
 
-- Tarjetas: llamadas totales, tasa de error, latencia p95 (con p50) e IPs únicas.
-- Gráfica de llamadas y errores por minuto de la última hora (SVG dibujado por JS, sin librerías).
-- Top 10 de tools más usadas.
-- Top de IPs: llamadas, errores y última actividad.
-- Las 20 llamadas más lentas.
-- Los últimos 50 errores: tool, hora, HTTP, mensaje e IP.
+![Dashboard: indicadores y actividad por método](images/10-dashboard-resumen.png)
+
+- **Filtros**: desde una fecha/hora, ventana de los gráficos (1 h, 6 h, 24 h) e **instancia**
+  (todas o una). Se recuerdan en el navegador de cada persona.
+- **Indicadores**: llamadas (a la API y resueltas sin llamar), % de éxito con estado, latencia
+  p50/p95/p99, la llamada más lenta, registros obtenidos, datos recibidos, consultas desde
+  caché y clientes.
+- **Gráficos** (SVG sin librerías): actividad por método HTTP apilada con marca de errores,
+  latencia media y p95, histograma de tiempos.
+- **Barras con columnas alineadas**: métodos HTTP, respuestas (2xx, caché, 4xx, 5xx, error
+  repetido), recursos más consultados e instancias, con llamadas, errores, latencia media y
+  registros.
+
+![Recursos más consultados](images/11-dashboard-recursos.png)
+
+- **Tablas ordenables**: tools, registro de las últimas 100 llamadas (con "solo errores"), las
+  20 más lentas, los últimos 50 errores, IPs.
+- **Caché**: entradas con tipo y TTL, caducidad, aciertos y tamaño; motivo de las consultas que
+  fueron a la API; consultas evitadas por tool y tiempo ahorrado; botón "Vaciar caché".
+
+![Caché de consultas y consultas evitadas](images/12-dashboard-cache.png)
+
+Con el selector **Instancia** todo el panel se limita a esa instancia:
+
+![Filtro por instancia](images/15-dashboard-instancia.png)
 
 La página se refresca sola cada 10 segundos (polling simple).
+
+### Caché
+
+Se activa con `CACHE_TTL_SECONDS`. Solo respuestas GET correctas, en memoria, por instancia.
+Plazos por tipo: operativo (`CACHE_TTL_SECONDS`), inventario 900 s, catálogo 1800 s,
+histórico (archivado o solo estados cerrados) 3600 s; `Auth` nunca. Ajustes:
+`CACHE_TTL_INVENTORY_SECONDS`, `CACHE_TTL_CATALOG_SECONDS`, `CACHE_TTL_HISTORY_SECONDS`,
+`CACHE_TTL_OVERRIDES=Recurso=segundos,...` y `CACHE_MAX_MB`. Una escritura correcta desde el
+MCP invalida su recurso, los relacionados y las entradas que contienen el id modificado; los
+catálogos y lo archivado se conservan.
 
 ### Activación (apagado por defecto)
 
@@ -584,7 +609,8 @@ curl -i -u operador:una-contraseña-larga http://127.0.0.1:3000/dashboard   # 20
 
 Endpoints JSON del dashboard (todos con Basic Auth): `/dashboard/api/summary`,
 `/dashboard/api/timeseries?bucket=1&window=60` (minutos), `/dashboard/api/slowest?limit=`,
-`/dashboard/api/errors?limit=` y `/dashboard/api/ips?limit=`.
+`/dashboard/api/errors?limit=`, `/dashboard/api/ips?limit=`, `/dashboard/api/calls?limit=&errors=1`
+y `/dashboard/api/cache`. Todos aceptan `since=<epoch ms>` e `instance=<id>`.
 
 > **Basic Auth viaja en claro** salvo que haya HTTPS delante. Publique el dashboard siempre
 > detrás de un proxy o IIS con TLS, nunca directamente.
