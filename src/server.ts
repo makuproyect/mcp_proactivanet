@@ -140,16 +140,16 @@ export function buildOperationInput(tool: ToolDefinition, args: ToolArguments): 
     }
     switch (param.in) {
       case "path":
-        pathParams[param.name] = scalarPathValue(param.name, value);
+        pathParams[param.apiName ?? param.name] = scalarPathValue(param.name, value);
         break;
       case "query":
-        query[param.name] = queryValue(param.name, value);
+        query[param.apiName ?? param.name] = queryValue(param.name, value);
         break;
       case "body":
         body = value;
         break;
       case "formData":
-        formFields[param.name] = value;
+        formFields[param.apiName ?? param.name] = value;
         break;
     }
   }

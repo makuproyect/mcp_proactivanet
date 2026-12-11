@@ -12,8 +12,14 @@ export type ParameterLocation = "path" | "query" | "body" | "formData";
 export type JsonSchema = Record<string, unknown>;
 
 export interface ToolParameter {
-  /** Nombre de la propiedad en inputSchema.properties. Coincide con el nombre del parámetro en el swagger, salvo "body". */
+  /**
+   * Nombre de la propiedad en inputSchema.properties. Coincide con el nombre del parámetro en el
+   * swagger, salvo "body" y los nombres que no son válidos como propiedad para los clientes MCP
+   * (p. ej. "$sort" -> "sort"): en ese caso el nombre real va en `apiName`.
+   */
   name: string;
+  /** Nombre real del parámetro en la API, solo si difiere de `name` (p. ej. "$sort"). */
+  apiName?: string;
   /** Dónde debe colocar el cliente HTTP el valor. */
   in: ParameterLocation;
   required: boolean;

@@ -44,19 +44,19 @@ export const IncidentsTools: ToolDefinition[] = [
           "type": "string",
           "format": "uuid"
         },
-        "$sort": {
+        "sort": {
           "type": "string",
-          "description": "Ordenar campos"
+          "description": "Ordenar campos (En la API: \"$sort\")"
         },
-        "$offset": {
+        "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
         },
-        "$limit": {
+        "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -73,7 +73,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -128,24 +128,28 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "$sort",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$offset",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$limit",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$fields",
+        "name": "sort",
         "in": "query",
         "required": false,
+        "apiName": "$sort"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "apiName": "$offset"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "apiName": "$limit"
+      },
+      {
+        "name": "fields",
+        "in": "query",
+        "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -281,19 +285,19 @@ export const IncidentsTools: ToolDefinition[] = [
           "type": "string",
           "format": "uuid"
         },
-        "$sort": {
+        "sort": {
           "type": "string",
-          "description": "Ordenar campos"
+          "description": "Ordenar campos (En la API: \"$sort\")"
         },
-        "$offset": {
+        "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
         },
-        "$limit": {
+        "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -314,7 +318,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -389,24 +393,28 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "$sort",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$offset",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$limit",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$fields",
+        "name": "sort",
         "in": "query",
         "required": false,
+        "apiName": "$sort"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "apiName": "$offset"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "apiName": "$limit"
+      },
+      {
+        "name": "fields",
+        "in": "query",
+        "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -501,7 +509,7 @@ export const IncidentsTools: ToolDefinition[] = [
           "format": "uuid",
           "description": "Id del comentario a obtener"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -522,7 +530,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -543,9 +551,10 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": true
       },
       {
-        "name": "$fields",
+        "name": "fields",
         "in": "query",
         "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -697,19 +706,19 @@ export const IncidentsTools: ToolDefinition[] = [
           "type": "string",
           "format": "uuid"
         },
-        "$sort": {
+        "sort": {
           "type": "string",
-          "description": "Ordenar campos"
+          "description": "Ordenar campos (En la API: \"$sort\")"
         },
-        "$offset": {
+        "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
         },
-        "$limit": {
+        "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -729,7 +738,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -799,24 +808,28 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "$sort",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$offset",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$limit",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$fields",
+        "name": "sort",
         "in": "query",
         "required": false,
+        "apiName": "$sort"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "apiName": "$offset"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "apiName": "$limit"
+      },
+      {
+        "name": "fields",
+        "in": "query",
+        "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -923,7 +936,7 @@ export const IncidentsTools: ToolDefinition[] = [
           "format": "uuid",
           "description": "Id del anexo"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -943,7 +956,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -964,9 +977,10 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": true
       },
       {
-        "name": "$fields",
+        "name": "fields",
         "in": "query",
         "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -1081,19 +1095,19 @@ export const IncidentsTools: ToolDefinition[] = [
           "type": "string",
           "format": "uuid"
         },
-        "$sort": {
+        "sort": {
           "type": "string",
-          "description": "Ordenar campos"
+          "description": "Ordenar campos (En la API: \"$sort\")"
         },
-        "$offset": {
+        "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
         },
-        "$limit": {
+        "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -1111,7 +1125,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -1173,24 +1187,28 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "$sort",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$offset",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$limit",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$fields",
+        "name": "sort",
         "in": "query",
         "required": false,
+        "apiName": "$sort"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "apiName": "$offset"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "apiName": "$limit"
+      },
+      {
+        "name": "fields",
+        "in": "query",
+        "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -1677,19 +1695,19 @@ export const IncidentsTools: ToolDefinition[] = [
           "type": "string",
           "format": "uuid"
         },
-        "$sort": {
+        "sort": {
           "type": "string",
-          "description": "Ordenar campos"
+          "description": "Ordenar campos (En la API: \"$sort\")"
         },
-        "$offset": {
+        "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
         },
-        "$limit": {
+        "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -1706,7 +1724,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -1764,24 +1782,28 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "$sort",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$offset",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$limit",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$fields",
+        "name": "sort",
         "in": "query",
         "required": false,
+        "apiName": "$sort"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "apiName": "$offset"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "apiName": "$limit"
+      },
+      {
+        "name": "fields",
+        "in": "query",
+        "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -1955,19 +1977,19 @@ export const IncidentsTools: ToolDefinition[] = [
           "type": "string",
           "format": "uuid"
         },
-        "$sort": {
+        "sort": {
           "type": "string",
-          "description": "Ordenar campos"
+          "description": "Ordenar campos (En la API: \"$sort\")"
         },
-        "$offset": {
+        "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
         },
-        "$limit": {
+        "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -1982,7 +2004,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -2028,24 +2050,28 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "$sort",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$offset",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$limit",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$fields",
+        "name": "sort",
         "in": "query",
         "required": false,
+        "apiName": "$sort"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "apiName": "$offset"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "apiName": "$limit"
+      },
+      {
+        "name": "fields",
+        "in": "query",
+        "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -2264,19 +2290,19 @@ export const IncidentsTools: ToolDefinition[] = [
           "type": "string",
           "format": "uuid"
         },
-        "$sort": {
+        "sort": {
           "type": "string",
-          "description": "Ordenar campos"
+          "description": "Ordenar campos (En la API: \"$sort\")"
         },
-        "$offset": {
+        "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
         },
-        "$limit": {
+        "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -2292,7 +2318,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -2342,24 +2368,28 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "$sort",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$offset",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$limit",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$fields",
+        "name": "sort",
         "in": "query",
         "required": false,
+        "apiName": "$sort"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "apiName": "$offset"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "apiName": "$limit"
+      },
+      {
+        "name": "fields",
+        "in": "query",
+        "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -2670,19 +2700,19 @@ export const IncidentsTools: ToolDefinition[] = [
           "type": "string",
           "format": "uuid"
         },
-        "$sort": {
+        "sort": {
           "type": "string",
-          "description": "Ordenar campos"
+          "description": "Ordenar campos (En la API: \"$sort\")"
         },
-        "$offset": {
+        "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
         },
-        "$limit": {
+        "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -2702,7 +2732,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -2772,24 +2802,28 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "$sort",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$offset",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$limit",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$fields",
+        "name": "sort",
         "in": "query",
         "required": false,
+        "apiName": "$sort"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "apiName": "$offset"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "apiName": "$limit"
+      },
+      {
+        "name": "fields",
+        "in": "query",
+        "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -2896,7 +2930,7 @@ export const IncidentsTools: ToolDefinition[] = [
           "format": "uuid",
           "description": "Id de la actividad a obtener"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -2916,7 +2950,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -2937,9 +2971,10 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": true
       },
       {
-        "name": "$fields",
+        "name": "fields",
         "in": "query",
         "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -3165,19 +3200,19 @@ export const IncidentsTools: ToolDefinition[] = [
           "type": "string",
           "format": "uuid"
         },
-        "$sort": {
+        "sort": {
           "type": "string",
-          "description": "Ordenar campos"
+          "description": "Ordenar campos (En la API: \"$sort\")"
         },
-        "$offset": {
+        "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
         },
-        "$limit": {
+        "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -3191,7 +3226,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -3231,24 +3266,28 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "$sort",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$offset",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$limit",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$fields",
+        "name": "sort",
         "in": "query",
         "required": false,
+        "apiName": "$sort"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "apiName": "$offset"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "apiName": "$limit"
+      },
+      {
+        "name": "fields",
+        "in": "query",
+        "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -3380,7 +3419,7 @@ export const IncidentsTools: ToolDefinition[] = [
           "format": "uuid",
           "description": "Id del campo personalizado a obtener"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -3394,7 +3433,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -3415,9 +3454,10 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": true
       },
       {
-        "name": "$fields",
+        "name": "fields",
         "in": "query",
         "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -3716,27 +3756,27 @@ export const IncidentsTools: ToolDefinition[] = [
           "type": "string",
           "format": "uuid"
         },
-        "cf.{customFieldId}.value": {
+        "cf._customFieldId_.value": {
           "type": "string",
-          "description": "Filtro por campo personalizado, por valor almacenado. Sustituya {customFieldId} por el id del campo (propiedad CustomField_id en el subrecurso GET /{id}/customFields de este recurso) y use el mismo formato que al asignar el valor por la API: texto con %, número o fecha con sus operadores, código de la opción en listas, 0/1 en Sí/No. Vea «Filtrado por campos personalizados» en las notas generales."
+          "description": "Filtro por campo personalizado, por valor almacenado. Sustituya {customFieldId} por el id del campo (propiedad CustomField_id en el subrecurso GET /{id}/customFields de este recurso) y use el mismo formato que al asignar el valor por la API: texto con %, número o fecha con sus operadores, código de la opción en listas, 0/1 en Sí/No. Vea «Filtrado por campos personalizados» en las notas generales. (En la API: \"cf.{customFieldId}.value\")"
         },
-        "cf.{customFieldId}.view": {
+        "cf._customFieldId_.view": {
           "type": "string",
-          "description": "Filtro por campo personalizado, por texto visible. Sustituya {customFieldId} por el id del campo (propiedad CustomField_id en el subrecurso GET /{id}/customFields de este recurso) y escriba el texto tal como aparece en la propiedad View de ese subrecurso: igualdad, o % al principio y/o al final. Vea «Filtrado por campos personalizados» en las notas generales."
+          "description": "Filtro por campo personalizado, por texto visible. Sustituya {customFieldId} por el id del campo (propiedad CustomField_id en el subrecurso GET /{id}/customFields de este recurso) y escriba el texto tal como aparece en la propiedad View de ese subrecurso: igualdad, o % al principio y/o al final. Vea «Filtrado por campos personalizados» en las notas generales. (En la API: \"cf.{customFieldId}.view\")"
         },
-        "$sort": {
+        "sort": {
           "type": "string",
-          "description": "Ordenar campos"
+          "description": "Ordenar campos (En la API: \"$sort\")"
         },
-        "$offset": {
+        "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
         },
-        "$limit": {
+        "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -3783,7 +3823,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [],
@@ -3984,34 +4024,40 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "cf.{customFieldId}.value",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "cf.{customFieldId}.view",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$sort",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$offset",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$limit",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$fields",
+        "name": "cf._customFieldId_.value",
         "in": "query",
         "required": false,
+        "apiName": "cf.{customFieldId}.value"
+      },
+      {
+        "name": "cf._customFieldId_.view",
+        "in": "query",
+        "required": false,
+        "apiName": "cf.{customFieldId}.view"
+      },
+      {
+        "name": "sort",
+        "in": "query",
+        "required": false,
+        "apiName": "$sort"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "apiName": "$offset"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "apiName": "$limit"
+      },
+      {
+        "name": "fields",
+        "in": "query",
+        "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -4155,7 +4201,7 @@ export const IncidentsTools: ToolDefinition[] = [
           "format": "uuid",
           "description": "id de la incidencia"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -4202,7 +4248,7 @@ export const IncidentsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -4217,9 +4263,10 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": true
       },
       {
-        "name": "$fields",
+        "name": "fields",
         "in": "query",
         "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],

@@ -184,6 +184,14 @@ commit correspondientes):
 - Los 9 endpoints de subida de ficheros (`.../attachments`) se marcan con
   `contentType: "multipart/form-data"` — ver [limitaciones](#10-limitaciones-conocidas).
 - Las propiedades `readOnly` del swagger se excluyen del body (las genera el servidor).
+- Nombres de parámetro no válidos para los clientes MCP se renombran. La API de Claude solo
+  acepta propiedades `^[a-zA-Z0-9_.-]{1,64}$` y **descarta la tool entera** si una no cumple.
+  Proactivanet usa `$sort`, `$limit`, `$offset` y `$fields` en todas sus consultas, así que
+  antes Claude Code descartaba **361 tools** (todos los listados `GET`) y no podía, por ejemplo,
+  contar activos. Ahora se exponen como `sort`, `limit`, `offset` y `fields`; el nombre real se
+  guarda en `apiName` del parámetro, que es el que el servidor envía a la API, y la descripción
+  lo menciona (`(En la API: "$sort")`). `src/tools/schema-validity.test.ts` impide que vuelva a
+  generarse un nombre inválido.
 
 ---
 

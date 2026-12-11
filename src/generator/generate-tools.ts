@@ -229,6 +229,28 @@ function paramSchema(param: SwaggerParameter, builder: SchemaBuilder): JsonSchem
   return schema;
 }
 
+/**
+ * Los clientes MCP (la API de Claude, entre otros) solo aceptan nombres de propiedad que cumplan
+ * ^[a-zA-Z0-9_.-]{1,64}$: una tool con "$sort" en su inputSchema se descarta entera. Proactivanet
+ * usa "$sort", "$limit", "$offset" y "$fields" en todas sus consultas, así que se renombran
+ * ("$sort" -> "sort") y el nombre real se guarda en ToolParameter.apiName.
+ */
+const VALID_PROPERTY_NAME = /^[a-zA-Z0-9_.-]{1,64}$/;
+
+function safePropertyName(apiName: string, taken: ReadonlySet<string>): string {
+  if (VALID_PROPERTY_NAME.test(apiName)) return apiName;
+  let candidate = apiName
+    .replace(/^\$+/, "")
+    .replace(/[^a-zA-Z0-9_.-]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 64);
+  if (candidate === "" || taken.has(candidate)) candidate = `q_${candidate}`.slice(0, 64);
+  if (!VALID_PROPERTY_NAME.test(candidate) || taken.has(candidate)) {
+    throw new Error(`No se pudo derivar un nombre de propiedad válido para "${apiName}"`);
+  }
+  return candidate;
+}
+
 function buildTool(
   swagger: Swagger,
   tag: string,
@@ -243,6 +265,8 @@ function buildTool(
   const required: string[] = [];
   const parameters: ToolParameter[] = [];
   let hasFormData = false;
+  // Nombres originales de todos los parámetros, para que un renombrado no choque con uno real.
+  const takenNames = new Set((op.parameters ?? []).map((p) => p.name));
 
   for (const param of op.parameters ?? []) {
     if (param.in === "header") {
@@ -253,7 +277,7 @@ function buildTool(
     }
 
     const location: ParameterLocation = param.in;
-    const propName = param.in === "body" ? "body" : param.name;
+    const propName = param.in === "body" ? "body" : safePropertyName(param.name, takenNames);
     if (propName in properties) {
       throw new Error(`${name}: propiedad duplicada "${propName}"`);
     }
@@ -268,12 +292,18 @@ function buildTool(
       if (param.in === "formData") hasFormData = true;
       properties[propName] = paramSchema(param, builder);
     }
+    if (param.in !== "body" && propName !== param.name) {
+      const schema = properties[propName] as JsonSchema;
+      const note = `(En la API: "${param.name}")`;
+      schema.description = schema.description ? `${schema.description as string} ${note}` : note;
+    }
 
     // Los path params son siempre obligatorios en Swagger 2.
     const isRequired = param.in === "path" ? true : param.required === true;
     if (isRequired) required.push(propName);
 
     const entry: ToolParameter = { name: propName, in: location, required: isRequired };
+    if (param.in !== "body" && propName !== param.name) entry.apiName = param.name;
     if (param.in === "query" && param.type === "array" && param.collectionFormat === "csv") {
       entry.collectionFormat = "csv";
     }

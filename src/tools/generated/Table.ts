@@ -29,13 +29,13 @@ export const TableTools: ToolDefinition[] = [
         "labelAsName": {
           "type": "boolean"
         },
-        "$offset": {
+        "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
         },
-        "$limit": {
+        "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")"
         }
       },
       "required": [
@@ -65,14 +65,16 @@ export const TableTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "$offset",
+        "name": "offset",
         "in": "query",
-        "required": false
+        "required": false,
+        "apiName": "$offset"
       },
       {
-        "name": "$limit",
+        "name": "limit",
         "in": "query",
-        "required": false
+        "required": false,
+        "apiName": "$limit"
       }
     ],
     "contentType": "application/json"

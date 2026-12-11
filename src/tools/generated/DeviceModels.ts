@@ -18,7 +18,7 @@ export const DeviceModelsTools: ToolDefinition[] = [
           "format": "uuid",
           "description": "Id del modelo de dispositivo"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -35,7 +35,7 @@ export const DeviceModelsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [
@@ -50,9 +50,10 @@ export const DeviceModelsTools: ToolDefinition[] = [
         "required": true
       },
       {
-        "name": "$fields",
+        "name": "fields",
         "in": "query",
         "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
@@ -203,19 +204,19 @@ export const DeviceModelsTools: ToolDefinition[] = [
           "type": "string",
           "format": "uuid"
         },
-        "$sort": {
+        "sort": {
           "type": "string",
-          "description": "Ordenar campos"
+          "description": "Ordenar campos (En la API: \"$sort\")"
         },
-        "$offset": {
+        "offset": {
           "type": "integer",
-          "description": "Rango de datos - Desplazamiento"
+          "description": "Rango de datos - Desplazamiento (En la API: \"$offset\")"
         },
-        "$limit": {
+        "limit": {
           "type": "integer",
-          "description": "Rango de datos - Límite"
+          "description": "Rango de datos - Límite (En la API: \"$limit\")"
         },
-        "$fields": {
+        "fields": {
           "type": "array",
           "items": {
             "type": "string",
@@ -232,7 +233,7 @@ export const DeviceModelsTools: ToolDefinition[] = [
             ]
           },
           "uniqueItems": true,
-          "description": "Selección de campos"
+          "description": "Selección de campos (En la API: \"$fields\")"
         }
       },
       "required": [],
@@ -280,24 +281,28 @@ export const DeviceModelsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "$sort",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$offset",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$limit",
-        "in": "query",
-        "required": false
-      },
-      {
-        "name": "$fields",
+        "name": "sort",
         "in": "query",
         "required": false,
+        "apiName": "$sort"
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "apiName": "$offset"
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "apiName": "$limit"
+      },
+      {
+        "name": "fields",
+        "in": "query",
+        "required": false,
+        "apiName": "$fields",
         "collectionFormat": "csv"
       }
     ],
