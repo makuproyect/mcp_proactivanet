@@ -97,6 +97,9 @@ test("flujo completo: metadatos, registro, login, código+PKCE, token, refresh c
     const page = await fetch(`${base}/oauth/authorize?${authorizeForm(clientId, challenge, { resource })}`);
     assert.equal(page.status, 200);
     assert.match(await page.text(), /Conectar con Proactivanet MCP/);
+    // form-action debe incluir el origen del redirect_uri: Chrome aplica form-action a la redirección
+    // tras el POST y, si falta, "Permitir" no hace nada (sin error visible).
+    assert.match(page.headers.get("content-security-policy") ?? "", new RegExp(`form-action 'self' ${new URL(CLAUDE_CALLBACK).origin}[;]`));
     const noPkce = await fetch(`${base}/oauth/authorize?${authorizeForm(clientId, "", { resource })}`, { redirect: "manual" });
     assert.equal(noPkce.status, 302);
     assert.match(noPkce.headers.get("location") ?? "", /error=invalid_request/);

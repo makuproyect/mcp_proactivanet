@@ -127,8 +127,24 @@ const CORS_HEADERS = {
   "Access-Control-Max-Age": "600",
 };
 
-const PAGE_CSP =
-  "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
+/**
+ * CSP de las páginas. `formTarget`: URL a la que se redirige tras enviar el formulario de login
+ * (el redirect_uri, ya validado contra OAUTH_ALLOWED_REDIRECT_HOSTS). Hace falta en form-action:
+ * Chrome aplica form-action también a la redirección que sigue al POST y, sin ese origen, la
+ * bloquea en silencio (el botón "Permitir" parece no hacer nada).
+ */
+function pageCsp(formTarget?: string): string {
+  let formAction = "'self'";
+  if (formTarget) {
+    try {
+      const origin = new URL(formTarget).origin;
+      if (origin !== "null") formAction += ` ${origin}`;
+    } catch {
+      // URL inválida: se queda solo 'self'.
+    }
+  }
+  return `default-src 'none'; style-src 'unsafe-inline'; form-action ${formAction}; base-uri 'none'; frame-ancestors 'none'`;
+}
 
 function sendJson(res: ServerResponse, status: number, body: unknown, extra: Record<string, string> = {}): void {
   res
@@ -140,12 +156,12 @@ function sendOAuthError(res: ServerResponse, status: number, error: string, desc
   sendJson(res, status, description ? { error, error_description: description } : { error }, extra);
 }
 
-function sendPage(res: ServerResponse, status: number, html: string): void {
+function sendPage(res: ServerResponse, status: number, html: string, formTarget?: string): void {
   res
     .writeHead(status, {
       ...COMMON_HEADERS,
       "Content-Type": "text/html; charset=utf-8",
-      "Content-Security-Policy": PAGE_CSP,
+      "Content-Security-Policy": pageCsp(formTarget),
       "X-Frame-Options": "DENY",
     })
     .end(html);
@@ -483,7 +499,7 @@ export class OAuthServer {
       else sendPage(res, 400, renderErrorPage(parsed.page));
       return;
     }
-    sendPage(res, 200, renderLoginPage({ params, clientName: parsed.client.clientName, redirectUri: parsed.value.redirectUri, resource: parsed.value.resource }));
+    sendPage(res, 200, renderLoginPage({ params, clientName: parsed.client.clientName, redirectUri: parsed.value.redirectUri, resource: parsed.value.resource }), parsed.value.redirectUri);
   }
 
   private isLockedOut(ip: string): boolean {
@@ -533,14 +549,14 @@ export class OAuthServer {
     const ip = clientIp ?? "desconocida";
     if (this.isLockedOut(ip)) {
       sendPage(res, 429, renderLoginPage({ params: form, clientName: client.clientName, redirectUri: value.redirectUri, resource: value.resource,
-        error: "Demasiados intentos fallidos. Espere 15 minutos." }));
+        error: "Demasiados intentos fallidos. Espere 15 minutos." }), value.redirectUri);
       return;
     }
     if (!this.credentialsOk(form.get("username") ?? "", form.get("password") ?? "")) {
       this.registerFail(ip);
       // 401: lo registra el log del proxy y fail2ban puede banear la IP (ver deploy/npm/fail2ban).
       sendPage(res, 401, renderLoginPage({ params: form, clientName: client.clientName, redirectUri: value.redirectUri, resource: value.resource,
-        error: "Usuario o contraseña incorrectos." }));
+        error: "Usuario o contraseña incorrectos." }), value.redirectUri);
       return;
     }
     this.loginFails.delete(ip);
