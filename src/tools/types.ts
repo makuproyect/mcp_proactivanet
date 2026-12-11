@@ -25,6 +25,14 @@ export interface ToolParameter {
   required: boolean;
   /** Solo para parámetros de tipo array en query: el swagger usa CSV (collectionFormat "csv"). */
   collectionFormat?: "csv";
+  /**
+   * Tratamiento especial al montar la petición:
+   * - "customFieldFilters": lista [{customFieldId, by, filter}] que se expande a los parámetros
+   *   de query cf.<customFieldId>.value / cf.<customFieldId>.view.
+   * - "file": fichero en base64 (parte multipart); su nombre lo da el parámetro con role "fileName".
+   * - "fileName": nombre del fichero de la parte "file" (no se envía como campo propio).
+   */
+  role?: "customFieldFilters" | "file" | "fileName";
 }
 
 export interface ToolDefinition {

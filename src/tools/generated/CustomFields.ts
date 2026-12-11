@@ -25,17 +25,17 @@ export const CustomFieldsTools: ToolDefinition[] = [
           "type": "string"
         },
         "Sort": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Inactive": {
           "type": "boolean"
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
-        "sort": {
+        "q_sort": {
           "type": "string",
           "description": "Ordenar campos (En la API: \"$sort\")"
         },
@@ -104,7 +104,7 @@ export const CustomFieldsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "sort",
+        "name": "q_sort",
         "in": "query",
         "required": false,
         "apiName": "$sort"
@@ -146,7 +146,8 @@ export const CustomFieldsTools: ToolDefinition[] = [
           "description": "Id del campo personalizado"
         },
         "body": {
-          "$ref": "#/$defs/Models.CustomFieldValueConfigDTO"
+          "$ref": "#/$defs/Models.CustomFieldValueConfigDTO",
+          "description": "Datos del valor del campo personalizado"
         }
       },
       "required": [
@@ -160,7 +161,9 @@ export const CustomFieldsTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 4000,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -178,7 +181,8 @@ export const CustomFieldsTools: ToolDefinition[] = [
           },
           "required": [
             "Name"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -279,7 +283,8 @@ export const CustomFieldsTools: ToolDefinition[] = [
           "description": "Id del valor del campo personalizado"
         },
         "body": {
-          "$ref": "#/$defs/Models.CustomFieldValueConfigUpdateDTO"
+          "$ref": "#/$defs/Models.CustomFieldValueConfigUpdateDTO",
+          "description": "Datos del valor del campo personalizado"
         }
       },
       "required": [
@@ -294,7 +299,9 @@ export const CustomFieldsTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 4000,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -309,7 +316,8 @@ export const CustomFieldsTools: ToolDefinition[] = [
               "type": "boolean",
               "description": "Inactivo"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -352,7 +360,8 @@ export const CustomFieldsTools: ToolDefinition[] = [
           "description": "Id del valor del campo personalizado"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el valor del campo personalizado"
         }
       },
       "required": [
@@ -597,8 +606,8 @@ export const CustomFieldsTools: ToolDefinition[] = [
           "uniqueItems": true
         },
         "Sort": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Required": {
           "type": "boolean"
@@ -611,9 +620,9 @@ export const CustomFieldsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
-        "sort": {
+        "q_sort": {
           "type": "string",
           "description": "Ordenar campos (En la API: \"$sort\")"
         },
@@ -713,7 +722,7 @@ export const CustomFieldsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "sort",
+        "name": "q_sort",
         "in": "query",
         "required": false,
         "apiName": "$sort"

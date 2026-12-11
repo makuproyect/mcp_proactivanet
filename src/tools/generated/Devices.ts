@@ -26,18 +26,18 @@ export const DevicesTools: ToolDefinition[] = [
         },
         "PanClasifications_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Path": {
           "type": "string"
         },
         "PawSvcAuthGroups_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -156,7 +156,8 @@ export const DevicesTools: ToolDefinition[] = [
           "description": "Id del dispositivo"
         },
         "body": {
-          "$ref": "#/$defs/Models.RelatedHardwareClassificationDTO"
+          "$ref": "#/$defs/Models.RelatedHardwareClassificationDTO",
+          "description": "Id de la clasificación a añadir al dispositivo"
         }
       },
       "required": [
@@ -176,7 +177,8 @@ export const DevicesTools: ToolDefinition[] = [
           },
           "required": [
             "PanClasifications_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -265,7 +267,7 @@ export const DevicesTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -384,7 +386,8 @@ export const DevicesTools: ToolDefinition[] = [
           "description": "Id del dispositivo"
         },
         "body": {
-          "$ref": "#/$defs/Models.DeviceNetworkConnectionDTO"
+          "$ref": "#/$defs/Models.DeviceNetworkConnectionDTO",
+          "description": "Datos de la conexión de red a añadir al dispositivo"
         }
       },
       "required": [
@@ -398,19 +401,27 @@ export const DevicesTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 128,
+              "minLength": 0
             },
             "IP": {
               "type": "string",
-              "description": "IP"
+              "description": "IP",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Mask": {
               "type": "string",
-              "description": "Máscara red / CIDR"
+              "description": "Máscara red / CIDR",
+              "maxLength": 128,
+              "minLength": 0
             },
             "MAC": {
               "type": "string",
-              "description": "MAC"
+              "description": "MAC",
+              "maxLength": 128,
+              "minLength": 0
             },
             "DHCP": {
               "type": "boolean",
@@ -420,7 +431,8 @@ export const DevicesTools: ToolDefinition[] = [
           "required": [
             "Name",
             "IP"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -522,7 +534,8 @@ export const DevicesTools: ToolDefinition[] = [
           "description": "Id de la conexión de red a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.DeviceNetworkConnectionDTO"
+          "$ref": "#/$defs/Models.DeviceNetworkConnectionDTO",
+          "description": "Nuevos datos de la conexión de red"
         }
       },
       "required": [
@@ -537,19 +550,27 @@ export const DevicesTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 128,
+              "minLength": 0
             },
             "IP": {
               "type": "string",
-              "description": "IP"
+              "description": "IP",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Mask": {
               "type": "string",
-              "description": "Máscara red / CIDR"
+              "description": "Máscara red / CIDR",
+              "maxLength": 128,
+              "minLength": 0
             },
             "MAC": {
               "type": "string",
-              "description": "MAC"
+              "description": "MAC",
+              "maxLength": 128,
+              "minLength": 0
             },
             "DHCP": {
               "type": "boolean",
@@ -559,7 +580,8 @@ export const DevicesTools: ToolDefinition[] = [
           "required": [
             "Name",
             "IP"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -602,7 +624,8 @@ export const DevicesTools: ToolDefinition[] = [
           "description": "Id de la conexión de red a modificar"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre la conexión de red"
         }
       },
       "required": [
@@ -746,22 +769,22 @@ export const DevicesTools: ToolDefinition[] = [
         },
         "ServerDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "UserName": {
           "type": "string"
         },
         "PanUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanDevices_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -894,18 +917,18 @@ export const DevicesTools: ToolDefinition[] = [
         },
         "PanElements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Description": {
           "type": "string"
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Path": {
           "type": "string"
@@ -915,7 +938,7 @@ export const DevicesTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1044,6 +1067,11 @@ export const DevicesTools: ToolDefinition[] = [
           "description": "Upload file (contenido en base64)",
           "contentEncoding": "base64"
         },
+        "FileData_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nombre del fichero de FileData, con extensión (p. ej. \"informe.pdf\")."
+        },
         "FormData": {
           "$ref": "#/$defs/Models.InventoryEntityAttachmentDTO"
         }
@@ -1051,6 +1079,7 @@ export const DevicesTools: ToolDefinition[] = [
       "required": [
         "entity_id",
         "FileData",
+        "FileData_name",
         "FormData"
       ],
       "additionalProperties": false,
@@ -1065,12 +1094,15 @@ export const DevicesTools: ToolDefinition[] = [
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             }
           },
           "required": [
             "PawSvcAuthUsers_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1083,7 +1115,15 @@ export const DevicesTools: ToolDefinition[] = [
       {
         "name": "FileData",
         "in": "formData",
-        "required": true
+        "required": true,
+        "role": "file"
+      },
+      {
+        "name": "FileData_name",
+        "in": "formData",
+        "required": true,
+        "role": "fileName",
+        "apiName": "FileData"
       },
       {
         "name": "FormData",
@@ -1214,11 +1254,11 @@ export const DevicesTools: ToolDefinition[] = [
         },
         "Elements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "CustomField_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Value": {
           "type": "string"
@@ -1228,7 +1268,7 @@ export const DevicesTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1362,13 +1402,13 @@ export const DevicesTools: ToolDefinition[] = [
               "description": "Id del campo personalizado"
             },
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
           },
           "required": [
             "CustomField_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1415,7 +1455,59 @@ export const DevicesTools: ToolDefinition[] = [
       "$defs": {
         "KeyValuePair_Guid_PatchDocumentJSON_": {
           "type": "object",
-          "properties": {}
+          "description": "Un campo personalizado y sus operaciones. Ejemplo: {\"Key\":\"<CustomField_id>\",\"Value\":{\"operations\":[{\"op\":\"replace\",\"path\":\"/Value\",\"value\":\"10\"}]}}.",
+          "properties": {
+            "Key": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado (CustomField_id en GET /{id}/customFields)."
+            },
+            "Value": {
+              "type": "object",
+              "description": "Operaciones a aplicar (estilo JSON Patch). Ejemplo: {\"operations\":[{\"op\":\"replace\",\"path\":\"/EndDate\",\"value\":\"2027-12-31T00:00:00\"},{\"op\":\"replace\",\"path\":\"/Description\",\"value\":\"Texto nuevo\"}]}. Los nombres de propiedad son los del modelo que devuelve el GET del mismo recurso.",
+              "properties": {
+                "operations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "enum": [
+                          "add",
+                          "remove",
+                          "replace"
+                        ],
+                        "description": "replace: cambia el valor; add: añade; remove: borra (sin value)."
+                      },
+                      "path": {
+                        "type": "string",
+                        "description": "Propiedad a modificar, con barra inicial: \"/EndDate\", \"/Title\", \"/Status_id\"."
+                      },
+                      "value": {
+                        "description": "Nuevo valor: texto, número, booleano, fecha ISO 8601 o id (uuid). Se omite con remove."
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "operations"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "Key",
+            "Value"
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1516,7 +1608,8 @@ export const DevicesTools: ToolDefinition[] = [
           "description": "Id del campo personalizado a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO",
+          "description": "Nuevo valor del campo personalizado"
         }
       },
       "required": [
@@ -1530,10 +1623,10 @@ export const DevicesTools: ToolDefinition[] = [
           "type": "object",
           "properties": {
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -1576,7 +1669,8 @@ export const DevicesTools: ToolDefinition[] = [
           "description": "Id del campo personalizado"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Operación a realizar sobre el campo personalizado"
         }
       },
       "required": [
@@ -1743,7 +1837,8 @@ export const DevicesTools: ToolDefinition[] = [
           "description": "Id del dispositivo a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.DeviceUpdateDTO"
+          "$ref": "#/$defs/Models.DeviceUpdateDTO",
+          "description": "Nuevos datos del dispositivo"
         }
       },
       "required": [
@@ -1757,15 +1852,21 @@ export const DevicesTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             },
             "Serial": {
               "type": "string",
-              "description": "Nº de serie"
+              "description": "Nº de serie",
+              "maxLength": 128,
+              "minLength": 0
             },
             "PanDeviceTypes_id": {
               "type": "string",
@@ -1788,11 +1889,15 @@ export const DevicesTools: ToolDefinition[] = [
             },
             "Label": {
               "type": "string",
-              "description": "Etiqueta"
+              "description": "Etiqueta",
+              "maxLength": 50,
+              "minLength": 0
             },
             "Notes": {
               "type": "string",
-              "description": "Nota"
+              "description": "Nota",
+              "maxLength": 512,
+              "minLength": 0
             },
             "AssociatedTo": {
               "type": "string",
@@ -1835,7 +1940,8 @@ export const DevicesTools: ToolDefinition[] = [
           },
           "required": [
             "Name"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1868,7 +1974,8 @@ export const DevicesTools: ToolDefinition[] = [
           "description": "Id del dispositivo"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el dispositivo"
         }
       },
       "required": [
@@ -1985,7 +2092,7 @@ export const DevicesTools: ToolDefinition[] = [
         },
         "PanHardwareStatus_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "StatusName": {
           "type": "string"
@@ -2011,7 +2118,7 @@ export const DevicesTools: ToolDefinition[] = [
         },
         "ElementAssociated_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "ElementAssociated": {
           "type": "string"
@@ -2024,21 +2131,21 @@ export const DevicesTools: ToolDefinition[] = [
         },
         "PanLocations_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "LocationPath": {
           "type": "string"
         },
         "PanDeviceTypes_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Type": {
           "type": "string"
         },
         "PanDeviceModels_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "DeviceModel": {
           "type": "string"
@@ -2077,40 +2184,40 @@ export const DevicesTools: ToolDefinition[] = [
         },
         "ServerDateDetected": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "ServerLastAuditDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "LastEventDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "AssociatedCI": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "AssociatedCIName": {
           "type": "string"
         },
         "PadSuppliers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadSuppliersName": {
           "type": "string"
         },
         "PadContracts_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadContractsName": {
           "type": "string"
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -2387,7 +2494,8 @@ export const DevicesTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.DevicePostDTO"
+          "$ref": "#/$defs/Models.DevicePostDTO",
+          "description": "Datos del dispositivo"
         }
       },
       "required": [
@@ -2400,15 +2508,21 @@ export const DevicesTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             },
             "Serial": {
               "type": "string",
-              "description": "Nº de serie"
+              "description": "Nº de serie",
+              "maxLength": 128,
+              "minLength": 0
             },
             "PanDeviceTypes_id": {
               "type": "string",
@@ -2427,11 +2541,15 @@ export const DevicesTools: ToolDefinition[] = [
             },
             "Label": {
               "type": "string",
-              "description": "Etiqueta"
+              "description": "Etiqueta",
+              "maxLength": 50,
+              "minLength": 0
             },
             "Notes": {
               "type": "string",
-              "description": "Nota"
+              "description": "Nota",
+              "maxLength": 512,
+              "minLength": 0
             },
             "AssociatedTo": {
               "type": "string",
@@ -2475,7 +2593,8 @@ export const DevicesTools: ToolDefinition[] = [
           "required": [
             "Name",
             "PanDeviceTypes_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

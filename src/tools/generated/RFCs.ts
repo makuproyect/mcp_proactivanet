@@ -20,7 +20,7 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "Element_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Type": {
           "type": "array",
@@ -48,15 +48,15 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "RelationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -189,15 +189,15 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "RelationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -322,7 +322,8 @@ export const RFCsTools: ToolDefinition[] = [
           "description": "Id del RFC"
         },
         "body": {
-          "$ref": "#/$defs/Models.ChangeSubStatusRFCDTO"
+          "$ref": "#/$defs/Models.ChangeSubStatusRFCDTO",
+          "description": "Datos del cambio de subestado del RFC"
         }
       },
       "required": [
@@ -345,7 +346,8 @@ export const RFCsTools: ToolDefinition[] = [
               "format": "uuid",
               "description": "Id Subestado"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -378,7 +380,8 @@ export const RFCsTools: ToolDefinition[] = [
           "description": "Id del RFC"
         },
         "body": {
-          "$ref": "#/$defs/Models.RejectRFCDTO"
+          "$ref": "#/$defs/Models.RejectRFCDTO",
+          "description": "Datos del rechazo"
         }
       },
       "required": [
@@ -398,7 +401,8 @@ export const RFCsTools: ToolDefinition[] = [
           },
           "required": [
             "PawSvcAuthUsers_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -431,7 +435,8 @@ export const RFCsTools: ToolDefinition[] = [
           "description": "Id del RFC"
         },
         "body": {
-          "$ref": "#/$defs/Models.EscaleRFCDTO"
+          "$ref": "#/$defs/Models.EscaleRFCDTO",
+          "description": "Datos del escalado"
         }
       },
       "required": [
@@ -461,7 +466,8 @@ export const RFCsTools: ToolDefinition[] = [
           },
           "required": [
             "Signer_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -494,7 +500,8 @@ export const RFCsTools: ToolDefinition[] = [
           "description": "Id del RFC"
         },
         "body": {
-          "$ref": "#/$defs/Models.InvestigateRFCDTO"
+          "$ref": "#/$defs/Models.InvestigateRFCDTO",
+          "description": "Datos de la investigación"
         }
       },
       "required": [
@@ -518,7 +525,8 @@ export const RFCsTools: ToolDefinition[] = [
           },
           "required": [
             "PawSvcAuthUsers_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -551,7 +559,8 @@ export const RFCsTools: ToolDefinition[] = [
           "description": "Id del RFC"
         },
         "body": {
-          "$ref": "#/$defs/Models.AuthorizeRFCDTO"
+          "$ref": "#/$defs/Models.AuthorizeRFCDTO",
+          "description": "Datos de la autorizacion"
         }
       },
       "required": [
@@ -589,7 +598,8 @@ export const RFCsTools: ToolDefinition[] = [
           "required": [
             "Authorize",
             "Type"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -622,7 +632,8 @@ export const RFCsTools: ToolDefinition[] = [
           "description": "Id del RFC"
         },
         "body": {
-          "$ref": "#/$defs/Models.PlanRFCDTO"
+          "$ref": "#/$defs/Models.PlanRFCDTO",
+          "description": "Datos de la planificación"
         }
       },
       "required": [
@@ -637,17 +648,17 @@ export const RFCsTools: ToolDefinition[] = [
             "EstimatedStartDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha inicio estimada"
+              "description": "Fecha inicio estimada Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "EstimatedDeployDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha despliegue estimada"
+              "description": "Fecha despliegue estimada Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "EstimatedCloseDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha cierre estimada"
+              "description": "Fecha cierre estimada Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "PawSvcAuthUsers_id": {
               "type": "string",
@@ -661,7 +672,8 @@ export const RFCsTools: ToolDefinition[] = [
           },
           "required": [
             "PawSvcAuthUsers_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -694,7 +706,8 @@ export const RFCsTools: ToolDefinition[] = [
           "description": "Id del RFC"
         },
         "body": {
-          "$ref": "#/$defs/Models.ImplementRFCDTO"
+          "$ref": "#/$defs/Models.ImplementRFCDTO",
+          "description": "Datos de la implementación"
         }
       },
       "required": [
@@ -709,12 +722,12 @@ export const RFCsTools: ToolDefinition[] = [
             "RealStartDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha inicio real"
+              "description": "Fecha inicio real Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "RealDeployDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha despliegue real"
+              "description": "Fecha despliegue real Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "PawSvcAuthUsers_id": {
               "type": "string",
@@ -732,7 +745,8 @@ export const RFCsTools: ToolDefinition[] = [
           },
           "required": [
             "PawSvcAuthUsers_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -765,7 +779,8 @@ export const RFCsTools: ToolDefinition[] = [
           "description": "Id del RFC"
         },
         "body": {
-          "$ref": "#/$defs/Models.CloseRFCDTO"
+          "$ref": "#/$defs/Models.CloseRFCDTO",
+          "description": "Datos del cierre del RFC"
         }
       },
       "required": [
@@ -780,7 +795,7 @@ export const RFCsTools: ToolDefinition[] = [
             "RealCloseDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha cierre real"
+              "description": "Fecha cierre real Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "Resolution": {
               "type": "boolean",
@@ -811,7 +826,8 @@ export const RFCsTools: ToolDefinition[] = [
           "required": [
             "Resolution",
             "PawSvcAuthUsers_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -845,18 +861,18 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "PadRFCs_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Description": {
           "type": "string"
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Path": {
           "type": "string"
@@ -866,7 +882,7 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -995,6 +1011,11 @@ export const RFCsTools: ToolDefinition[] = [
           "description": "Upload file (contenido en base64)",
           "contentEncoding": "base64"
         },
+        "FileData_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nombre del fichero de FileData, con extensión (p. ej. \"informe.pdf\")."
+        },
         "FormData": {
           "$ref": "#/$defs/Models.RFCAttachmentDTO"
         }
@@ -1002,6 +1023,7 @@ export const RFCsTools: ToolDefinition[] = [
       "required": [
         "entity_id",
         "FileData",
+        "FileData_name",
         "FormData"
       ],
       "additionalProperties": false,
@@ -1016,9 +1038,12 @@ export const RFCsTools: ToolDefinition[] = [
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -1031,7 +1056,15 @@ export const RFCsTools: ToolDefinition[] = [
       {
         "name": "FileData",
         "in": "formData",
-        "required": true
+        "required": true,
+        "role": "file"
+      },
+      {
+        "name": "FileData_name",
+        "in": "formData",
+        "required": true,
+        "role": "fileName",
+        "apiName": "FileData"
       },
       {
         "name": "FormData",
@@ -1178,8 +1211,8 @@ export const RFCsTools: ToolDefinition[] = [
           "type": "string"
         },
         "Sort": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "AppliesTo": {
           "type": "array",
@@ -1194,52 +1227,52 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthGroups_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "EstimatedHours": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "RealHours": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "StartDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "EndDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Comments": {
           "type": "string"
         },
         "PadRFCsMilestonesStatus_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idSigner": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "SignatureDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "PadRFCs_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
-        "sort": {
+        "q_sort": {
           "type": "string",
           "description": "Ordenar campos (En la API: \"$sort\")"
         },
@@ -1382,7 +1415,7 @@ export const RFCsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "sort",
+        "name": "q_sort",
         "in": "query",
         "required": false,
         "apiName": "$sort"
@@ -1500,38 +1533,38 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "PadRFCs_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadRFCsMilestones_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Text": {
           "type": "string"
         },
         "AnnotationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "DedicatedHours": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "OtherExpenses": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1668,7 +1701,8 @@ export const RFCsTools: ToolDefinition[] = [
           "description": "Id del RFC"
         },
         "body": {
-          "$ref": "#/$defs/Models.RFCAnnotationDTO"
+          "$ref": "#/$defs/Models.RFCAnnotationDTO",
+          "description": "Datos de la anotación"
         }
       },
       "required": [
@@ -1705,7 +1739,7 @@ export const RFCsTools: ToolDefinition[] = [
             "AnnotationDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha de la anotación"
+              "description": "Fecha de la anotación Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "Hours": {
               "type": "integer",
@@ -1715,7 +1749,9 @@ export const RFCsTools: ToolDefinition[] = [
             "Minutes": {
               "type": "integer",
               "format": "int32",
-              "description": "Minutos"
+              "description": "Minutos",
+              "minimum": 0,
+              "maximum": 59
             },
             "Expenses": {
               "type": "number",
@@ -1727,7 +1763,8 @@ export const RFCsTools: ToolDefinition[] = [
             "Type",
             "Author_id",
             "Text"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1828,11 +1865,11 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "Elements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "CustomField_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Value": {
           "type": "string"
@@ -1842,7 +1879,7 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1976,13 +2013,13 @@ export const RFCsTools: ToolDefinition[] = [
               "description": "Id del campo personalizado"
             },
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
           },
           "required": [
             "CustomField_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -2029,7 +2066,59 @@ export const RFCsTools: ToolDefinition[] = [
       "$defs": {
         "KeyValuePair_Guid_PatchDocumentJSON_": {
           "type": "object",
-          "properties": {}
+          "description": "Un campo personalizado y sus operaciones. Ejemplo: {\"Key\":\"<CustomField_id>\",\"Value\":{\"operations\":[{\"op\":\"replace\",\"path\":\"/Value\",\"value\":\"10\"}]}}.",
+          "properties": {
+            "Key": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado (CustomField_id en GET /{id}/customFields)."
+            },
+            "Value": {
+              "type": "object",
+              "description": "Operaciones a aplicar (estilo JSON Patch). Ejemplo: {\"operations\":[{\"op\":\"replace\",\"path\":\"/EndDate\",\"value\":\"2027-12-31T00:00:00\"},{\"op\":\"replace\",\"path\":\"/Description\",\"value\":\"Texto nuevo\"}]}. Los nombres de propiedad son los del modelo que devuelve el GET del mismo recurso.",
+              "properties": {
+                "operations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "enum": [
+                          "add",
+                          "remove",
+                          "replace"
+                        ],
+                        "description": "replace: cambia el valor; add: añade; remove: borra (sin value)."
+                      },
+                      "path": {
+                        "type": "string",
+                        "description": "Propiedad a modificar, con barra inicial: \"/EndDate\", \"/Title\", \"/Status_id\"."
+                      },
+                      "value": {
+                        "description": "Nuevo valor: texto, número, booleano, fecha ISO 8601 o id (uuid). Se omite con remove."
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "operations"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "Key",
+            "Value"
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -2130,7 +2219,8 @@ export const RFCsTools: ToolDefinition[] = [
           "description": "Id del campo personalizado a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO",
+          "description": "Nuevo valor del campo personalizado"
         }
       },
       "required": [
@@ -2144,10 +2234,10 @@ export const RFCsTools: ToolDefinition[] = [
           "type": "object",
           "properties": {
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -2190,7 +2280,8 @@ export const RFCsTools: ToolDefinition[] = [
           "description": "Id del campo personalizado"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Operación a realizar sobre el campo personalizado"
         }
       },
       "required": [
@@ -2358,7 +2449,8 @@ export const RFCsTools: ToolDefinition[] = [
           "description": "Id del RFC a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.UpdateRFCDTO"
+          "$ref": "#/$defs/Models.UpdateRFCDTO",
+          "description": "Nuevos datos del RFC"
         }
       },
       "required": [
@@ -2381,7 +2473,8 @@ export const RFCsTools: ToolDefinition[] = [
               "format": "uuid",
               "description": "Id Subestado"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -2414,7 +2507,8 @@ export const RFCsTools: ToolDefinition[] = [
           "description": "Id del RFC a modificar"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el RFC"
         }
       },
       "required": [
@@ -2513,11 +2607,11 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "DateLastModified": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Description": {
           "type": "string"
@@ -2527,66 +2621,66 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "PadSources_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idCreator": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idLastModified": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanUsers_idSource": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadStatus_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Investigated": {
           "type": "boolean"
         },
         "PanLocations_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCustomers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadTypes_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadPortfolio_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCategories_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadImpacts_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadUrgencies_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadPriorities_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthGroups_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idResponsible": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "ApprovalStatus": {
           "type": "array",
@@ -2616,43 +2710,43 @@ export const RFCsTools: ToolDefinition[] = [
         },
         "ApprovalDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "PadRFCs_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCABs_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "EstimatedStartDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "EstimatedDeployDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "EstimatedCloseDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "RealStartDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "RealDeployDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "RealCloseDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -2936,7 +3030,8 @@ export const RFCsTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.RFCDTO"
+          "$ref": "#/$defs/Models.RFCDTO",
+          "description": "Datos del RFC"
         }
       },
       "required": [
@@ -2960,11 +3055,13 @@ export const RFCsTools: ToolDefinition[] = [
             "CreationDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha de creación"
+              "description": "Fecha de creación Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "Title": {
               "type": "string",
-              "description": "Título"
+              "description": "Título",
+              "maxLength": 256,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -3015,7 +3112,8 @@ export const RFCsTools: ToolDefinition[] = [
             "PadSources_id",
             "PawSvcAuthUsers_idCreator",
             "Title"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

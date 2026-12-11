@@ -35,7 +35,7 @@ export const TechniciansTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -154,7 +154,8 @@ export const TechniciansTools: ToolDefinition[] = [
           "description": "Id del técnico"
         },
         "body": {
-          "$ref": "#/$defs/Models.TechnicianGroupDTO"
+          "$ref": "#/$defs/Models.TechnicianGroupDTO",
+          "description": "Id del grupo a asignar"
         }
       },
       "required": [
@@ -174,7 +175,8 @@ export const TechniciansTools: ToolDefinition[] = [
           },
           "required": [
             "PawSvcAuthGroups_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -304,7 +306,8 @@ export const TechniciansTools: ToolDefinition[] = [
           "description": "Id del técnico a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.TechnicianUpdateDTO"
+          "$ref": "#/$defs/Models.TechnicianUpdateDTO",
+          "description": "Nuevos datos del técnico"
         }
       },
       "required": [
@@ -318,19 +321,27 @@ export const TechniciansTools: ToolDefinition[] = [
           "properties": {
             "Username": {
               "type": "string",
-              "description": "Nombre de usuario"
+              "description": "Nombre de usuario",
+              "maxLength": 256,
+              "minLength": 0
             },
             "FirstName": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 256,
+              "minLength": 0
             },
             "LastName": {
               "type": "string",
-              "description": "Apellido"
+              "description": "Apellido",
+              "maxLength": 256,
+              "minLength": 0
             },
             "DisplayName": {
               "type": "string",
-              "description": "Nombre completo"
+              "description": "Nombre completo",
+              "maxLength": 256,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -338,11 +349,16 @@ export const TechniciansTools: ToolDefinition[] = [
             },
             "Email": {
               "type": "string",
-              "description": "Email"
+              "description": "Email",
+              "maxLength": 256,
+              "minLength": 0,
+              "pattern": "^\\S+@\\S+$"
             },
             "Telephone": {
               "type": "string",
-              "description": "Teléfono"
+              "description": "Teléfono",
+              "maxLength": 256,
+              "minLength": 0
             },
             "External": {
               "type": "boolean",
@@ -352,7 +368,8 @@ export const TechniciansTools: ToolDefinition[] = [
               "type": "boolean",
               "description": "Inactivo"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -385,7 +402,8 @@ export const TechniciansTools: ToolDefinition[] = [
           "description": "Id del técnico a modificar"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el técnico"
         }
       },
       "required": [
@@ -488,7 +506,7 @@ export const TechniciansTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -619,7 +637,8 @@ export const TechniciansTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.TechnicianDTO"
+          "$ref": "#/$defs/Models.TechnicianDTO",
+          "description": "Datos del técnico"
         }
       },
       "required": [
@@ -632,19 +651,27 @@ export const TechniciansTools: ToolDefinition[] = [
           "properties": {
             "Username": {
               "type": "string",
-              "description": "Nombre de usuario"
+              "description": "Nombre de usuario",
+              "maxLength": 256,
+              "minLength": 0
             },
             "FirstName": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 256,
+              "minLength": 0
             },
             "LastName": {
               "type": "string",
-              "description": "Apellido"
+              "description": "Apellido",
+              "maxLength": 256,
+              "minLength": 0
             },
             "DisplayName": {
               "type": "string",
-              "description": "Nombre completo"
+              "description": "Nombre completo",
+              "maxLength": 256,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -652,11 +679,16 @@ export const TechniciansTools: ToolDefinition[] = [
             },
             "Email": {
               "type": "string",
-              "description": "Email"
+              "description": "Email",
+              "maxLength": 256,
+              "minLength": 0,
+              "pattern": "^\\S+@\\S+$"
             },
             "Telephone": {
               "type": "string",
-              "description": "Teléfono"
+              "description": "Teléfono",
+              "maxLength": 256,
+              "minLength": 0
             },
             "External": {
               "type": "boolean",
@@ -671,7 +703,8 @@ export const TechniciansTools: ToolDefinition[] = [
             "Username",
             "FirstName",
             "LastName"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

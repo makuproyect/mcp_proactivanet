@@ -20,18 +20,18 @@ export const CustomersTools: ToolDefinition[] = [
         },
         "PadCustomers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Description": {
           "type": "string"
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Path": {
           "type": "string"
@@ -41,7 +41,7 @@ export const CustomersTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -170,6 +170,11 @@ export const CustomersTools: ToolDefinition[] = [
           "description": "Upload file (contenido en base64)",
           "contentEncoding": "base64"
         },
+        "FileData_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nombre del fichero de FileData, con extensión (p. ej. \"informe.pdf\")."
+        },
         "FormData": {
           "$ref": "#/$defs/Models.CustomerAttachmentDTO"
         }
@@ -177,6 +182,7 @@ export const CustomersTools: ToolDefinition[] = [
       "required": [
         "entity_id",
         "FileData",
+        "FileData_name",
         "FormData"
       ],
       "additionalProperties": false,
@@ -191,12 +197,15 @@ export const CustomersTools: ToolDefinition[] = [
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             }
           },
           "required": [
             "PawSvcAuthUsers_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -209,7 +218,15 @@ export const CustomersTools: ToolDefinition[] = [
       {
         "name": "FileData",
         "in": "formData",
-        "required": true
+        "required": true,
+        "role": "file"
+      },
+      {
+        "name": "FileData_name",
+        "in": "formData",
+        "required": true,
+        "role": "fileName",
+        "apiName": "FileData"
       },
       {
         "name": "FormData",
@@ -340,7 +357,7 @@ export const CustomersTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -429,7 +446,8 @@ export const CustomersTools: ToolDefinition[] = [
           "description": "Id del cliente"
         },
         "body": {
-          "$ref": "#/$defs/Models.CustomerCalculationRuleDTO"
+          "$ref": "#/$defs/Models.CustomerCalculationRuleDTO",
+          "description": "Id del conjunto de reglas"
         }
       },
       "required": [
@@ -449,7 +467,8 @@ export const CustomersTools: ToolDefinition[] = [
           },
           "required": [
             "Id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -523,11 +542,11 @@ export const CustomersTools: ToolDefinition[] = [
         },
         "Elements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "CustomField_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Value": {
           "type": "string"
@@ -537,7 +556,7 @@ export const CustomersTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -671,13 +690,13 @@ export const CustomersTools: ToolDefinition[] = [
               "description": "Id del campo personalizado"
             },
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
           },
           "required": [
             "CustomField_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -724,7 +743,59 @@ export const CustomersTools: ToolDefinition[] = [
       "$defs": {
         "KeyValuePair_Guid_PatchDocumentJSON_": {
           "type": "object",
-          "properties": {}
+          "description": "Un campo personalizado y sus operaciones. Ejemplo: {\"Key\":\"<CustomField_id>\",\"Value\":{\"operations\":[{\"op\":\"replace\",\"path\":\"/Value\",\"value\":\"10\"}]}}.",
+          "properties": {
+            "Key": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado (CustomField_id en GET /{id}/customFields)."
+            },
+            "Value": {
+              "type": "object",
+              "description": "Operaciones a aplicar (estilo JSON Patch). Ejemplo: {\"operations\":[{\"op\":\"replace\",\"path\":\"/EndDate\",\"value\":\"2027-12-31T00:00:00\"},{\"op\":\"replace\",\"path\":\"/Description\",\"value\":\"Texto nuevo\"}]}. Los nombres de propiedad son los del modelo que devuelve el GET del mismo recurso.",
+              "properties": {
+                "operations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "enum": [
+                          "add",
+                          "remove",
+                          "replace"
+                        ],
+                        "description": "replace: cambia el valor; add: añade; remove: borra (sin value)."
+                      },
+                      "path": {
+                        "type": "string",
+                        "description": "Propiedad a modificar, con barra inicial: \"/EndDate\", \"/Title\", \"/Status_id\"."
+                      },
+                      "value": {
+                        "description": "Nuevo valor: texto, número, booleano, fecha ISO 8601 o id (uuid). Se omite con remove."
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "operations"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "Key",
+            "Value"
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -825,7 +896,8 @@ export const CustomersTools: ToolDefinition[] = [
           "description": "Id del campo personalizado a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO",
+          "description": "Nuevo valor del campo personalizado"
         }
       },
       "required": [
@@ -839,10 +911,10 @@ export const CustomersTools: ToolDefinition[] = [
           "type": "object",
           "properties": {
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -885,7 +957,8 @@ export const CustomersTools: ToolDefinition[] = [
           "description": "Id del campo personalizado"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Operación a realizar sobre el campo personalizado"
         }
       },
       "required": [
@@ -1028,7 +1101,8 @@ export const CustomersTools: ToolDefinition[] = [
           "description": "Id del cliente"
         },
         "body": {
-          "$ref": "#/$defs/Models.CustomerDTO"
+          "$ref": "#/$defs/Models.CustomerDTO",
+          "description": "Nuevos datos del cliente"
         }
       },
       "required": [
@@ -1042,23 +1116,33 @@ export const CustomersTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre del cliente"
+              "description": "Nombre del cliente",
+              "maxLength": 128,
+              "minLength": 0
             },
             "TradeName": {
               "type": "string",
-              "description": "Denominación comercial"
+              "description": "Denominación comercial",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 4000,
+              "minLength": 0
             },
             "CIF": {
               "type": "string",
-              "description": "CIF"
+              "description": "CIF",
+              "maxLength": 50,
+              "minLength": 0
             },
             "BusinessAddress": {
               "type": "string",
-              "description": "Dirección comercial"
+              "description": "Dirección comercial",
+              "maxLength": 512,
+              "minLength": 0
             },
             "Inactive": {
               "type": "boolean",
@@ -1082,7 +1166,8 @@ export const CustomersTools: ToolDefinition[] = [
           },
           "required": [
             "Name"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1115,7 +1200,8 @@ export const CustomersTools: ToolDefinition[] = [
           "description": "Id del cliente"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el cliente"
         }
       },
       "required": [
@@ -1209,19 +1295,19 @@ export const CustomersTools: ToolDefinition[] = [
         },
         "PadImpacts_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadPriorities_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadUrgencies_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1352,7 +1438,8 @@ export const CustomersTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.CustomerDTO"
+          "$ref": "#/$defs/Models.CustomerDTO",
+          "description": "Datos del cliente"
         }
       },
       "required": [
@@ -1365,23 +1452,33 @@ export const CustomersTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre del cliente"
+              "description": "Nombre del cliente",
+              "maxLength": 128,
+              "minLength": 0
             },
             "TradeName": {
               "type": "string",
-              "description": "Denominación comercial"
+              "description": "Denominación comercial",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 4000,
+              "minLength": 0
             },
             "CIF": {
               "type": "string",
-              "description": "CIF"
+              "description": "CIF",
+              "maxLength": 50,
+              "minLength": 0
             },
             "BusinessAddress": {
               "type": "string",
-              "description": "Dirección comercial"
+              "description": "Dirección comercial",
+              "maxLength": 512,
+              "minLength": 0
             },
             "Inactive": {
               "type": "boolean",
@@ -1405,7 +1502,8 @@ export const CustomersTools: ToolDefinition[] = [
           },
           "required": [
             "Name"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

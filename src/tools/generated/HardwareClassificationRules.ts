@@ -155,7 +155,7 @@ export const HardwareClassificationRulesTools: ToolDefinition[] = [
         },
         "PanClasifications_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Pattern": {
           "type": "string"
@@ -174,23 +174,23 @@ export const HardwareClassificationRulesTools: ToolDefinition[] = [
         },
         "PanLocations_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanOsFamily_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanComputerModels_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanSoftCategories_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanDeviceModels_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "ComputerType": {
           "type": "array",
@@ -205,7 +205,7 @@ export const HardwareClassificationRulesTools: ToolDefinition[] = [
         },
         "PanDeviceTypes_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "ActivePCs": {
           "type": "boolean"
@@ -215,7 +215,7 @@ export const HardwareClassificationRulesTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -397,7 +397,8 @@ export const HardwareClassificationRulesTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.HardwareClassificationRuleDTO"
+          "$ref": "#/$defs/Models.HardwareClassificationRuleDTO",
+          "description": "Datos de la regla de clasificación automática"
         }
       },
       "required": [
@@ -455,23 +456,33 @@ export const HardwareClassificationRulesTools: ToolDefinition[] = [
             },
             "Pattern": {
               "type": "string",
-              "description": "Patrón (criterios IP, DOMAIN, EXTRA, NAME)"
+              "description": "Patrón (criterios IP, DOMAIN, EXTRA, NAME)",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Initial_Ip": {
               "type": "string",
-              "description": "IP incial (criterio IP_RANGE)"
+              "description": "IP incial (criterio IP_RANGE)",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Final_Ip": {
               "type": "string",
-              "description": "IP Final (criterio IP_RANGE)"
+              "description": "IP Final (criterio IP_RANGE)",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Net_Ip": {
               "type": "string",
-              "description": "IP Red (criterio IP_NET)"
+              "description": "IP Red (criterio IP_NET)",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Net_Mask": {
               "type": "string",
-              "description": "Máscara de Red (criterio IP_NET)"
+              "description": "Máscara de Red (criterio IP_NET)",
+              "maxLength": 128,
+              "minLength": 0
             },
             "PanLocations_id": {
               "type": "string",
@@ -523,7 +534,8 @@ export const HardwareClassificationRulesTools: ToolDefinition[] = [
           "required": [
             "Type",
             "PanClasifications_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

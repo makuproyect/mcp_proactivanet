@@ -75,7 +75,8 @@ export const OSFamiliesTools: ToolDefinition[] = [
           "description": "Id de la familia de sistemas operativos"
         },
         "body": {
-          "$ref": "#/$defs/Models.OSFamilyUpdateDTO"
+          "$ref": "#/$defs/Models.OSFamilyUpdateDTO",
+          "description": "Nuevos datos de la familia de sistemas operativos"
         }
       },
       "required": [
@@ -89,11 +90,15 @@ export const OSFamiliesTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre del cliente"
+              "description": "Nombre del cliente",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
-              "description": "Denominación comercial"
+              "description": "Denominación comercial",
+              "maxLength": 512,
+              "minLength": 0
             },
             "Server": {
               "type": "boolean",
@@ -124,7 +129,8 @@ export const OSFamiliesTools: ToolDefinition[] = [
               "format": "uuid",
               "description": "Id Contrato"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -157,7 +163,8 @@ export const OSFamiliesTools: ToolDefinition[] = [
           "description": "Id de la familia de sistemas operativos"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el modelo de familia de sistema operativo"
         }
       },
       "required": [
@@ -260,21 +267,21 @@ export const OSFamiliesTools: ToolDefinition[] = [
         },
         "PadSuppliers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadSuppliersName": {
           "type": "string"
         },
         "PadContracts_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadContractsName": {
           "type": "string"
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -400,7 +407,8 @@ export const OSFamiliesTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.OSFamilyDTO"
+          "$ref": "#/$defs/Models.OSFamilyDTO",
+          "description": "Datos de la familia de sistemas operativos"
         }
       },
       "required": [
@@ -413,11 +421,15 @@ export const OSFamiliesTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre del cliente"
+              "description": "Nombre del cliente",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
-              "description": "Denominación comercial"
+              "description": "Denominación comercial",
+              "maxLength": 512,
+              "minLength": 0
             },
             "Server": {
               "type": "boolean",
@@ -452,7 +464,8 @@ export const OSFamiliesTools: ToolDefinition[] = [
           "required": [
             "Name",
             "Type"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

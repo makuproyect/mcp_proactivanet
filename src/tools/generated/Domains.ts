@@ -33,23 +33,23 @@ export const DomainsTools: ToolDefinition[] = [
         },
         "ClientLastCompleteAuditDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "ClientLastIncrementalAuditDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "ServerLastCompleteAuditDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "ServerLastIncrementalAuditDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -169,7 +169,8 @@ export const DomainsTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.DomainDTO"
+          "$ref": "#/$defs/Models.DomainDTO",
+          "description": "Datos del dominio a crear"
         }
       },
       "required": [
@@ -182,11 +183,15 @@ export const DomainsTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             },
             "Type": {
               "type": "string",
@@ -201,7 +206,8 @@ export const DomainsTools: ToolDefinition[] = [
           "required": [
             "Name",
             "Type"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

@@ -20,18 +20,18 @@ export const SDPackagesTools: ToolDefinition[] = [
         },
         "Package_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "ForceReinstall": {
           "type": "boolean"
         },
         "PanComputers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -139,18 +139,18 @@ export const SDPackagesTools: ToolDefinition[] = [
         },
         "Package_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "ForceReinstall": {
           "type": "boolean"
         },
         "PanComputers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -257,7 +257,8 @@ export const SDPackagesTools: ToolDefinition[] = [
           "description": "id del paquete de distribucion de software"
         },
         "body": {
-          "$ref": "#/$defs/Models.PackageCommandSdDTO"
+          "$ref": "#/$defs/Models.PackageCommandSdDTO",
+          "description": "datos del comando"
         }
       },
       "required": [
@@ -289,7 +290,8 @@ export const SDPackagesTools: ToolDefinition[] = [
           },
           "required": [
             "ForceReinstall"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -322,7 +324,8 @@ export const SDPackagesTools: ToolDefinition[] = [
           "description": "id del paquete de distribucion de software"
         },
         "body": {
-          "$ref": "#/$defs/Models.PackageCommandSdDTO"
+          "$ref": "#/$defs/Models.PackageCommandSdDTO",
+          "description": "datos del comando"
         }
       },
       "required": [
@@ -354,7 +357,8 @@ export const SDPackagesTools: ToolDefinition[] = [
           },
           "required": [
             "ForceReinstall"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -403,14 +407,14 @@ export const SDPackagesTools: ToolDefinition[] = [
         },
         "PanVendors_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Inactive": {
           "type": "boolean"
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",

@@ -74,7 +74,8 @@ export const DeviceModelsTools: ToolDefinition[] = [
           "description": "Id del modelo de dispositivo a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.DeviceModelDTO"
+          "$ref": "#/$defs/Models.DeviceModelDTO",
+          "description": "Nuevos datos del modelo de dispositivo"
         }
       },
       "required": [
@@ -88,11 +89,15 @@ export const DeviceModelsTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             },
             "PanVendors_id": {
               "type": "string",
@@ -106,7 +111,8 @@ export const DeviceModelsTools: ToolDefinition[] = [
           },
           "required": [
             "Name"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -139,7 +145,8 @@ export const DeviceModelsTools: ToolDefinition[] = [
           "description": "Id del modelo de dispositivo"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el modelo de dispositivo"
         }
       },
       "required": [
@@ -221,14 +228,14 @@ export const DeviceModelsTools: ToolDefinition[] = [
         },
         "PanDeviceTypes_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanDeviceTypesName": {
           "type": "string"
         },
         "PanVendors_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanVendorsName": {
           "type": "string"
@@ -238,7 +245,7 @@ export const DeviceModelsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -357,7 +364,8 @@ export const DeviceModelsTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.DeviceModelPostDTO"
+          "$ref": "#/$defs/Models.DeviceModelPostDTO",
+          "description": "Datos del modelo de dispositivo"
         }
       },
       "required": [
@@ -375,11 +383,15 @@ export const DeviceModelsTools: ToolDefinition[] = [
             },
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             },
             "PanVendors_id": {
               "type": "string",
@@ -394,7 +406,8 @@ export const DeviceModelsTools: ToolDefinition[] = [
           "required": [
             "PanDeviceTypes_id",
             "Name"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

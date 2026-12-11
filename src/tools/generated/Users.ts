@@ -34,14 +34,14 @@ export const UsersTools: ToolDefinition[] = [
         },
         "AssetId": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "AssetName": {
           "type": "string"
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -195,15 +195,15 @@ export const UsersTools: ToolDefinition[] = [
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "DateLastModified": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "LastModificationIncidentData": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Description": {
           "type": "string"
@@ -213,11 +213,11 @@ export const UsersTools: ToolDefinition[] = [
         },
         "PanUsers_idSource": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanUsers_idSourceBehalf": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "RequestedUserComments": {
           "type": "boolean"
@@ -235,74 +235,74 @@ export const UsersTools: ToolDefinition[] = [
         },
         "PawSvcAuthUsers_idCreator": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadSources_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCustomers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanLocations_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadTypes_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadPortfolio_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCategories_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadStatus_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadPriorities_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadUrgencies_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadImpacts_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCalendars_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthGroups_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idResponsible": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "EstimatedDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "ResolutionDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Solution": {
           "type": "string"
         },
         "PadWorkFlows_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "IncidentAnalysis": {
           "type": "string"
@@ -328,16 +328,16 @@ export const UsersTools: ToolDefinition[] = [
           "type": "boolean"
         },
         "DedicatedHoursTotal": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "TotalCost": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -667,8 +667,8 @@ export const UsersTools: ToolDefinition[] = [
           "type": "string"
         },
         "Sort": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "PublicInPortal": {
           "type": "boolean"
@@ -684,9 +684,9 @@ export const UsersTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
-        "sort": {
+        "q_sort": {
           "type": "string",
           "description": "Ordenar campos (En la API: \"$sort\")"
         },
@@ -779,7 +779,7 @@ export const UsersTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "sort",
+        "name": "q_sort",
         "in": "query",
         "required": false,
         "apiName": "$sort"
@@ -852,26 +852,26 @@ export const UsersTools: ToolDefinition[] = [
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCategories_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCategoriesPath": {
           "type": "string"
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "LastModifiedDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "AccessDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "favorite": {
           "type": "boolean"
@@ -880,19 +880,19 @@ export const UsersTools: ToolDefinition[] = [
           "type": "boolean"
         },
         "rating": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "comments": {
           "type": "string"
         },
         "lastRatingDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1096,8 +1096,8 @@ export const UsersTools: ToolDefinition[] = [
           "type": "string"
         },
         "Sort": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "ShowInPortal": {
           "type": "boolean"
@@ -1125,9 +1125,9 @@ export const UsersTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
-        "sort": {
+        "q_sort": {
           "type": "string",
           "description": "Ordenar campos (En la API: \"$sort\")"
         },
@@ -1238,7 +1238,7 @@ export const UsersTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "sort",
+        "name": "q_sort",
         "in": "query",
         "required": false,
         "apiName": "$sort"
@@ -1319,11 +1319,11 @@ export const UsersTools: ToolDefinition[] = [
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "DateLastModified": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Description": {
           "type": "string"
@@ -1333,66 +1333,66 @@ export const UsersTools: ToolDefinition[] = [
         },
         "PadSources_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idCreator": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idLastModified": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanUsers_idSource": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadStatus_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Investigated": {
           "type": "boolean"
         },
         "PanLocations_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCustomers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadTypes_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadPortfolio_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCategories_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadImpacts_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadUrgencies_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadPriorities_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthGroups_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idResponsible": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "ApprovalStatus": {
           "type": "array",
@@ -1422,43 +1422,43 @@ export const UsersTools: ToolDefinition[] = [
         },
         "ApprovalDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "PadRFCs_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCABs_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "EstimatedStartDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "EstimatedDeployDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "EstimatedCloseDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "RealStartDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "RealDeployDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "RealCloseDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1847,11 +1847,11 @@ export const UsersTools: ToolDefinition[] = [
         },
         "Elements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "CustomField_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Value": {
           "type": "string"
@@ -1861,7 +1861,7 @@ export const UsersTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1995,13 +1995,13 @@ export const UsersTools: ToolDefinition[] = [
               "description": "Id del campo personalizado"
             },
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
           },
           "required": [
             "CustomField_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -2048,7 +2048,59 @@ export const UsersTools: ToolDefinition[] = [
       "$defs": {
         "KeyValuePair_Guid_PatchDocumentJSON_": {
           "type": "object",
-          "properties": {}
+          "description": "Un campo personalizado y sus operaciones. Ejemplo: {\"Key\":\"<CustomField_id>\",\"Value\":{\"operations\":[{\"op\":\"replace\",\"path\":\"/Value\",\"value\":\"10\"}]}}.",
+          "properties": {
+            "Key": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado (CustomField_id en GET /{id}/customFields)."
+            },
+            "Value": {
+              "type": "object",
+              "description": "Operaciones a aplicar (estilo JSON Patch). Ejemplo: {\"operations\":[{\"op\":\"replace\",\"path\":\"/EndDate\",\"value\":\"2027-12-31T00:00:00\"},{\"op\":\"replace\",\"path\":\"/Description\",\"value\":\"Texto nuevo\"}]}. Los nombres de propiedad son los del modelo que devuelve el GET del mismo recurso.",
+              "properties": {
+                "operations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "enum": [
+                          "add",
+                          "remove",
+                          "replace"
+                        ],
+                        "description": "replace: cambia el valor; add: añade; remove: borra (sin value)."
+                      },
+                      "path": {
+                        "type": "string",
+                        "description": "Propiedad a modificar, con barra inicial: \"/EndDate\", \"/Title\", \"/Status_id\"."
+                      },
+                      "value": {
+                        "description": "Nuevo valor: texto, número, booleano, fecha ISO 8601 o id (uuid). Se omite con remove."
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "operations"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "Key",
+            "Value"
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -2149,7 +2201,8 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Id del campo personalizado a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO",
+          "description": "Nuevo valor del campo personalizado"
         }
       },
       "required": [
@@ -2163,10 +2216,10 @@ export const UsersTools: ToolDefinition[] = [
           "type": "object",
           "properties": {
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -2209,7 +2262,8 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Id del campo personalizado"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Operación a realizar sobre el campo personalizado"
         }
       },
       "required": [
@@ -2361,7 +2415,8 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Id del usuario a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.UpdateUserDTO"
+          "$ref": "#/$defs/Models.UpdateUserDTO",
+          "description": "Nuevos datos del usuario"
         }
       },
       "required": [
@@ -2375,15 +2430,21 @@ export const UsersTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 128,
+              "minLength": 0
             },
             "SurName": {
               "type": "string",
-              "description": "Apellido"
+              "description": "Apellido",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Username": {
               "type": "string",
-              "description": "Nombre de usuario"
+              "description": "Nombre de usuario",
+              "maxLength": 128,
+              "minLength": 0
             },
             "PanDomains_id": {
               "type": "string",
@@ -2397,31 +2458,45 @@ export const UsersTools: ToolDefinition[] = [
             },
             "DNI": {
               "type": "string",
-              "description": "DNI / Identificador"
+              "description": "DNI / Identificador",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Email": {
               "type": "string",
-              "description": "Email"
+              "description": "Email",
+              "maxLength": 1024,
+              "minLength": 0
             },
             "Telephone": {
               "type": "string",
-              "description": "Teléfono"
+              "description": "Teléfono",
+              "maxLength": 256,
+              "minLength": 0
             },
             "CorpMobile": {
               "type": "string",
-              "description": "Móvil corporativo"
+              "description": "Móvil corporativo",
+              "maxLength": 256,
+              "minLength": 0
             },
             "PersMobile": {
               "type": "string",
-              "description": "Móvil personal"
+              "description": "Móvil personal",
+              "maxLength": 256,
+              "minLength": 0
             },
             "CorpTelegramAccount": {
               "type": "string",
-              "description": "Id Telegram corporativo"
+              "description": "Id Telegram corporativo",
+              "maxLength": 256,
+              "minLength": 0
             },
             "PersTelegramAccount": {
               "type": "string",
-              "description": "Id Telegram personal"
+              "description": "Id Telegram personal",
+              "maxLength": 256,
+              "minLength": 0
             },
             "Inactive": {
               "type": "boolean",
@@ -2429,7 +2504,9 @@ export const UsersTools: ToolDefinition[] = [
             },
             "PreferredLanguage": {
               "type": "string",
-              "description": "Lenguaje preferido"
+              "description": "Lenguaje preferido",
+              "maxLength": 5,
+              "minLength": 0
             },
             "ManualLocation": {
               "type": "boolean",
@@ -2443,7 +2520,8 @@ export const UsersTools: ToolDefinition[] = [
           },
           "required": [
             "Username"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -2476,7 +2554,8 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Id del usuario"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el usuario"
         }
       },
       "required": [
@@ -2561,11 +2640,11 @@ export const UsersTools: ToolDefinition[] = [
         },
         "PanDomains_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCustomers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "DNI": {
           "type": "string"
@@ -2602,15 +2681,15 @@ export const UsersTools: ToolDefinition[] = [
         },
         "PanLocations_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanOUsAD_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -2795,7 +2874,8 @@ export const UsersTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.UserDTO"
+          "$ref": "#/$defs/Models.UserDTO",
+          "description": "Datos del usuario"
         }
       },
       "required": [
@@ -2808,15 +2888,21 @@ export const UsersTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 128,
+              "minLength": 0
             },
             "SurName": {
               "type": "string",
-              "description": "Apellidos"
+              "description": "Apellidos",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Username": {
               "type": "string",
-              "description": "Nombre de usuario"
+              "description": "Nombre de usuario",
+              "maxLength": 128,
+              "minLength": 0
             },
             "PanDomains_id": {
               "type": "string",
@@ -2830,31 +2916,45 @@ export const UsersTools: ToolDefinition[] = [
             },
             "DNI": {
               "type": "string",
-              "description": "DNI / Identificador"
+              "description": "DNI / Identificador",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Email": {
               "type": "string",
-              "description": "Email"
+              "description": "Email",
+              "maxLength": 1024,
+              "minLength": 0
             },
             "Telephone": {
               "type": "string",
-              "description": "Teléfono"
+              "description": "Teléfono",
+              "maxLength": 256,
+              "minLength": 0
             },
             "CorpMobile": {
               "type": "string",
-              "description": "Móvil corporativo"
+              "description": "Móvil corporativo",
+              "maxLength": 256,
+              "minLength": 0
             },
             "PersMobile": {
               "type": "string",
-              "description": "Móvil personal"
+              "description": "Móvil personal",
+              "maxLength": 256,
+              "minLength": 0
             },
             "CorpTelegramAccount": {
               "type": "string",
-              "description": "Id Telegram corporativo"
+              "description": "Id Telegram corporativo",
+              "maxLength": 256,
+              "minLength": 0
             },
             "PersTelegramAccount": {
               "type": "string",
-              "description": "Id Telegram personal"
+              "description": "Id Telegram personal",
+              "maxLength": 256,
+              "minLength": 0
             },
             "Inactive": {
               "type": "boolean",
@@ -2862,7 +2962,9 @@ export const UsersTools: ToolDefinition[] = [
             },
             "PreferredLanguage": {
               "type": "string",
-              "description": "Lenguaje preferido"
+              "description": "Lenguaje preferido",
+              "maxLength": 5,
+              "minLength": 0
             },
             "ManualLocation": {
               "type": "boolean",
@@ -2876,7 +2978,8 @@ export const UsersTools: ToolDefinition[] = [
           },
           "required": [
             "Username"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

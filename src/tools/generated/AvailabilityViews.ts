@@ -48,7 +48,7 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
         },
         "panCMDBCIs_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "panCMDBCIsName": {
           "type": "string"
@@ -58,7 +58,7 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -220,7 +220,7 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
         },
         "panCMDBCIs_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "panCMDBCIsName": {
           "type": "string"
@@ -230,7 +230,7 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -398,7 +398,7 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -525,27 +525,27 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
         },
         "startDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "endDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "totalHours": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "outMaintenanceHours": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "sinceUnavailabilityHours": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "sinceAvailabilityHours": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "padIncidentsCode": {
           "type": "string"
@@ -555,11 +555,11 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
         },
         "panAvailabilityViews_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -757,7 +757,8 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
           "description": "Id de la vista a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.ViewsDTO"
+          "$ref": "#/$defs/Models.ViewsDTO",
+          "description": "Nuevos datos de la vista"
         }
       },
       "required": [
@@ -771,11 +772,15 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre de la vista"
+              "description": "Nombre de la vista",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
-              "description": "Descripción de la vista"
+              "description": "Descripción de la vista",
+              "maxLength": 1024,
+              "minLength": 0
             },
             "Inactive": {
               "type": "boolean",
@@ -789,7 +794,8 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
                 "KO"
               ]
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -822,7 +828,8 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
           "description": "Id de la vista"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre la vista"
         }
       },
       "required": [
@@ -927,7 +934,7 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
         },
         "panCMDBCIs_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "panCMDBCIsName": {
           "type": "string"
@@ -937,7 +944,7 @@ export const AvailabilityViewsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",

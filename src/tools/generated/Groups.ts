@@ -47,7 +47,7 @@ export const GroupsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -190,7 +190,8 @@ export const GroupsTools: ToolDefinition[] = [
           "description": "Id del grupo"
         },
         "body": {
-          "$ref": "#/$defs/Models.GroupTechnicianDTO"
+          "$ref": "#/$defs/Models.GroupTechnicianDTO",
+          "description": "Id del técnico a asignar"
         }
       },
       "required": [
@@ -210,7 +211,8 @@ export const GroupsTools: ToolDefinition[] = [
           },
           "required": [
             "PawSvcAuthUsers_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -299,7 +301,7 @@ export const GroupsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -418,7 +420,8 @@ export const GroupsTools: ToolDefinition[] = [
           "description": "Id del grupo"
         },
         "body": {
-          "$ref": "#/$defs/Models.GroupRoleDTO"
+          "$ref": "#/$defs/Models.GroupRoleDTO",
+          "description": "Datos del rol a asignar"
         }
       },
       "required": [
@@ -438,7 +441,8 @@ export const GroupsTools: ToolDefinition[] = [
           },
           "required": [
             "PawSvcAuthRoles_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -564,7 +568,8 @@ export const GroupsTools: ToolDefinition[] = [
           "description": "Id del grupo a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.GroupUpdateDTO"
+          "$ref": "#/$defs/Models.GroupUpdateDTO",
+          "description": "Nuevos datos del grupo"
         }
       },
       "required": [
@@ -578,7 +583,9 @@ export const GroupsTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre de grupo"
+              "description": "Nombre de grupo",
+              "maxLength": 256,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -586,7 +593,10 @@ export const GroupsTools: ToolDefinition[] = [
             },
             "Email": {
               "type": "string",
-              "description": "Email"
+              "description": "Email",
+              "maxLength": 256,
+              "minLength": 0,
+              "pattern": "^\\S+@\\S+$"
             },
             "External": {
               "type": "boolean",
@@ -596,7 +606,8 @@ export const GroupsTools: ToolDefinition[] = [
               "type": "boolean",
               "description": "Inactivo"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -629,7 +640,8 @@ export const GroupsTools: ToolDefinition[] = [
           "description": "Id del grupo a modificar"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el grupo"
         }
       },
       "required": [
@@ -720,7 +732,7 @@ export const GroupsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -827,7 +839,8 @@ export const GroupsTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.GroupDTO"
+          "$ref": "#/$defs/Models.GroupDTO",
+          "description": "Datos del grupo"
         }
       },
       "required": [
@@ -840,7 +853,9 @@ export const GroupsTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre de grupo"
+              "description": "Nombre de grupo",
+              "maxLength": 256,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -848,7 +863,10 @@ export const GroupsTools: ToolDefinition[] = [
             },
             "Email": {
               "type": "string",
-              "description": "Email"
+              "description": "Email",
+              "maxLength": 256,
+              "minLength": 0,
+              "pattern": "^\\S+@\\S+$"
             },
             "External": {
               "type": "boolean",
@@ -861,7 +879,8 @@ export const GroupsTools: ToolDefinition[] = [
           },
           "required": [
             "Name"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

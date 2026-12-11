@@ -20,26 +20,26 @@ export const CIsTools: ToolDefinition[] = [
         },
         "PanCMDBCIs_idStraight": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanCMDBCIs_idReverse": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "RelationType": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Weight": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Comments": {
           "type": "string"
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -193,18 +193,23 @@ export const CIsTools: ToolDefinition[] = [
             "Weight": {
               "type": "integer",
               "format": "int32",
-              "description": "Peso de la relación (0-100)"
+              "description": "Peso de la relación (0-100)",
+              "minimum": 0,
+              "maximum": 100
             },
             "Comments": {
               "type": "string",
-              "description": "Comentario de la relación"
+              "description": "Comentario de la relación",
+              "maxLength": 1024,
+              "minLength": 0
             }
           },
           "required": [
             "PanCMDBCIs_idStraight",
             "PanCMDBCIs_idReverse",
             "RelationType"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -306,7 +311,8 @@ export const CIsTools: ToolDefinition[] = [
           "description": "Id de la relación del CI a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.CMDBRelationDTO"
+          "$ref": "#/$defs/Models.CMDBRelationDTO",
+          "description": "Nuevos datos de la relación del CI"
         }
       },
       "required": [
@@ -342,18 +348,23 @@ export const CIsTools: ToolDefinition[] = [
             "Weight": {
               "type": "integer",
               "format": "int32",
-              "description": "Peso de la relación (0-100)"
+              "description": "Peso de la relación (0-100)",
+              "minimum": 0,
+              "maximum": 100
             },
             "Comments": {
               "type": "string",
-              "description": "Comentario de la relación"
+              "description": "Comentario de la relación",
+              "maxLength": 1024,
+              "minLength": 0
             }
           },
           "required": [
             "PanCMDBCIs_idStraight",
             "PanCMDBCIs_idReverse",
             "RelationType"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -396,7 +407,8 @@ export const CIsTools: ToolDefinition[] = [
           "description": "Id de la relación del CI a modificar"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre la relación del CI"
         }
       },
       "required": [
@@ -505,7 +517,8 @@ export const CIsTools: ToolDefinition[] = [
               "format": "uuid",
               "description": "Id técnico que hace la petición"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -547,18 +560,18 @@ export const CIsTools: ToolDefinition[] = [
         },
         "PanElements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Description": {
           "type": "string"
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Path": {
           "type": "string"
@@ -568,7 +581,7 @@ export const CIsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -703,6 +716,11 @@ export const CIsTools: ToolDefinition[] = [
           "description": "Upload file (contenido en base64)",
           "contentEncoding": "base64"
         },
+        "FileData_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nombre del fichero de FileData, con extensión (p. ej. \"informe.pdf\")."
+        },
         "FormData": {
           "$ref": "#/$defs/Models.CIsAttachmentDTO"
         }
@@ -710,6 +728,7 @@ export const CIsTools: ToolDefinition[] = [
       "required": [
         "entity_id",
         "FileData",
+        "FileData_name",
         "FormData"
       ],
       "additionalProperties": false,
@@ -719,7 +738,9 @@ export const CIsTools: ToolDefinition[] = [
           "properties": {
             "FederatedCode": {
               "type": "string",
-              "description": "Código federado"
+              "description": "Código federado",
+              "maxLength": 128,
+              "minLength": 0
             },
             "PawSvcAuthUsers_id": {
               "type": "string",
@@ -728,12 +749,15 @@ export const CIsTools: ToolDefinition[] = [
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             }
           },
           "required": [
             "PawSvcAuthUsers_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -746,7 +770,15 @@ export const CIsTools: ToolDefinition[] = [
       {
         "name": "FileData",
         "in": "formData",
-        "required": true
+        "required": true,
+        "role": "file"
+      },
+      {
+        "name": "FileData_name",
+        "in": "formData",
+        "required": true,
+        "role": "fileName",
+        "apiName": "FileData"
       },
       {
         "name": "FormData",
@@ -877,7 +909,8 @@ export const CIsTools: ToolDefinition[] = [
           "description": "Id del CI a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.CIBaselineDTO"
+          "$ref": "#/$defs/Models.CIBaselineDTO",
+          "description": "Nuevos datos del CI"
         }
       },
       "required": [
@@ -905,7 +938,8 @@ export const CIsTools: ToolDefinition[] = [
           },
           "required": [
             "Type"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -939,11 +973,11 @@ export const CIsTools: ToolDefinition[] = [
         },
         "Elements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "CustomField_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Value": {
           "type": "string"
@@ -953,7 +987,7 @@ export const CIsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1087,13 +1121,13 @@ export const CIsTools: ToolDefinition[] = [
               "description": "Id del campo personalizado"
             },
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
           },
           "required": [
             "CustomField_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1140,7 +1174,59 @@ export const CIsTools: ToolDefinition[] = [
       "$defs": {
         "KeyValuePair_Guid_PatchDocumentJSON_": {
           "type": "object",
-          "properties": {}
+          "description": "Un campo personalizado y sus operaciones. Ejemplo: {\"Key\":\"<CustomField_id>\",\"Value\":{\"operations\":[{\"op\":\"replace\",\"path\":\"/Value\",\"value\":\"10\"}]}}.",
+          "properties": {
+            "Key": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado (CustomField_id en GET /{id}/customFields)."
+            },
+            "Value": {
+              "type": "object",
+              "description": "Operaciones a aplicar (estilo JSON Patch). Ejemplo: {\"operations\":[{\"op\":\"replace\",\"path\":\"/EndDate\",\"value\":\"2027-12-31T00:00:00\"},{\"op\":\"replace\",\"path\":\"/Description\",\"value\":\"Texto nuevo\"}]}. Los nombres de propiedad son los del modelo que devuelve el GET del mismo recurso.",
+              "properties": {
+                "operations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "enum": [
+                          "add",
+                          "remove",
+                          "replace"
+                        ],
+                        "description": "replace: cambia el valor; add: añade; remove: borra (sin value)."
+                      },
+                      "path": {
+                        "type": "string",
+                        "description": "Propiedad a modificar, con barra inicial: \"/EndDate\", \"/Title\", \"/Status_id\"."
+                      },
+                      "value": {
+                        "description": "Nuevo valor: texto, número, booleano, fecha ISO 8601 o id (uuid). Se omite con remove."
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "operations"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "Key",
+            "Value"
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1241,7 +1327,8 @@ export const CIsTools: ToolDefinition[] = [
           "description": "Id del campo personalizado a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO",
+          "description": "Nuevo valor del campo personalizado"
         }
       },
       "required": [
@@ -1255,10 +1342,10 @@ export const CIsTools: ToolDefinition[] = [
           "type": "object",
           "properties": {
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -1301,7 +1388,8 @@ export const CIsTools: ToolDefinition[] = [
           "description": "Id del campo personalizado"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Operación a realizar sobre el campo personalizado"
         }
       },
       "required": [
@@ -1453,7 +1541,8 @@ export const CIsTools: ToolDefinition[] = [
           "description": "Id del CI a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.CIDTO"
+          "$ref": "#/$defs/Models.CIDTO",
+          "description": "Nuevos datos del CI"
         }
       },
       "required": [
@@ -1467,11 +1556,15 @@ export const CIsTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 1024,
+              "minLength": 0
             },
             "Label": {
               "type": "string",
-              "description": "Etiqueta"
+              "description": "Etiqueta",
+              "maxLength": 512,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -1522,7 +1615,8 @@ export const CIsTools: ToolDefinition[] = [
             "Name",
             "PanCMDBCITypes_id",
             "PanCMDBStatus_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1555,7 +1649,8 @@ export const CIsTools: ToolDefinition[] = [
           "description": "Id del CI"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el CI"
         }
       },
       "required": [
@@ -1669,74 +1764,99 @@ export const CIsTools: ToolDefinition[] = [
         },
         "PanCMDBCITypes_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanCMDBStatus_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idCreator": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idLastModified": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanElements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadSuppliers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadContracts_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "LastModifiedDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "MTPD": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "RTO": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "RPO": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Approved": {
           "type": "boolean"
         },
         "Version": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
-        "cf._customFieldId_.value": {
-          "type": "string",
-          "description": "Filtro por campo personalizado, por valor almacenado. Sustituya {customFieldId} por el id del campo (propiedad CustomField_id en el subrecurso GET /{id}/customFields de este recurso) y use el mismo formato que al asignar el valor por la API: texto con %, número o fecha con sus operadores, código de la opción en listas, 0/1 en Sí/No. Vea «Filtrado por campos personalizados» en las notas generales. (En la API: \"cf.{customFieldId}.value\")"
-        },
-        "cf._customFieldId_.view": {
-          "type": "string",
-          "description": "Filtro por campo personalizado, por texto visible. Sustituya {customFieldId} por el id del campo (propiedad CustomField_id en el subrecurso GET /{id}/customFields de este recurso) y escriba el texto tal como aparece en la propiedad View de ese subrecurso: igualdad, o % al principio y/o al final. Vea «Filtrado por campos personalizados» en las notas generales. (En la API: \"cf.{customFieldId}.view\")"
+        "custom_field_filters": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Filtros por campos personalizados (en la API: cf.<customFieldId>.value / cf.<customFieldId>.view). El id del campo es CustomField_id en el subrecurso GET /{id}/customFields de este recurso. by=value: valor almacenado, con el formato de asignación (número con operadores \">=,10\", fecha, código de lista, texto con %). by=view: texto visible (propiedad View), igualdad o % al principio/final.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "customFieldId": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Id del campo personalizado (CustomField_id)."
+              },
+              "by": {
+                "type": "string",
+                "enum": [
+                  "value",
+                  "view"
+                ],
+                "description": "value: valor almacenado; view: texto visible."
+              },
+              "filter": {
+                "type": "string",
+                "description": "Valor del filtro, p. ej. \"10\", \">=,2026-01-01\", \"Urgente\", \"%texto%\"."
+              }
+            },
+            "required": [
+              "customFieldId",
+              "by",
+              "filter"
+            ],
+            "additionalProperties": false
+          }
         },
         "sort": {
           "type": "string",
@@ -1884,16 +2004,10 @@ export const CIsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "cf._customFieldId_.value",
+        "name": "custom_field_filters",
         "in": "query",
         "required": false,
-        "apiName": "cf.{customFieldId}.value"
-      },
-      {
-        "name": "cf._customFieldId_.view",
-        "in": "query",
-        "required": false,
-        "apiName": "cf.{customFieldId}.view"
+        "role": "customFieldFilters"
       },
       {
         "name": "sort",
@@ -1933,7 +2047,8 @@ export const CIsTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.CIDTO"
+          "$ref": "#/$defs/Models.CIDTO",
+          "description": "Datos del CI"
         }
       },
       "required": [
@@ -1946,11 +2061,15 @@ export const CIsTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 1024,
+              "minLength": 0
             },
             "Label": {
               "type": "string",
-              "description": "Etiqueta"
+              "description": "Etiqueta",
+              "maxLength": 512,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -2001,7 +2120,8 @@ export const CIsTools: ToolDefinition[] = [
             "Name",
             "PanCMDBCITypes_id",
             "PanCMDBStatus_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

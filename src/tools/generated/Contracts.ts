@@ -19,7 +19,8 @@ export const ContractsTools: ToolDefinition[] = [
           "description": "Id del contrato"
         },
         "body": {
-          "$ref": "#/$defs/Models.ApproveContractDTO"
+          "$ref": "#/$defs/Models.ApproveContractDTO",
+          "description": "Datos de la aprobación del contrato"
         }
       },
       "required": [
@@ -54,7 +55,8 @@ export const ContractsTools: ToolDefinition[] = [
           "required": [
             "pawSvcAuthGroups_idAuthorizer",
             "pawSvcAuthUsers_idAuthSign"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -87,7 +89,8 @@ export const ContractsTools: ToolDefinition[] = [
           "description": "Id del contrato"
         },
         "body": {
-          "$ref": "#/$defs/Models.RejectContractDTO"
+          "$ref": "#/$defs/Models.RejectContractDTO",
+          "description": "Datos del rechazo del contrato"
         }
       },
       "required": [
@@ -111,7 +114,8 @@ export const ContractsTools: ToolDefinition[] = [
           },
           "required": [
             "pawSvcAuthUsers_idAuthSign"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -144,7 +148,8 @@ export const ContractsTools: ToolDefinition[] = [
           "description": "Id del contrato"
         },
         "body": {
-          "$ref": "#/$defs/Models.FinishContractDTO"
+          "$ref": "#/$defs/Models.FinishContractDTO",
+          "description": "Datos de la finalización del contrato"
         }
       },
       "required": [
@@ -168,7 +173,8 @@ export const ContractsTools: ToolDefinition[] = [
           },
           "required": [
             "pawSvcAuthUsers_idRetireSign"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -201,7 +207,8 @@ export const ContractsTools: ToolDefinition[] = [
           "description": "Id del contrato"
         },
         "body": {
-          "$ref": "#/$defs/Models.RelateContractDTO"
+          "$ref": "#/$defs/Models.RelateContractDTO",
+          "description": "Datos de la relación de contratos"
         }
       },
       "required": [
@@ -220,12 +227,15 @@ export const ContractsTools: ToolDefinition[] = [
             },
             "Comments": {
               "type": "string",
-              "description": "Comentarios relación"
+              "description": "Comentarios relación",
+              "maxLength": 1024,
+              "minLength": 0
             }
           },
           "required": [
             "PadContracts_idRelated"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -299,11 +309,11 @@ export const ContractsTools: ToolDefinition[] = [
         },
         "Elements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "CustomField_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Value": {
           "type": "string"
@@ -313,7 +323,7 @@ export const ContractsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -447,13 +457,13 @@ export const ContractsTools: ToolDefinition[] = [
               "description": "Id del campo personalizado"
             },
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
           },
           "required": [
             "CustomField_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -500,7 +510,59 @@ export const ContractsTools: ToolDefinition[] = [
       "$defs": {
         "KeyValuePair_Guid_PatchDocumentJSON_": {
           "type": "object",
-          "properties": {}
+          "description": "Un campo personalizado y sus operaciones. Ejemplo: {\"Key\":\"<CustomField_id>\",\"Value\":{\"operations\":[{\"op\":\"replace\",\"path\":\"/Value\",\"value\":\"10\"}]}}.",
+          "properties": {
+            "Key": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado (CustomField_id en GET /{id}/customFields)."
+            },
+            "Value": {
+              "type": "object",
+              "description": "Operaciones a aplicar (estilo JSON Patch). Ejemplo: {\"operations\":[{\"op\":\"replace\",\"path\":\"/EndDate\",\"value\":\"2027-12-31T00:00:00\"},{\"op\":\"replace\",\"path\":\"/Description\",\"value\":\"Texto nuevo\"}]}. Los nombres de propiedad son los del modelo que devuelve el GET del mismo recurso.",
+              "properties": {
+                "operations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "enum": [
+                          "add",
+                          "remove",
+                          "replace"
+                        ],
+                        "description": "replace: cambia el valor; add: añade; remove: borra (sin value)."
+                      },
+                      "path": {
+                        "type": "string",
+                        "description": "Propiedad a modificar, con barra inicial: \"/EndDate\", \"/Title\", \"/Status_id\"."
+                      },
+                      "value": {
+                        "description": "Nuevo valor: texto, número, booleano, fecha ISO 8601 o id (uuid). Se omite con remove."
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "operations"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "Key",
+            "Value"
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -601,7 +663,8 @@ export const ContractsTools: ToolDefinition[] = [
           "description": "Id del campo personalizado a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO",
+          "description": "Nuevo valor del campo personalizado"
         }
       },
       "required": [
@@ -615,10 +678,10 @@ export const ContractsTools: ToolDefinition[] = [
           "type": "object",
           "properties": {
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -661,7 +724,8 @@ export const ContractsTools: ToolDefinition[] = [
           "description": "Id del campo personalizado"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Operación a realizar sobre el campo personalizado"
         }
       },
       "required": [
@@ -821,7 +885,8 @@ export const ContractsTools: ToolDefinition[] = [
           "description": "Id del contrato a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.ContractDTO"
+          "$ref": "#/$defs/Models.ContractDTO",
+          "description": "Nuevos datos del contrato"
         }
       },
       "required": [
@@ -835,11 +900,15 @@ export const ContractsTools: ToolDefinition[] = [
           "properties": {
             "Identifier": {
               "type": "string",
-              "description": "Identificador"
+              "description": "Identificador",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 256,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -863,12 +932,12 @@ export const ContractsTools: ToolDefinition[] = [
             "StartDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha inicio"
+              "description": "Fecha inicio Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "EndDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha fin"
+              "description": "Fecha fin Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "Conditions": {
               "type": "string",
@@ -902,7 +971,7 @@ export const ContractsTools: ToolDefinition[] = [
             "InitialPaymentDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha pago inicial"
+              "description": "Fecha pago inicial Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "EndPayment": {
               "type": "number",
@@ -912,14 +981,15 @@ export const ContractsTools: ToolDefinition[] = [
             "EndPaymentDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha pago final"
+              "description": "Fecha pago final Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "NextReviewDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha próxima revisión"
+              "description": "Fecha próxima revisión Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -952,7 +1022,8 @@ export const ContractsTools: ToolDefinition[] = [
           "description": "Id del contrato"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el contrato"
         }
       },
       "required": [
@@ -1053,54 +1124,54 @@ export const ContractsTools: ToolDefinition[] = [
         },
         "PadSuppliers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadSuppliersName": {
           "type": "string"
         },
         "PadContractsTypes_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadContractsTypesName": {
           "type": "string"
         },
         "PadSuppliersCriticalities_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadSuppliersCriticalitiesName": {
           "type": "string"
         },
         "StartDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "EndDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "PadContractsPayModes_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadContractsPayModesName": {
           "type": "string"
         },
         "PadContractsCurrencies_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadContractsCurrenciesName": {
           "type": "string"
         },
         "Amount": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "PadContractsPayPeriods_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadContractsPayPeriodsName": {
           "type": "string"
@@ -1109,28 +1180,28 @@ export const ContractsTools: ToolDefinition[] = [
           "type": "string"
         },
         "InitialPayment": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "InitialPaymentDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "EndPayment": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "EndPaymentDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "NextReviewDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1377,11 +1448,15 @@ export const ContractsTools: ToolDefinition[] = [
           "properties": {
             "Identifier": {
               "type": "string",
-              "description": "Identificador"
+              "description": "Identificador",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 256,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -1405,12 +1480,12 @@ export const ContractsTools: ToolDefinition[] = [
             "StartDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha inicio"
+              "description": "Fecha inicio Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "EndDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha fin"
+              "description": "Fecha fin Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "Conditions": {
               "type": "string",
@@ -1444,7 +1519,7 @@ export const ContractsTools: ToolDefinition[] = [
             "InitialPaymentDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha pago inicial"
+              "description": "Fecha pago inicial Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "EndPayment": {
               "type": "number",
@@ -1454,12 +1529,12 @@ export const ContractsTools: ToolDefinition[] = [
             "EndPaymentDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha pago final"
+              "description": "Fecha pago final Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "NextReviewDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha próxima revisión"
+              "description": "Fecha próxima revisión Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             }
           },
           "required": [
@@ -1473,7 +1548,8 @@ export const ContractsTools: ToolDefinition[] = [
             "PadContractsPayModes_id",
             "Amount",
             "PadContractsCurrencies_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

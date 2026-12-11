@@ -29,7 +29,8 @@ export const AuthTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/AuthenticationCredentials"
+          "$ref": "#/$defs/AuthenticationCredentials",
+          "description": "Credenciales del usuario"
         }
       },
       "required": [
@@ -46,7 +47,8 @@ export const AuthTools: ToolDefinition[] = [
             "password": {
               "type": "string"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -70,25 +72,25 @@ export const AuthTools: ToolDefinition[] = [
       "properties": {
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "ExpirationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "CreatorTechnicianUsername": {
           "type": "string"
         },
         "CreatorTechnician_Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "AssignedTechnicianUsername": {
           "type": "string"
         },
         "AssignedTechnician_Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Token": {
           "type": "string"
@@ -98,7 +100,7 @@ export const AuthTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",

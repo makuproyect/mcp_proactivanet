@@ -19,7 +19,12 @@
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PATCH_DOCUMENT_DEFINITION, PATCH_DOCUMENT_SCHEMA } from "../tools/patch-document.js";
+import {
+  CUSTOM_FIELDS_PATCH_DEFINITION,
+  CUSTOM_FIELDS_PATCH_ITEM_SCHEMA,
+  PATCH_DOCUMENT_DEFINITION,
+  PATCH_DOCUMENT_SCHEMA,
+} from "../tools/patch-document.js";
 import type {
   HttpMethod,
   JsonSchema,
@@ -36,13 +41,69 @@ const HEADER = "// AUTO-GENERADO — no editar a mano, ejecutar `npm run generat
 const HTTP_METHODS: readonly HttpMethod[] = ["get", "post", "put", "patch", "delete"];
 const EXCLUDED_HEADERS = new Set(["authorization", "accept-language"]);
 
+/** Restricciones del swagger que se copian tal cual al JSON Schema (evitan 400 de validación). */
+const CONSTRAINT_KEYS = ["maxLength", "minLength", "pattern", "minimum", "maximum", "maxItems", "minItems"] as const;
+
+const WRITE_DATE_NOTE = "Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria.";
+
+/** Formatos del valor de un campo personalizado (swagger, «Filtrado por campos personalizados»). */
+const CUSTOM_FIELD_VALUE_FORMATS =
+  "Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); " +
+  "Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; " +
+  "Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\").";
+
+/** Operadores de los filtros de búsqueda en la URI (swagger, info.description). */
+const FILTER_OPERATORS: Readonly<Record<string, string>> = {
+  number:
+    "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío).",
+  date:
+    "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", " +
+    "\"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\".",
+  uuid: "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\".",
+};
+
+const CUSTOM_FIELD_FILTERS_PROPERTY = "custom_field_filters";
+
+function customFieldFiltersSchema(): JsonSchema {
+  return {
+    type: "array",
+    minItems: 1,
+    description:
+      "Filtros por campos personalizados (en la API: cf.<customFieldId>.value / cf.<customFieldId>.view). " +
+      "El id del campo es CustomField_id en el subrecurso GET /{id}/customFields de este recurso. " +
+      "by=value: valor almacenado, con el formato de asignación (número con operadores \">=,10\", fecha, código de lista, " +
+      "texto con %). by=view: texto visible (propiedad View), igualdad o % al principio/final.",
+    items: {
+      type: "object",
+      properties: {
+        customFieldId: { type: "string", format: "uuid", description: "Id del campo personalizado (CustomField_id)." },
+        by: { type: "string", enum: ["value", "view"], description: "value: valor almacenado; view: texto visible." },
+        filter: { type: "string", description: "Valor del filtro, p. ej. \"10\", \">=,2026-01-01\", \"Urgente\", \"%texto%\"." },
+      },
+      required: ["customFieldId", "by", "filter"],
+      additionalProperties: false,
+    },
+  };
+}
+
+function appendNote(description: unknown, note: string): string {
+  return typeof description === "string" && description !== "" ? `${description} ${note}` : note;
+}
 // ---------------------------------------------------------------------------
 // Tipos mínimos del Swagger 2.0 que usamos
 // ---------------------------------------------------------------------------
 
 interface SwaggerSchema {
   $ref?: string;
+  title?: string;
   type?: string;
+  maxLength?: number;
+  minLength?: number;
+  pattern?: string;
+  minimum?: number;
+  maximum?: number;
+  maxItems?: number;
+  minItems?: number;
   format?: string;
   description?: string;
   enum?: unknown[];
@@ -61,6 +122,11 @@ interface SwaggerParameter {
   required?: boolean;
   type?: string;
   format?: string;
+  minimum?: number;
+  maximum?: number;
+  maxLength?: number;
+  minLength?: number;
+  pattern?: string;
   items?: SwaggerSchema;
   enum?: unknown[];
   default?: unknown;
@@ -139,14 +205,26 @@ class SchemaBuilder {
     }
 
     const out: JsonSchema = {};
+    // "object" de C# (title "Object", sin propiedades): admite cualquier valor JSON (texto, número,
+    // fecha, código...). Con type "object" el LLM se vería obligado a mandar un objeto.
+    const anyValue = schema.title === "Object" && schema.type === "object" && !schema.properties;
     if (schema.type === "file") {
       out.type = "string";
       out.contentEncoding = "base64";
-    } else if (schema.type) {
+    } else if (schema.type && !anyValue) {
       out.type = schema.type;
     }
     if (schema.format) out.format = schema.format;
     if (schema.description) out.description = schema.description;
+    if (anyValue && /campo personalizado/i.test(schema.description ?? "")) {
+      out.description = `${schema.description} ${CUSTOM_FIELD_VALUE_FORMATS}`;
+    }
+    if (schema.type === "string" && schema.format === "date-time") {
+      out.description = appendNote(out.description, WRITE_DATE_NOTE);
+    }
+    for (const key of CONSTRAINT_KEYS) {
+      if (schema[key] !== undefined) out[key] = schema[key];
+    }
     if (schema.enum) out.enum = schema.enum;
     if (schema.default !== undefined) out.default = schema.default;
     if (schema.items) out.items = this.convert(schema.items);
@@ -161,6 +239,11 @@ class SchemaBuilder {
       }
       out.properties = properties;
       if (required.length > 0) out.required = required;
+      // La API rechaza miembros desconocidos ("Could not find member 'X' on object of type ..."):
+      // se cierra el objeto para que el LLM no invente campos.
+      if (schema.additionalProperties === undefined && Object.keys(properties).length > 0) {
+        out.additionalProperties = false;
+      }
     }
 
     if (typeof schema.additionalProperties === "object") {
@@ -181,7 +264,9 @@ class SchemaBuilder {
       // PatchDocumentJSON: su única propiedad es readOnly en el swagger y quedaría vacío (ver patch-document.ts).
       this.defs[safe] = rawName === PATCH_DOCUMENT_DEFINITION
         ? (structuredClone(PATCH_DOCUMENT_SCHEMA) as unknown as JsonSchema)
-        : this.convert(definition);
+        : rawName === CUSTOM_FIELDS_PATCH_DEFINITION
+          ? (structuredClone(CUSTOM_FIELDS_PATCH_ITEM_SCHEMA) as unknown as JsonSchema)
+          : this.convert(definition);
     }
     return { $ref: `#/$defs/${safe}` };
   }
@@ -220,8 +305,25 @@ function paramSchema(param: SwaggerParameter, builder: SchemaBuilder): JsonSchem
     return schema;
   }
 
+  // Filtros de búsqueda (query sin "$"): la API acepta operadores dentro del valor (">=,10",
+  // "BETWEEN(a,b)", "!null"...), así que números, fechas e ids se exponen como texto.
+  if (param.in === "query" && !param.name.startsWith("$") && !param.enum) {
+    const kind = param.type === "integer" || param.type === "number" ? "number"
+      : param.format === "date-time" || param.format === "date" ? "date"
+        : param.format === "uuid" ? "uuid"
+          : undefined;
+    if (kind) {
+      return { type: "string", description: appendNote(description, FILTER_OPERATORS[kind] as string) };
+    }
+  }
+
   const schema: JsonSchema = { type: param.type ?? "string" };
   if (param.format) schema.format = param.format;
+  for (const key of CONSTRAINT_KEYS) {
+    if (key in param && (param as unknown as Record<string, unknown>)[key] !== undefined) {
+      schema[key] = (param as unknown as Record<string, unknown>)[key];
+    }
+  }
   if (param.enum) schema.enum = param.enum;
   if (param.default !== undefined) schema.default = param.default;
   if (description) schema.description = description;
@@ -243,13 +345,15 @@ const VALID_PROPERTY_NAME = /^[a-zA-Z0-9_.-]{1,64}$/;
 
 function safePropertyName(apiName: string, taken: ReadonlySet<string>): string {
   if (VALID_PROPERTY_NAME.test(apiName)) return apiName;
+  // Sin distinguir mayúsculas: "$sort" -> "sort" junto a un filtro "Sort" confundiría al LLM.
+  const takenLower = new Set([...taken].map((n) => n.toLowerCase()));
   let candidate = apiName
     .replace(/^\$+/, "")
     .replace(/[^a-zA-Z0-9_.-]+/g, "_")
     .replace(/^_+|_+$/g, "")
     .slice(0, 64);
-  if (candidate === "" || taken.has(candidate)) candidate = `q_${candidate}`.slice(0, 64);
-  if (!VALID_PROPERTY_NAME.test(candidate) || taken.has(candidate)) {
+  if (candidate === "" || takenLower.has(candidate.toLowerCase())) candidate = `q_${candidate}`.slice(0, 64);
+  if (!VALID_PROPERTY_NAME.test(candidate) || takenLower.has(candidate.toLowerCase())) {
     throw new Error(`No se pudo derivar un nombre de propiedad válido para "${apiName}"`);
   }
   return candidate;
@@ -273,6 +377,15 @@ function buildTool(
   const takenNames = new Set((op.parameters ?? []).map((p) => p.name));
 
   for (const param of op.parameters ?? []) {
+    // cf.{customFieldId}.value / .view: el id va en el NOMBRE del parámetro, que el LLM no puede
+    // construir. Se sustituyen por una lista custom_field_filters que el servidor expande.
+    if (param.in === "query" && param.name.includes("{customFieldId}")) {
+      if (!(CUSTOM_FIELD_FILTERS_PROPERTY in properties)) {
+        properties[CUSTOM_FIELD_FILTERS_PROPERTY] = customFieldFiltersSchema();
+        parameters.push({ name: CUSTOM_FIELD_FILTERS_PROPERTY, in: "query", required: false, role: "customFieldFilters" });
+      }
+      continue;
+    }
     if (param.in === "header") {
       if (!EXCLUDED_HEADERS.has(param.name.toLowerCase())) {
         warnings.messages.push(`${name}: header no excluido "${param.name}" (se omite)`);
@@ -288,7 +401,10 @@ function buildTool(
 
     if (param.in === "body") {
       if (!param.schema) throw new Error(`${name}: body sin schema`);
-      properties[propName] = builder.convert(param.schema);
+      const bodySchema = builder.convert(param.schema);
+      // La descripción del parámetro dice qué es el body (p. ej. "Id del usuario relacionado a añadir").
+      if (param.description && !bodySchema.description) bodySchema.description = param.description;
+      properties[propName] = bodySchema;
     } else if (param.in === "formData" && param.schema) {
       hasFormData = true;
       properties[propName] = builder.convert(param.schema);
@@ -316,6 +432,20 @@ function buildTool(
 
     const entry: ToolParameter = { name: propName, in: location, required: isRequired };
     if (param.in !== "body" && propName !== param.name) entry.apiName = param.name;
+    if (param.in === "formData" && param.type === "file") {
+      // La parte multipart de un fichero necesita nombre: se pide aparte.
+      entry.role = "file";
+      const fileNameProp = `${propName}_name`;
+      properties[fileNameProp] = {
+        type: "string",
+        minLength: 1,
+        description: `Nombre del fichero de ${propName}, con extensión (p. ej. "informe.pdf").`,
+      };
+      if (isRequired) required.push(fileNameProp);
+      parameters.push(entry);
+      parameters.push({ name: fileNameProp, in: "formData", required: isRequired, role: "fileName", apiName: param.name });
+      continue;
+    }
     if (param.in === "query" && param.type === "array" && param.collectionFormat === "csv") {
       entry.collectionFormat = "csv";
     }

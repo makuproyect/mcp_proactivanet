@@ -14,7 +14,8 @@ export const CategoriesTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.CategorySearchModel"
+          "$ref": "#/$defs/Models.CategorySearchModel",
+          "description": "Criterios de búsqueda y visibilidad"
         },
         "sort": {
           "type": "string",
@@ -75,7 +76,8 @@ export const CategoriesTools: ToolDefinition[] = [
                 "$ref": "#/$defs/Models.SearchCondition"
               }
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Models.CategoryVisibilityModel": {
           "type": "object",
@@ -100,7 +102,8 @@ export const CategoriesTools: ToolDefinition[] = [
               "type": "boolean",
               "description": "Calcular visibilidad"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Models.VisibilityCriteria": {
           "type": "object",
@@ -114,7 +117,8 @@ export const CategoriesTools: ToolDefinition[] = [
               "format": "uuid",
               "description": "Valor"
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Models.SearchCondition": {
           "type": "object",
@@ -126,7 +130,8 @@ export const CategoriesTools: ToolDefinition[] = [
                 "$ref": "#/$defs/Models.SearchCriteria"
               }
             }
-          }
+          },
+          "additionalProperties": false
         },
         "Models.SearchCriteria": {
           "type": "object",
@@ -153,10 +158,10 @@ export const CategoriesTools: ToolDefinition[] = [
               ]
             },
             "Value": {
-              "type": "object",
               "description": "Valor"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -210,7 +215,8 @@ export const CategoriesTools: ToolDefinition[] = [
         },
         "body": {
           "type": "string",
-          "format": "uuid"
+          "format": "uuid",
+          "description": "Id del cliente"
         }
       },
       "required": [
@@ -249,7 +255,8 @@ export const CategoriesTools: ToolDefinition[] = [
         },
         "body": {
           "type": "string",
-          "format": "uuid"
+          "format": "uuid",
+          "description": "Id de cliente"
         }
       },
       "required": [
@@ -348,12 +355,12 @@ export const CategoriesTools: ToolDefinition[] = [
           "type": "string"
         },
         "Sort": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "PadCategories_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Path": {
           "type": "string"
@@ -375,17 +382,17 @@ export const CategoriesTools: ToolDefinition[] = [
         },
         "DateCreated": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "DateModify": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
-        "sort": {
+        "q_sort": {
           "type": "string",
           "description": "Ordenar campos (En la API: \"$sort\")"
         },
@@ -495,7 +502,7 @@ export const CategoriesTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "sort",
+        "name": "q_sort",
         "in": "query",
         "required": false,
         "apiName": "$sort"
@@ -532,7 +539,8 @@ export const CategoriesTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.CategoryDTO"
+          "$ref": "#/$defs/Models.CategoryDTO",
+          "description": "Datos de la categoria"
         }
       },
       "required": [
@@ -545,7 +553,9 @@ export const CategoriesTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 4000,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -584,7 +594,8 @@ export const CategoriesTools: ToolDefinition[] = [
           },
           "required": [
             "Name"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

@@ -25,12 +25,12 @@ export const DeviceTypesTools: ToolDefinition[] = [
           "type": "string"
         },
         "Sort": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Code": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "AppliesToPCs": {
           "type": "boolean"
@@ -57,9 +57,9 @@ export const DeviceTypesTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
-        "sort": {
+        "q_sort": {
           "type": "string",
           "description": "Ordenar campos (En la API: \"$sort\")"
         },
@@ -159,7 +159,7 @@ export const DeviceTypesTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "sort",
+        "name": "q_sort",
         "in": "query",
         "required": false,
         "apiName": "$sort"
@@ -253,7 +253,7 @@ export const DeviceTypesTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",

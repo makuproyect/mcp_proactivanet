@@ -26,18 +26,18 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "PanClasifications_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Path": {
           "type": "string"
         },
         "PawSvcAuthGroups_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -156,7 +156,8 @@ export const MobilesTools: ToolDefinition[] = [
           "description": "Id del dispositivo móvil"
         },
         "body": {
-          "$ref": "#/$defs/Models.RelatedHardwareClassificationDTO"
+          "$ref": "#/$defs/Models.RelatedHardwareClassificationDTO",
+          "description": "Id de la clasificación a añadir al dispositivo móvil"
         }
       },
       "required": [
@@ -176,7 +177,8 @@ export const MobilesTools: ToolDefinition[] = [
           },
           "required": [
             "PanClasifications_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -267,22 +269,22 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "ServerDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "UserName": {
           "type": "string"
         },
         "PanUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanDevices_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -427,7 +429,7 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -540,7 +542,8 @@ export const MobilesTools: ToolDefinition[] = [
           "description": "Id del dispositivo móvil"
         },
         "body": {
-          "$ref": "#/$defs/Models.MobileSIMDTO"
+          "$ref": "#/$defs/Models.MobileSIMDTO",
+          "description": "Id del operador telefónico / SIM a añadir al dispositivo móvil"
         }
       },
       "required": [
@@ -554,21 +557,30 @@ export const MobilesTools: ToolDefinition[] = [
           "properties": {
             "Providers": {
               "type": "string",
-              "description": "Operadores"
+              "description": "Operadores",
+              "maxLength": 128,
+              "minLength": 0
             },
             "SIMIdentificator": {
               "type": "string",
-              "description": "Identificador SIM"
+              "description": "Identificador SIM",
+              "maxLength": 128,
+              "minLength": 0
             },
             "PhoneNumber": {
               "type": "string",
-              "description": "Nº Teléfono"
+              "description": "Nº Teléfono",
+              "maxLength": 128,
+              "minLength": 0
             },
             "NetworkType": {
               "type": "string",
-              "description": "Tipo de red"
+              "description": "Tipo de red",
+              "maxLength": 128,
+              "minLength": 0
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -669,7 +681,8 @@ export const MobilesTools: ToolDefinition[] = [
           "description": "Id del operador telefónico / SIM a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.MobileSIMDTO"
+          "$ref": "#/$defs/Models.MobileSIMDTO",
+          "description": "Nuevos datos del operador telefónico / SIM"
         }
       },
       "required": [
@@ -684,21 +697,30 @@ export const MobilesTools: ToolDefinition[] = [
           "properties": {
             "Providers": {
               "type": "string",
-              "description": "Operadores"
+              "description": "Operadores",
+              "maxLength": 128,
+              "minLength": 0
             },
             "SIMIdentificator": {
               "type": "string",
-              "description": "Identificador SIM"
+              "description": "Identificador SIM",
+              "maxLength": 128,
+              "minLength": 0
             },
             "PhoneNumber": {
               "type": "string",
-              "description": "Nº Teléfono"
+              "description": "Nº Teléfono",
+              "maxLength": 128,
+              "minLength": 0
             },
             "NetworkType": {
               "type": "string",
-              "description": "Tipo de red"
+              "description": "Tipo de red",
+              "maxLength": 128,
+              "minLength": 0
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -741,7 +763,8 @@ export const MobilesTools: ToolDefinition[] = [
           "description": "Id del operador telefónico / SIM a modificar"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el operador telefónico / SIM"
         }
       },
       "required": [
@@ -868,18 +891,18 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "PanElements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Description": {
           "type": "string"
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Path": {
           "type": "string"
@@ -889,7 +912,7 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1018,6 +1041,11 @@ export const MobilesTools: ToolDefinition[] = [
           "description": "Upload file (contenido en base64)",
           "contentEncoding": "base64"
         },
+        "FileData_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nombre del fichero de FileData, con extensión (p. ej. \"informe.pdf\")."
+        },
         "FormData": {
           "$ref": "#/$defs/Models.InventoryEntityAttachmentDTO"
         }
@@ -1025,6 +1053,7 @@ export const MobilesTools: ToolDefinition[] = [
       "required": [
         "entity_id",
         "FileData",
+        "FileData_name",
         "FormData"
       ],
       "additionalProperties": false,
@@ -1039,12 +1068,15 @@ export const MobilesTools: ToolDefinition[] = [
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             }
           },
           "required": [
             "PawSvcAuthUsers_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1057,7 +1089,15 @@ export const MobilesTools: ToolDefinition[] = [
       {
         "name": "FileData",
         "in": "formData",
-        "required": true
+        "required": true,
+        "role": "file"
+      },
+      {
+        "name": "FileData_name",
+        "in": "formData",
+        "required": true,
+        "role": "fileName",
+        "apiName": "FileData"
       },
       {
         "name": "FormData",
@@ -1188,11 +1228,11 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "Elements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "CustomField_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Value": {
           "type": "string"
@@ -1202,7 +1242,7 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1336,13 +1376,13 @@ export const MobilesTools: ToolDefinition[] = [
               "description": "Id del campo personalizado"
             },
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
           },
           "required": [
             "CustomField_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1389,7 +1429,59 @@ export const MobilesTools: ToolDefinition[] = [
       "$defs": {
         "KeyValuePair_Guid_PatchDocumentJSON_": {
           "type": "object",
-          "properties": {}
+          "description": "Un campo personalizado y sus operaciones. Ejemplo: {\"Key\":\"<CustomField_id>\",\"Value\":{\"operations\":[{\"op\":\"replace\",\"path\":\"/Value\",\"value\":\"10\"}]}}.",
+          "properties": {
+            "Key": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado (CustomField_id en GET /{id}/customFields)."
+            },
+            "Value": {
+              "type": "object",
+              "description": "Operaciones a aplicar (estilo JSON Patch). Ejemplo: {\"operations\":[{\"op\":\"replace\",\"path\":\"/EndDate\",\"value\":\"2027-12-31T00:00:00\"},{\"op\":\"replace\",\"path\":\"/Description\",\"value\":\"Texto nuevo\"}]}. Los nombres de propiedad son los del modelo que devuelve el GET del mismo recurso.",
+              "properties": {
+                "operations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "enum": [
+                          "add",
+                          "remove",
+                          "replace"
+                        ],
+                        "description": "replace: cambia el valor; add: añade; remove: borra (sin value)."
+                      },
+                      "path": {
+                        "type": "string",
+                        "description": "Propiedad a modificar, con barra inicial: \"/EndDate\", \"/Title\", \"/Status_id\"."
+                      },
+                      "value": {
+                        "description": "Nuevo valor: texto, número, booleano, fecha ISO 8601 o id (uuid). Se omite con remove."
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "operations"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "Key",
+            "Value"
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1490,7 +1582,8 @@ export const MobilesTools: ToolDefinition[] = [
           "description": "Id del campo personalizado a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO",
+          "description": "Nuevo valor del campo personalizado"
         }
       },
       "required": [
@@ -1504,10 +1597,10 @@ export const MobilesTools: ToolDefinition[] = [
           "type": "object",
           "properties": {
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -1550,7 +1643,8 @@ export const MobilesTools: ToolDefinition[] = [
           "description": "Id del campo personalizado"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Operación a realizar sobre el campo personalizado"
         }
       },
       "required": [
@@ -1740,7 +1834,8 @@ export const MobilesTools: ToolDefinition[] = [
           "description": "Id del dispositivo móvil a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.MobileDTO"
+          "$ref": "#/$defs/Models.MobileDTO",
+          "description": "Nuevos datos del dispositivo móvil"
         }
       },
       "required": [
@@ -1754,15 +1849,21 @@ export const MobilesTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             },
             "Serial": {
               "type": "string",
-              "description": "Nº de serie"
+              "description": "Nº de serie",
+              "maxLength": 128,
+              "minLength": 0
             },
             "PanDeviceModels_id": {
               "type": "string",
@@ -1776,11 +1877,15 @@ export const MobilesTools: ToolDefinition[] = [
             },
             "Label": {
               "type": "string",
-              "description": "Etiqueta"
+              "description": "Etiqueta",
+              "maxLength": 50,
+              "minLength": 0
             },
             "Notes": {
               "type": "string",
-              "description": "Nota"
+              "description": "Nota",
+              "maxLength": 512,
+              "minLength": 0
             },
             "PanOS_id": {
               "type": "string",
@@ -1789,7 +1894,9 @@ export const MobilesTools: ToolDefinition[] = [
             },
             "IMEI": {
               "type": "string",
-              "description": "IMEI"
+              "description": "IMEI",
+              "maxLength": 128,
+              "minLength": 0
             },
             "AssociatedTo": {
               "type": "string",
@@ -1831,17 +1938,22 @@ export const MobilesTools: ToolDefinition[] = [
             },
             "BluetoothMAC": {
               "type": "string",
-              "description": "MAC Bluetooth"
+              "description": "MAC Bluetooth",
+              "maxLength": 128,
+              "minLength": 0
             },
             "WifiMAC": {
               "type": "string",
-              "description": "MAC WIFI"
+              "description": "MAC WIFI",
+              "maxLength": 128,
+              "minLength": 0
             }
           },
           "required": [
             "Name",
             "PanOS_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1874,7 +1986,8 @@ export const MobilesTools: ToolDefinition[] = [
           "description": "Id del dispositivo móvil"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el dispositivo móvil"
         }
       },
       "required": [
@@ -1991,7 +2104,7 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "PanHardwareStatus_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "StatusName": {
           "type": "string"
@@ -2004,7 +2117,7 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "PanOS_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "OsName": {
           "type": "string"
@@ -2043,7 +2156,7 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "ElementAssociated_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "ElementAssociated": {
           "type": "string"
@@ -2056,14 +2169,14 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "PanLocations_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "LocationPath": {
           "type": "string"
         },
         "PanDeviceModels_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "DeviceModel": {
           "type": "string"
@@ -2125,33 +2238,33 @@ export const MobilesTools: ToolDefinition[] = [
         },
         "ServerDateDetected": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "ServerLastAuditDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "LastEventDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "AssociatedCI": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "AssociatedCIName": {
           "type": "string"
         },
         "PadSuppliers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadSuppliersName": {
           "type": "string"
         },
         "PadContracts_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadContractsName": {
           "type": "string"
@@ -2160,46 +2273,46 @@ export const MobilesTools: ToolDefinition[] = [
           "type": "string"
         },
         "ProcessorFrequency": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "ProcessorCores": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "ProcessorInstructionSet": {
           "type": "string"
         },
         "VideoPhysicalSize": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "VideoResolution": {
           "type": "string"
         },
         "VideoDensity": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "VideoRefreshRate": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "MemorySize": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "MemoryFree": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "DiskSize": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "DiskFree": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "BluetoothMAC": {
           "type": "string"
@@ -2211,24 +2324,24 @@ export const MobilesTools: ToolDefinition[] = [
           "type": "string"
         },
         "BatteryLevel": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "BatteryTemperature": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "PanMobilesPolicies_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "LastPolicySyncTime": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -2646,7 +2759,8 @@ export const MobilesTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.MobileDTO"
+          "$ref": "#/$defs/Models.MobileDTO",
+          "description": "Datos del dispositivo móvil"
         }
       },
       "required": [
@@ -2659,15 +2773,21 @@ export const MobilesTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             },
             "Serial": {
               "type": "string",
-              "description": "Nº de serie"
+              "description": "Nº de serie",
+              "maxLength": 128,
+              "minLength": 0
             },
             "PanDeviceModels_id": {
               "type": "string",
@@ -2681,11 +2801,15 @@ export const MobilesTools: ToolDefinition[] = [
             },
             "Label": {
               "type": "string",
-              "description": "Etiqueta"
+              "description": "Etiqueta",
+              "maxLength": 50,
+              "minLength": 0
             },
             "Notes": {
               "type": "string",
-              "description": "Nota"
+              "description": "Nota",
+              "maxLength": 512,
+              "minLength": 0
             },
             "PanOS_id": {
               "type": "string",
@@ -2694,7 +2818,9 @@ export const MobilesTools: ToolDefinition[] = [
             },
             "IMEI": {
               "type": "string",
-              "description": "IMEI"
+              "description": "IMEI",
+              "maxLength": 128,
+              "minLength": 0
             },
             "AssociatedTo": {
               "type": "string",
@@ -2736,17 +2862,22 @@ export const MobilesTools: ToolDefinition[] = [
             },
             "BluetoothMAC": {
               "type": "string",
-              "description": "MAC Bluetooth"
+              "description": "MAC Bluetooth",
+              "maxLength": 128,
+              "minLength": 0
             },
             "WifiMAC": {
               "type": "string",
-              "description": "MAC WIFI"
+              "description": "MAC WIFI",
+              "maxLength": 128,
+              "minLength": 0
             }
           },
           "required": [
             "Name",
             "PanOS_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

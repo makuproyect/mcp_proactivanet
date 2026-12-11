@@ -19,7 +19,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id del servicio"
         },
         "body": {
-          "$ref": "#/$defs/Models.ChangePortfolioStatusDTO"
+          "$ref": "#/$defs/Models.ChangePortfolioStatusDTO",
+          "description": "Datos de evaluación"
         }
       },
       "required": [
@@ -54,7 +55,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "required": [
             "PawSvcAuthGroups_id",
             "PawSvcAuthUsers_idSign"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -87,7 +89,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id del servicio"
         },
         "body": {
-          "$ref": "#/$defs/Models.ChangePortfolioStatusConstructionDTO"
+          "$ref": "#/$defs/Models.ChangePortfolioStatusConstructionDTO",
+          "description": "Datos de construcción"
         }
       },
       "required": [
@@ -121,7 +124,8 @@ export const PortfolioTools: ToolDefinition[] = [
           },
           "required": [
             "PawSvcAuthUsers_idSign"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -154,7 +158,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id del servicio"
         },
         "body": {
-          "$ref": "#/$defs/Models.ChangePortfolioStatusSimpleDTO"
+          "$ref": "#/$defs/Models.ChangePortfolioStatusSimpleDTO",
+          "description": "Datos de producción"
         }
       },
       "required": [
@@ -178,7 +183,8 @@ export const PortfolioTools: ToolDefinition[] = [
           },
           "required": [
             "PawSvcAuthUsers_idSign"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -211,7 +217,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id del servicio"
         },
         "body": {
-          "$ref": "#/$defs/Models.ChangePortfolioStatusSimpleDTO"
+          "$ref": "#/$defs/Models.ChangePortfolioStatusSimpleDTO",
+          "description": "Datos de rechazo"
         }
       },
       "required": [
@@ -235,7 +242,8 @@ export const PortfolioTools: ToolDefinition[] = [
           },
           "required": [
             "PawSvcAuthUsers_idSign"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -268,7 +276,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id del servicio"
         },
         "body": {
-          "$ref": "#/$defs/Models.ChangePortfolioStatusSimpleDTO"
+          "$ref": "#/$defs/Models.ChangePortfolioStatusSimpleDTO",
+          "description": "Datos de retirada"
         }
       },
       "required": [
@@ -292,7 +301,8 @@ export const PortfolioTools: ToolDefinition[] = [
           },
           "required": [
             "PawSvcAuthUsers_idSign"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -326,11 +336,11 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "PadPortfolio_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCategories_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "SetAsDefault": {
           "type": "boolean"
@@ -340,7 +350,7 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -453,7 +463,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id del servicio"
         },
         "body": {
-          "$ref": "#/$defs/Models.PortfolioRelatedCategoryDTO"
+          "$ref": "#/$defs/Models.PortfolioRelatedCategoryDTO",
+          "description": "Datos de la categoria"
         }
       },
       "required": [
@@ -477,7 +488,8 @@ export const PortfolioTools: ToolDefinition[] = [
           },
           "required": [
             "PadCategories_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -578,7 +590,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id de la categoría a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.UpdatePortfolioRelatedCategoryDTO"
+          "$ref": "#/$defs/Models.UpdatePortfolioRelatedCategoryDTO",
+          "description": "Nuevo valor de la categoría relacionada"
         }
       },
       "required": [
@@ -598,7 +611,8 @@ export const PortfolioTools: ToolDefinition[] = [
           },
           "required": [
             "SetAsDefault"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -637,7 +651,7 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "PadPortfolio_idRelated": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "RelationType": {
           "type": "array",
@@ -655,7 +669,7 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -763,7 +777,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id del servicio"
         },
         "body": {
-          "$ref": "#/$defs/Models.PortfolioRelatedPortfolioDTO"
+          "$ref": "#/$defs/Models.PortfolioRelatedPortfolioDTO",
+          "description": "Datos del servicio relacionado"
         }
       },
       "required": [
@@ -790,13 +805,16 @@ export const PortfolioTools: ToolDefinition[] = [
             },
             "RelationComments": {
               "type": "string",
-              "description": "Comentarios"
+              "description": "Comentarios",
+              "maxLength": 512,
+              "minLength": 0
             }
           },
           "required": [
             "PadPortfolio_id",
             "RelationType"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -896,7 +914,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id del servicio relacionado a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.UpdatePortfolioRelatedPortfolioDTO"
+          "$ref": "#/$defs/Models.UpdatePortfolioRelatedPortfolioDTO",
+          "description": "Nuevo valor del servicio relacionado"
         }
       },
       "required": [
@@ -919,12 +938,15 @@ export const PortfolioTools: ToolDefinition[] = [
             },
             "RelationComments": {
               "type": "string",
-              "description": "Comentarios"
+              "description": "Comentarios",
+              "maxLength": 512,
+              "minLength": 0
             }
           },
           "required": [
             "RelationType"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -967,7 +989,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id del servicio relacionado a modificar"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el servicio relacionado"
         }
       },
       "required": [
@@ -1094,15 +1117,15 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "PadPortfolio_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadClasifications_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1203,7 +1226,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id del servicio"
         },
         "body": {
-          "$ref": "#/$defs/Models.PortfolioRelatedClasificationsDTO"
+          "$ref": "#/$defs/Models.PortfolioRelatedClasificationsDTO",
+          "description": "Datos de la clasificación secundaria"
         }
       },
       "required": [
@@ -1223,7 +1247,8 @@ export const PortfolioTools: ToolDefinition[] = [
           },
           "required": [
             "PadClasifications_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1297,11 +1322,11 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "Elements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "CustomField_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Value": {
           "type": "string"
@@ -1311,7 +1336,7 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1445,13 +1470,13 @@ export const PortfolioTools: ToolDefinition[] = [
               "description": "Id del campo personalizado"
             },
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
           },
           "required": [
             "CustomField_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1498,7 +1523,59 @@ export const PortfolioTools: ToolDefinition[] = [
       "$defs": {
         "KeyValuePair_Guid_PatchDocumentJSON_": {
           "type": "object",
-          "properties": {}
+          "description": "Un campo personalizado y sus operaciones. Ejemplo: {\"Key\":\"<CustomField_id>\",\"Value\":{\"operations\":[{\"op\":\"replace\",\"path\":\"/Value\",\"value\":\"10\"}]}}.",
+          "properties": {
+            "Key": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado (CustomField_id en GET /{id}/customFields)."
+            },
+            "Value": {
+              "type": "object",
+              "description": "Operaciones a aplicar (estilo JSON Patch). Ejemplo: {\"operations\":[{\"op\":\"replace\",\"path\":\"/EndDate\",\"value\":\"2027-12-31T00:00:00\"},{\"op\":\"replace\",\"path\":\"/Description\",\"value\":\"Texto nuevo\"}]}. Los nombres de propiedad son los del modelo que devuelve el GET del mismo recurso.",
+              "properties": {
+                "operations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "enum": [
+                          "add",
+                          "remove",
+                          "replace"
+                        ],
+                        "description": "replace: cambia el valor; add: añade; remove: borra (sin value)."
+                      },
+                      "path": {
+                        "type": "string",
+                        "description": "Propiedad a modificar, con barra inicial: \"/EndDate\", \"/Title\", \"/Status_id\"."
+                      },
+                      "value": {
+                        "description": "Nuevo valor: texto, número, booleano, fecha ISO 8601 o id (uuid). Se omite con remove."
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "operations"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "Key",
+            "Value"
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1599,7 +1676,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id del campo personalizado a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO",
+          "description": "Nuevo valor del campo personalizado"
         }
       },
       "required": [
@@ -1613,10 +1691,10 @@ export const PortfolioTools: ToolDefinition[] = [
           "type": "object",
           "properties": {
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -1659,7 +1737,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id del campo personalizado"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Operación a realizar sobre el campo personalizado"
         }
       },
       "required": [
@@ -1809,7 +1888,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id del servicio a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.PortfolioDTO"
+          "$ref": "#/$defs/Models.PortfolioDTO",
+          "description": "Nuevos datos del servicio"
         }
       },
       "required": [
@@ -1823,11 +1903,15 @@ export const PortfolioTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 4000,
+              "minLength": 0
             },
             "FederatedCode": {
               "type": "string",
-              "description": "Código federado"
+              "description": "Código federado",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -1880,7 +1964,8 @@ export const PortfolioTools: ToolDefinition[] = [
               "format": "int32",
               "description": "Tiempo de recuperación objetivo (campo disponible aunque no esté el módulo ITSCM activo)"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -1913,7 +1998,8 @@ export const PortfolioTools: ToolDefinition[] = [
           "description": "Id del servicio"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el servicio"
         }
       },
       "required": [
@@ -2016,7 +2102,7 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "PadStatus_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "BusinessService": {
           "type": "boolean"
@@ -2029,35 +2115,35 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "PadClasifications_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "AssociatedCI": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "DateLastModified": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "MTPD": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "RTO": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "RPO": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -2231,7 +2317,8 @@ export const PortfolioTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.PortfolioDTO"
+          "$ref": "#/$defs/Models.PortfolioDTO",
+          "description": "Datos del servicio"
         }
       },
       "required": [
@@ -2244,11 +2331,15 @@ export const PortfolioTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 4000,
+              "minLength": 0
             },
             "FederatedCode": {
               "type": "string",
-              "description": "Código federado"
+              "description": "Código federado",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -2301,7 +2392,8 @@ export const PortfolioTools: ToolDefinition[] = [
               "format": "int32",
               "description": "Tiempo de recuperación objetivo (campo disponible aunque no esté el módulo ITSCM activo)"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },

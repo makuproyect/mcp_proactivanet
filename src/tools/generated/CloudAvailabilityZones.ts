@@ -21,7 +21,7 @@ export const CloudAvailabilityZonesTools: ToolDefinition[] = [
         },
         "PanCloudRegions_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "CloudPlatform": {
           "type": "array",
@@ -38,7 +38,7 @@ export const CloudAvailabilityZonesTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",

@@ -240,6 +240,23 @@ instancia, endpoint y parámetros) repetida dentro de ese plazo se responde desd
   muestra el tipo y el TTL de cada entrada. Si se cambia un catálogo desde la consola de
   Proactivanet, se puede ver al instante pulsando «Vaciar caché».
 
+**Formato de filtros y escrituras (lo que ve el LLM).** El generador corrige huecos del swagger
+para que el LLM pueda construir peticiones válidas:
+
+- Filtros de búsqueda (query sin `$`) de tipo número, fecha o id: se exponen como texto con los
+  operadores de la API (`>=,10`, `<>,3`, `IN(a,b)`, `BETWEEN(a,b)`, `!null`, fechas `yyyy-mm-dd`).
+- Filtros por campo personalizado (`cf.<id>.value` / `cf.<id>.view`, en `cis_get` e
+  `incidents_get`): parámetro `custom_field_filters` = `[{customFieldId, by, filter}]`.
+- PATCH: body `{"operations":[{"op":"replace","path":"/Campo","value":...}]}`; en
+  `*_patch_custom_fields_by_id`, `[{"Key":"<CustomField_id>","Value":{"operations":[...]}}]`. Si la
+  API rechaza ese formato al deserializarlo, el servidor reintenta una vez con el array sin envolver
+  (JSON Patch) y lo deja en el log.
+- Valor de campo personalizado (`Value`): admite texto, número, fecha o código (no solo objeto).
+- Objetos de escritura cerrados (`additionalProperties: false`, la API rechaza miembros
+  desconocidos) y con los límites del swagger (`maxLength`, `minimum`, `pattern`...).
+- Adjuntos (`*_post_attachments_by_id`): multipart real; el fichero en base64 y su nombre en
+  `FileData_name`. Los DELETE que llevan body (relaciones de CI, entre otros) lo envían.
+
 **Errores internos de Proactivanet (5xx).** Algunos endpoints fallan en el propio Proactivanet
 para registros concretos. Por ejemplo, `GET /api/Incidents/{id}/sources` responde `500 "El objeto
 que acepta valores Null debe tener un valor"`, una excepción de .NET al leer un campo vacío de

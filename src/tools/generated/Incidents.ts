@@ -20,7 +20,7 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "PanUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "UserName": {
           "type": "string"
@@ -42,7 +42,7 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -172,7 +172,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "format": "uuid"
         },
         "body": {
-          "$ref": "#/$defs/Models.IncidentsUsersDTO"
+          "$ref": "#/$defs/Models.IncidentsUsersDTO",
+          "description": "Datos del usuario notificado"
         }
       },
       "required": [
@@ -212,7 +213,8 @@ export const IncidentsTools: ToolDefinition[] = [
             "SendMailUserActions",
             "SendMailResolve",
             "SendMailClose"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -246,37 +248,37 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "PadIncidents_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Text": {
           "type": "string"
         },
         "AnnotationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "ActionTypeId": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "ActionTypeName": {
           "type": "string"
         },
         "DedicatedHours": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "OtherExpenses": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "HasSentMail": {
           "type": "boolean"
@@ -286,7 +288,7 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -441,7 +443,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "id de la incidencia"
         },
         "body": {
-          "$ref": "#/$defs/Models.CommentDTO"
+          "$ref": "#/$defs/Models.CommentDTO",
+          "description": "Datos del comentario"
         }
       },
       "required": [
@@ -478,7 +481,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "required": [
             "Type",
             "Text"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -581,7 +585,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "id de la incidencia"
         },
         "body": {
-          "$ref": "#/$defs/Models.AnnotationDTO"
+          "$ref": "#/$defs/Models.AnnotationDTO",
+          "description": "Datos de la anotación"
         }
       },
       "required": [
@@ -618,7 +623,7 @@ export const IncidentsTools: ToolDefinition[] = [
             "AnnotationDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha de la anotación"
+              "description": "Fecha de la anotación Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "Hours": {
               "type": "integer",
@@ -628,7 +633,9 @@ export const IncidentsTools: ToolDefinition[] = [
             "Minutes": {
               "type": "integer",
               "format": "int32",
-              "description": "Minutos"
+              "description": "Minutos",
+              "minimum": 0,
+              "maximum": 59
             },
             "Expenses": {
               "type": "number",
@@ -642,7 +649,8 @@ export const IncidentsTools: ToolDefinition[] = [
           },
           "required": [
             "Type"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -676,15 +684,15 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "PadIncidents_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "FederatedCode": {
           "type": "string"
@@ -694,7 +702,7 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Shared": {
           "type": "boolean"
@@ -710,7 +718,7 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -863,6 +871,11 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "Upload file (contenido en base64)",
           "contentEncoding": "base64"
         },
+        "FileData_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nombre del fichero de FileData, con extensión (p. ej. \"informe.pdf\")."
+        },
         "FormData": {
           "$ref": "#/$defs/Models.IncidentAttachmentDTO"
         }
@@ -870,6 +883,7 @@ export const IncidentsTools: ToolDefinition[] = [
       "required": [
         "entity_id",
         "FileData",
+        "FileData_name",
         "FormData"
       ],
       "additionalProperties": false,
@@ -889,11 +903,15 @@ export const IncidentsTools: ToolDefinition[] = [
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             },
             "FederatedCode": {
               "type": "string",
-              "description": "Código federado"
+              "description": "Código federado",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Shared": {
               "type": "boolean",
@@ -903,7 +921,8 @@ export const IncidentsTools: ToolDefinition[] = [
               "type": "boolean",
               "description": "Enviar anexo por mail"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -916,7 +935,15 @@ export const IncidentsTools: ToolDefinition[] = [
       {
         "name": "FileData",
         "in": "formData",
-        "required": true
+        "required": true,
+        "role": "file"
+      },
+      {
+        "name": "FileData_name",
+        "in": "formData",
+        "required": true,
+        "role": "fileName",
+        "apiName": "FileData"
       },
       {
         "name": "FormData",
@@ -1051,11 +1078,11 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "PanUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "SortOrder": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Status": {
           "type": "array",
@@ -1087,22 +1114,22 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "ApprovalDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "ApprovalComments": {
           "type": "string"
         },
         "PanUsers_idAuthorizer": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idAuthorizer": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1241,7 +1268,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "id de la incidencia"
         },
         "body": {
-          "$ref": "#/$defs/Models.IncidentApprovalDTO"
+          "$ref": "#/$defs/Models.IncidentApprovalDTO",
+          "description": "Datos de la autorizacion"
         }
       },
       "required": [
@@ -1268,7 +1296,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "required": [
             "PanUsers_id",
             "SortOrder"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1341,7 +1370,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "id de la incidencia"
         },
         "body": {
-          "$ref": "#/$defs/Models.ChangeSubStatusIncidentDTO"
+          "$ref": "#/$defs/Models.ChangeSubStatusIncidentDTO",
+          "description": "Datos del cambio de subestado de la incidencia"
         }
       },
       "required": [
@@ -1366,9 +1396,10 @@ export const IncidentsTools: ToolDefinition[] = [
             "DateToChangeStatus": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha de cambio de estado"
+              "description": "Fecha de cambio de estado Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -1401,7 +1432,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "id de la incidencia"
         },
         "body": {
-          "$ref": "#/$defs/Models.CloseIncidentDTO"
+          "$ref": "#/$defs/Models.CloseIncidentDTO",
+          "description": "Datos del cierre de la incidencia"
         }
       },
       "required": [
@@ -1426,7 +1458,8 @@ export const IncidentsTools: ToolDefinition[] = [
               "type": "string",
               "description": "Comentarios de cierre"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -1459,7 +1492,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "id de la incidencia"
         },
         "body": {
-          "$ref": "#/$defs/Models.RejectIncidentDTO"
+          "$ref": "#/$defs/Models.RejectIncidentDTO",
+          "description": "Datos del rechazo"
         }
       },
       "required": [
@@ -1484,7 +1518,8 @@ export const IncidentsTools: ToolDefinition[] = [
               "type": "string",
               "description": "Comentarios de rechazo"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -1517,7 +1552,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "id de la incidencia"
         },
         "body": {
-          "$ref": "#/$defs/Models.EscaleIncidentDTO"
+          "$ref": "#/$defs/Models.EscaleIncidentDTO",
+          "description": "Datos del escalado"
         }
       },
       "required": [
@@ -1547,12 +1583,13 @@ export const IncidentsTools: ToolDefinition[] = [
             "EscalationDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha de escalado (solo válida si se cambia de estado)"
+              "description": "Fecha de escalado (solo válida si se cambia de estado) Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             }
           },
           "required": [
             "Signer_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1585,7 +1622,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "id de la incidencia"
         },
         "body": {
-          "$ref": "#/$defs/Models.SolveIncidentDTO"
+          "$ref": "#/$defs/Models.SolveIncidentDTO",
+          "description": "Datos del escalado"
         }
       },
       "required": [
@@ -1617,7 +1655,8 @@ export const IncidentsTools: ToolDefinition[] = [
           },
           "required": [
             "PawSvcAuthUsers_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1662,7 +1701,7 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "PadElements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "ItemSource": {
           "type": "array",
@@ -1695,7 +1734,7 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "PanItems_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Name": {
           "type": "string"
@@ -1705,7 +1744,7 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1839,7 +1878,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "id de la incidencia"
         },
         "body": {
-          "$ref": "#/$defs/Models.IncidentInventorySourceDTO"
+          "$ref": "#/$defs/Models.IncidentInventorySourceDTO",
+          "description": "Datos de la fuente de la incidencia / petición"
         }
       },
       "required": [
@@ -1872,16 +1912,21 @@ export const IncidentsTools: ToolDefinition[] = [
             },
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 1028,
+              "minLength": 0
             },
             "Comments": {
               "type": "string",
-              "description": "Comentarios"
+              "description": "Comentarios",
+              "maxLength": 1024,
+              "minLength": 0
             }
           },
           "required": [
             "ItemType"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1954,7 +1999,7 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "Element_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Type": {
           "type": "array",
@@ -1982,15 +2027,15 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "RelationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -2110,7 +2155,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "id de la incidencia"
         },
         "body": {
-          "$ref": "#/$defs/Models.RelatedElementSDDTO"
+          "$ref": "#/$defs/Models.RelatedElementSDDTO",
+          "description": "Datos del elemento relacionado"
         }
       },
       "required": [
@@ -2147,12 +2193,15 @@ export const IncidentsTools: ToolDefinition[] = [
             },
             "Comments": {
               "type": "string",
-              "description": "Comentarios"
+              "description": "Comentarios",
+              "maxLength": 1024,
+              "minLength": 0
             }
           },
           "required": [
             "ElementType"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -2190,7 +2239,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "Id del elemento relacionado de la incidencia"
         },
         "body": {
-          "$ref": "#/$defs/Models.UpdateRelatedElementSDDTO"
+          "$ref": "#/$defs/Models.UpdateRelatedElementSDDTO",
+          "description": "Datos del elemento relacionado"
         }
       },
       "required": [
@@ -2205,9 +2255,12 @@ export const IncidentsTools: ToolDefinition[] = [
           "properties": {
             "Comments": {
               "type": "string",
-              "description": "Comentarios"
+              "description": "Comentarios",
+              "maxLength": 1024,
+              "minLength": 0
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -2298,15 +2351,15 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "RelationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -2431,7 +2484,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "id de la incidencia"
         },
         "body": {
-          "$ref": "#/$defs/Models.ManualRelatedElementSDDTO"
+          "$ref": "#/$defs/Models.ManualRelatedElementSDDTO",
+          "description": "Datos del elemento relacionado"
         }
       },
       "required": [
@@ -2445,24 +2499,33 @@ export const IncidentsTools: ToolDefinition[] = [
           "properties": {
             "Type": {
               "type": "string",
-              "description": "Tipo de elemento externo"
+              "description": "Tipo de elemento externo",
+              "maxLength": 4000,
+              "minLength": 0
             },
             "ElementName": {
               "type": "string",
-              "description": "Nombre del elemento externo"
+              "description": "Nombre del elemento externo",
+              "maxLength": 4000,
+              "minLength": 0
             },
             "ElementURL": {
               "type": "string",
-              "description": "URL al elemento externo"
+              "description": "URL al elemento externo",
+              "maxLength": 4000,
+              "minLength": 0
             },
             "Comments": {
               "type": "string",
-              "description": "Comentarios"
+              "description": "Comentarios",
+              "maxLength": 1024,
+              "minLength": 0
             }
           },
           "required": [
             "ElementName"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -2500,7 +2563,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "Id de la relación"
         },
         "body": {
-          "$ref": "#/$defs/Models.ManualRelatedElementSDDTO"
+          "$ref": "#/$defs/Models.ManualRelatedElementSDDTO",
+          "description": "Datos del elemento relacionado a modificar"
         }
       },
       "required": [
@@ -2515,24 +2579,33 @@ export const IncidentsTools: ToolDefinition[] = [
           "properties": {
             "Type": {
               "type": "string",
-              "description": "Tipo de elemento externo"
+              "description": "Tipo de elemento externo",
+              "maxLength": 4000,
+              "minLength": 0
             },
             "ElementName": {
               "type": "string",
-              "description": "Nombre del elemento externo"
+              "description": "Nombre del elemento externo",
+              "maxLength": 4000,
+              "minLength": 0
             },
             "ElementURL": {
               "type": "string",
-              "description": "URL al elemento externo"
+              "description": "URL al elemento externo",
+              "maxLength": 4000,
+              "minLength": 0
             },
             "Comments": {
               "type": "string",
-              "description": "Comentarios"
+              "description": "Comentarios",
+              "maxLength": 1024,
+              "minLength": 0
             }
           },
           "required": [
             "ElementName"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -2610,7 +2683,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "id de la incidencia"
         },
         "body": {
-          "$ref": "#/$defs/Models.ApproveIncidentDTO"
+          "$ref": "#/$defs/Models.ApproveIncidentDTO",
+          "description": "Datos de la autorizacion"
         }
       },
       "required": [
@@ -2641,14 +2715,17 @@ export const IncidentsTools: ToolDefinition[] = [
             },
             "Comments": {
               "type": "string",
-              "description": "Comentarios de la aprobación"
+              "description": "Comentarios de la aprobación",
+              "maxLength": 1024,
+              "minLength": 0
             }
           },
           "required": [
             "Type",
             "Author_id",
             "Approved"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -2691,37 +2768,37 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "Date": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Sort": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "appliesTo": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthGroups_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idCloser": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "ClosingDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
-        "sort": {
+        "q_sort": {
           "type": "string",
           "description": "Ordenar campos (En la API: \"$sort\")"
         },
@@ -2826,7 +2903,7 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "sort",
+        "name": "q_sort",
         "in": "query",
         "required": false,
         "apiName": "$sort"
@@ -2868,7 +2945,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "id de la incidencia"
         },
         "body": {
-          "$ref": "#/$defs/Models.ActivityDTO"
+          "$ref": "#/$defs/Models.ActivityDTO",
+          "description": "Datos de la anotación"
         }
       },
       "required": [
@@ -2883,7 +2961,9 @@ export const IncidentsTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Comments": {
               "type": "string",
@@ -2892,7 +2972,7 @@ export const IncidentsTools: ToolDefinition[] = [
             "Date": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha-hora de la actividad"
+              "description": "Fecha-hora de la actividad Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "Sort": {
               "type": "integer",
@@ -2917,7 +2997,8 @@ export const IncidentsTools: ToolDefinition[] = [
           },
           "required": [
             "Name"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -3024,7 +3105,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "Id de la actividad"
         },
         "body": {
-          "$ref": "#/$defs/Models.ActivityDTO"
+          "$ref": "#/$defs/Models.ActivityDTO",
+          "description": "Conjunto de operaciones a realizar sobre la actividad"
         }
       },
       "required": [
@@ -3040,7 +3122,9 @@ export const IncidentsTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre"
+              "description": "Nombre",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Comments": {
               "type": "string",
@@ -3049,7 +3133,7 @@ export const IncidentsTools: ToolDefinition[] = [
             "Date": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha-hora de la actividad"
+              "description": "Fecha-hora de la actividad Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "Sort": {
               "type": "integer",
@@ -3074,7 +3158,8 @@ export const IncidentsTools: ToolDefinition[] = [
           },
           "required": [
             "Name"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -3117,7 +3202,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "Id de la actividad"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre la actividad"
         }
       },
       "required": [
@@ -3244,11 +3330,11 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "Elements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "CustomField_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Value": {
           "type": "string"
@@ -3258,7 +3344,7 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -3392,13 +3478,13 @@ export const IncidentsTools: ToolDefinition[] = [
               "description": "Id del campo personalizado"
             },
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
           },
           "required": [
             "CustomField_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -3445,7 +3531,59 @@ export const IncidentsTools: ToolDefinition[] = [
       "$defs": {
         "KeyValuePair_Guid_PatchDocumentJSON_": {
           "type": "object",
-          "properties": {}
+          "description": "Un campo personalizado y sus operaciones. Ejemplo: {\"Key\":\"<CustomField_id>\",\"Value\":{\"operations\":[{\"op\":\"replace\",\"path\":\"/Value\",\"value\":\"10\"}]}}.",
+          "properties": {
+            "Key": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado (CustomField_id en GET /{id}/customFields)."
+            },
+            "Value": {
+              "type": "object",
+              "description": "Operaciones a aplicar (estilo JSON Patch). Ejemplo: {\"operations\":[{\"op\":\"replace\",\"path\":\"/EndDate\",\"value\":\"2027-12-31T00:00:00\"},{\"op\":\"replace\",\"path\":\"/Description\",\"value\":\"Texto nuevo\"}]}. Los nombres de propiedad son los del modelo que devuelve el GET del mismo recurso.",
+              "properties": {
+                "operations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "enum": [
+                          "add",
+                          "remove",
+                          "replace"
+                        ],
+                        "description": "replace: cambia el valor; add: añade; remove: borra (sin value)."
+                      },
+                      "path": {
+                        "type": "string",
+                        "description": "Propiedad a modificar, con barra inicial: \"/EndDate\", \"/Title\", \"/Status_id\"."
+                      },
+                      "value": {
+                        "description": "Nuevo valor: texto, número, booleano, fecha ISO 8601 o id (uuid). Se omite con remove."
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "operations"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "Key",
+            "Value"
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -3546,7 +3684,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "Id del campo personalizado a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO",
+          "description": "Nuevo valor del campo personalizado"
         }
       },
       "required": [
@@ -3560,10 +3699,10 @@ export const IncidentsTools: ToolDefinition[] = [
           "type": "object",
           "properties": {
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -3606,7 +3745,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "Id del campo personalizado"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Operación a realizar sobre el campo personalizado"
         }
       },
       "required": [
@@ -3711,15 +3851,15 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "DateLastModified": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "LastModificationIncidentData": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Description": {
           "type": "string"
@@ -3729,11 +3869,11 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "PanUsers_idSource": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanUsers_idSourceBehalf": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "RequestedUserComments": {
           "type": "boolean"
@@ -3751,74 +3891,74 @@ export const IncidentsTools: ToolDefinition[] = [
         },
         "PawSvcAuthUsers_idCreator": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadSources_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCustomers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanLocations_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadTypes_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadPortfolio_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCategories_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadStatus_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadPriorities_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadUrgencies_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadImpacts_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCalendars_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthGroups_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idResponsible": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "EstimatedDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "ResolutionDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Solution": {
           "type": "string"
         },
         "PadWorkFlows_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "IncidentAnalysis": {
           "type": "string"
@@ -3844,24 +3984,49 @@ export const IncidentsTools: ToolDefinition[] = [
           "type": "boolean"
         },
         "DedicatedHoursTotal": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "TotalCost": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
-        "cf._customFieldId_.value": {
-          "type": "string",
-          "description": "Filtro por campo personalizado, por valor almacenado. Sustituya {customFieldId} por el id del campo (propiedad CustomField_id en el subrecurso GET /{id}/customFields de este recurso) y use el mismo formato que al asignar el valor por la API: texto con %, número o fecha con sus operadores, código de la opción en listas, 0/1 en Sí/No. Vea «Filtrado por campos personalizados» en las notas generales. (En la API: \"cf.{customFieldId}.value\")"
-        },
-        "cf._customFieldId_.view": {
-          "type": "string",
-          "description": "Filtro por campo personalizado, por texto visible. Sustituya {customFieldId} por el id del campo (propiedad CustomField_id en el subrecurso GET /{id}/customFields de este recurso) y escriba el texto tal como aparece en la propiedad View de ese subrecurso: igualdad, o % al principio y/o al final. Vea «Filtrado por campos personalizados» en las notas generales. (En la API: \"cf.{customFieldId}.view\")"
+        "custom_field_filters": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Filtros por campos personalizados (en la API: cf.<customFieldId>.value / cf.<customFieldId>.view). El id del campo es CustomField_id en el subrecurso GET /{id}/customFields de este recurso. by=value: valor almacenado, con el formato de asignación (número con operadores \">=,10\", fecha, código de lista, texto con %). by=view: texto visible (propiedad View), igualdad o % al principio/final.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "customFieldId": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Id del campo personalizado (CustomField_id)."
+              },
+              "by": {
+                "type": "string",
+                "enum": [
+                  "value",
+                  "view"
+                ],
+                "description": "value: valor almacenado; view: texto visible."
+              },
+              "filter": {
+                "type": "string",
+                "description": "Valor del filtro, p. ej. \"10\", \">=,2026-01-01\", \"Urgente\", \"%texto%\"."
+              }
+            },
+            "required": [
+              "customFieldId",
+              "by",
+              "filter"
+            ],
+            "additionalProperties": false
+          }
         },
         "sort": {
           "type": "string",
@@ -4126,16 +4291,10 @@ export const IncidentsTools: ToolDefinition[] = [
         "required": false
       },
       {
-        "name": "cf._customFieldId_.value",
+        "name": "custom_field_filters",
         "in": "query",
         "required": false,
-        "apiName": "cf.{customFieldId}.value"
-      },
-      {
-        "name": "cf._customFieldId_.view",
-        "in": "query",
-        "required": false,
-        "apiName": "cf.{customFieldId}.view"
+        "role": "customFieldFilters"
       },
       {
         "name": "sort",
@@ -4175,7 +4334,8 @@ export const IncidentsTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.IncidentDTO"
+          "$ref": "#/$defs/Models.IncidentDTO",
+          "description": "Datos de la incidencia"
         }
       },
       "required": [
@@ -4189,7 +4349,9 @@ export const IncidentsTools: ToolDefinition[] = [
           "properties": {
             "Title": {
               "type": "string",
-              "description": "Título"
+              "description": "Título",
+              "maxLength": 256,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -4197,12 +4359,14 @@ export const IncidentsTools: ToolDefinition[] = [
             },
             "FederatedCode": {
               "type": "string",
-              "description": "Código federado"
+              "description": "Código federado",
+              "maxLength": 128,
+              "minLength": 0
             },
             "CreationDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha de creación"
+              "description": "Fecha de creación Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "PanUsers_idSource": {
               "type": "string",
@@ -4276,7 +4440,8 @@ export const IncidentsTools: ToolDefinition[] = [
           },
           "required": [
             "Title"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -4389,7 +4554,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "Id de la incidencia a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.UpdateIncidentDTO"
+          "$ref": "#/$defs/Models.UpdateIncidentDTO",
+          "description": "Nuevos datos de la incidencia"
         }
       },
       "required": [
@@ -4415,7 +4581,7 @@ export const IncidentsTools: ToolDefinition[] = [
             "DateToChangeStatus": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha de cambio de estado"
+              "description": "Fecha de cambio de estado Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "IncidentAnalysis": {
               "type": "string",
@@ -4481,7 +4647,8 @@ export const IncidentsTools: ToolDefinition[] = [
               "format": "uuid",
               "description": "Id calendario"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -4514,7 +4681,8 @@ export const IncidentsTools: ToolDefinition[] = [
           "description": "Id de la incidencia a modificar"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre la incidencia"
         }
       },
       "required": [

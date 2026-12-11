@@ -59,7 +59,6 @@ import {
   type PaginationInfo,
   type CallOperationParams,
   type ProactivanetClient,
-  type QueryValue,
 } from "./client/proactivanet-client.js";
 import {
   ProactivanetApiError,
@@ -71,6 +70,7 @@ import { buildClientForInstance, buildInstanceRegistry, parseInstanceIds } from 
 import { allTools } from "./tools/generated/index.js";
 import { describePagination } from "./tools/pagination.js";
 import { callWithPatchFallback } from "./tools/patch-document.js";
+import { InvalidArgumentsError, buildOperationInput, type ToolArguments } from "./tools/operation-input.js";
 import { ResponseCache, describeEndpoint } from "./cache/response-cache.js";
 import type { ToolDefinition } from "./tools/types.js";
 import { handleDashboardRequest, loadDashboardAuth, type DashboardAuth } from "./metrics/dashboard.js";
@@ -88,83 +88,6 @@ const SERVER_VERSION: string = (
 
 const HTTP_PATH = "/mcp";
 
-/** Argumentos de una llamada a tool que no cumplen el inputSchema. */
-class InvalidArgumentsError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = "InvalidArgumentsError";
-  }
-}
-
-type ToolArguments = Record<string, unknown>;
-
-interface OperationInput {
-  pathParams: Record<string, string | number>;
-  query: Record<string, QueryValue>;
-  body: unknown;
-}
-
-function scalarPathValue(name: string, value: unknown): string | number {
-  if (typeof value === "string" || typeof value === "number") return value;
-  throw new InvalidArgumentsError(`El parámetro de ruta "${name}" debe ser un texto o un número.`);
-}
-
-function queryValue(name: string, value: unknown): QueryValue {
-  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
-    return value;
-  }
-  if (Array.isArray(value) && value.every((v) => typeof v === "string" || typeof v === "number" || typeof v === "boolean")) {
-    return value as QueryValue;
-  }
-  throw new InvalidArgumentsError(
-    `El parámetro "${name}" debe ser un valor simple o una lista de valores simples.`,
-  );
-}
-
-/**
- * Reparte los argumentos de la tool entre path, query y body según `tool.parameters`.
- * - in "path"     -> pathParams
- * - in "query"    -> query
- * - in "body"     -> body (el generador lo deja como propiedad "body" con el objeto JSON completo)
- * - in "formData" -> se agrupan en un objeto body. OJO: el cliente solo envía JSON, así que las
- *   operaciones multipart/form-data (ficheros) no se pueden subir de forma correcta todavía.
- */
-export function buildOperationInput(tool: ToolDefinition, args: ToolArguments): OperationInput {
-  const pathParams: Record<string, string | number> = {};
-  const query: Record<string, QueryValue> = {};
-  const formFields: Record<string, unknown> = {};
-  let body: unknown = undefined;
-
-  for (const param of tool.parameters) {
-    const value = args[param.name];
-    if (value === undefined || value === null) {
-      if (param.required) {
-        throw new InvalidArgumentsError(`Falta el parámetro obligatorio "${param.name}".`);
-      }
-      continue;
-    }
-    switch (param.in) {
-      case "path":
-        pathParams[param.apiName ?? param.name] = scalarPathValue(param.name, value);
-        break;
-      case "query":
-        query[param.apiName ?? param.name] = queryValue(param.name, value);
-        break;
-      case "body":
-        body = value;
-        break;
-      case "formData":
-        formFields[param.apiName ?? param.name] = value;
-        break;
-    }
-  }
-
-  if (Object.keys(formFields).length > 0) {
-    body = formFields;
-  }
-
-  return { pathParams, query, body };
-}
 
 function toMcpTool(tool: ToolDefinition): Tool {
   const method = tool.method.toUpperCase();
@@ -274,13 +197,14 @@ export function createMcpServer(
 
     try {
       const args = request.params.arguments ?? {};
-      const { pathParams, query, body } = buildOperationInput(tool, args);
+      const { pathParams, query, body, multipart } = buildOperationInput(tool, args);
       const params: CallOperationParams = {
         method: tool.method.toUpperCase() as CallOperationParams["method"],
         path: tool.path,
         pathParams,
         query,
         body,
+        multipart,
       };
       const cache = responseCache;
       const cacheInstance = options.instanceId ?? "";

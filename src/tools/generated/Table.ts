@@ -17,14 +17,12 @@ export const TableTools: ToolDefinition[] = [
           "type": "string"
         },
         "numPag": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Obsoleto"
+          "type": "string",
+          "description": "Obsoleto Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "numRegs": {
-          "type": "integer",
-          "format": "int32",
-          "description": "Obsoleto"
+          "type": "string",
+          "description": "Obsoleto Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "labelAsName": {
           "type": "boolean"

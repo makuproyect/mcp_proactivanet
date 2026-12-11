@@ -72,7 +72,7 @@ export const StatusTools: ToolDefinition[] = [
       "properties": {
         "PadStatus_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "SourceElementCode": {
           "type": "array",
@@ -88,8 +88,8 @@ export const StatusTools: ToolDefinition[] = [
           "uniqueItems": true
         },
         "Code": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Name": {
           "type": "string"
@@ -111,7 +111,7 @@ export const StatusTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",

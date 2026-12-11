@@ -19,7 +19,8 @@ export const ProblemsTools: ToolDefinition[] = [
           "description": "Id del problema"
         },
         "body": {
-          "$ref": "#/$defs/Models.ChangeSubStatusProblemDTO"
+          "$ref": "#/$defs/Models.ChangeSubStatusProblemDTO",
+          "description": "Datos del cambio de subestado del problema"
         }
       },
       "required": [
@@ -42,7 +43,8 @@ export const ProblemsTools: ToolDefinition[] = [
               "format": "uuid",
               "description": "Id Subestado"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -75,7 +77,8 @@ export const ProblemsTools: ToolDefinition[] = [
           "description": "Id del problema"
         },
         "body": {
-          "$ref": "#/$defs/Models.AssignToGroupProblemDTO"
+          "$ref": "#/$defs/Models.AssignToGroupProblemDTO",
+          "description": "Datos del escalado"
         }
       },
       "required": [
@@ -105,7 +108,8 @@ export const ProblemsTools: ToolDefinition[] = [
           },
           "required": [
             "Signer_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -138,7 +142,8 @@ export const ProblemsTools: ToolDefinition[] = [
           "description": "Id del problema"
         },
         "body": {
-          "$ref": "#/$defs/Models.RejectProblemDTO"
+          "$ref": "#/$defs/Models.RejectProblemDTO",
+          "description": "Datos del rechazo"
         }
       },
       "required": [
@@ -158,7 +163,8 @@ export const ProblemsTools: ToolDefinition[] = [
           },
           "required": [
             "PawSvcAuthUsers_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -191,7 +197,8 @@ export const ProblemsTools: ToolDefinition[] = [
           "description": "Id del problema"
         },
         "body": {
-          "$ref": "#/$defs/Models.KnownErrorDTO"
+          "$ref": "#/$defs/Models.KnownErrorDTO",
+          "description": "Datos del error conocido"
         }
       },
       "required": [
@@ -219,7 +226,8 @@ export const ProblemsTools: ToolDefinition[] = [
           },
           "required": [
             "PawSvcAuthUsers_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -252,7 +260,8 @@ export const ProblemsTools: ToolDefinition[] = [
           "description": "Id del problema"
         },
         "body": {
-          "$ref": "#/$defs/Models.AssignToGroupProblemDTO"
+          "$ref": "#/$defs/Models.AssignToGroupProblemDTO",
+          "description": "Datos de la resolución"
         }
       },
       "required": [
@@ -282,7 +291,8 @@ export const ProblemsTools: ToolDefinition[] = [
           },
           "required": [
             "Signer_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -315,7 +325,8 @@ export const ProblemsTools: ToolDefinition[] = [
           "description": "Id del problema"
         },
         "body": {
-          "$ref": "#/$defs/Models.CloseProblemDTO"
+          "$ref": "#/$defs/Models.CloseProblemDTO",
+          "description": "Datos del cierre del problema"
         }
       },
       "required": [
@@ -349,7 +360,8 @@ export const ProblemsTools: ToolDefinition[] = [
           "required": [
             "PawSvcAuthUsers_id",
             "Resolution"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -383,7 +395,7 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "Element_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Type": {
           "type": "array",
@@ -411,15 +423,15 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "RelationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -552,15 +564,15 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "RelationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -686,18 +698,18 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "PadProblems_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Description": {
           "type": "string"
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Path": {
           "type": "string"
@@ -707,7 +719,7 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -836,6 +848,11 @@ export const ProblemsTools: ToolDefinition[] = [
           "description": "Upload file (contenido en base64)",
           "contentEncoding": "base64"
         },
+        "FileData_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nombre del fichero de FileData, con extensión (p. ej. \"informe.pdf\")."
+        },
         "FormData": {
           "$ref": "#/$defs/Models.ProblemAttachmentDTO"
         }
@@ -843,6 +860,7 @@ export const ProblemsTools: ToolDefinition[] = [
       "required": [
         "entity_id",
         "FileData",
+        "FileData_name",
         "FormData"
       ],
       "additionalProperties": false,
@@ -857,9 +875,12 @@ export const ProblemsTools: ToolDefinition[] = [
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -872,7 +893,15 @@ export const ProblemsTools: ToolDefinition[] = [
       {
         "name": "FileData",
         "in": "formData",
-        "required": true
+        "required": true,
+        "role": "file"
+      },
+      {
+        "name": "FileData_name",
+        "in": "formData",
+        "required": true,
+        "role": "fileName",
+        "apiName": "FileData"
       },
       {
         "name": "FormData",
@@ -1003,30 +1032,30 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "PadProblems_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Text": {
           "type": "string"
         },
         "AnnotationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "DedicatedHours": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "OtherExpenses": {
-          "type": "number",
-          "format": "double"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1151,7 +1180,8 @@ export const ProblemsTools: ToolDefinition[] = [
           "description": "Id del problema"
         },
         "body": {
-          "$ref": "#/$defs/Models.ProblemAnnotationDTO"
+          "$ref": "#/$defs/Models.ProblemAnnotationDTO",
+          "description": "Datos de la anotación"
         }
       },
       "required": [
@@ -1175,7 +1205,7 @@ export const ProblemsTools: ToolDefinition[] = [
             "AnnotationDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha de la anotación"
+              "description": "Fecha de la anotación Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "Hours": {
               "type": "integer",
@@ -1185,7 +1215,9 @@ export const ProblemsTools: ToolDefinition[] = [
             "Minutes": {
               "type": "integer",
               "format": "int32",
-              "description": "Minutos"
+              "description": "Minutos",
+              "minimum": 0,
+              "maximum": 59
             },
             "Expenses": {
               "type": "number",
@@ -1196,7 +1228,8 @@ export const ProblemsTools: ToolDefinition[] = [
           "required": [
             "Author_id",
             "Text"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1295,11 +1328,11 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "Elements_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "CustomField_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Value": {
           "type": "string"
@@ -1309,7 +1342,7 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -1443,13 +1476,13 @@ export const ProblemsTools: ToolDefinition[] = [
               "description": "Id del campo personalizado"
             },
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
           },
           "required": [
             "CustomField_id"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1496,7 +1529,59 @@ export const ProblemsTools: ToolDefinition[] = [
       "$defs": {
         "KeyValuePair_Guid_PatchDocumentJSON_": {
           "type": "object",
-          "properties": {}
+          "description": "Un campo personalizado y sus operaciones. Ejemplo: {\"Key\":\"<CustomField_id>\",\"Value\":{\"operations\":[{\"op\":\"replace\",\"path\":\"/Value\",\"value\":\"10\"}]}}.",
+          "properties": {
+            "Key": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Id del campo personalizado (CustomField_id en GET /{id}/customFields)."
+            },
+            "Value": {
+              "type": "object",
+              "description": "Operaciones a aplicar (estilo JSON Patch). Ejemplo: {\"operations\":[{\"op\":\"replace\",\"path\":\"/EndDate\",\"value\":\"2027-12-31T00:00:00\"},{\"op\":\"replace\",\"path\":\"/Description\",\"value\":\"Texto nuevo\"}]}. Los nombres de propiedad son los del modelo que devuelve el GET del mismo recurso.",
+              "properties": {
+                "operations": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "op": {
+                        "type": "string",
+                        "enum": [
+                          "add",
+                          "remove",
+                          "replace"
+                        ],
+                        "description": "replace: cambia el valor; add: añade; remove: borra (sin value)."
+                      },
+                      "path": {
+                        "type": "string",
+                        "description": "Propiedad a modificar, con barra inicial: \"/EndDate\", \"/Title\", \"/Status_id\"."
+                      },
+                      "value": {
+                        "description": "Nuevo valor: texto, número, booleano, fecha ISO 8601 o id (uuid). Se omite con remove."
+                      }
+                    },
+                    "required": [
+                      "op",
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "operations"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "Key",
+            "Value"
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -1597,7 +1682,8 @@ export const ProblemsTools: ToolDefinition[] = [
           "description": "Id del campo personalizado a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO"
+          "$ref": "#/$defs/Models.CustomFieldValueSingleDTO",
+          "description": "Nuevo valor del campo personalizado"
         }
       },
       "required": [
@@ -1611,10 +1697,10 @@ export const ProblemsTools: ToolDefinition[] = [
           "type": "object",
           "properties": {
             "Value": {
-              "type": "object",
-              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"})"
+              "description": "Valor del campo personalizado (para campos de tipo fichero debe ser {\"fileName\":\"nombre del fichero\", \"fileData\":\"contenido del fichero en Base64\"}) Formato según el tipo de campo: texto tal cual; Entero/Real como número (punto decimal); Fecha/Fecha-hora como yyyy-mm-dd o yyyy-mm-ddThh:mm:ss; Lista: código de la opción; Sí/No: true/false; Lista múltiple: códigos separados por ; (\"3;7\"); Lista avanzada/Jerarquía: nombre o path (\"/Hardware/Servidores\")."
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -1657,7 +1743,8 @@ export const ProblemsTools: ToolDefinition[] = [
           "description": "Id del campo personalizado"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Operación a realizar sobre el campo personalizado"
         }
       },
       "required": [
@@ -1818,7 +1905,8 @@ export const ProblemsTools: ToolDefinition[] = [
           "description": "Id del problema a modificar"
         },
         "body": {
-          "$ref": "#/$defs/Models.UpdateProblemDTO"
+          "$ref": "#/$defs/Models.UpdateProblemDTO",
+          "description": "Nuevos datos del problema"
         }
       },
       "required": [
@@ -1856,7 +1944,8 @@ export const ProblemsTools: ToolDefinition[] = [
               "format": "uuid",
               "description": "Id Impacto"
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -1889,7 +1978,8 @@ export const ProblemsTools: ToolDefinition[] = [
           "description": "Id del problema a modificar"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el problema"
         }
       },
       "required": [
@@ -1990,11 +2080,11 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "CreationDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "DateLastModified": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Description": {
           "type": "string"
@@ -2004,51 +2094,51 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "PadSources_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idCreator": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idLastModified": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanUsers_idSource": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadStatus_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanLocations_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCustomers_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadPortfolio_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCategories_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadImpacts_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadUrgencies_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadPriorities_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Global": {
           "type": "boolean"
@@ -2058,27 +2148,27 @@ export const ProblemsTools: ToolDefinition[] = [
         },
         "PadCalendars_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadSLAs_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "EstimatedDate": {
           "type": "string",
-          "format": "date-time"
+          "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "PawSvcAuthGroups_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PawSvcAuthUsers_idInvestigator": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -2318,7 +2408,8 @@ export const ProblemsTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.ProblemDTO"
+          "$ref": "#/$defs/Models.ProblemDTO",
+          "description": "Datos del problema"
         }
       },
       "required": [
@@ -2332,7 +2423,9 @@ export const ProblemsTools: ToolDefinition[] = [
           "properties": {
             "Title": {
               "type": "string",
-              "description": "Título"
+              "description": "Título",
+              "maxLength": 256,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
@@ -2340,12 +2433,14 @@ export const ProblemsTools: ToolDefinition[] = [
             },
             "FederatedCode": {
               "type": "string",
-              "description": "Código federado"
+              "description": "Código federado",
+              "maxLength": 128,
+              "minLength": 0
             },
             "CreationDate": {
               "type": "string",
               "format": "date-time",
-              "description": "Fecha de creación"
+              "description": "Fecha de creación Formato yyyy-mm-ddThh:mm:ss (p. ej. 2027-03-31T09:00:00), sin zona horaria."
             },
             "PanUsers_idSource": {
               "type": "string",
@@ -2409,7 +2504,8 @@ export const ProblemsTools: ToolDefinition[] = [
           "required": [
             "Title",
             "PawSvcAuthUsers_idCreator"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

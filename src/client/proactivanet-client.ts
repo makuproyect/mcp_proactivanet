@@ -55,8 +55,33 @@ export interface CallOperationParams {
    * los arrays se unen con "," (formato del API).
    */
   query?: Record<string, QueryValue>;
-  /** Cuerpo JSON. Solo permitido en POST, PUT y PATCH. */
+  /** Cuerpo JSON. Permitido en POST, PUT, PATCH y DELETE (algunos DELETE de la API llevan body). */
   body?: unknown;
+  /** Cuerpo multipart/form-data (subida de ficheros). Excluye `body`. */
+  multipart?: MultipartBody;
+}
+
+export interface MultipartBody {
+  /** Campos no fichero: los objetos se envían como JSON en texto. */
+  fields: Record<string, unknown>;
+  /** Ficheros en base64. */
+  files: Array<{ field: string; fileName: string; base64: string }>;
+}
+
+/** Construye el FormData. Lanza ProactivanetClientError si un fichero no es base64 válido. */
+export function buildFormData(multipart: MultipartBody): FormData {
+  const form = new FormData();
+  for (const [name, value] of Object.entries(multipart.fields)) {
+    form.append(name, typeof value === "string" ? value : JSON.stringify(value));
+  }
+  for (const file of multipart.files) {
+    const clean = file.base64.replace(/^data:[^;,]*;base64,/, "").replace(/\s+/g, "");
+    if (clean === "" || !/^[A-Za-z0-9+/]+={0,2}$/.test(clean)) {
+      throw new ProactivanetClientError(`El fichero "${file.fileName}" (${file.field}) no es base64 válido.`);
+    }
+    form.append(file.field, new Blob([Buffer.from(clean, "base64")]), file.fileName);
+  }
+  return form;
 }
 
 export interface ProactivanetResponse<T = unknown> {
@@ -155,7 +180,7 @@ const DEFAULT_BASE_PATH = "/panet";
 const DEFAULT_SCHEME = "https";
 const DEFAULT_ACCEPT_LANGUAGE = "es";
 const DEFAULT_TIMEOUT_MS = 30_000;
-const METHODS_WITH_BODY: ReadonlySet<HttpMethod> = new Set<HttpMethod>(["POST", "PUT", "PATCH"]);
+const METHODS_WITH_BODY: ReadonlySet<HttpMethod> = new Set<HttpMethod>(["POST", "PUT", "PATCH", "DELETE"]);
 const HOST_PATTERN = /^[a-z0-9.-]+(:\d{1,5})?$/i;
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -296,9 +321,9 @@ export function createProactivanetClient(
   async function callOperation<T = unknown>(
     params: CallOperationParams,
   ): Promise<ProactivanetResponse<T>> {
-    const { method, path, pathParams, query, body } = params;
+    const { method, path, pathParams, query, body, multipart } = params;
 
-    if (body !== undefined && !METHODS_WITH_BODY.has(method)) {
+    if ((body !== undefined || multipart !== undefined) && !METHODS_WITH_BODY.has(method)) {
       throw new ProactivanetClientError(`El método ${method} no admite cuerpo de petición.`);
     }
 
@@ -311,8 +336,11 @@ export function createProactivanetClient(
       "Accept-Language": config.acceptLanguage,
       Authorization: authorizationValue,
     };
-    let payload: string | undefined;
-    if (body !== undefined) {
+    let payload: string | FormData | undefined;
+    if (multipart !== undefined) {
+      // Sin Content-Type: fetch lo pone con el boundary del multipart.
+      payload = buildFormData(multipart);
+    } else if (body !== undefined) {
       headers["Content-Type"] = "application/json; charset=utf-8";
       payload = JSON.stringify(body);
     }

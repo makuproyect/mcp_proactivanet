@@ -53,14 +53,52 @@ export const PATCH_DOCUMENT_SCHEMA = {
   additionalProperties: false,
 } as const;
 
-/** Si `params` es un PATCH con cuerpo `{ operations: [...] }`, devuelve el array; si no, undefined. */
-export function wrappedPatchOperations(params: CallOperationParams): unknown[] | undefined {
+/**
+ * PATCH de campos personalizados (`PATCH /api/<Recurso>/{id}/customFields`): el body es una lista
+ * de `KeyValuePair<Guid,PatchDocumentJSON>`, con Key y Value readOnly en el swagger (quedaban vacíos).
+ */
+export const CUSTOM_FIELDS_PATCH_DEFINITION = "KeyValuePair<Guid,PatchDocumentJSON>";
+
+export const CUSTOM_FIELDS_PATCH_ITEM_SCHEMA = {
+  type: "object",
+  description:
+    "Un campo personalizado y sus operaciones. Ejemplo: " +
+    '{"Key":"<CustomField_id>","Value":{"operations":[{"op":"replace","path":"/Value","value":"10"}]}}.',
+  properties: {
+    Key: { type: "string", format: "uuid", description: "Id del campo personalizado (CustomField_id en GET /{id}/customFields)." },
+    Value: PATCH_DOCUMENT_SCHEMA,
+  },
+  required: ["Key", "Value"],
+  additionalProperties: false,
+} as const;
+
+function isWrappedOperations(value: unknown): value is { operations: unknown[] } {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const keys = Object.keys(value);
+  return keys.length === 1 && Array.isArray((value as Record<string, unknown>).operations);
+}
+
+/**
+ * Si `params` es un PATCH cuyo cuerpo contiene `{ operations: [...] }` (directamente o en el Value
+ * de cada elemento de una lista de campos personalizados), devuelve el cuerpo con esos objetos
+ * sustituidos por el array sin envolver; si no, undefined.
+ */
+export function unwrappedPatchBody(params: CallOperationParams): unknown | undefined {
   if (params.method !== "PATCH") return undefined;
   const body = params.body;
-  if (typeof body !== "object" || body === null || Array.isArray(body)) return undefined;
-  const keys = Object.keys(body);
-  const operations = (body as Record<string, unknown>).operations;
-  return keys.length === 1 && Array.isArray(operations) ? operations : undefined;
+  if (isWrappedOperations(body)) return body.operations;
+  if (Array.isArray(body) && body.some((item) => isWrappedOperations((item as { Value?: unknown } | null)?.Value))) {
+    return body.map((item) => {
+      const value = (item as { Value?: unknown } | null)?.Value;
+      return isWrappedOperations(value) ? { ...(item as object), Value: value.operations } : item;
+    });
+  }
+  return undefined;
+}
+
+/** Compatibilidad: el array de operaciones de un PATCH `{ operations: [...] }`. */
+export function wrappedPatchOperations(params: CallOperationParams): unknown[] | undefined {
+  return params.method === "PATCH" && isWrappedOperations(params.body) ? params.body.operations : undefined;
 }
 
 /** 400 de deserialización del cuerpo (la API no aplicó nada): procede reintentar con otro formato. */
@@ -82,10 +120,10 @@ export async function callWithPatchFallback<T>(
   try {
     return await call(params);
   } catch (err) {
-    const operations = wrappedPatchOperations(params);
-    if (!operations || !isPatchFormatError(err)) throw err;
+    const unwrapped = unwrappedPatchBody(params);
+    if (unwrapped === undefined || !isPatchFormatError(err)) throw err;
     try {
-      const result = await call({ ...params, body: operations });
+      const result = await call({ ...params, body: unwrapped });
       onFallback?.(true);
       return result;
     } catch (retryErr) {

@@ -80,7 +80,8 @@ export const ProcessorsTools: ToolDefinition[] = [
           "description": "Id del procesador"
         },
         "body": {
-          "$ref": "#/$defs/Models.ProcessorUpdateDTO"
+          "$ref": "#/$defs/Models.ProcessorUpdateDTO",
+          "description": "Nuevos datos del procesador"
         }
       },
       "required": [
@@ -99,11 +100,15 @@ export const ProcessorsTools: ToolDefinition[] = [
             },
             "Name": {
               "type": "string",
-              "description": "Nombre del procesador"
+              "description": "Nombre del procesador",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
-              "description": "Descripción del procesador"
+              "description": "Descripción del procesador",
+              "maxLength": 512,
+              "minLength": 0
             },
             "Model": {
               "type": "integer",
@@ -137,13 +142,18 @@ export const ProcessorsTools: ToolDefinition[] = [
             },
             "BrandString": {
               "type": "string",
-              "description": "Descripción de la marca del procesador"
+              "description": "Descripción de la marca del procesador",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Vendor": {
               "type": "string",
-              "description": "Fabricante"
+              "description": "Fabricante",
+              "maxLength": 128,
+              "minLength": 0
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -176,7 +186,8 @@ export const ProcessorsTools: ToolDefinition[] = [
           "description": "Id del procesador"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el procesador"
         }
       },
       "required": [
@@ -255,7 +266,7 @@ export const ProcessorsTools: ToolDefinition[] = [
         },
         "PanProcessorsFamily_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanProcessorsFamilyName": {
           "type": "string"
@@ -270,35 +281,35 @@ export const ProcessorsTools: ToolDefinition[] = [
           "type": "string"
         },
         "Family": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Model": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "SteppingID": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "ExtFamily": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "ExtModel": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "BrandId": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "BrandString": {
           "type": "string"
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -453,7 +464,8 @@ export const ProcessorsTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.ProcessorDTO"
+          "$ref": "#/$defs/Models.ProcessorDTO",
+          "description": "Datos del procesador"
         }
       },
       "required": [
@@ -471,11 +483,15 @@ export const ProcessorsTools: ToolDefinition[] = [
             },
             "Name": {
               "type": "string",
-              "description": "Nombre del procesador"
+              "description": "Nombre del procesador",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Description": {
               "type": "string",
-              "description": "Descripción del procesador"
+              "description": "Descripción del procesador",
+              "maxLength": 512,
+              "minLength": 0
             },
             "Model": {
               "type": "integer",
@@ -509,17 +525,22 @@ export const ProcessorsTools: ToolDefinition[] = [
             },
             "BrandString": {
               "type": "string",
-              "description": "Descripción de la marca del procesador"
+              "description": "Descripción de la marca del procesador",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Vendor": {
               "type": "string",
-              "description": "Fabricante"
+              "description": "Fabricante",
+              "maxLength": 128,
+              "minLength": 0
             }
           },
           "required": [
             "PanProcessorsFamily_id",
             "Name"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

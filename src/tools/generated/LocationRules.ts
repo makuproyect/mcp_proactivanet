@@ -79,7 +79,8 @@ export const LocationRulesTools: ToolDefinition[] = [
           "description": "Id de la regla de localización automática"
         },
         "body": {
-          "$ref": "#/$defs/Models.LocationRuleDTO"
+          "$ref": "#/$defs/Models.LocationRuleDTO",
+          "description": "Nuevos datos de la regla de localización"
         }
       },
       "required": [
@@ -132,7 +133,9 @@ export const LocationRulesTools: ToolDefinition[] = [
             },
             "Pattern": {
               "type": "string",
-              "description": "Patrón (criterios IP, DOMAIN, EXTRA, NAME)"
+              "description": "Patrón (criterios IP, DOMAIN, EXTRA, NAME)",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Initial_Ip": {
               "type": "string",
@@ -175,7 +178,8 @@ export const LocationRulesTools: ToolDefinition[] = [
             "Position",
             "ActivePCs",
             "ActiveDevs"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -208,7 +212,8 @@ export const LocationRulesTools: ToolDefinition[] = [
           "description": "Id de la regla de localización automática"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre la regla"
         }
       },
       "required": [
@@ -367,16 +372,16 @@ export const LocationRulesTools: ToolDefinition[] = [
           "type": "string"
         },
         "Position": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "PanLocations_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PanOUsAD_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "ActivePCs": {
           "type": "boolean"
@@ -386,7 +391,7 @@ export const LocationRulesTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -537,7 +542,8 @@ export const LocationRulesTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.LocationRuleDTO"
+          "$ref": "#/$defs/Models.LocationRuleDTO",
+          "description": "Datos de la regla de localización automática"
         }
       },
       "required": [
@@ -589,7 +595,9 @@ export const LocationRulesTools: ToolDefinition[] = [
             },
             "Pattern": {
               "type": "string",
-              "description": "Patrón (criterios IP, DOMAIN, EXTRA, NAME)"
+              "description": "Patrón (criterios IP, DOMAIN, EXTRA, NAME)",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Initial_Ip": {
               "type": "string",
@@ -632,7 +640,8 @@ export const LocationRulesTools: ToolDefinition[] = [
             "Position",
             "ActivePCs",
             "ActiveDevs"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },

@@ -86,7 +86,8 @@ export const OSTools: ToolDefinition[] = [
           "description": "Id del OS"
         },
         "body": {
-          "$ref": "#/$defs/Models.OSDTO"
+          "$ref": "#/$defs/Models.OSDTO",
+          "description": "Nuevos datos del OS"
         }
       },
       "required": [
@@ -100,7 +101,9 @@ export const OSTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre del sistema operativo"
+              "description": "Nombre del sistema operativo",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Family_id": {
               "type": "string",
@@ -109,7 +112,9 @@ export const OSTools: ToolDefinition[] = [
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             },
             "X64": {
               "type": "boolean",
@@ -145,7 +150,8 @@ export const OSTools: ToolDefinition[] = [
             "Name",
             "Family_id",
             "X64"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
@@ -178,7 +184,8 @@ export const OSTools: ToolDefinition[] = [
           "description": "Id del OS"
         },
         "body": {
-          "$ref": "#/$defs/PatchDocumentJSON"
+          "$ref": "#/$defs/PatchDocumentJSON",
+          "description": "Conjunto de operaciones a realizar sobre el OS"
         }
       },
       "required": [
@@ -260,7 +267,7 @@ export const OSTools: ToolDefinition[] = [
         },
         "Family_id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Family": {
           "type": "string"
@@ -307,27 +314,27 @@ export const OSTools: ToolDefinition[] = [
           "uniqueItems": true
         },
         "MajorVersion": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "MinorVersion": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Build": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Release": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "CSID": {
           "type": "string"
         },
         "ProductSuite": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "ProductType": {
           "type": "array",
@@ -342,19 +349,19 @@ export const OSTools: ToolDefinition[] = [
           "uniqueItems": true
         },
         "ProductInfo": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "BuildR2": {
-          "type": "integer",
-          "format": "int32"
+          "type": "string",
+          "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "DisplayVersion": {
           "type": "string"
         },
         "Id": {
           "type": "string",
-          "format": "uuid"
+          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "sort": {
           "type": "string",
@@ -548,7 +555,8 @@ export const OSTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "body": {
-          "$ref": "#/$defs/Models.OSDTO"
+          "$ref": "#/$defs/Models.OSDTO",
+          "description": "Datos del OS"
         }
       },
       "required": [
@@ -561,7 +569,9 @@ export const OSTools: ToolDefinition[] = [
           "properties": {
             "Name": {
               "type": "string",
-              "description": "Nombre del sistema operativo"
+              "description": "Nombre del sistema operativo",
+              "maxLength": 128,
+              "minLength": 0
             },
             "Family_id": {
               "type": "string",
@@ -570,7 +580,9 @@ export const OSTools: ToolDefinition[] = [
             },
             "Description": {
               "type": "string",
-              "description": "Descripción"
+              "description": "Descripción",
+              "maxLength": 512,
+              "minLength": 0
             },
             "X64": {
               "type": "boolean",
@@ -606,7 +618,8 @@ export const OSTools: ToolDefinition[] = [
             "Name",
             "Family_id",
             "X64"
-          ]
+          ],
+          "additionalProperties": false
         }
       }
     },
