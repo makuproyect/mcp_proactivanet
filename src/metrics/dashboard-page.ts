@@ -73,7 +73,16 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   .gridline { stroke:var(--grid); stroke-width:1; }
   .baseline { stroke:#cfd5e1; stroke-width:1; }
   .value-label { fill:var(--text); font-size:11px; font-weight:600; }
-  .hbar { display:grid; grid-template-columns:minmax(90px, max-content) minmax(60px, 1fr) auto; gap:4px 10px; align-items:center; font-size:13px; }
+  .hbar { display:grid; grid-template-columns:minmax(90px, max-content) minmax(60px, 1fr) auto; gap:5px 12px; align-items:center; font-size:13px; }
+  .hbar .head { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; text-align:right; }
+  .hbar .head.l { text-align:left; }
+  .hbar .col { font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; min-width:44px; }
+  .hbar .col.main { font-weight:650; }
+  .hbar .col.dim { color:var(--muted); }
+  .hbar .col .err { display:inline-block; min-width:24px; padding:0 6px; border-radius:999px; background:#fde6e6; color:#a32020; font-weight:600; font-size:12px; }
+  .hbar .track { display:flex; gap:2px; }
+  .hbar .fill.errpart { background:#dc3c3d !important; }
+  .toolbar select { font:inherit; padding:4px 8px; border:1px solid var(--grid); border-radius:8px; background:#fff; }
   .hbar .name { display:flex; align-items:center; gap:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .hbar .track { height:10px; background:var(--grid); border-radius:999px; overflow:hidden; }
   .hbar .fill { height:100%; border-radius:999px; }
@@ -128,6 +137,9 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     <button type="button" data-window="60" class="active">1 h</button>
     <button type="button" data-window="360">6 h</button>
     <button type="button" data-window="1440">24 h</button>
+    <span class="sep"></span>
+    <strong>Instancia</strong>
+    <select id="instance-select" aria-label="Filtrar por instancia"><option value="">Todas</option></select>
     <span class="muted" id="since-label"></span>
   </div>
 
@@ -437,25 +449,58 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   }
 
   // ---- Listas de barras horizontales -------------------------------------------------------
+  // opts.cols: columnas numéricas alineadas [{ label, text(r) -> string|Node, cls }]
+  // opts.errors(r): parte del valor que fueron errores (se pinta en rojo dentro de la barra).
   function hbars(containerId, rows, opts) {
     var box = byId(containerId);
     box.textContent = "";
-    if (rows.length === 0) { box.appendChild(el("div", "empty", "Sin datos")); return; }
+    var cols = opts.cols || [{ label: "", text: function (r) { return fmtInt(opts.value(r)); }, cls: "main" }];
+    box.style.gridTemplateColumns = "minmax(90px, max-content) minmax(60px, 1fr)" + cols.map(function () { return " auto"; }).join("");
+    if (rows.length === 0) { box.style.gridTemplateColumns = "1fr"; box.appendChild(el("div", "empty", "Sin datos")); return; }
+    if (opts.cols) {
+      box.appendChild(el("div", "head l", opts.nameLabel || ""));
+      box.appendChild(el("div", "head", ""));
+      cols.forEach(function (c) { box.appendChild(el("div", "head", c.label)); });
+    }
     var max = 1;
     rows.forEach(function (r) { if (opts.value(r) > max) max = opts.value(r); });
     rows.forEach(function (r) {
       var name = el("div", "name");
       opts.name(r, name);
+      var v = opts.value(r);
+      var errs = opts.errors ? Math.min(opts.errors(r), v) : 0;
       var track = el("div", "track");
       var fill = el("div", "fill");
-      fill.style.width = Math.max(2, (opts.value(r) / max) * 100) + "%";
+      fill.style.width = Math.max(2, ((v - errs) / max) * 100) + "%";
       fill.style.background = opts.color(r);
-      track.appendChild(fill);
-      var num = el("div", "num", fmtInt(opts.value(r)));
-      if (opts.extra) num.appendChild(el("small", "", opts.extra(r)));
-      [name, track, num].forEach(function (n) { if (opts.tip) hover(n, function () { return opts.tip(r); }); box.appendChild(n); });
+      if (v - errs > 0) track.appendChild(fill);
+      if (errs > 0) {
+        var ef = el("div", "fill errpart");
+        ef.style.width = Math.max(2, (errs / max) * 100) + "%";
+        track.appendChild(ef);
+      }
+      var cells = [name, track];
+      cols.forEach(function (c) {
+        var cell = el("div", "col " + (c.cls || ""));
+        var content = c.text(r);
+        if (content && typeof content === "object") cell.appendChild(content); else cell.textContent = content === null || content === undefined ? "" : String(content);
+        cells.push(cell);
+      });
+      cells.forEach(function (n) { if (opts.tip) hover(n, function () { return opts.tip(r); }); box.appendChild(n); });
     });
   }
+  function errPill(n, total) {
+    if (!n) return "";
+    var s = el("span", "err", fmtInt(n));
+    s.title = total ? fmtPct(n / total) + " de errores" : "";
+    return s;
+  }
+  var resourceColorMap = {}, resourceColorNext = 0;
+  function resourceColor(name) {
+    if (!resourceColorMap[name]) resourceColorMap[name] = RESOURCE_COLORS[Math.min(resourceColorNext++, RESOURCE_COLORS.length - 1)];
+    return resourceColorMap[name];
+  }
+  var RESOURCE_COLORS = ["#257de0", "#00b894", "#f47230", "#6a4ce2", "#f2a600", "#ee7fac", "#1b64be", "#0e8c70", "#c2571f", "#8a94a6", "#8a94a6", "#8a94a6"];
 
   function methodBadge(m) { var b = el("span", "badge", m); b.style.background = methodColor(m); return b; }
 
@@ -464,8 +509,14 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     hbars("methods", p.byMethod, {
       value: function (r) { return r.calls; },
       color: function (r) { return methodColor(r.method); },
+      errors: function (r) { return r.errors; },
       name: function (r, n) { n.appendChild(methodBadge(r.method)); },
-      extra: function (r) { return (r.errors ? fmtPct(r.errors / r.calls) + " err · " : "") + fmtMs(r.avgMs); },
+      nameLabel: "Método",
+      cols: [
+        { label: "Llamadas", cls: "main", text: function (r) { return fmtInt(r.calls); } },
+        { label: "Errores", text: function (r) { return errPill(r.errors, r.calls); } },
+        { label: "Media", cls: "dim", text: function (r) { return fmtMs(r.avgMs); } }
+      ],
       tip: function (r) { return r.method + String.fromCharCode(10) + fmtInt(r.calls) + " llamadas · " + r.errors + " errores · " + r.cached + " desde caché" + String.fromCharCode(10) + "latencia API media " + fmtMs(r.avgMs) + " · p95 " + fmtMs(r.p95Ms) + String.fromCharCode(10) + fmtInt(r.items) + " registros"; }
     });
     var totalStatus = p.byStatus.reduce(function (a, r) { return a + r.count; }, 0);
@@ -483,13 +534,24 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
       value: function (r) { return r.count; },
       color: function (r) { return (STATUS_STYLE[r.group] || { color: "#8a94a6" }).color; },
       name: function (r, n) { var st = STATUS_STYLE[r.group] || { icon: "·", label: r.group }; n.textContent = st.icon + " " + st.label; },
-      extra: function (r) { return totalStatus ? fmtPct(r.count / totalStatus) : ""; }
+      nameLabel: "Respuesta",
+      cols: [
+        { label: "Llamadas", cls: "main", text: function (r) { return fmtInt(r.count); } },
+        { label: "%", cls: "dim", text: function (r) { return totalStatus ? fmtPct(r.count / totalStatus) : ""; } }
+      ]
     });
     hbars("resources", p.byResource, {
       value: function (r) { return r.calls; },
-      color: function () { return "#257de0"; },
-      name: function (r, n) { n.textContent = r.resource; },
-      extra: function (r) { return (r.errors ? r.errors + " err · " : "") + fmtMs(r.avgMs); },
+      color: function (r) { return resourceColor(r.resource); },
+      errors: function (r) { return r.errors; },
+      name: function (r, n) { var sw = el("i", "sw"); sw.style.background = resourceColor(r.resource); n.appendChild(sw); n.appendChild(document.createTextNode(r.resource)); },
+      nameLabel: "Recurso",
+      cols: [
+        { label: "Llamadas", cls: "main", text: function (r) { return fmtInt(r.calls); } },
+        { label: "Errores", text: function (r) { return errPill(r.errors, r.calls); } },
+        { label: "Media", cls: "dim", text: function (r) { return fmtMs(r.avgMs); } },
+        { label: "Registros", cls: "dim", text: function (r) { return fmtInt(r.items); } }
+      ],
       tip: function (r) { return r.resource + String.fromCharCode(10) + fmtInt(r.calls) + " llamadas · " + r.errors + " errores" + String.fromCharCode(10) + "latencia media " + fmtMs(r.avgMs) + " · " + fmtInt(r.items) + " registros"; }
     });
     renderHistogram(p.latencyBuckets);
@@ -525,7 +587,12 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
       panel.style.display = "";
       hbars("instances", s.callsByInstance, {
         value: function (r) { return r.count; }, color: function () { return "#6a4ce2"; },
-        name: function (r, n) { n.textContent = r.instance; }
+        name: function (r, n) { n.textContent = r.instance; },
+        nameLabel: "Instancia",
+        cols: [
+          { label: "Llamadas", cls: "main", text: function (r) { return fmtInt(r.count); } },
+          { label: "%", cls: "dim", text: function (r) { return s.totalCalls ? fmtPct(r.count / s.totalCalls) : ""; } }
+        ]
       });
     } else {
       panel.style.display = "none";
@@ -732,10 +799,30 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
       .catch(function (err) { setBanner("No se pudo vaciar la caché: " + err.message); });
   });
 
+  var instanceFilter = "";
+  try { var savedI = localStorage.getItem("dashboardInstance"); if (savedI && /^[A-Za-z0-9_-]{1,40}$/.test(savedI)) instanceFilter = savedI; } catch (e) { /* sin storage */ }
+  function addParam(name, key, value) { return name + (name.indexOf("?") >= 0 ? "&" : "?") + key + "=" + encodeURIComponent(value); }
+  function withInstance(name) { return instanceFilter ? addParam(name, "instance", instanceFilter) : name; }
   function withSince(name) {
-    if (sinceTs === null) return name;
-    return name + (name.indexOf("?") >= 0 ? "&" : "?") + "since=" + sinceTs;
+    return withInstance(sinceTs === null ? name : addParam(name, "since", sinceTs));
   }
+  function updateInstanceOptions(list) {
+    var sel = byId("instance-select");
+    var wanted = [""].concat(list || []);
+    if (instanceFilter && wanted.indexOf(instanceFilter) < 0) wanted.push(instanceFilter);
+    var current = Array.prototype.map.call(sel.options, function (o) { return o.value; });
+    if (current.join("|") !== wanted.join("|")) {
+      sel.textContent = "";
+      wanted.forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = v || "Todas"; sel.appendChild(o); });
+    }
+    sel.value = instanceFilter;
+    setText("subtitle", instanceFilter ? "Instancia " + instanceFilter + " · rendimiento, volumen y caché" : "Todas las instancias · rendimiento, volumen y caché de las llamadas a la API");
+  }
+  byId("instance-select").addEventListener("change", function () {
+    instanceFilter = byId("instance-select").value;
+    try { if (instanceFilter) localStorage.setItem("dashboardInstance", instanceFilter); else localStorage.removeItem("dashboardInstance"); } catch (e) { /* sin storage */ }
+    refresh();
+  });
   function getJson(name) {
     return fetch(API + name, { cache: "no-store", credentials: "same-origin" }).then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status + " en " + name);
@@ -749,13 +836,14 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     inFlight = true;
     Promise.all([
       getJson(withSince("summary")),
-      getJson("timeseries?bucket=" + bucketFor(windowMinutes) + "&window=" + windowMinutes),
+      getJson(withInstance("timeseries?bucket=" + bucketFor(windowMinutes) + "&window=" + windowMinutes)),
       getJson(withSince("slowest")),
       getJson(withSince("errors")),
       getJson(withSince("ips")),
       getJson(withSince("calls?limit=100" + (byId("calls-errors-only").checked ? "&errors=1" : ""))),
-      getJson("cache")
+      getJson(withInstance("cache"))
     ]).then(function (r) {
+      updateInstanceOptions(r[0].instances);
       renderSummary(r[0]);
       renderActivity(r[1]);
       renderLatency(r[1]);

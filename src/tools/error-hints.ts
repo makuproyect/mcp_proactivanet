@@ -32,6 +32,30 @@ const HINTS: ReadonlyArray<{ pattern: RegExp; hint: string | ((m: RegExpExecArra
       "Este dispositivo forma parte de una pila (stack) y la API no permite modificarlo. No lo " +
       "reintente: omítalo y avise al usuario de que debe cambiarse desde la consola de Proactivanet.",
   },
+  {
+    // PUT /api/Portfolio/{id}/pipeline|construction|production|rejected|retired fuera de orden.
+    pattern: /Portfolio does not exists? or it'?s status is incompatible with the action/i,
+    hint:
+      "El servicio no está en la fase que permite este cambio. El ciclo de vida obliga a pasar por cada " +
+      "etapa en orden: Nuevo (New) → portfolio_pipeline (Evaluación) → portfolio_construction (Construcción) → " +
+      "portfolio_production (Producción); portfolio_retired retira y portfolio_rejected rechaza. Consulte " +
+      "primero la fase actual con portfolio_get_by_id (campo Status) y aplique solo el paso siguiente; " +
+      "no salte etapas ni repita la misma llamada.",
+  },
+  {
+    pattern: /at least two categories located within the same route/i,
+    hint:
+      "El servicio ya tiene una categoría relacionada en la misma rama del árbol (una ascendiente o " +
+      "descendiente de la que intenta añadir). Revise las ya asociadas con " +
+      "portfolio_get_related_categories_by_id y relacione solo una categoría por rama.",
+  },
+  {
+    pattern: /PadCategories_id[^"\]]*Field value does not exists? or is not valid/i,
+    hint:
+      "PadCategories_id no es una categoría válida para servicios: debe ser el id de una categoría " +
+      "existente y activa del árbol de categorías (búsquela con categories_get). No use ids de otros " +
+      "recursos ni categorías dadas de baja.",
+  },
 ];
 
 /** Pista para el mensaje de error, o undefined si no es un error conocido. */

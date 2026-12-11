@@ -72,3 +72,10 @@ test("pistas para errores de negocio conocidos (móviles y stacks)", async () =>
   assert.match(hintForApiError('["Can not modify mobile devices"]') ?? "", /mobiles_get filtrando/);
   assert.equal(hintForApiError("Otro error"), undefined);
 });
+
+test("pistas para el ciclo de vida y las categorías de Portfolio", async () => {
+  const { hintForApiError } = await import("./error-hints.js");
+  assert.match(hintForApiError(`["Portfolio does not exists or it's status is incompatible with the action"]`) ?? "", /portfolio_pipeline.*portfolio_construction.*portfolio_production/s);
+  assert.match(hintForApiError('["There are at least two categories located within the same route"]') ?? "", /misma rama/);
+  assert.match(hintForApiError('["value.PadCategories_id - PadCategories_id: Field value does not exists or is not valid for current status"]') ?? "", /categories_get/);
+});

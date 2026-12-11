@@ -13,7 +13,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
 import { DASHBOARD_HTML } from "./dashboard-page.js";
-import { getRecentCalls, getRecentErrors, getSlowestCalls, getSummary, getTimeSeries, getTopIps } from "./store.js";
+import { getKnownInstances, getRecentCalls, getRecentErrors, getSlowestCalls, getSummary, getTimeSeries, getTopIps } from "./store.js";
 import type { ResponseCache } from "../cache/response-cache.js";
 
 const DASHBOARD_PREFIX = "/dashboard";
@@ -104,6 +104,12 @@ function isSafeDashboardAction(req: IncomingMessage): boolean {
   }
 }
 
+/** Filtro por instancia del dashboard; undefined = todas. */
+function instanceParam(url: URL): string | undefined {
+  const raw = url.searchParams.get("instance");
+  return raw !== null && /^[A-Za-z0-9_-]{1,40}$/.test(raw) ? raw : undefined;
+}
+
 function optionalInt(url: URL, name: string): number | undefined {
   const raw = url.searchParams.get(name);
   if (raw === null || !/^\d{1,6}$/.test(raw)) return undefined;
@@ -152,6 +158,7 @@ export function handleDashboardRequest(
     return true;
   }
   const since = sinceParam(url);
+  const instance = instanceParam(url);
 
   switch (url.pathname) {
     case DASHBOARD_PREFIX:
@@ -159,26 +166,27 @@ export function handleDashboardRequest(
       sendHtml(res);
       return true;
     case `${DASHBOARD_PREFIX}/api/summary`:
-      sendJson(res, getSummary(since));
+      sendJson(res, { ...getSummary(since, instance), instances: getKnownInstances() });
       return true;
     case `${DASHBOARD_PREFIX}/api/timeseries`:
-      sendJson(res, getTimeSeries(optionalInt(url, "bucket"), optionalInt(url, "window")));
+      sendJson(res, getTimeSeries(optionalInt(url, "bucket"), optionalInt(url, "window"), Date.now(), instance));
       return true;
     case `${DASHBOARD_PREFIX}/api/slowest`:
-      sendJson(res, getSlowestCalls(optionalInt(url, "limit"), since));
+      sendJson(res, getSlowestCalls(optionalInt(url, "limit"), since, instance));
       return true;
     case `${DASHBOARD_PREFIX}/api/errors`:
-      sendJson(res, getRecentErrors(optionalInt(url, "limit"), since));
+      sendJson(res, getRecentErrors(optionalInt(url, "limit"), since, instance));
       return true;
     case `${DASHBOARD_PREFIX}/api/ips`:
-      sendJson(res, getTopIps(optionalInt(url, "limit"), since));
+      sendJson(res, getTopIps(optionalInt(url, "limit"), since, instance));
       return true;
     case `${DASHBOARD_PREFIX}/api/calls`:
-      sendJson(res, getRecentCalls(optionalInt(url, "limit"), since, url.searchParams.get("errors") === "1"));
+      sendJson(res, getRecentCalls(optionalInt(url, "limit"), since, url.searchParams.get("errors") === "1", instance));
       return true;
     case `${DASHBOARD_PREFIX}/api/cache`: {
       const cache = getCache();
-      sendJson(res, cache ? { stats: cache.stats(), entries: cache.list().slice(0, 200) } : { stats: null, entries: [] });
+      const entries = cache ? cache.list().filter((e) => instance === undefined || e.instance === instance).slice(0, 200) : [];
+      sendJson(res, cache ? { stats: cache.stats(), entries } : { stats: null, entries: [] });
       return true;
     }
     default:

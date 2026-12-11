@@ -104,7 +104,7 @@ export const TAG_DESCRIPTIONS: Readonly<Record<string, string>> = {
   Metrics: "Métricas de monitorización y sus datos. Solo lectura.",
 
   // --- Catálogo de servicios, contratos y proveedores
-  Portfolio: "Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones.",
+  Portfolio: "Servicios del catálogo / portafolio, por fase (pipeline, construcción, producción, rechazados, retirados), con categorías, servicios relacionados y clasificaciones. Cambio de fase en orden, sin saltar etapas: Nuevo → pipeline (evaluación) → construction → production; retired / rejected para retirar o rechazar.",
   Classifications: "Clasificaciones de servicios del portafolio.",
   Contracts: "Contratos (mantenimiento, licencias, soporte...): aprobar, rechazar, finalizar, contratos relacionados y campos personalizados. Fechas de inicio, fin y revisión.",
   ContractTypes: `Tipos de contrato. ${CATALOG}`,

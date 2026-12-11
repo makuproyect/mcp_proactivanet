@@ -308,9 +308,17 @@ function percentile(sorted: readonly number[], p: number): number | null {
  * Eventos del buffer, opcionalmente solo los iniciados en o después de `sinceTs` (epoch ms).
  * Lo usa el filtro "Desde" del dashboard (p. ej. para ver si un error deja de aparecer tras un cambio).
  */
-function eventsSince(sinceTs?: number): MetricEvent[] {
+function eventsSince(sinceTs?: number, instance?: string): MetricEvent[] {
   const all = buffer.toArray();
-  return sinceTs === undefined ? all : all.filter((e) => e.ts >= sinceTs);
+  if (sinceTs === undefined && instance === undefined) return all;
+  return all.filter((e) => (sinceTs === undefined || e.ts >= sinceTs) && (instance === undefined || e.instance === instance));
+}
+
+/** Instancias con llamadas en memoria (para el filtro del dashboard), ordenadas. */
+export function getKnownInstances(): string[] {
+  const set = new Set<string>();
+  for (const e of buffer.toArray()) if (e.instance) set.add(e.instance);
+  return [...set].sort();
 }
 
 /** Resumen del buffer en memoria (últimos MEMORY_CAPACITY eventos como máximo). */
@@ -471,8 +479,8 @@ function summarizePerformance(all: readonly MetricEvent[]): PerformanceSummary {
   };
 }
 
-export function getSummary(sinceTs?: number): MetricsSummary & { cachedCalls: number; avoided: AvoidedSummary; performance: PerformanceSummary } {
-  const all = eventsSince(sinceTs);
+export function getSummary(sinceTs?: number, instance?: string): MetricsSummary & { cachedCalls: number; avoided: AvoidedSummary; performance: PerformanceSummary } {
+  const all = eventsSince(sinceTs, instance);
   const durations = all.map((e) => e.durationMs).sort((a, b) => a - b);
   const errorCount = all.filter((e) => e.outcome === "error").length;
   const perTool = new Map<string, number>();
@@ -512,7 +520,7 @@ export function getSummary(sinceTs?: number): MetricsSummary & { cachedCalls: nu
  * los últimos `windowMinutes` minutos (incluido el bucket en curso). Los buckets sin llamadas
  * aparecen con 0. Valores fuera de rango se acotan (bucket 1..60, ventana bucket..1440).
  */
-export function getTimeSeries(bucketMinutes = 1, windowMinutes = 60, nowMs: number = Date.now()): TimeSeries {
+export function getTimeSeries(bucketMinutes = 1, windowMinutes = 60, nowMs: number = Date.now(), instance?: string): TimeSeries {
   const bucket = clampInt(bucketMinutes, 1, 60, 1);
   const window = clampInt(windowMinutes, bucket, 24 * 60, 60);
   const bucketMs = bucket * 60_000;
@@ -532,6 +540,7 @@ export function getTimeSeries(bucketMinutes = 1, windowMinutes = 60, nowMs: numb
   const durations: number[][] = buckets.map(() => []);
   for (const e of buffer.toArray()) {
     if (e.ts < start || e.ts >= end) continue;
+    if (instance !== undefined && e.instance !== instance) continue;
     const index = Math.floor((e.ts - start) / bucketMs);
     const target = buckets[index];
     if (!target) continue;
@@ -551,16 +560,16 @@ export function getTimeSeries(bucketMinutes = 1, windowMinutes = 60, nowMs: numb
 }
 
 /** Llamadas más lentas, de mayor a menor duración. */
-export function getSlowestCalls(limit = 20, sinceTs?: number): MetricEvent[] {
-  return eventsSince(sinceTs)
+export function getSlowestCalls(limit = 20, sinceTs?: number, instance?: string): MetricEvent[] {
+  return eventsSince(sinceTs, instance)
     .sort((a, b) => b.durationMs - a.durationMs)
     .slice(0, clampInt(limit, 1, 500, 20));
 }
 
 /** Errores más recientes primero. */
-export function getRecentErrors(limit = 50, sinceTs?: number): MetricEvent[] {
+export function getRecentErrors(limit = 50, sinceTs?: number, instance?: string): MetricEvent[] {
   const max = clampInt(limit, 1, 500, 50);
-  const all = eventsSince(sinceTs);
+  const all = eventsSince(sinceTs, instance);
   const out: MetricEvent[] = [];
   for (let i = all.length - 1; i >= 0 && out.length < max; i--) {
     const e = all[i];
@@ -570,9 +579,9 @@ export function getRecentErrors(limit = 50, sinceTs?: number): MetricEvent[] {
 }
 
 /** IPs que más han llamado (solo modo HTTP; en stdio no hay IP). */
-export function getTopIps(limit = 10, sinceTs?: number): IpActivity[] {
+export function getTopIps(limit = 10, sinceTs?: number, instance?: string): IpActivity[] {
   const byIp = new Map<string, IpActivity>();
-  for (const e of eventsSince(sinceTs)) {
+  for (const e of eventsSince(sinceTs, instance)) {
     if (!e.clientIp) continue;
     let row = byIp.get(e.clientIp);
     if (!row) {
@@ -589,9 +598,9 @@ export function getTopIps(limit = 10, sinceTs?: number): IpActivity[] {
 }
 
 /** Registro cronológico de llamadas (la más reciente primero), opcionalmente solo errores. */
-export function getRecentCalls(limit = 100, sinceTs?: number, onlyErrors = false): MetricEvent[] {
+export function getRecentCalls(limit = 100, sinceTs?: number, onlyErrors = false, instance?: string): MetricEvent[] {
   const max = clampInt(limit, 1, 500, 100);
-  const all = eventsSince(sinceTs);
+  const all = eventsSince(sinceTs, instance);
   const out: MetricEvent[] = [];
   for (let i = all.length - 1; i >= 0 && out.length < max; i--) {
     const e = all[i];
