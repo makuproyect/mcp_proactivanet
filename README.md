@@ -183,6 +183,9 @@ multi-tenant también se pueden gestionar desde el panel `/admin`, ver más abaj
 | `MCP_TOOL_TAGS` | No | *(todas)* | Lista de recursos a exponer, p. ej. `Pcs,Devices,Incidents` |
 | `BRAND_LOGO_PATH` | No | *(sin logo)* | Logo `.svg`/`.png` local (máx. 200 KB) para login, dashboard y admin |
 | `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | Fichero JSONL donde se añaden las métricas. Contiene IPs: protegerlo |
+| `METRICS_MEMORY_CAPACITY` | No | (automático) | Llamadas que guarda en memoria el dashboard. Sin definir, se calcula al arrancar con la memoria del contenedor o de la máquina (ver abajo), entre 2.000 y 50.000 |
+| `METRICS_MEMORY_RESERVE_MB` | No | mayor de 512 MB y 25 % | Memoria que se deja libre para el sistema operativo y el resto del proceso antes de calcular |
+| `METRICS_MEMORY_PERCENT` | No | `5` | Porcentaje de la memoria disponible que pueden ocupar las métricas |
 | `PROACTIVANET_INSTANCES` | No | *(instancia única)* | Lista `demo,prod` → sirve varios Proactivanet por URL (`/mcp/<id>`). Ver sección de abajo |
 | `ADMIN_USER` / `ADMIN_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan el panel `/admin` (dar de alta/editar/borrar instancias desde el navegador) |
 | `ADMIN_INSTANCES_PATH` | No | `data/instances.json` | Fichero donde el panel guarda las instancias. Contiene tokens: protegerlo igual que `.env` |

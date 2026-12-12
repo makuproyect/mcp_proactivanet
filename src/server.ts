@@ -789,7 +789,8 @@ async function main(): Promise<void> {
   // Métricas: carga el histórico (METRICS_LOG_PATH) antes de atender llamadas. No lanza.
   const metrics = await initMetrics(process.env);
   console.error(
-    `Métricas: ${metrics.loaded} eventos cargados; fichero ${metrics.logPath ?? "(solo memoria)"}.`,
+    `Métricas: ${metrics.loaded} eventos cargados; fichero ${metrics.logPath ?? "(solo memoria)"}; ` +
+      `hasta ${metrics.capacity.capacity} en memoria (${metrics.capacity.detail}).`,
   );
 
   if (transportMode === "stdio") {

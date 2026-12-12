@@ -148,7 +148,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   </div>
 
   <section class="kpis">
-    <div class="kpi" style="--accent:#0b2540;--accent-soft:#e6f5fb"><div class="label"><span class="icon">⇄</span>Llamadas</div><div class="value" id="k-calls">—</div><div class="sub" id="k-calls-sub"></div></div>
+    <div class="kpi" style="--accent:#0b2540;--accent-soft:#e6f5fb"><div class="label"><span class="icon">⇄</span>Llamadas</div><div class="value"><span id="k-calls">—</span><span class="state" id="k-calls-state"></span></div><div class="sub" id="k-calls-sub"></div></div>
     <div class="kpi" id="k-ok-card" style="--accent:#0aac23;--accent-soft:#e3f6e6"><div class="label"><span class="icon">✓</span>Éxito</div><div class="value"><span id="k-ok">—</span><span class="state" id="k-ok-state"></span></div><div class="sub" id="k-ok-sub"></div></div>
     <div class="kpi" style="--accent:#257de0;--accent-soft:#e3effc"><div class="label"><span class="icon">⏱</span>Latencia API p50</div><div class="value" id="k-p50">—</div><div class="sub" id="k-p50-sub"></div></div>
     <div class="kpi" style="--accent:#f47230;--accent-soft:#fdebe2"><div class="label"><span class="icon">▲</span>Más lenta</div><div class="value" id="k-max">—</div><div class="sub" id="k-max-sub"></div></div>
@@ -241,7 +241,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     <table id="t-avoided"></table>
   </section>
 
-  <footer>Clic en una cabecera para ordenar. Los indicadores usan los últimos eventos en memoria (hasta 2000, incluido el histórico cargado al arrancar), filtrados por "Desde"; los gráficos de actividad y latencia usan la ventana elegida. Sin IP = llamada por stdio.</footer>
+  <footer>Clic en una cabecera para ordenar. Los indicadores usan los últimos eventos en memoria (<span id="mem-cap">según la memoria del servidor</span>, incluido el histórico cargado al arrancar), filtrados por "Desde"; los gráficos de actividad y latencia usan la ventana elegida. Sin IP = llamada por stdio.</footer>
 </main>
 <div id="tip" role="tooltip"></div>
 <script>
@@ -261,6 +261,12 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     "sin respuesta": { color: "#8a94a6", icon: "?", label: "sin respuesta (red)" }
   };
   var inFlight = false;
+  var lastMem = null;
+  /** Aviso si la ventana del gráfico empieza antes que lo que queda en memoria. */
+  function memCut(windowMin) {
+    if (!lastMem || !lastMem.full || !lastMem.oldestTs) return "";
+    return lastMem.oldestTs > Date.now() - windowMin * 60000 ? " · solo desde " + fmtTime(lastMem.oldestTs) + " (límite de memoria)" : "";
+  }
   var windowMinutes = 60;
 
   function byId(id) { return document.getElementById(id); }
@@ -379,7 +385,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
       var s = el("span"); var sw = el("i", "sw"); sw.style.background = methodColor(m); s.appendChild(sw); s.appendChild(document.createTextNode(m)); legend.appendChild(s);
     });
     var es = el("span"); var dot = el("i", "sw"); dot.style.background = "#dc3c3d"; dot.style.borderRadius = "50%"; es.appendChild(dot); es.appendChild(document.createTextNode("hubo errores")); legend.appendChild(es);
-    setText("activity-hint", "Llamadas cada " + series.bucketMinutes + " min · últimas " + (series.windowMinutes >= 120 ? series.windowMinutes / 60 + " h" : series.windowMinutes + " min") + " · máximo " + max + " por intervalo");
+    setText("activity-hint", "Llamadas cada " + series.bucketMinutes + " min · últimas " + (series.windowMinutes >= 120 ? series.windowMinutes / 60 + " h" : series.windowMinutes + " min") + " · máximo " + max + " por intervalo" + memCut(series.windowMinutes));
   }
 
   // ---- Latencia: líneas media y p95 (mismo eje: ms) ----------------------------------------
@@ -566,6 +572,19 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     var p = s.performance;
     var av = s.avoided || { total: 0, fromCache: 0, repeatedErrors: 0, savedMs: 0, rate: 0, byTool: [] };
     setText("k-calls", fmtInt(s.totalCalls));
+    var mem = s.memory || null;
+    lastMem = mem;
+    var memState = byId("k-calls-state");
+    if (mem && mem.full) {
+      memState.className = "state warning";
+      memState.textContent = "! límite de memoria";
+      memState.title = "En memoria caben " + fmtInt(mem.capacity) + " llamadas: se descartan las más antiguas (el fichero de métricas las conserva todas). Lo anterior a " + fmtDateTime(mem.oldestTs) + " no se ve aquí.";
+    } else {
+      memState.className = "state";
+      memState.textContent = "";
+      memState.title = "";
+    }
+    if (mem) setText("mem-cap", "hasta " + fmtInt(mem.capacity) + (mem.full ? ", lleno desde " + fmtDateTime(mem.oldestTs) : ", ahora " + fmtInt(mem.stored)));
     setText("k-calls-sub", fmtInt(p.apiCalls) + " a la API · " + fmtInt(s.totalCalls - p.apiCalls) + " sin llamar" + (s.windowStartTs ? " · desde " + fmtTime(s.windowStartTs) : ""));
     var okRate = s.totalCalls ? 1 - s.errorRate : 1;
     setText("k-ok", s.totalCalls ? fmtPct(okRate) : "—");

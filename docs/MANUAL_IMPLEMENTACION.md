@@ -464,6 +464,9 @@ ejecutarían allí, y el comportamiento de reinicio automático del servicio.
 | `DASHBOARD_USER` | No | *(vacío = dashboard deshabilitado)* | servidor (modo http) | Usuario de Basic Auth del dashboard. Debe definirse junto con `DASHBOARD_PASSWORD`. Ver [sección 12](#12-dashboard-de-observabilidad-solo-modo-http). |
 | `DASHBOARD_PASSWORD` | No | *(vacío = dashboard deshabilitado)* | servidor (modo http) | Contraseña de Basic Auth del dashboard. Ambas variables deben estar definidas, si no el dashboard queda apagado. |
 | `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | servidor (ambos modos) | Fichero JSONL donde se añade una línea por llamada a tool. Contiene IPs de clientes: protegerlo y definir retención. |
+| `METRICS_MEMORY_CAPACITY` | No | (automático) | servidor | Llamadas que se guardan en memoria para el dashboard. Si se define, se salta el cálculo automático. |
+| `METRICS_MEMORY_RESERVE_MB` | No | mayor de 512 MB y 25 % | servidor | Memoria reservada para el sistema operativo y el proceso antes de calcular la capacidad. |
+| `METRICS_MEMORY_PERCENT` | No | `5` | servidor | Porcentaje de la memoria disponible que pueden ocupar las métricas. |
 | `PROACTIVANET_INSTANCES` | No | *(instancia única)* | servidor (modo http) | Lista de ids separados por comas (p. ej. `demo,prod`). Activa el modo multi-instancia: ver [sección 13](#13-multi-instancia-por-url-solo-modo-http). |
 | `PROACTIVANET_<ID>_TOKEN` | Sí, una por cada id de `PROACTIVANET_INSTANCES` | — | cliente HTTP (modo multi-instancia) | Token de esa instancia. Obligatoria por instancia; nunca hereda `PROACTIVANET_TOKEN`. |
 | `PROACTIVANET_<ID>_HOST` / `_BASE_PATH` / `_SCHEME` / `_TOKEN_PREFIX` / `_ACCEPT_LANGUAGE` | No | hereda el `PROACTIVANET_*` genérico de arriba | cliente HTTP (modo multi-instancia) | Igual que su homónima sin prefijo, pero solo para esa instancia. |
@@ -647,11 +650,21 @@ del error se sanea otra vez (quita patrones tipo `Bearer ...` o `token=...`) ant
 
 ### Memoria y fichero
 
-- En memoria se guardan los últimos **2000 eventos** (anillo). Todas las vistas se calculan sobre
-  esa ventana.
+- En memoria se guardan los últimos eventos (anillo). Todas las vistas se calculan sobre esa
+  ventana. Cuántos caben se decide al arrancar según la memoria (`src/metrics/capacity.ts`):
+  - sistema = límite del contenedor (cgroup) o, si no hay, la RAM total;
+  - se resta una reserva para el sistema operativo y el proceso (`METRICS_MEMORY_RESERVE_MB`;
+    por defecto, el mayor de 512 MB y el 25 % del sistema), sin pasar del heap de Node;
+  - las métricas pueden usar el 5 % de lo que queda (`METRICS_MEMORY_PERCENT`), a 1 KB por evento;
+  - el resultado se acota entre **2.000 y 50.000** eventos. El tope es por CPU: cada refresco del
+    dashboard recalcula todo el buffer (unos 50 ms con 50.000 eventos).
+  - `METRICS_MEMORY_CAPACITY` fija el número a mano.
+  El log de arranque muestra la decisión: `Métricas: … hasta N en memoria (contenedor 1024 MB − reserva 512 MB …)`.
+  Cuando el buffer se llena, el dashboard marca «límite de memoria» en la tarjeta Llamadas y avisa
+  en los gráficos si la ventana elegida empieza antes que el dato más antiguo en memoria.
 - El fichero está en `METRICS_LOG_PATH` (default `data/metrics.jsonl`, relativo al directorio
   desde donde arranca el proceso). Cada evento se **añade** al final; nunca se reescribe. Al
-  arrancar se cargan las últimas 2000 líneas para que el dashboard tenga histórico.
+  arrancar se cargan las últimas líneas que quepan en memoria para que el dashboard tenga histórico.
 - **No hay rotación ni retención**: el fichero crece sin límite. Si hace falta, gestiónelo con
   `logrotate` o un proceso de limpieza.
 - **El fichero contiene IPs de clientes**, que son datos personales. Protéjalo en disco y defina
@@ -885,9 +898,9 @@ propio `.env` apuntando a su Proactivanet — exactamente como antes de esta fun
   apunta el cliente que la atiende.
 - Todo lo demás de este manual (seguridad, dashboard, límites de la API, actualización del
   swagger) aplica igual, por instancia.
-- Tras un reinicio, la memoria solo recupera las últimas 2000 líneas del fichero.
+- Tras un reinicio, la memoria solo recupera las últimas líneas del fichero que quepan (ver «Memoria y fichero»).
 - Las llamadas a nombres de tool que no existen no se registran.
-- La gráfica muestra la última hora; el resto de vistas usan la ventana de 2000 eventos.
+- Las gráficas muestran la ventana elegida (1, 6 o 24 h) y el resto de vistas los eventos en memoria; si la memoria no llega tan atrás, el dashboard lo indica.
 
 ---
 

@@ -9,11 +9,12 @@
  *   (quita patrones tipo "Bearer x" / "token=x" y trunca), por si un mensaje trajera credenciales.
  *
  * Almacenamiento:
- * - Buffer en memoria (anillo) con los últimos MEMORY_CAPACITY eventos. Todas las agregaciones
+ * - Buffer en memoria (anillo) con los últimos eventos. Su capacidad se decide en initMetrics()
+ *   según la memoria disponible (ver capacity.ts; 2000 hasta entonces). Todas las agregaciones
  *   (getSummary, getTimeSeries, ...) se calculan sobre este buffer.
  * - Fichero JSONL (METRICS_LOG_PATH, default data/metrics.jsonl): cada evento se AÑADE con
  *   appendFile, nunca se reescribe. Al arrancar, initMetrics() carga las últimas
- *   MEMORY_CAPACITY líneas. No hay rotación ni retención: el fichero crece sin límite.
+ *   líneas que quepan en el buffer. No hay rotación ni retención: el fichero crece sin límite.
  *
  * AVISO: el fichero contiene IPs de clientes (en modo HTTP), que son datos personales. Protéjalo
  * en disco y defina una política de retención.
@@ -21,6 +22,8 @@
 
 import { appendFile, chmod, mkdir, readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+
+import { MIN_CAPACITY, computeMetricsCapacity, type CapacityDecision } from "./capacity.js";
 
 export type CallOutcome = "ok" | "error";
 
@@ -62,6 +65,8 @@ export interface MetricsInitResult {
   logPath: string | null;
   /** Eventos cargados desde el fichero al arrancar. */
   loaded: number;
+  /** Eventos que caben en memoria y cómo se decidió. */
+  capacity: CapacityDecision;
 }
 
 export interface TimeBucket {
@@ -88,6 +93,8 @@ export interface TimeSeries {
 export interface MetricsSummary {
   /** ts del evento más antiguo del buffer; null si no hay eventos. */
   windowStartTs: number | null;
+  /** Estado del buffer en memoria: eventos guardados, máximo y si ya descarta los más antiguos. */
+  memory: { stored: number; capacity: number; full: boolean; oldestTs: number | null };
   totalCalls: number;
   errorCount: number;
   /** Fracción entre 0 y 1. */
@@ -110,7 +117,6 @@ export interface IpActivity {
   lastTs: number;
 }
 
-export const MEMORY_CAPACITY = 2000;
 const DEFAULT_LOG_PATH = "data/metrics.jsonl";
 const MAX_ERROR_MESSAGE_LENGTH = 300;
 const MAX_TOOL_LENGTH = 128;
@@ -142,6 +148,14 @@ class RingBuffer<T> {
     if (this.count < this.capacity) this.count++;
   }
 
+  get size(): number { return this.count; }
+  get max(): number { return this.capacity; }
+
+  /** El elemento más antiguo, o undefined si está vacío. */
+  oldest(): T | undefined {
+    return this.count === 0 ? undefined : this.slots[this.count < this.capacity ? 0 : this.nextIndex];
+  }
+
   /** Elementos del más antiguo al más reciente. */
   toArray(): T[] {
     const start = this.count < this.capacity ? 0 : this.nextIndex;
@@ -154,7 +168,7 @@ class RingBuffer<T> {
   }
 }
 
-const buffer = new RingBuffer<MetricEvent>(MEMORY_CAPACITY);
+let buffer = new RingBuffer<MetricEvent>(MIN_CAPACITY);
 let logPath: string | null = null;
 let writeQueue: Promise<void> = Promise.resolve();
 
@@ -232,13 +246,20 @@ function persist(event: MetricEvent, path: string): void {
 }
 
 /**
- * Prepara el almacén: fija el fichero de métricas (METRICS_LOG_PATH) y carga en memoria las
- * últimas MEMORY_CAPACITY líneas si el fichero existe. Nunca lanza: si no se puede crear el
+ * Prepara el almacén: dimensiona el buffer según la memoria (ver capacity.ts), fija el fichero de
+ * métricas (METRICS_LOG_PATH) y carga en memoria las últimas líneas que quepan si el fichero existe. Nunca lanza: si no se puede crear el
  * directorio, las métricas quedan solo en memoria.
  */
 export async function initMetrics(
   env: Readonly<Record<string, string | undefined>> = process.env,
 ): Promise<MetricsInitResult> {
+  const capacity = computeMetricsCapacity(env);
+  if (capacity.capacity !== buffer.max) {
+    const previous = buffer.toArray();
+    buffer = new RingBuffer<MetricEvent>(capacity.capacity);
+    for (const e of previous) buffer.push(e);
+  }
+
   const configured = env.METRICS_LOG_PATH?.trim();
   const path = resolve(configured && configured !== "" ? configured : DEFAULT_LOG_PATH);
 
@@ -262,7 +283,7 @@ export async function initMetrics(
     // permisos más laxos, se endurece aquí (appendFile solo fija `mode` al crearlo).
     await chmod(path, 0o600).catch(() => undefined);
     const text = await readFile(path, "utf8");
-    const lines = text.split("\n").filter((line) => line.trim() !== "").slice(-MEMORY_CAPACITY);
+    const lines = text.split("\n").filter((line) => line.trim() !== "").slice(-buffer.max);
     for (const line of lines) {
       try {
         const parsed: unknown = JSON.parse(line);
@@ -281,7 +302,7 @@ export async function initMetrics(
     }
   }
 
-  return { logPath, loaded };
+  return { logPath, loaded, capacity };
 }
 
 /** Registra una llamada a tool. Nunca lanza. */
@@ -321,7 +342,6 @@ export function getKnownInstances(): string[] {
   return [...set].sort();
 }
 
-/** Resumen del buffer en memoria (últimos MEMORY_CAPACITY eventos como máximo). */
 /** Consultas que no llegaron a Proactivanet (caché o error repetido), en total y por tool. */
 export interface AvoidedSummary {
   /** Total de llamadas resueltas sin consultar la API. */
@@ -501,6 +521,7 @@ export function getSummary(sinceTs?: number, instance?: string): MetricsSummary 
 
   return {
     windowStartTs: all[0]?.ts ?? null,
+    memory: { stored: buffer.size, capacity: buffer.max, full: buffer.size >= buffer.max, oldestTs: buffer.oldest()?.ts ?? null },
     totalCalls: all.length,
     errorCount,
     errorRate: all.length === 0 ? 0 : errorCount / all.length,
