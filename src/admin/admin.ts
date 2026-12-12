@@ -18,6 +18,7 @@
 
 import { createHash, timingSafeEqual } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { withBrand } from "../ui/brand.js";
 
 import { buildClientForInstance, validateInstanceId, type InstanceConfig } from "../client/instances.js";
 import { ProactivanetClientError } from "../client/errors.js";
@@ -73,7 +74,7 @@ const COMMON_HEADERS = {
 };
 
 const PAGE_CSP =
-  "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; " +
+  "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; " +
   "base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
 function sendJson(res: ServerResponse, status: number, body: unknown): void {
@@ -90,7 +91,7 @@ function sendHtml(res: ServerResponse): void {
       "Content-Security-Policy": PAGE_CSP,
       "X-Frame-Options": "DENY",
     })
-    .end(ADMIN_HTML);
+    .end(withBrand(ADMIN_HTML));
 }
 
 function sendNotFound(res: ServerResponse): void {

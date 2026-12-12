@@ -32,6 +32,7 @@ se verificó, y cómo instalarlo paso a paso en cada entorno de despliegue sopor
 16. [Login Bearer de /mcp y publicación con Nginx Proxy Manager (recomendado)](#16-login-bearer-de-mcp-y-publicación-con-nginx-proxy-manager-recomendado)
 17. [OAuth integrado: conector personalizado en el chat de Claude](#17-oauth-integrado-conector-personalizado-en-el-chat-de-claude)
 18. [Ayudas para el LLM y tools propias](#18-ayudas-para-el-llm-y-tools-propias)
+19. [Imagen de marca e informes](#19-imagen-de-marca-e-informes)
 
 ---
 
@@ -472,6 +473,7 @@ ejecutarían allí, y el comportamiento de reinicio automático del servicio.
 | `MAX_RESPONSE_CHARS` | No | `100000` | servidor | Tamaño máximo de una respuesta para el LLM; los listados se recortan e indican el offset. |
 | `MCP_READ_ONLY` | No | `false` | servidor | `true`: solo se exponen las tools de lectura (y `count_by`). |
 | `MCP_TOOL_TAGS` | No | *(todas)* | servidor | Recursos (tags) a exponer, separados por comas: `Pcs,Devices,Incidents`. |
+| `BRAND_LOGO_PATH` | No | *(sin logo)* | servidor | Logo `.svg`/`.png` local (máx. 200 KB) incrustado en login, dashboard y admin. |
 
 El token (y en general cualquier secreto) **nunca se pega en texto plano** en chats,
 commits o logs: en Docker se inyecta vía `.env` (ignorado por git), y en IIS vía el
@@ -1182,4 +1184,50 @@ respuesta añade `[Sugerencia]` para repetir con `%texto%`. No se aplica a `url`
 - `MCP_TOOL_TAGS=Pcs,Devices,...`: solo esos recursos.
 - Recomendación: **un solo conector por instancia** en el cliente; dos conectores a la misma
   instancia duplican todas las tools.
+
+---
+
+## 19. Imagen de marca e informes
+
+### Pantallas
+
+El login OAuth, `/dashboard` y `/admin` usan la imagen de Proactivanet (tomada de su web):
+
+| Uso | Color |
+|---|---|
+| Cabeceras, títulos, texto y botones primarios | Azul marino `#0b2540` |
+| Color de marca: bordes, barras, foco | Azul vivo `#00a0dd` |
+| Texto y enlaces en azul sobre blanco (contraste AA) | `#0077a8` |
+| Detalles y serie secundaria | Celeste `#8fd0ea` |
+| Totales y neutros | Gris `#7d909f` |
+
+Letra: Plus Jakarta Sans, con alternativas del sistema. No se descargan fuentes externas: la CSP
+de las pantallas no lo permite. Los gráficos del dashboard mantienen su paleta por método HTTP
+(validada para daltonismo); solo cambia el marco de marca.
+
+La paleta está en `src/ui/brand.ts` (pantallas) y la usa también la guía de informes.
+
+![Login OAuth](images/16-login-oauth.png)
+
+### Logo
+
+El repositorio no incluye el logotipo oficial. Para mostrarlo, si su organización puede usarlo:
+
+```bash
+BRAND_LOGO_PATH=/etc/mcp-proactivanet/logo.svg   # .svg o .png, máx. 200 KB
+```
+
+Se lee al arrancar (el log lo confirma) y se incrusta como `data:` URI; las CSP admiten
+`img-src data:`. Todas las pantallas indican que es un conector independiente, no un producto
+oficial de Proactivanet.
+
+### Informes generados con el conector
+
+- **Tool `report_style`** (solo lectura, también en `MCP_READ_ONLY`): devuelve la guía de diseño
+  (colores, orden de series, tipografía, composición, accesibilidad y CSS base). Las instrucciones
+  del servidor piden llamarla antes de crear un informe, página o documento con los datos.
+- **Prompt MCP `informe_auditoria`**: encargo completo de auditoría ITAM / ITSM / ciberseguridad,
+  de solo lectura, con informe web interactivo para dirección. Argumentos opcionales: `cliente`,
+  `conector`, `alcance` (automático, solo ITAM, solo ITSM, ambos) y `consultas`. Usa `count_by`,
+  el comodín `%` y `report_style`.
 

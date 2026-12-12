@@ -49,6 +49,8 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import {
   CallToolRequestSchema,
   ErrorCode,
+  GetPromptRequestSchema,
+  ListPromptsRequestSchema,
   ListToolsRequestSchema,
   McpError,
   type CallToolResult,
@@ -78,6 +80,8 @@ import type { ToolDefinition } from "./tools/types.js";
 import {
   DEFAULT_MAX_RESPONSE_CHARS, changedFields, exactTextFilters, fitToSize, flatToOperations, isFlatPatchBody, stripNoise, writeSummary,
 } from "./tools/response-shaping.js";
+import { AUDIT_PROMPT, REPORT_STYLE_TOOL, getAuditPrompt, reportStyleGuide } from "./ui/report-style.js";
+import { loadBrandLogo } from "./ui/brand.js";
 import { BATCH_PATCH_TOOL, COUNT_BY_TOOL, runBatchPatch, runCountBy, type InternalRun } from "./tools/virtual-tools.js";
 import { handleDashboardRequest, loadDashboardAuth, type DashboardAuth } from "./metrics/dashboard.js";
 import { initMetrics, recordCall } from "./metrics/store.js";
@@ -159,6 +163,7 @@ const SERVER_INSTRUCTIONS = [
   "7. Un error 500 al leer un registro (p. ej. fuentes de una incidencia) significa dato desconocido, no vacío.",
   "8. Confirme con el usuario antes de borrar, indicando cuántos elementos son.",
   "9. Las respuestas omiten Links y campos nulos; los listados muy grandes se recortan e indican el offset para seguir.",
+  "10. Informes, páginas o documentos con estos datos: llame antes a report_style y siga su guía de diseño (marca Proactivanet). Para una auditoría completa existe el prompt informe_auditoria.",
 ].join("\n");
 
 function numberArg(args: ToolArguments, name: string): number | undefined {
@@ -268,13 +273,21 @@ export function createMcpServer(
 ): Server {
   const { tools, readOnly } = selectTools();
   const toolsByName = new Map<string, ToolDefinition>(tools.map((tool) => [tool.name, tool]));
-  const virtualTools = readOnly ? [COUNT_BY_TOOL] : [BATCH_PATCH_TOOL, COUNT_BY_TOOL];
+  const virtualTools = readOnly ? [COUNT_BY_TOOL, REPORT_STYLE_TOOL] : [BATCH_PATCH_TOOL, COUNT_BY_TOOL, REPORT_STYLE_TOOL];
   const mcpTools = [...tools.map(toMcpTool), ...virtualTools];
 
   const server = new Server(
     { name: SERVER_NAME, version: SERVER_VERSION },
-    { capabilities: { tools: {} }, instructions: SERVER_INSTRUCTIONS },
+    { capabilities: { tools: {}, prompts: {} }, instructions: SERVER_INSTRUCTIONS },
   );
+
+  server.setRequestHandler(ListPromptsRequestSchema, () => ({ prompts: [AUDIT_PROMPT] }));
+  server.setRequestHandler(GetPromptRequestSchema, (request) => {
+    if (request.params.name !== AUDIT_PROMPT.name) {
+      throw new McpError(ErrorCode.InvalidParams, `Prompt desconocido: ${request.params.name}`);
+    }
+    return getAuditPrompt(request.params.arguments ?? {});
+  });
 
   server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: mcpTools }));
 
@@ -465,6 +478,7 @@ export function createMcpServer(
     const name = request.params.name;
     const args = (request.params.arguments ?? {}) as ToolArguments;
     if (virtualTools.some((v) => v.name === name)) {
+      if (name === REPORT_STYLE_TOOL.name) return { content: [{ type: "text", text: reportStyleGuide() }] };
       try {
         const out = name === BATCH_PATCH_TOOL.name
           ? await runBatchPatch(args, toolsByName, runInternal)
@@ -725,6 +739,9 @@ async function main(): Promise<void> {
   if (transportMode !== "stdio" && transportMode !== "http") {
     throw new Error(`MCP_TRANSPORT debe ser "stdio" o "http" (valor recibido: "${transportMode}").`);
   }
+
+  const logoMessage = loadBrandLogo();
+  if (logoMessage) console.error(logoMessage);
 
   // Lanza ProactivanetClientError si PROACTIVANET_INSTANCES trae un id inválido o repetido.
   const instanceIds = parseInstanceIds(process.env.PROACTIVANET_INSTANCES);

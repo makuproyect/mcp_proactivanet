@@ -17,15 +17,19 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
 <style>
   :root {
     color-scheme: light;
-    --bg:#f3f5fa; --card:#ffffff; --text:#1b2233; --muted:#5d6678; --line:#e4e8f0; --grid:#eef1f6;
-    --brand-1:#1d4ed8; --brand-2:#6a4ce2;
+    --bg:#f5f8fb; --card:#ffffff; --text:#0b2540; --muted:#5b6b7a; --line:#e1e8ef; --grid:#eef2f6;
+    --brand-1:#0b2540; --brand-2:#00a0dd; --brand-accent:#8fd0ea; --brand-ink:#0077a8; --neutral:#7d909f;
+    --font:"Plus Jakarta Sans", PlusJakartaSans, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
     --m-get:#257de0; --m-post:#f47230; --m-put:#00b894; --m-patch:#f2a600; --m-delete:#ee7fac; --m-other:#8a94a6;
     --good:#0aac23; --good-text:#006c10; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d; --critical-text:#b42324;
     --cache:#6a4ce2; --seq:#257de0; --seq-2:#f47230;
   }
   * { box-sizing:border-box; }
-  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
-  header { background:linear-gradient(120deg, var(--brand-1), var(--brand-2)); color:#fff; padding:22px 28px 64px; }
+  body { margin:0; font:14px/1.45 var(--font); background:var(--bg); color:var(--text); }
+  header { background:linear-gradient(120deg, var(--brand-1) 0%, var(--brand-1) 55%, #0a4f7e 100%); color:#fff; padding:22px 28px 64px; border-bottom:4px solid var(--brand-2); }
+  header .brand { display:flex; align-items:center; gap:12px; }
+  header .brand-logo { height:34px; width:auto; }
+  header h1 .dot { color:var(--brand-accent); }
   header .row { max-width:1320px; margin:0 auto; display:flex; flex-wrap:wrap; gap:8px 20px; align-items:flex-end; justify-content:space-between; }
   header h1 { margin:0; font-size:22px; font-weight:700; letter-spacing:-.01em; }
   header .sub { opacity:.85; font-size:13px; margin-top:2px; }
@@ -39,7 +43,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   .toolbar .sep { width:1px; height:22px; background:var(--line); margin:0 4px; }
   .toolbar input[type=datetime-local] { font:inherit; padding:4px 8px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--text); }
   button { font:inherit; font-size:13px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--text); cursor:pointer; }
-  button:hover { border-color:var(--brand-1); color:var(--brand-1); }
+  button:hover { border-color:var(--brand-2); color:var(--brand-ink); }
   button.active { background:var(--brand-1); border-color:var(--brand-1); color:#fff; }
   button.danger { border-color:var(--critical); color:var(--critical-text); }
   button.danger:hover { background:#fdecec; }
@@ -116,7 +120,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
 <header>
   <div class="row">
     <div>
-      <h1>MCP Proactivanet · Dashboard</h1>
+      <div class="brand"><!--BRAND_LOGO--><h1>MCP <span class="dot">·</span> Proactivanet <span class="dot">·</span> Dashboard</h1></div>
       <div class="sub" id="subtitle">Rendimiento, volumen y caché de las llamadas a la API</div>
     </div>
     <span class="status" id="status">Cargando...</span>
@@ -144,7 +148,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   </div>
 
   <section class="kpis">
-    <div class="kpi" style="--accent:#1d4ed8;--accent-soft:#e3ebfd"><div class="label"><span class="icon">⇄</span>Llamadas</div><div class="value" id="k-calls">—</div><div class="sub" id="k-calls-sub"></div></div>
+    <div class="kpi" style="--accent:#0b2540;--accent-soft:#e6f5fb"><div class="label"><span class="icon">⇄</span>Llamadas</div><div class="value" id="k-calls">—</div><div class="sub" id="k-calls-sub"></div></div>
     <div class="kpi" id="k-ok-card" style="--accent:#0aac23;--accent-soft:#e3f6e6"><div class="label"><span class="icon">✓</span>Éxito</div><div class="value"><span id="k-ok">—</span><span class="state" id="k-ok-state"></span></div><div class="sub" id="k-ok-sub"></div></div>
     <div class="kpi" style="--accent:#257de0;--accent-soft:#e3effc"><div class="label"><span class="icon">⏱</span>Latencia API p50</div><div class="value" id="k-p50">—</div><div class="sub" id="k-p50-sub"></div></div>
     <div class="kpi" style="--accent:#f47230;--accent-soft:#fdebe2"><div class="label"><span class="icon">▲</span>Más lenta</div><div class="value" id="k-max">—</div><div class="sub" id="k-max-sub"></div></div>

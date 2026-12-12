@@ -3,6 +3,8 @@
  * todos los valores escapados. Los parámetros OAuth viajan como campos ocultos del formulario.
  */
 
+import { UNOFFICIAL_NOTE, brandCssVars, logoImg } from "../ui/brand.js";
+
 const AUTHORIZE_FIELDS = [
   "response_type",
   "client_id",
@@ -24,26 +26,36 @@ function escapeHtml(value: string): string {
 }
 
 const STYLE = `
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; min-height: 100vh; display: grid;
-         place-items: center; background: #f4f4f5; color: #18181b; }
-  .card { background: #fff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 28px; width: min(380px, 90vw); }
-  h1 { font-size: 1.25rem; margin: 0 0 4px; }
-  .muted { color: #52525b; font-size: .875rem; margin: 0 0 20px; line-height: 1.4; }
-  label { display: block; font-size: .875rem; margin: 12px 0 4px; }
-  input[type=text], input[type=password] { width: 100%; box-sizing: border-box; padding: 9px 10px; border-radius: 8px;
-         border: 1px solid #d4d4d8; font-size: 1rem; }
-  .actions { display: flex; gap: 8px; margin-top: 20px; }
-  button { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #a1a1aa; font-size: .95rem; cursor: pointer;
-           background: transparent; color: inherit; }
-  button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
-  .error { background: #fee2e2; color: #991b1b; border-radius: 8px; padding: 8px 10px; font-size: .875rem; margin-bottom: 8px; }
-  code { font-size: .8rem; word-break: break-all; }
-  /* Al final: debe ganar a las reglas base de .card, input y .muted. */
-  @media (prefers-color-scheme: dark) { body { background: #18181b; color: #f4f4f5; }
-    .card { background: #27272a; border-color: #3f3f46; } input { background: #18181b; color: #f4f4f5; border-color: #52525b; }
-    .muted { color: #a1a1aa; } }
+  :root { color-scheme: light; ${brandCssVars()}; }
+  * { box-sizing: border-box; }
+  body { font-family: var(--font); margin: 0; min-height: 100vh; display: grid; place-items: center;
+         background: linear-gradient(180deg, var(--brand-dark) 0, var(--brand-dark) 42vh, var(--bg) 42vh); color: var(--text); }
+  .wrap { width: min(400px, 92vw); }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; margin: 0 0 18px; min-height: 36px; }
+  .brand-logo { height: 34px; width: auto; }
+  .brand-name { font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; }
+  .brand-name span { color: var(--brand-accent); }
+  .card { background: var(--card); border-radius: 16px; padding: 28px; box-shadow: 0 2px 10px 1px rgba(0,0,0,.12); border-top: 4px solid var(--brand); }
+  h1 { font-size: 1.25rem; margin: 0 0 6px; color: var(--brand-dark); }
+  .muted { color: var(--muted); font-size: .875rem; margin: 0 0 20px; line-height: 1.45; }
+  label { display: block; font-size: .85rem; font-weight: 600; margin: 14px 0 6px; }
+  input[type=text], input[type=password] { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+         font: inherit; font-size: 1rem; background: #fff; color: var(--text); }
+  input:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+  .actions { display: flex; gap: 10px; margin-top: 22px; }
+  button { flex: 1; padding: 11px; border-radius: 999px; border: 1px solid var(--line); font: inherit; font-weight: 600; cursor: pointer;
+           background: #fff; color: var(--brand-dark); }
+  button:hover { border-color: var(--brand); }
+  button.primary { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+  button.primary:hover { background: var(--brand-ink); border-color: var(--brand-ink); }
+  .error { background: #fde8e8; color: #8a1f1f; border-radius: 10px; padding: 9px 12px; font-size: .875rem; margin-bottom: 8px; }
+  code { font-size: .8rem; word-break: break-all; color: var(--brand-ink); }
+  .note { color: var(--muted); font-size: .75rem; text-align: center; margin: 14px 0 0; }
 `;
+
+function brandHeader(): string {
+  return `<div class="brand">${logoImg()}<span class="brand-name">MCP <span>·</span> Proactivanet</span></div>`;
+}
 
 export interface LoginPageOptions {
   params: URLSearchParams;
@@ -75,6 +87,8 @@ export function renderLoginPage(options: LoginPageOptions): string {
   <style>${STYLE}</style>
 </head>
 <body>
+  <div class="wrap">
+  ${brandHeader()}
   <main class="card">
     <h1>Conectar con Proactivanet MCP</h1>
     <p class="muted"><strong>${app}</strong> quiere acceder a este servidor MCP en tu nombre.
@@ -93,6 +107,8 @@ export function renderLoginPage(options: LoginPageOptions): string {
       </div>
     </form>
   </main>
+  <p class="note">${UNOFFICIAL_NOTE}</p>
+  </div>
 </body>
 </html>`;
 }
@@ -102,6 +118,7 @@ export function renderErrorPage(message: string): string {
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Error de autorización</title><style>${STYLE}</style></head>
-<body><main class="card"><h1>No se pudo autorizar</h1><p class="muted">${escapeHtml(message)}</p></main></body>
+<body><div class="wrap">${brandHeader()}<main class="card"><h1>No se pudo autorizar</h1><p class="muted">${escapeHtml(message)}</p></main>
+<p class="note">${UNOFFICIAL_NOTE}</p></div></body>
 </html>`;
 }

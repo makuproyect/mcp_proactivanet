@@ -8,7 +8,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Tools](https://img.shields.io/badge/tools%20MCP-680-brightgreen)
 ![Endpoints](https://img.shields.io/badge/endpoints%20Proactivanet-419-blue)
-![Tests](https://img.shields.io/badge/tests-80%2F80%20✓-success)
+![Tests](https://img.shields.io/badge/tests-83%2F83%20✓-success)
 ![OAuth](https://img.shields.io/badge/OAuth%202.1-conector%20Claude-6a4ce2)
 ![Cache](https://img.shields.io/badge/caché-por%20tipo%20de%20elemento-00b894)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
@@ -35,6 +35,7 @@ Además de traducir, ayuda a que el LLM se equivoque menos y gaste menos llamada
 | 🧰 **Tools propias** | `batch_patch` (cambios en lote con `dry_run`) y `count_by` (recuentos por campo). |
 | 🧩 **Esquemas fieles a la API** | PATCH con el formato real, filtros con operadores (`>=,10`, `IN(a,b)`, `BETWEEN`), campos personalizados y adjuntos. |
 | 📊 **Dashboard** | Rendimiento, volumen, métodos, recursos, caché y errores, filtrable por fecha e instancia. |
+| 🎨 **Imagen de marca** | Pantallas con los colores y la letra de Proactivanet; guía `report_style` y prompt `informe_auditoria` para informes. |
 | 🔐 **OAuth 2.1** | Conector personalizado en el chat de Claude (web, escritorio y móvil) con pantalla de login propia. |
 
 > [!IMPORTANT]
@@ -144,6 +145,7 @@ src/tools/generated/         Tools MCP generadas (NO editar a mano)
 src/client/                  Cliente HTTP genérico hacia la API de Proactivanet (JSON y multipart)
 src/cache/                   Caché de consultas GET por tipo de elemento e invalidación selectiva
 src/metrics/                 Métricas en memoria + JSONL y el dashboard /dashboard
+src/ui/                      Imagen de marca (brand.ts) y guía/prompt de informes (report-style.ts)
 src/tools/                   Formato PATCH, parámetros, pistas de error, respuestas compactas y tools propias (batch_patch, count_by)
 src/server.ts                Entrypoint del servidor MCP (stdio y HTTP)
 Dockerfile, docker-compose.yml   Despliegue en Docker
@@ -179,6 +181,7 @@ multi-tenant también se pueden gestionar desde el panel `/admin`, ver más abaj
 | `MAX_RESPONSE_CHARS` | No | `100000` | Tamaño máximo de una respuesta para el LLM; los listados se recortan e indican el offset |
 | `MCP_READ_ONLY` | No | `false` | `true`: solo tools de lectura (y `count_by`) |
 | `MCP_TOOL_TAGS` | No | *(todas)* | Lista de recursos a exponer, p. ej. `Pcs,Devices,Incidents` |
+| `BRAND_LOGO_PATH` | No | *(sin logo)* | Logo `.svg`/`.png` local (máx. 200 KB) para login, dashboard y admin |
 | `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | Fichero JSONL donde se añaden las métricas. Contiene IPs: protegerlo |
 | `PROACTIVANET_INSTANCES` | No | *(instancia única)* | Lista `demo,prod` → sirve varios Proactivanet por URL (`/mcp/<id>`). Ver sección de abajo |
 | `ADMIN_USER` / `ADMIN_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan el panel `/admin` (dar de alta/editar/borrar instancias desde el navegador) |
@@ -281,6 +284,31 @@ punto en [`docs/APRENDIZAJES_USO.md`](docs/APRENDIZAJES_USO.md)):
 - **Anotaciones MCP**: `readOnlyHint` en lecturas y `destructiveHint` en borrados; los DELETE piden confirmar con el usuario.
 - **Menos tools**: `MCP_READ_ONLY=true` expone solo lecturas; `MCP_TOOL_TAGS=Pcs,Devices,Incidents` limita a esos recursos. Use **un solo conector por instancia**: dos conectores a la misma instancia duplican todas las tools.
 - **Adjuntos**: las operaciones `multipart/form-data` aceptan el fichero en base64 y su nombre.
+
+## 🎨 Imagen de marca e informes
+
+Todas las pantallas del conector (login OAuth, `/dashboard` y `/admin`) usan la imagen de Proactivanet,
+tomada de su web: azul marino `#0b2540`, azul vivo `#00a0dd`, celeste `#8fd0ea`, gris `#7d909f` y la
+letra **Plus Jakarta Sans** (si está instalada; sin descargas externas por la CSP). La paleta vive
+en un solo sitio, [`src/ui/brand.ts`](src/ui/brand.ts).
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/16-login-oauth.png" alt="Pantalla de login OAuth con la imagen de marca"></td>
+<td width="50%"><img src="docs/images/17-admin.png" alt="Panel de administración con la imagen de marca"></td>
+</tr>
+</table>
+
+- **Logo**: el repositorio no incluye el logotipo oficial. Si su organización puede usarlo, defina
+  `BRAND_LOGO_PATH` con un fichero `.svg` o `.png` local (máx. 200 KB): se incrusta en las tres
+  pantallas como `data:` URI. Sin él se muestra el nombre en texto.
+- Las pantallas indican que es un **conector independiente**, no un producto oficial de Proactivanet.
+- **Informes**: la tool `report_style` devuelve la guía de diseño (colores, tipografía, componentes,
+  accesibilidad y CSS base) y las instrucciones del servidor piden usarla antes de generar cualquier
+  informe, página o documento con los datos del conector.
+- **Prompt `informe_auditoria`**: auditoría ITAM / ITSM / ciberseguridad de solo lectura con informe
+  web interactivo para dirección. En Claude aparece en el menú de prompts del conector; admite
+  `cliente`, `conector`, `alcance` y `consultas`.
 
 ## 🧭 Multi-instancia por URL (solo modo HTTP)
 

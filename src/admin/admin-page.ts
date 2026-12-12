@@ -11,13 +11,14 @@ export const ADMIN_HTML = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Administración MCP Proactivanet</title>
 <style>
-  :root { --bg:#f5f7fa; --card:#ffffff; --text:#1d2433; --muted:#6b7487; --line:#e3e7ee; --accent:#2f6fdb; --err:#d64545; --ok:#2e9d5b; --banner-bg:#fde8e8; --banner-fg:#8a1f1f; --ok-bg:#e7f6ec; --ok-fg:#1f6b3d; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#12151c; --card:#1b202b; --text:#e6e9ef; --muted:#97a0b3; --line:#2b3242; --accent:#6ea8ff; --err:#ff7a7a; --ok:#58c98a; --banner-bg:#3d1d1d; --banner-fg:#ffb3b3; --ok-bg:#163522; --ok-fg:#8fe3ae; }
-  }
+  :root { color-scheme: light; --bg:#f5f8fb; --card:#ffffff; --text:#0b2540; --muted:#5b6b7a; --line:#e1e8ef; --accent:#0b2540; --brand:#00a0dd; --brand-accent:#8fd0ea; --brand-ink:#0077a8; --err:#c62828; --ok:#1f8a4c; --banner-bg:#fde8e8; --banner-fg:#8a1f1f; --ok-bg:#e7f6ec; --ok-fg:#1f6b3d;
+    --font:"Plus Jakarta Sans", PlusJakartaSans, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; }
   * { box-sizing: border-box; }
-  body { margin:0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
-  header { padding:16px 24px; border-bottom:1px solid var(--line); background:var(--card); display:flex; flex-wrap:wrap; gap:6px 16px; align-items:baseline; justify-content:space-between; }
+  body { margin:0; font: 14px/1.45 var(--font); background:var(--bg); color:var(--text); }
+  header { padding:16px 24px; border-bottom:4px solid var(--brand); background:var(--accent); color:#fff; display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; justify-content:space-between; }
+  header .muted { color:var(--brand-accent); }
+  header .brand { display:flex; align-items:center; gap:12px; }
+  .brand-logo { height:30px; width:auto; }
   h1 { font-size:18px; margin:0; }
   h2 { font-size:15px; margin:0 0 10px; }
   main { padding:20px 24px 40px; max-width:900px; margin:0 auto; }
@@ -40,7 +41,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
   form.edit-form input { font: inherit; padding:7px 8px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--text); }
   form.edit-form .full { grid-column: 1 / -1; }
   .actions { display:flex; gap:8px; margin-top:4px; grid-column: 1 / -1; }
-  button { font: inherit; padding:7px 14px; border-radius:6px; border:1px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; }
+  button { font: inherit; padding:7px 16px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; }
   button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
   button.danger { background:transparent; color:var(--err); border-color:var(--err); }
   button:disabled { opacity:.6; cursor:not-allowed; }
@@ -50,7 +51,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
 </head>
 <body>
 <header>
-  <h1>Administración MCP Proactivanet</h1>
+  <div class="brand"><!--BRAND_LOGO--><h1>Administración · MCP Proactivanet</h1></div>
   <span class="muted">Panel de instancias — solo red local</span>
 </header>
 <main>

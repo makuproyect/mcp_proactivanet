@@ -11,6 +11,7 @@
 
 import { createHash, timingSafeEqual } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { withBrand } from "../ui/brand.js";
 
 import { DASHBOARD_HTML } from "./dashboard-page.js";
 import { getKnownInstances, getRecentCalls, getRecentErrors, getSlowestCalls, getSummary, getTimeSeries, getTopIps } from "./store.js";
@@ -72,7 +73,7 @@ function sendHtml(res: ServerResponse): void {
       "Content-Security-Policy": PAGE_CSP,
       "X-Frame-Options": "DENY",
     })
-    .end(DASHBOARD_HTML);
+    .end(withBrand(DASHBOARD_HTML));
 }
 
 /** Misma respuesta que una ruta inexistente del servidor (no revela que el dashboard existe). */
