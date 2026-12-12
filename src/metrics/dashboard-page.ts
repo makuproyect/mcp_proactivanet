@@ -2,7 +2,9 @@
  * Página HTML del dashboard. Todo inline (CSS y JS), sin frameworks ni CDN.
  * El contenido de la API se inserta siempre con textContent (nunca innerHTML).
  * Refresco por polling cada 10 s contra /dashboard/api/*.
- * Tema claro fijo. Colores de método: paleta categórica validada (orden fijo, nunca rotado):
+ * Tema claro fijo con la identidad visual de proactivanet.com: azul de marca #00A0DF, azul claro
+ * #95D5EB / #C7E7F2, botones en píldora, tarjetas con radio 12px, tipografía Plus Jakarta Sans si
+ * está instalada (la CSP no permite cargar fuentes externas; si no, Helvetica/Arial). Colores de método: paleta categórica validada (orden fijo, nunca rotado):
  * GET azul, POST naranja, PUT aqua, PATCH amarillo, DELETE magenta. Estados (ok/aviso/error) con
  * colores de estado reservados y siempre con icono + texto.
  * Nota: esta cadena es un template literal de TypeScript; no usar backticks ni "${" dentro del
@@ -17,35 +19,42 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
 <style>
   :root {
     color-scheme: light;
-    --bg:#f3f5fa; --card:#ffffff; --text:#1b2233; --muted:#5d6678; --line:#e4e8f0; --grid:#eef1f6;
-    --brand-1:#1d4ed8; --brand-2:#6a4ce2;
+    --bg:#f4f9fc; --card:#ffffff; --text:#222222; --muted:#5f6670; --line:#e3e9ee; --grid:#eef3f6;
+    --brand-1:#00a0df; --brand-2:#0089c0; --brand-light:#95d5eb; --brand-lighter:#c7e7f2; --brand-net:#82c5ec;
+    --shadow:0 2px 10px 1px rgba(0,0,0,.08); --shadow-hover:0 0 5px rgba(0,0,0,.3);
     --m-get:#257de0; --m-post:#f47230; --m-put:#00b894; --m-patch:#f2a600; --m-delete:#ee7fac; --m-other:#8a94a6;
     --good:#0aac23; --good-text:#006c10; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d; --critical-text:#b42324;
     --cache:#6a4ce2; --seq:#257de0; --seq-2:#f47230;
   }
   * { box-sizing:border-box; }
-  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
-  header { background:linear-gradient(120deg, var(--brand-1), var(--brand-2)); color:#fff; padding:22px 28px 64px; }
+  body { margin:0; font:14px/1.45 "Plus Jakarta Sans", PlusJakartaSans, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--text); }
+  .topbar { background:#fff; box-shadow:0 2px 10px 1px rgba(0,0,0,.05); height:64px; display:flex; align-items:center; padding:0 28px; position:relative; z-index:2; }
+  .topbar .in { max-width:1320px; width:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .wordmark { font-size:22px; font-weight:700; letter-spacing:-.02em; color:var(--brand-1); text-transform:lowercase; }
+  .wordmark span { color:var(--brand-net); }
+  .topbar .tag { font-size:12px; font-weight:500; color:var(--muted); }
+  header { background:var(--brand-1); color:#fff; padding:24px 28px 64px; }
   header .row { max-width:1320px; margin:0 auto; display:flex; flex-wrap:wrap; gap:8px 20px; align-items:flex-end; justify-content:space-between; }
-  header h1 { margin:0; font-size:22px; font-weight:700; letter-spacing:-.01em; }
-  header .sub { opacity:.85; font-size:13px; margin-top:2px; }
-  header .status { font-size:12px; background:rgba(255,255,255,.16); padding:4px 10px; border-radius:999px; }
+  header h1 { margin:0; font-size:24px; font-weight:700; letter-spacing:-.01em; }
+  header .sub { opacity:.9; font-size:13px; margin-top:2px; }
+  header .status { font-size:12px; font-weight:500; background:rgba(255,255,255,.2); padding:5px 14px; border-radius:999px; }
   main { max-width:1320px; margin:-44px auto 0; padding:0 28px 48px; }
   .muted { color:var(--muted); }
   .banner { display:none; margin:0 0 14px; padding:10px 14px; border-radius:10px; background:#fde8e8; color:#8a1f1f; border:1px solid #f5c2c2; }
   .banner.show { display:block; }
-  .toolbar { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin:0 0 16px; padding:10px 14px; background:var(--card); border-radius:12px; box-shadow:0 1px 2px rgba(20,30,60,.06), 0 4px 16px rgba(20,30,60,.06); }
+  .toolbar { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin:0 0 16px; padding:10px 14px; background:var(--card); border-radius:12px; box-shadow:var(--shadow); }
   .toolbar strong { font-size:13px; }
   .toolbar .sep { width:1px; height:22px; background:var(--line); margin:0 4px; }
-  .toolbar input[type=datetime-local] { font:inherit; padding:4px 8px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--text); }
-  button { font:inherit; font-size:13px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--text); cursor:pointer; }
-  button:hover { border-color:var(--brand-1); color:var(--brand-1); }
+  .toolbar input[type=datetime-local] { font:inherit; padding:4px 8px; border:1px solid var(--brand-light); border-radius:0; background:#fff; color:var(--text); }
+  .toolbar input[type=datetime-local]:focus, .toolbar select:focus { outline:none; border-color:var(--brand-1); }
+  button { font:inherit; font-size:13px; font-weight:500; padding:5px 16px; border:1px solid var(--brand-light); border-radius:999px; background:#fff; color:var(--brand-1); cursor:pointer; transition:box-shadow .2s, background .2s; }
+  button:hover { border-color:var(--brand-1); box-shadow:var(--shadow-hover); }
   button.active { background:var(--brand-1); border-color:var(--brand-1); color:#fff; }
   button.danger { border-color:var(--critical); color:var(--critical-text); }
   button.danger:hover { background:#fdecec; }
   .kpis { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; margin-bottom:16px; }
   @media (max-width: 1000px) { .kpis { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
-  .kpi { position:relative; background:var(--card); border-radius:12px; padding:14px 16px 14px 18px; box-shadow:0 1px 2px rgba(20,30,60,.06), 0 4px 16px rgba(20,30,60,.06); overflow:hidden; }
+  .kpi { position:relative; background:var(--card); border-radius:12px; padding:14px 16px 14px 18px; box-shadow:var(--shadow); overflow:hidden; }
   .kpi::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--accent, var(--brand-1)); }
   .kpi .label { color:var(--muted); font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; display:flex; align-items:center; gap:6px; }
   .kpi .icon { display:inline-grid; place-items:center; width:22px; height:22px; border-radius:7px; background:var(--accent-soft, #e8effc); color:var(--accent, var(--brand-1)); font-size:13px; }
@@ -60,9 +69,9 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   .g-3 { grid-template-columns:repeat(3, minmax(0, 1fr)); }
   .g-1-1 { grid-template-columns:repeat(2, minmax(0, 1fr)); }
   @media (max-width: 1000px) { .g-2-1, .g-3, .g-1-1 { grid-template-columns:minmax(0, 1fr); } }
-  .panel { background:var(--card); border-radius:12px; padding:16px 18px; box-shadow:0 1px 2px rgba(20,30,60,.06), 0 4px 16px rgba(20,30,60,.06); overflow-x:auto; margin-bottom:16px; }
+  .panel { background:var(--card); border-radius:12px; padding:16px 18px; box-shadow:var(--shadow); overflow-x:auto; margin-bottom:16px; }
   .grid > .panel { margin-bottom:0; }
-  .panel h2 { font-size:15px; margin:0; font-weight:650; }
+  .panel h2 { font-size:15px; margin:0; font-weight:700; }
   .panel-head { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; margin-bottom:12px; }
   .panel .hint { color:var(--muted); font-size:12px; margin:2px 0 0; }
   .legend { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; color:var(--muted); }
@@ -82,7 +91,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   .hbar .col .err { display:inline-block; min-width:24px; padding:0 6px; border-radius:999px; background:#fde6e6; color:#a32020; font-weight:600; font-size:12px; }
   .hbar .track { display:flex; gap:2px; }
   .hbar .fill.errpart { background:#dc3c3d !important; }
-  .toolbar select { font:inherit; padding:4px 8px; border:1px solid var(--grid); border-radius:8px; background:#fff; }
+  .toolbar select { font:inherit; padding:4px 8px; border:1px solid var(--brand-light); border-radius:0; background:#fff; color:var(--brand-1); }
   .hbar .name { display:flex; align-items:center; gap:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .hbar .track { height:10px; background:var(--grid); border-radius:999px; overflow:hidden; }
   .hbar .fill { height:100%; border-radius:999px; }
@@ -93,8 +102,8 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   .stack > div { height:100%; }
   table { width:100%; border-collapse:collapse; }
   th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { color:var(--muted); font-weight:600; font-size:12px; background:#f8f9fc; position:sticky; top:0; }
-  tbody tr:hover td { background:#f6f8fd; }
+  th { color:var(--muted); font-weight:600; font-size:12px; background:#f2f8fb; position:sticky; top:0; }
+  tbody tr:hover td { background:#eef7fb; }
   td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
   td.msg { word-break:break-word; max-width:420px; }
   td.msg > div { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
@@ -108,15 +117,16 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   th.sorted::after { content:" ▾"; }
   th.sorted.asc::after { content:" ▴"; }
   .scroll { max-height:460px; overflow:auto; }
-  #tip { position:fixed; pointer-events:none; z-index:10; background:#1b2233; color:#fff; font-size:12px; line-height:1.4; padding:7px 10px; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,.18); display:none; max-width:280px; white-space:pre-line; }
+  #tip { position:fixed; pointer-events:none; z-index:10; background:#222222; color:#fff; font-size:12px; line-height:1.4; padding:7px 10px; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,.18); display:none; max-width:280px; white-space:pre-line; }
   footer { color:var(--muted); font-size:12px; margin-top:8px; }
 </style>
 </head>
 <body>
+<div class="topbar"><div class="in"><span class="wordmark">proactiva<span>net</span></span><span class="tag">Servidor MCP</span></div></div>
 <header>
   <div class="row">
     <div>
-      <h1>MCP Proactivanet · Dashboard</h1>
+      <h1>Dashboard de métricas</h1>
       <div class="sub" id="subtitle">Rendimiento, volumen y caché de las llamadas a la API</div>
     </div>
     <span class="status" id="status">Cargando...</span>
@@ -144,7 +154,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   </div>
 
   <section class="kpis">
-    <div class="kpi" style="--accent:#1d4ed8;--accent-soft:#e3ebfd"><div class="label"><span class="icon">⇄</span>Llamadas</div><div class="value" id="k-calls">—</div><div class="sub" id="k-calls-sub"></div></div>
+    <div class="kpi" style="--accent:#00a0df;--accent-soft:#c7e7f2"><div class="label"><span class="icon">⇄</span>Llamadas</div><div class="value" id="k-calls">—</div><div class="sub" id="k-calls-sub"></div></div>
     <div class="kpi" id="k-ok-card" style="--accent:#0aac23;--accent-soft:#e3f6e6"><div class="label"><span class="icon">✓</span>Éxito</div><div class="value"><span id="k-ok">—</span><span class="state" id="k-ok-state"></span></div><div class="sub" id="k-ok-sub"></div></div>
     <div class="kpi" style="--accent:#257de0;--accent-soft:#e3effc"><div class="label"><span class="icon">⏱</span>Latencia API p50</div><div class="value" id="k-p50">—</div><div class="sub" id="k-p50-sub"></div></div>
     <div class="kpi" style="--accent:#f47230;--accent-soft:#fdebe2"><div class="label"><span class="icon">▲</span>Más lenta</div><div class="value" id="k-max">—</div><div class="sub" id="k-max-sub"></div></div>
