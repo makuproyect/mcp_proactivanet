@@ -49,6 +49,8 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import {
   CallToolRequestSchema,
   ErrorCode,
+  GetPromptRequestSchema,
+  ListPromptsRequestSchema,
   ListToolsRequestSchema,
   McpError,
   type CallToolResult,
@@ -85,6 +87,7 @@ import { handleAdminRequest, loadAdminAuth, type AdminAuth, type AdminContext } 
 import { InstanceStore } from "./admin/store.js";
 import { McpAuth, UNAUTHORIZED_BODY, UNAUTHORIZED_HEADERS, bearerToken } from "./auth/mcp-auth.js";
 import { OAuthServer, loadOAuthConfig } from "./oauth/oauth.js";
+import { AUDIT_PROMPT, AUDIT_PROMPT_NAME, getAuditPrompt } from "./prompts/audit-report.js";
 
 const SERVER_NAME = "proactivanet";
 // dist/server.js (y src/server.ts) están ambos a un nivel de la raíz del proyecto.
@@ -273,10 +276,19 @@ export function createMcpServer(
 
   const server = new Server(
     { name: SERVER_NAME, version: SERVER_VERSION },
-    { capabilities: { tools: {} }, instructions: SERVER_INSTRUCTIONS },
+    { capabilities: { tools: {}, prompts: {} }, instructions: SERVER_INSTRUCTIONS },
   );
 
   server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: mcpTools }));
+
+  // Prompts: plantillas reutilizables (ver src/prompts/). Solo devuelven texto; no llaman a la API.
+  server.setRequestHandler(ListPromptsRequestSchema, () => ({ prompts: [AUDIT_PROMPT] }));
+  server.setRequestHandler(GetPromptRequestSchema, (request) => {
+    if (request.params.name !== AUDIT_PROMPT_NAME) {
+      throw new McpError(ErrorCode.InvalidParams, `Prompt desconocido: ${request.params.name}`);
+    }
+    return getAuditPrompt(request.params.arguments ?? {});
+  });
 
   /**
    * Ejecuta una tool generada. Devuelve el resultado para el LLM y, para las tools propias

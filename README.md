@@ -282,6 +282,18 @@ punto en [`docs/APRENDIZAJES_USO.md`](docs/APRENDIZAJES_USO.md)):
 - **Menos tools**: `MCP_READ_ONLY=true` expone solo lecturas; `MCP_TOOL_TAGS=Pcs,Devices,Incidents` limita a esos recursos. Use **un solo conector por instancia**: dos conectores a la misma instancia duplican todas las tools.
 - **Adjuntos**: las operaciones `multipart/form-data` aceptan el fichero en base64 y su nombre.
 
+## 📋 Prompt «Informe de auditoría ITAM/ITSM»
+
+El servidor publica el prompt MCP **`informe_auditoria`** (en Claude aparece en el menú de prompts del conector). Lanza una auditoría de solo lectura de la instancia y publica un informe interactivo con la identidad visual de proactivanet.com. El informe incluye:
+
+- madurez por dominio y matriz de hallazgos con evidencia;
+- obsolescencia (fechas de endoflife.date) y licencias;
+- ciberseguridad;
+- uso de Proactivanet y actividad de la API;
+- correlaciones ITAM ↔ ITSM, hoja de ruta a 30/90/+90 días y brechas de visibilidad.
+
+Argumentos opcionales: `organizacion`, `enfoque` (dominios a priorizar) y `formato` (`pagina` por defecto, o `documento`). El texto está en [`src/prompts/audit-report.ts`](src/prompts/audit-report.ts).
+
 ## 🧭 Multi-instancia por URL (solo modo HTTP)
 
 Opcional. Sirve **varios Proactivanet bajo el mismo proceso/puerto**, seleccionados por un
