@@ -76,10 +76,12 @@ export const InventoryEventsTools: ToolDefinition[] = [
           "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "EventType": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "InternalName": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "ElementType": {
           "type": "array",
@@ -108,7 +110,8 @@ export const InventoryEventsTools: ToolDefinition[] = [
           "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Description": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "ServerDate": {
           "type": "string",
@@ -119,7 +122,8 @@ export const InventoryEventsTools: ToolDefinition[] = [
           "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "UserName": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Id": {
           "type": "string",

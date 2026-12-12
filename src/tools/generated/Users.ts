@@ -19,7 +19,8 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Id del usuario"
         },
         "RelationType": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "SourceElementCode": {
           "type": "array",
@@ -37,7 +38,8 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "AssetName": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Id": {
           "type": "string",
@@ -171,10 +173,12 @@ export const UsersTools: ToolDefinition[] = [
           "uniqueItems": true
         },
         "Code": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "FederatedCode": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Status": {
           "type": "array",
@@ -191,7 +195,8 @@ export const UsersTools: ToolDefinition[] = [
           "uniqueItems": true
         },
         "Title": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "CreationDate": {
           "type": "string",
@@ -206,7 +211,8 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Description": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Archived": {
           "type": "boolean"
@@ -298,14 +304,16 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Solution": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "PadWorkFlows_id": {
           "type": "string",
           "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "IncidentAnalysis": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "SendUserNotification": {
           "type": "boolean"
@@ -658,13 +666,16 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Id del usuario"
         },
         "Code": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Name": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Description": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Sort": {
           "type": "string",
@@ -677,10 +688,12 @@ export const UsersTools: ToolDefinition[] = [
           "type": "boolean"
         },
         "HelpHeaderText": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Icon": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Id": {
           "type": "string",
@@ -821,16 +834,20 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Id del usuario"
         },
         "Title": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Code": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Description": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Solution": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Status": {
           "type": "array",
@@ -848,7 +865,8 @@ export const UsersTools: ToolDefinition[] = [
           "type": "boolean"
         },
         "Keywords": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "PawSvcAuthUsers_id": {
           "type": "string",
@@ -859,7 +877,8 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "PadCategoriesPath": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "CreationDate": {
           "type": "string",
@@ -884,7 +903,8 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "comments": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "lastRatingDate": {
           "type": "string",
@@ -1090,10 +1110,12 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Id del usuario"
         },
         "Name": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Description": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Sort": {
           "type": "string",
@@ -1118,7 +1140,8 @@ export const UsersTools: ToolDefinition[] = [
           "type": "boolean"
         },
         "CodePrefix": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Inactive": {
           "type": "boolean"
@@ -1295,7 +1318,8 @@ export const UsersTools: ToolDefinition[] = [
           "type": "boolean"
         },
         "Code": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Status": {
           "type": "array",
@@ -1315,7 +1339,8 @@ export const UsersTools: ToolDefinition[] = [
           "uniqueItems": true
         },
         "Title": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "CreationDate": {
           "type": "string",
@@ -1326,7 +1351,8 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Description": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Archived": {
           "type": "boolean"
@@ -1854,10 +1880,12 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Value": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "View": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Id": {
           "type": "string",
@@ -2630,13 +2658,16 @@ export const UsersTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "Name": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "SurName": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Username": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "PanDomains_id": {
           "type": "string",
@@ -2647,25 +2678,32 @@ export const UsersTools: ToolDefinition[] = [
           "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "DNI": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Email": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Telephone": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "CorpMobile": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "PersMobile": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "CorpTelegramAccount": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "PersTelegramAccount": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Inactive": {
           "type": "boolean"
@@ -2674,7 +2712,8 @@ export const UsersTools: ToolDefinition[] = [
           "type": "boolean"
         },
         "PreferredLanguage": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "ManualLocation": {
           "type": "boolean"

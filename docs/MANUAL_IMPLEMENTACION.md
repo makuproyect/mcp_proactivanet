@@ -31,6 +31,7 @@ se verificó, y cómo instalarlo paso a paso en cada entorno de despliegue sopor
 15. [Publicarlo hacia Internet (nginx + TLS)](#15-publicarlo-hacia-internet-nginx--tls)
 16. [Login Bearer de /mcp y publicación con Nginx Proxy Manager (recomendado)](#16-login-bearer-de-mcp-y-publicación-con-nginx-proxy-manager-recomendado)
 17. [OAuth integrado: conector personalizado en el chat de Claude](#17-oauth-integrado-conector-personalizado-en-el-chat-de-claude)
+18. [Ayudas para el LLM y tools propias](#18-ayudas-para-el-llm-y-tools-propias)
 
 ---
 
@@ -468,6 +469,9 @@ ejecutarían allí, y el comportamiento de reinicio automático del servicio.
 | `ADMIN_USER` | No | *(vacío = panel deshabilitado)* | servidor (modo http) | Usuario de Basic Auth del panel `/admin`. Debe definirse junto con `ADMIN_PASSWORD`. Ver [sección 14](#14-panel-de-administración-de-instancias-solo-modo-http). |
 | `ADMIN_PASSWORD` | No | *(vacío = panel deshabilitado)* | servidor (modo http) | Contraseña de Basic Auth del panel `/admin`. |
 | `ADMIN_INSTANCES_PATH` | No | `data/instances.json` | servidor (modo http) | Fichero donde el panel guarda las instancias que da de alta (contiene tokens: misma sensibilidad que `.env`). |
+| `MAX_RESPONSE_CHARS` | No | `100000` | servidor | Tamaño máximo de una respuesta para el LLM; los listados se recortan e indican el offset. |
+| `MCP_READ_ONLY` | No | `false` | servidor | `true`: solo se exponen las tools de lectura (y `count_by`). |
+| `MCP_TOOL_TAGS` | No | *(todas)* | servidor | Recursos (tags) a exponer, separados por comas: `Pcs,Devices,Incidents`. |
 
 El token (y en general cualquier secreto) **nunca se pega en texto plano** en chats,
 commits o logs: en Docker se inyecta vía `.env` (ignorado por git), y en IIS vía el
@@ -1105,3 +1109,77 @@ los dos.
 - A través de nginx con el `advanced.conf` de NPM: metadatos y login accesibles; un
   `X-Forwarded-For` falso no evita el bloqueo; fail2ban detecta los 401 del login.
 - **No probado** contra claude.ai real (requiere el dominio público): pruébelo al configurarlo.
+
+---
+
+## 18. Ayudas para el LLM y tools propias
+
+Mejoras hechas a partir del uso real del conector (ver [`APRENDIZAJES_USO.md`](APRENDIZAJES_USO.md)).
+El código está en `src/server.ts` (`runTool`), `src/tools/response-shaping.ts`,
+`src/tools/virtual-tools.ts` y `src/tools/error-hints.ts`.
+
+### Instrucciones del servidor
+
+En `initialize` el servidor envía `instructions`: una guía corta (lecturas con `fields` y `limit`,
+filtros exactos y comodín `%`, formato PATCH, `batch_patch` con `dry_run`, móviles y stacks, fases
+del catálogo, errores 500 = dato desconocido, confirmar borrados). Los clientes MCP la añaden al
+contexto del modelo.
+
+### Respuestas compactas
+
+| Qué | Cómo |
+|---|---|
+| `Links` y campos `null` | Se quitan de todas las respuestas; una nota `[Compacto]` lo indica. La caché guarda la respuesta original. |
+| Escrituras PATCH/PUT | Devuelven Id, nombre (Name/Title/Code...) y los campos modificados. `verbose=true` (parámetro añadido por el servidor, no se envía a la API) devuelve la ficha completa. |
+| Tamaño | Máximo `MAX_RESPONSE_CHARS`. Un listado se corta por registros completos con la nota `[Recorte]` y el `offset` para seguir; otro tipo de respuesta se corta y se avisa. |
+| JSON | Compacto (sin sangría): ocupa bastante menos contexto. |
+
+### PATCH
+
+- Esquema publicado: `{"operations":[{"op":"replace","path":"/Campo","value":...}]}` con ejemplo.
+- Un body plano `{"Campo": "valor"}` se convierte a `operations` con `replace` y se avisa con `[Formato]`.
+- Si la API rechaza el formato envuelto, se reintenta una vez con el array (JSON Patch).
+
+### Filtros de texto
+
+Las descripciones de los filtros de texto (858) dicen que la coincidencia es exacta y que `%` es el
+comodín. Si un listado vuelve vacío (o 404 "No data found") con algún filtro de texto sin `%`, la
+respuesta añade `[Sugerencia]` para repetir con `%texto%`. No se aplica a `url` (table_data),
+`Token` ni `Base64File`.
+
+### Errores repetidos
+
+- GET con 5xx (salvo 503): misma consulta bloqueada 60 s.
+- Escritura con 400/404/409/422: la misma escritura (mismo destino y body) bloqueada 30 s.
+- Una escritura correcta cuyo destino contiene el mismo id (el elemento o sus subrecursos) borra los
+  bloqueos de ese id: el estado ha cambiado y el reintento puede ser válido.
+- El mensaje dice hace cuánto falló y en cuántos segundos se podrá repetir.
+
+### Tools propias
+
+**`batch_patch`** `{tool, ids[], operations[], dry_run?}`
+
+- `tool`: una `*_patch_by_id` (con `entity_id`). Máximo 200 ids, 4 en paralelo.
+- `dry_run=true`: lee cada elemento con la `*_get_by_id` correspondiente y devuelve el valor
+  actual de los campos que cambiarían; no modifica nada.
+- Respuesta: `correctos`, `fallidos`, `motivos` (agrupados) y `detalle_fallidos`.
+- Cada PATCH pasa por el mismo camino que una llamada normal (métricas, caché, pistas de error).
+- No existe borrado en lote, a propósito.
+
+**`count_by`** `{tool, field, filters?, max_records?}`
+
+- `tool`: una `*_get` paginada. Pide páginas de 1000 con `fields=[field]` hasta acabar o
+  llegar a `max_records` (20.000 por defecto, máximo 100.000).
+- Respuesta: `registros_contados`, `completo`, `valores_distintos` y `recuento` (los 100 valores
+  más frecuentes; el resto en `otros`).
+
+### Anotaciones y reducción de tools
+
+- Cada tool lleva `annotations`: `readOnlyHint` (GET), `destructiveHint` (DELETE),
+  `idempotentHint` (GET/PUT/DELETE). Las de borrado añaden a su descripción que hay que confirmar
+  con el usuario.
+- `MCP_READ_ONLY=true`: solo lecturas y `count_by` (sin `batch_patch`).
+- `MCP_TOOL_TAGS=Pcs,Devices,...`: solo esos recursos.
+- Recomendación: **un solo conector por instancia** en el cliente; dos conectores a la misma
+  instancia duplican todas las tools.
+

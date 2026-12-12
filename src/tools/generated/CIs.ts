@@ -35,7 +35,8 @@ export const CIsTools: ToolDefinition[] = [
           "description": "Filtro: valor exacto, o con operador: \">=,10\", \"<,5\", \"<>,3\", \"IN(1,2,3)\", \"BETWEEN(1,10)\", \"!null\" (no vacío)."
         },
         "Comments": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Id": {
           "type": "string",
@@ -556,7 +557,8 @@ export const CIsTools: ToolDefinition[] = [
           "description": "Id del CI"
         },
         "FederatedCode": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "PanElements_id": {
           "type": "string",
@@ -567,17 +569,20 @@ export const CIsTools: ToolDefinition[] = [
           "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Description": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "CreationDate": {
           "type": "string",
           "description": "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", \"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\"."
         },
         "Path": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "FileName": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Id": {
           "type": "string",
@@ -980,10 +985,12 @@ export const CIsTools: ToolDefinition[] = [
           "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
         },
         "Value": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "View": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Id": {
           "type": "string",
@@ -1754,13 +1761,16 @@ export const CIsTools: ToolDefinition[] = [
       "type": "object",
       "properties": {
         "Name": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Label": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "Description": {
-          "type": "string"
+          "type": "string",
+          "description": "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada."
         },
         "PanCMDBCITypes_id": {
           "type": "string",

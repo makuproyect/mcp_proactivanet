@@ -75,6 +75,10 @@ import { hintForApiError } from "./tools/error-hints.js";
 import { InvalidArgumentsError, buildOperationInput, type ToolArguments } from "./tools/operation-input.js";
 import { ResponseCache, describeEndpoint } from "./cache/response-cache.js";
 import type { ToolDefinition } from "./tools/types.js";
+import {
+  DEFAULT_MAX_RESPONSE_CHARS, changedFields, exactTextFilters, fitToSize, flatToOperations, isFlatPatchBody, stripNoise, writeSummary,
+} from "./tools/response-shaping.js";
+import { BATCH_PATCH_TOOL, COUNT_BY_TOOL, runBatchPatch, runCountBy, type InternalRun } from "./tools/virtual-tools.js";
 import { handleDashboardRequest, loadDashboardAuth, type DashboardAuth } from "./metrics/dashboard.js";
 import { initMetrics, recordCall } from "./metrics/store.js";
 import { handleAdminRequest, loadAdminAuth, type AdminAuth, type AdminContext } from "./admin/admin.js";
@@ -91,16 +95,71 @@ const SERVER_VERSION: string = (
 const HTTP_PATH = "/mcp";
 
 
+const VERBOSE_PARAM = "verbose";
+const VERBOSE_SCHEMA = {
+  type: "boolean",
+  description: "true: devuelve la ficha completa tras la escritura. Por defecto solo Id, nombre y los campos modificados.",
+};
+
+/** PATCH y PUT aceptan "verbose" (lo gestiona el servidor, no se envía a la API). */
+function acceptsVerbose(tool: ToolDefinition): boolean {
+  const properties = (tool.inputSchema.properties ?? {}) as Record<string, unknown>;
+  return (tool.method === "patch" || tool.method === "put") && !(VERBOSE_PARAM in properties);
+}
+
+const DELETE_NOTE = " BORRA datos: confirme antes con el usuario, indicando cuántos elementos se borrarán.";
+
 function toMcpTool(tool: ToolDefinition): Tool {
   const method = tool.method.toUpperCase();
-  const description = tool.description.trim();
+  const description = tool.description.trim() + (tool.method === "delete" ? DELETE_NOTE : "");
+  // El inputSchema generado ya es JSON Schema; se pasa tal cual (sin convertir a zod).
+  let inputSchema = tool.inputSchema as Tool["inputSchema"];
+  if (acceptsVerbose(tool)) {
+    inputSchema = { ...inputSchema, properties: { ...(inputSchema.properties ?? {}), [VERBOSE_PARAM]: VERBOSE_SCHEMA } };
+  }
   return {
     name: tool.name,
     description: description === "" ? `(${method} ${tool.path})` : `${description} (${method} ${tool.path})`,
-    // El inputSchema generado ya es JSON Schema; se pasa tal cual (sin convertir a zod).
-    inputSchema: tool.inputSchema as Tool["inputSchema"],
+    inputSchema,
+    annotations: {
+      readOnlyHint: tool.method === "get",
+      destructiveHint: tool.method === "delete",
+      idempotentHint: tool.method === "get" || tool.method === "put" || tool.method === "delete",
+      openWorldHint: false,
+    },
   };
 }
+
+/**
+ * Tools expuestas según la configuración: MCP_READ_ONLY=true deja solo las de lectura;
+ * MCP_TOOL_TAGS=Pcs,Devices,Incidents limita a esos recursos (tags del swagger).
+ */
+function selectTools(env: NodeJS.ProcessEnv = process.env): { tools: ToolDefinition[]; readOnly: boolean } {
+  const readOnly = /^(1|true|yes|si|sí)$/i.test((env.MCP_READ_ONLY ?? "").trim());
+  const tags = (env.MCP_TOOL_TAGS ?? "").split(",").map((s) => s.trim().toLowerCase()).filter((s) => s !== "");
+  const tools = allTools.filter((tool) =>
+    (!readOnly || tool.method === "get") && (tags.length === 0 || tags.includes(tool.tag.toLowerCase())),
+  );
+  return { tools, readOnly };
+}
+
+const MAX_RESPONSE_CHARS = (() => {
+  const raw = Number(process.env.MAX_RESPONSE_CHARS);
+  return Number.isFinite(raw) && raw >= 5000 ? Math.trunc(raw) : DEFAULT_MAX_RESPONSE_CHARS;
+})();
+
+const SERVER_INSTRUCTIONS = [
+  "Guía de uso de las tools de Proactivanet:",
+  "1. Lecturas: pase siempre fields y un limit ajustado. Para contar, limit=1 y lea el total de la línea [Paginación]; para contar por un campo use count_by.",
+  "2. Filtros de texto: son EXACTOS. Para buscar por contenido use %texto%. \"Sin resultados\" con un filtro exacto no prueba que algo no exista: búsquelo con %texto% antes de crear nada.",
+  "3. PATCH: body = {\"operations\":[{\"op\":\"replace\",\"path\":\"/Campo\",\"value\":...}]}. Prefiera PATCH a PUT (PUT puede vaciar campos no enviados). Las escrituras devuelven Id, nombre y campos modificados; verbose=true para la ficha completa.",
+  "4. Cambios masivos: pruebe en un elemento, verifique leyendo y continúe con batch_patch (use dry_run antes).",
+  "5. devices_get incluye móviles y stacks: los móviles se modifican con mobiles_patch_by_id (con el id de Mobiles); los stacks no se pueden modificar.",
+  "6. Catálogo de servicios: pipeline → construction → categoría por defecto → production.",
+  "7. Un error 500 al leer un registro (p. ej. fuentes de una incidencia) significa dato desconocido, no vacío.",
+  "8. Confirme con el usuario antes de borrar, indicando cuántos elementos son.",
+  "9. Las respuestas omiten Links y campos nulos; los listados muy grandes se recortan e indican el offset para seguir.",
+].join("\n");
 
 function numberArg(args: ToolArguments, name: string): number | undefined {
   const value = args[name];
@@ -133,13 +192,26 @@ let responseCache = new ResponseCache(0);
  * reintentar más tarde).
  *
  * Escrituras: si una escritura (POST/PUT/PATCH/DELETE) es rechazada (400, 404, 409, 422),
- * la MISMA escritura (mismo destino y mismo body) repetida en los 5 minutos siguientes devuelve el
- * mismo error sin reenviarla: el rechazo es determinista (p. ej. "Can not modify mobile devices").
+ * la MISMA escritura (mismo destino y mismo body) repetida en los 30 s siguientes devuelve el
+ * mismo error sin reenviarla (p. ej. "Can not modify mobile devices" en un bucle). Una escritura
+ * correcta sobre el mismo elemento (misma id en la ruta, incluidos sus subrecursos) borra esos
+ * errores guardados: el estado ha cambiado y el reintento puede ser válido.
  */
 const SERVER_ERROR_MEMO_MS = 60_000;
-const WRITE_ERROR_MEMO_MS = 5 * 60_000;
+const WRITE_ERROR_MEMO_MS = 30_000;
 const WRITE_ERROR_STATUSES = new Set([400, 404, 409, 422]);
 const recentServerErrors = new Map<string, { message: string; status: number; at: number; originalMs: number; ttlMs: number }>();
+
+/** Borra los errores de escritura guardados que afectan a alguno de estos ids (misma instancia). */
+function forgetWriteErrors(instance: string, ids: readonly string[]): void {
+  const usable = ids.filter((id) => id.length >= 8);
+  if (usable.length === 0) return;
+  for (const key of [...recentServerErrors.keys()]) {
+    const [keyInstance, endpoint, fingerprint] = key.split("\u0000");
+    if (fingerprint === undefined || keyInstance !== instance || endpoint === undefined) continue;
+    if (usable.some((id) => endpoint.includes(id))) recentServerErrors.delete(key);
+  }
+}
 
 function rememberServerError(key: string, status: number, message: string, originalMs: number, ttlMs = SERVER_ERROR_MEMO_MS): void {
   if (recentServerErrors.size >= 500) recentServerErrors.clear();
@@ -184,7 +256,8 @@ function elapsedSince(start: number): number {
 }
 
 /**
- * Crea un Server MCP con todas las tools de `allTools`.
+ * Crea un Server MCP con las tools generadas (filtradas por MCP_READ_ONLY / MCP_TOOL_TAGS) y las
+ * tools propias batch_patch y count_by.
  * Se usa la clase Server de bajo nivel (en el SDK está marcada como deprecated frente a McpServer)
  * porque McpServer.registerTool exige esquemas zod, y aquí los inputSchema ya son JSON Schema.
  */
@@ -193,23 +266,23 @@ export function createMcpServer(
   secrets: readonly string[],
   options: McpServerOptions = {},
 ): Server {
-  const toolsByName = new Map<string, ToolDefinition>(allTools.map((tool) => [tool.name, tool]));
+  const { tools, readOnly } = selectTools();
+  const toolsByName = new Map<string, ToolDefinition>(tools.map((tool) => [tool.name, tool]));
+  const virtualTools = readOnly ? [COUNT_BY_TOOL] : [BATCH_PATCH_TOOL, COUNT_BY_TOOL];
+  const mcpTools = [...tools.map(toMcpTool), ...virtualTools];
 
   const server = new Server(
     { name: SERVER_NAME, version: SERVER_VERSION },
-    { capabilities: { tools: {} } },
+    { capabilities: { tools: {} }, instructions: SERVER_INSTRUCTIONS },
   );
 
-  server.setRequestHandler(ListToolsRequestSchema, () => ({
-    tools: allTools.map(toMcpTool),
-  }));
+  server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: mcpTools }));
 
-  server.setRequestHandler(CallToolRequestSchema, async (request): Promise<CallToolResult> => {
-    const tool = toolsByName.get(request.params.name);
-    if (!tool) {
-      throw new McpError(ErrorCode.InvalidParams, `Tool desconocida: ${request.params.name}`);
-    }
-
+  /**
+   * Ejecuta una tool generada. Devuelve el resultado para el LLM y, para las tools propias
+   * (internal), los datos ya limpios.
+   */
+  async function runTool(tool: ToolDefinition, rawArgs: ToolArguments): Promise<{ result: CallToolResult; run: InternalRun }> {
     // Métricas: solo metadatos (nombre de tool, ruta plantilla, duración, estado). Nunca el token,
     // el header Authorization ni el cuerpo de la petición o la respuesta.
     const metricBase = {
@@ -223,9 +296,17 @@ export function createMcpServer(
     const startedAt = performance.now();
     let target: string | undefined;
     let memoKey: string | undefined;
+    const notes: string[] = [];
+    const fail = (message: string): { result: CallToolResult; run: InternalRun } => ({ result: errorResult(message), run: { ok: false, message } });
 
     try {
-      const args = request.params.arguments ?? {};
+      const args: ToolArguments = { ...rawArgs };
+      const verbose = acceptsVerbose(tool) && args[VERBOSE_PARAM] === true;
+      if (acceptsVerbose(tool)) delete args[VERBOSE_PARAM];
+      if (isFlatPatchBody(tool, args.body)) {
+        args.body = flatToOperations(args.body);
+        notes.push("[Formato] El body {Campo: valor} se convirtió a {\"operations\":[{\"op\":\"replace\",\"path\":\"/Campo\",\"value\":...}]}. Use ese formato directamente.");
+      }
       const { pathParams, query, body, multipart } = buildOperationInput(tool, args);
       const params: CallOperationParams = {
         method: tool.method.toUpperCase() as CallOperationParams["method"],
@@ -245,10 +326,13 @@ export function createMcpServer(
       const memo = recentServerErrors.get(memoKey);
       if (memo && Date.now() - memo.at < memo.ttlMs) {
         const ago = Math.round((Date.now() - memo.at) / 1000);
-        const what = isGet ? "Misma consulta" : "La misma escritura (mismo destino y mismos datos)";
-        const message = `${memo.message} (${what} falló hace ${ago} s; no se volvió a llamar a la API.)`;
+        const wait = Math.max(1, Math.ceil((memo.ttlMs - (Date.now() - memo.at)) / 1000));
+        const message = isGet
+          ? `${memo.message} (Misma consulta falló hace ${ago} s; no se volvió a llamar a la API. Se podrá repetir en ${wait} s.)`
+          : `${memo.message} (La misma escritura (mismo destino y mismos datos) falló hace ${ago} s; no se volvió a llamar a la API. ` +
+            `Si ya corrigió la causa con otra escritura sobre este elemento, repítala: se envía. Si no, se podrá repetir en ${wait} s.)`;
         recordCall({ ...metricBase, target, durationMs: elapsedSince(startedAt), outcome: "error", httpStatus: memo.status, errorMessage: message, cached: true, savedMs: memo.originalMs });
-        return errorResult(message);
+        return fail(message);
       }
       const hit = isGet ? cache.get(cacheInstance, endpoint) : undefined;
 
@@ -264,8 +348,13 @@ export function createMcpServer(
         if (isGet && !Buffer.isBuffer(data)) {
           cache.set(cacheInstance, tool.name, endpoint, { status, data, pagination, originalMs: elapsedSince(startedAt) }, tool.tag);
         }
-        // Una escritura invalida su recurso, los de su ámbito y lo que contenga el id escrito.
-        if (!isGet) cache.invalidateForWrite(cacheInstance, tool.tag, Object.values(pathParams));
+        if (!isGet) {
+          const ids = Object.values(pathParams).map(String);
+          // Una escritura invalida su recurso, los de su ámbito y lo que contenga el id escrito...
+          cache.invalidateForWrite(cacheInstance, tool.tag, ids);
+          // ...y desbloquea los reintentos de escrituras que fallaron sobre ese mismo elemento.
+          forgetWriteErrors(cacheInstance, ids);
+        }
       }
       if (memoKey) recentServerErrors.delete(memoKey);
       recordCall({
@@ -274,13 +363,13 @@ export function createMcpServer(
       });
 
       const offsetParam = tool.parameters.find((p) => p.apiName === "$offset");
+      const requestedOffset = offsetParam ? numberArg(args, offsetParam.name) : undefined;
       const pageSummary = describePagination(
         status,
         pagination,
         Array.isArray(data) ? data.length : undefined,
-        offsetParam ? numberArg(args, offsetParam.name) : undefined,
+        requestedOffset,
       );
-      const notes: string[] = [];
       if (hit) {
         notes.push(
           `[Caché] Respuesta guardada hace ${Math.round(hit.ageMs / 1000)} s (caché de ${hit.ttlSeconds} s para este tipo de elemento): ` +
@@ -288,21 +377,47 @@ export function createMcpServer(
         );
       }
       if (pageSummary !== null) notes.push(pageSummary);
-      const withSummary = (text: string): CallToolResult => ({
-        content: [...notes.map((note) => ({ type: "text" as const, text: note })), { type: "text", text }],
+      const withSummary = (text: string, cleanData?: unknown): { result: CallToolResult; run: InternalRun } => ({
+        result: { content: [...notes.map((note) => ({ type: "text" as const, text: note })), { type: "text", text }] },
+        run: { ok: true, data: cleanData, cached: hit !== undefined },
       });
 
       if (Buffer.isBuffer(data)) {
         return withSummary(`Respuesta binaria de ${data.length} bytes (HTTP ${status}); no se muestra.`);
       }
       if (data === undefined) {
+        if (isGet) suggestWildcard(tool, args, notes);
         return withSummary(
           tool.method === "get" && status === 204
             ? "Sin elementos en este rango (HTTP 204)."
             : `Operación completada sin contenido (HTTP ${status}).`,
         );
       }
-      return withSummary(JSON.stringify(data, null, 2));
+
+      const { data: clean, linksRemoved, nullsRemoved } = stripNoise(data);
+      if (isGet && Array.isArray(clean) && clean.length === 0) suggestWildcard(tool, args, notes);
+      let shown: unknown = clean;
+      if (!isGet && !verbose) {
+        const summary = writeSummary(clean, changedFields(tool.method, body));
+        if (summary) {
+          shown = summary;
+          notes.push(`[Escritura correcta] Se muestran Id, nombre y los campos modificados. Ficha completa: repita con verbose=true o léala con la tool de lectura.`);
+        }
+      }
+      if (shown === clean && (linksRemoved > 0 || nullsRemoved > 0)) {
+        notes.push(`[Compacto] Se omitieron ${linksRemoved > 0 ? "los bloques Links" : ""}${linksRemoved > 0 && nullsRemoved > 0 ? " y " : ""}${nullsRemoved > 0 ? `${nullsRemoved} campos con valor null` : ""}.`);
+      }
+      const fitted = fitToSize(shown, MAX_RESPONSE_CHARS);
+      if (fitted.shown !== undefined) {
+        const nextOffset = (requestedOffset ?? 0) + fitted.shown;
+        notes.push(
+          `[Recorte] La respuesta superaba ${MAX_RESPONSE_CHARS} caracteres: se muestran ${fitted.shown} de los ${fitted.total} registros de esta página. ` +
+            `Pida el resto con offset=${nextOffset} y un limit menor, o reduzca los campos con fields.`,
+        );
+      } else if (fitted.cut) {
+        notes.push(`[Recorte] La respuesta superaba ${MAX_RESPONSE_CHARS} caracteres y se cortó (el JSON queda incompleto). Pida menos campos con fields.`);
+      }
+      return withSummary(fitted.text, clean);
     } catch (err) {
       // En los listados, la API responde 404 "No data found on X with GET" cuando el filtro o el
       // offset no tienen resultados. No es un fallo: se devuelve como lista vacía para que el LLM
@@ -310,11 +425,16 @@ export function createMcpServer(
       const isList = tool.method === "get" && tool.parameters.some((p) => p.apiName === "$limit");
       if (isList && err instanceof ProactivanetApiError && err.status === 404 && /no data found/i.test(err.rawBody ?? err.message)) {
         recordCall({ ...metricBase, target, durationMs: elapsedSince(startedAt), outcome: "ok", httpStatus: 404 });
+        const emptyNotes: string[] = ["[Paginación] devueltos=0; no hay más páginas."];
+        suggestWildcard(tool, rawArgs, emptyNotes);
         return {
-          content: [
-            { type: "text", text: "[Paginación] devueltos=0; no hay más páginas." },
-            { type: "text", text: "Sin resultados para este filtro o rango (la API respondió 404 \"No data found\")." },
-          ],
+          result: {
+            content: [
+              ...emptyNotes.map((text) => ({ type: "text" as const, text })),
+              { type: "text", text: "Sin resultados para este filtro o rango (la API respondió 404 \"No data found\")." },
+            ],
+          },
+          run: { ok: true, data: [] },
         };
       }
       let message = describeError(err, secrets);
@@ -322,7 +442,7 @@ export function createMcpServer(
       if (hint) message += ` ${hint}`;
       const isWrite = tool.method !== "get";
       if (err instanceof ProactivanetApiError && err.status >= 500 && err.status !== 503) {
-        message += SERVER_ERROR_HINT;
+        if (!hint) message += SERVER_ERROR_HINT;
         if (memoKey && !isWrite) rememberServerError(memoKey, err.status, message, elapsedSince(startedAt));
       } else if (err instanceof ProactivanetApiError && isWrite && WRITE_ERROR_STATUSES.has(err.status) && memoKey) {
         rememberServerError(memoKey, err.status, message, elapsedSince(startedAt), WRITE_ERROR_MEMO_MS);
@@ -335,11 +455,43 @@ export function createMcpServer(
         httpStatus: err instanceof ProactivanetApiError ? err.status : undefined,
         errorMessage: message,
       });
-      return errorResult(message);
+      return fail(message);
     }
+  }
+
+  const runInternal = async (tool: ToolDefinition, args: ToolArguments): Promise<InternalRun> => (await runTool(tool, args)).run;
+
+  server.setRequestHandler(CallToolRequestSchema, async (request): Promise<CallToolResult> => {
+    const name = request.params.name;
+    const args = (request.params.arguments ?? {}) as ToolArguments;
+    if (virtualTools.some((v) => v.name === name)) {
+      try {
+        const out = name === BATCH_PATCH_TOOL.name
+          ? await runBatchPatch(args, toolsByName, runInternal)
+          : await runCountBy(args, toolsByName, runInternal);
+        return { content: [{ type: "text", text: JSON.stringify(out) }] };
+      } catch (err) {
+        return errorResult(describeError(err, secrets));
+      }
+    }
+    const tool = toolsByName.get(name);
+    if (!tool) {
+      throw new McpError(ErrorCode.InvalidParams, `Tool desconocida: ${name}`);
+    }
+    return (await runTool(tool, args)).result;
   });
 
   return server;
+}
+
+/** Si un listado vuelve vacío con filtros de texto exactos, sugiere el comodín %. */
+function suggestWildcard(tool: ToolDefinition, args: ToolArguments, notes: string[]): void {
+  const exact = exactTextFilters(tool, args);
+  if (exact.length === 0) return;
+  notes.push(
+    `[Sugerencia] Los filtros de texto son exactos (${exact.join(", ")}). Si busca por contenido, repita con %texto%: ` +
+      "sin resultados con un valor exacto no prueba que el elemento no exista.",
+  );
 }
 
 async function startStdio(client: ProactivanetClient, secrets: readonly string[]): Promise<void> {

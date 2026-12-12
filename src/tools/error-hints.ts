@@ -36,11 +36,13 @@ const HINTS: ReadonlyArray<{ pattern: RegExp; hint: string | ((m: RegExpExecArra
     // PUT /api/Portfolio/{id}/pipeline|construction|production|rejected|retired fuera de orden.
     pattern: /Portfolio does not exists? or it'?s status is incompatible with the action/i,
     hint:
-      "El servicio no está en la fase que permite este cambio. El ciclo de vida obliga a pasar por cada " +
-      "etapa en orden: Nuevo (New) → portfolio_pipeline (Evaluación) → portfolio_construction (Construcción) → " +
-      "portfolio_production (Producción); portfolio_retired retira y portfolio_rejected rechaza. Consulte " +
-      "primero la fase actual con portfolio_get_by_id (campo Status) y aplique solo el paso siguiente; " +
-      "no salte etapas ni repita la misma llamada.",
+      "El servicio no cumple lo que exige este cambio de fase. El ciclo de vida va en orden: Nuevo (New) → " +
+      "portfolio_pipeline (Evaluación) → portfolio_construction (Construcción) → portfolio_production " +
+      "(Producción); portfolio_retired retira y portfolio_rejected rechaza. Para pasar a producción debe estar " +
+      "en construcción o retirado Y tener una categoría relacionada marcada por defecto " +
+      "(portfolio_post_related_categories_by_id con SetAsDefault=true). Compruebe la fase con " +
+      "portfolio_get_by_id (Status) y las categorías con portfolio_get_related_categories_by_id; corrija lo " +
+      "que falte y vuelva a intentarlo.",
   },
   {
     pattern: /at least two categories located within the same route/i,
@@ -55,6 +57,35 @@ const HINTS: ReadonlyArray<{ pattern: RegExp; hint: string | ((m: RegExpExecArra
       "PadCategories_id no es una categoría válida para servicios: debe ser el id de una categoría " +
       "existente y activa del árbol de categorías (búsquela con categories_get). No use ids de otros " +
       "recursos ni categorías dadas de baja.",
+  },
+  {
+    // GET /api/Incidents/{id}/sources: error interno de la API con algunas fuentes (valor nulo).
+    pattern: /El objeto que acepta valores Null debe tener un valor|Nullable object must have a value/i,
+    hint:
+      "Es un fallo interno de la API de Proactivanet al leer este registro (un valor nulo que no comprueba): " +
+      "el dato es DESCONOCIDO, no vacío. No lo interprete como \"sin fuentes\" ni \"sin datos\", no lo " +
+      "reintente e indique al usuario que ese registro no se pudo leer.",
+  },
+  {
+    pattern: /Status not compatible with the CI type/i,
+    hint:
+      "El estado elegido no es válido para ese tipo de CI. Consulte los estados de la CMDB con cmdbstatus_get " +
+      "y el tipo con citypes_get_by_id, y use un estado admitido por ese tipo.",
+  },
+  {
+    pattern: /ManualWarranty is true, is mandatory set value in WarrantyEndDate/i,
+    hint:
+      "Este PC tiene garantía manual (ManualWarranty=true). Fallo conocido de la API: al cambiar CUALQUIER " +
+      "campo exige WarrantyEndDate y solo la acepta si es distinta de la guardada. Rodeo: en la misma " +
+      "petición añada /ManualWarranty=true y /WarrantyEndDate con la misma fecha pero otra hora (p. ej. " +
+      "T12:00:00), y después restaure la hora original con otro PATCH y compruébelo leyendo el PC. Avise " +
+      "al usuario si la restauración falla.",
+  },
+  {
+    pattern: /Path not found/i,
+    hint:
+      "Ese campo no se puede modificar por PATCH en este recurso, aunque aparezca en el GET. No lo reintente " +
+      "con otro formato: indíquelo al usuario o busque la operación específica (p. ej. un subrecurso o una acción).",
   },
 ];
 

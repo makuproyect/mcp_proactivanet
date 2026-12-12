@@ -78,4 +78,9 @@ test("pistas para el ciclo de vida y las categorías de Portfolio", async () => 
   assert.match(hintForApiError(`["Portfolio does not exists or it's status is incompatible with the action"]`) ?? "", /portfolio_pipeline.*portfolio_construction.*portfolio_production/s);
   assert.match(hintForApiError('["There are at least two categories located within the same route"]') ?? "", /misma rama/);
   assert.match(hintForApiError('["value.PadCategories_id - PadCategories_id: Field value does not exists or is not valid for current status"]') ?? "", /categories_get/);
+  assert.match(hintForApiError(`["Portfolio does not exists or it's status is incompatible with the action"]`) ?? "", /SetAsDefault/);
+  assert.match(hintForApiError("Internal server error on Incidents -> GET: El objeto que acepta valores Null debe tener un valor.") ?? "", /DESCONOCIDO/);
+  assert.match(hintForApiError('["Status not compatible with the CI type"]') ?? "", /cmdbstatus_get/);
+  assert.match(hintForApiError('["If ManualWarranty is true, is mandatory set value in WarrantyEndDate"]') ?? "", /otra hora/);
+  assert.match(hintForApiError('["Path not found"]') ?? "", /no se puede modificar/);
 });

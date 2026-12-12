@@ -61,7 +61,13 @@ const FILTER_OPERATORS: Readonly<Record<string, string>> = {
     "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", " +
     "\"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\".",
   uuid: "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\".",
+  text:
+    "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). " +
+    "Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada.",
 };
+
+/** Parámetros de query de texto que no son filtros de búsqueda (no admiten el comodín %). */
+const NOT_TEXT_FILTERS = new Set(["url", "Token", "Base64File"]);
 
 const CUSTOM_FIELD_FILTERS_PROPERTY = "custom_field_filters";
 
@@ -312,7 +318,8 @@ function paramSchema(param: SwaggerParameter, builder: SchemaBuilder): JsonSchem
     const kind = param.type === "integer" || param.type === "number" ? "number"
       : param.format === "date-time" || param.format === "date" ? "date"
         : param.format === "uuid" ? "uuid"
-          : undefined;
+          : (param.type ?? "string") === "string" && !param.format && !NOT_TEXT_FILTERS.has(param.name) ? "text"
+            : undefined;
     if (kind) {
       return { type: "string", description: appendNote(description, FILTER_OPERATORS[kind] as string) };
     }

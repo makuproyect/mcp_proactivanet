@@ -8,7 +8,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Tools](https://img.shields.io/badge/tools%20MCP-680-brightgreen)
 ![Endpoints](https://img.shields.io/badge/endpoints%20Proactivanet-419-blue)
-![Tests](https://img.shields.io/badge/tests-72%2F72%20✓-success)
+![Tests](https://img.shields.io/badge/tests-80%2F80%20✓-success)
 ![OAuth](https://img.shields.io/badge/OAuth%202.1-conector%20Claude-6a4ce2)
 ![Cache](https://img.shields.io/badge/caché-por%20tipo%20de%20elemento-00b894)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
@@ -30,7 +30,9 @@ Además de traducir, ayuda a que el LLM se equivoque menos y gaste menos llamada
 |---|---|
 | ⚡ **Caché por tipo de elemento** | Tickets 60 s, inventario 15 min, catálogos 30 min, archivados/cerrados 1 h. Una escritura solo invalida lo relacionado. |
 | 🛑 **Errores repetidos** | Si la misma escritura acaba de fallar (mismo destino y datos), no se reenvía a la API: se devuelve el error con la explicación. |
-| 💡 **Pistas de error** | Errores de negocio conocidos (móviles, stacks, fases de Portfolio, categorías...) llegan al LLM con qué hacer en su lugar. |
+| 💡 **Pistas de error** | Errores de negocio conocidos (móviles, stacks, fases de Portfolio, garantías...) llegan al LLM con qué hacer en su lugar. |
+| ✂️ **Respuestas compactas** | Sin `Links` ni nulos, escrituras resumidas y tamaño máximo con offset para seguir. |
+| 🧰 **Tools propias** | `batch_patch` (cambios en lote con `dry_run`) y `count_by` (recuentos por campo). |
 | 🧩 **Esquemas fieles a la API** | PATCH con el formato real, filtros con operadores (`>=,10`, `IN(a,b)`, `BETWEEN`), campos personalizados y adjuntos. |
 | 📊 **Dashboard** | Rendimiento, volumen, métodos, recursos, caché y errores, filtrable por fecha e instancia. |
 | 🔐 **OAuth 2.1** | Conector personalizado en el chat de Claude (web, escritorio y móvil) con pantalla de login propia. |
@@ -142,7 +144,7 @@ src/tools/generated/         Tools MCP generadas (NO editar a mano)
 src/client/                  Cliente HTTP genérico hacia la API de Proactivanet (JSON y multipart)
 src/cache/                   Caché de consultas GET por tipo de elemento e invalidación selectiva
 src/metrics/                 Métricas en memoria + JSONL y el dashboard /dashboard
-src/tools/                   Formato PATCH, construcción de parámetros y pistas de error (error-hints.ts)
+src/tools/                   Formato PATCH, parámetros, pistas de error, respuestas compactas y tools propias (batch_patch, count_by)
 src/server.ts                Entrypoint del servidor MCP (stdio y HTTP)
 Dockerfile, docker-compose.yml   Despliegue en Docker
 deploy/iis/                  Despliegue en IIS (Windows Server, reverse proxy vía ARR)
@@ -174,6 +176,9 @@ multi-tenant también se pueden gestionar desde el panel `/admin`, ver más abaj
 | `CACHE_TTL_SECONDS` | No | *(desactivada)* | Caché de consultas GET en memoria, en segundos (p. ej. `60`). Se ve y se vacía en `/dashboard` |
 | `CACHE_TTL_INVENTORY_SECONDS` / `CACHE_TTL_CATALOG_SECONDS` | No | `900` / `1800` | Plazo de caché para inventario (PCs, CIs...) y catálogos (tipos, estados...). Tickets archivados o cerrados: `CACHE_TTL_HISTORY_SECONDS` (3600). `CACHE_TTL_OVERRIDES=Incidents=15,Pcs=900` ajusta por recurso. Ver "Caché de consultas" |
 | `CACHE_MAX_MB` | No | `50` | Memoria máxima de la caché |
+| `MAX_RESPONSE_CHARS` | No | `100000` | Tamaño máximo de una respuesta para el LLM; los listados se recortan e indican el offset |
+| `MCP_READ_ONLY` | No | `false` | `true`: solo tools de lectura (y `count_by`) |
+| `MCP_TOOL_TAGS` | No | *(todas)* | Lista de recursos a exponer, p. ej. `Pcs,Devices,Incidents` |
 | `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | Fichero JSONL donde se añaden las métricas. Contiene IPs: protegerlo |
 | `PROACTIVANET_INSTANCES` | No | *(instancia única)* | Lista `demo,prod` → sirve varios Proactivanet por URL (`/mcp/<id>`). Ver sección de abajo |
 | `ADMIN_USER` / `ADMIN_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan el panel `/admin` (dar de alta/editar/borrar instancias desde el navegador) |
@@ -245,15 +250,36 @@ Caché de consultas GET activada: operativo 60 s, inventario 900 s, catálogo 18
 
 ## 💡 Ayudas para el LLM
 
-- **Formato PATCH**: se envía `{"operations":[{op, path, value}]}`; si la API lo rechaza por formato, se reintenta una vez como JSON Patch (array).
-- **Filtros**: los campos numéricos y de fecha aceptan operadores dentro del valor (`>=,10`, `<>,3`, `IN(a,b)`, `BETWEEN(a,b)`, `!null`; fechas `yyyy-mm-dd`). Los campos personalizados se filtran con `custom_field_filters`.
-- **Esquemas estrictos**: los cuerpos no admiten campos que la API no conoce (Proactivanet responde 400 si sobra alguno).
-- **Errores repetidos**: un GET con 5xx se recuerda 60 s; una escritura con 400/404/409/422 y los mismos datos, 5 min. Mientras, no se vuelve a llamar a la API.
-- **Pistas de error conocidas** (`src/tools/error-hints.ts`), por ejemplo:
-  - *Can not modify mobile devices* → usar `mobiles_get` / `mobiles_patch_by_id`; el id no es el mismo.
-  - *No data found on X with PATCH* → ese id no existe en X; no reutilizar ids entre recursos.
-  - *Portfolio does not exists or it's status is incompatible* → pasar las fases en orden: `portfolio_pipeline` → `portfolio_construction` → `portfolio_production`.
-  - *Two categories within the same route* → solo una categoría por rama del árbol.
+Mejoras basadas en el uso real del conector (≈3.170 llamadas de un agente; resumen y estado de cada
+punto en [`docs/APRENDIZAJES_USO.md`](docs/APRENDIZAJES_USO.md)):
+
+- **Instrucciones del servidor**: al conectar, el cliente recibe una guía corta de uso (filtros, PATCH, lotes, borrados...).
+- **Formato PATCH**: el esquema publica `{"operations":[{op, path, value}]}` con ejemplo. Si el LLM envía `{"Campo": "valor"}`, se convierte solo y se le avisa. Si la API rechaza el formato, se reintenta una vez como JSON Patch (array).
+- **Respuestas compactas**:
+  - se quitan los bloques `Links` y los campos `null` (se indica en una nota);
+  - PATCH y PUT devuelven solo Id, nombre y campos modificados (`verbose=true` para la ficha completa);
+  - ninguna respuesta pasa de `MAX_RESPONSE_CHARS` (100.000): los listados se recortan por registros completos y se indica el `offset` para seguir.
+- **Filtros**: los de texto son **exactos**; su descripción explica el comodín `%texto%` y, si un listado vuelve vacío con un filtro exacto, la respuesta sugiere repetir con `%`. Números y fechas aceptan operadores (`>=,10`, `<>,3`, `IN(a,b)`, `BETWEEN(a,b)`, `!null`). Campos personalizados: `custom_field_filters`.
+- **Errores repetidos**: un GET con 5xx se recuerda 60 s. Una escritura con 400/404/409/422 y los mismos datos se bloquea **30 s**, pero se desbloquea en cuanto otra escritura correcta toca el mismo elemento (p. ej. añadir la categoría y repetir el paso a producción). El mensaje dice cuándo se podrá repetir.
+- **Pistas de error conocidas** (`src/tools/error-hints.ts`):
+
+  | Mensaje de la API | Pista |
+  |---|---|
+  | *Can not modify mobile devices* / *stack device* | Usar `mobiles_get` + `mobiles_patch_by_id` (otro id); los stacks no se modifican |
+  | *No data found on X with PATCH* | Ese id no existe en X; no reutilizar ids entre recursos |
+  | *ElementAssociated_id must have value* | Enviarlo junto con `AssociatedTo`, o no tocar `AssociatedTo` |
+  | *Portfolio ... status is incompatible* | Fases en orden y categoría por defecto antes de `portfolio_production` |
+  | *Two categories within the same route* / *PadCategories_id not valid* | Una categoría por rama; usar un id de `categories_get` |
+  | *El objeto que acepta valores Null...* (500) | Dato **desconocido**, no vacío; no reintentar |
+  | *Status not compatible with the CI type* | Usar un estado válido para ese tipo (`cmdbstatus_get`) |
+  | *ManualWarranty ... WarrantyEndDate* | Fallo de la API; rodeo documentado (otra hora y restaurar) |
+  | *Path not found* | Ese campo no se modifica por PATCH |
+
+- **Tools propias** (además de las 680 generadas):
+  - `batch_patch`: el mismo PATCH sobre hasta 200 ids, de 4 en 4, con `dry_run` (muestra el valor actual) y resumen de correctos/fallidos por motivo. No hay borrado masivo a propósito.
+  - `count_by`: recuento de un listado por un campo (p. ej. PCs por `OsName`), paginando en el servidor sin traer el listado al contexto.
+- **Anotaciones MCP**: `readOnlyHint` en lecturas y `destructiveHint` en borrados; los DELETE piden confirmar con el usuario.
+- **Menos tools**: `MCP_READ_ONLY=true` expone solo lecturas; `MCP_TOOL_TAGS=Pcs,Devices,Incidents` limita a esos recursos. Use **un solo conector por instancia**: dos conectores a la misma instancia duplican todas las tools.
 - **Adjuntos**: las operaciones `multipart/form-data` aceptan el fichero en base64 y su nombre.
 
 ## 🧭 Multi-instancia por URL (solo modo HTTP)

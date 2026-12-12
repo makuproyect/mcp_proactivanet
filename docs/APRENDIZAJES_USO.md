@@ -1,0 +1,73 @@
+# Aprendizajes del uso real del conector
+
+**Origen:** informe de una sesión con el conector MCP: unas 3.170 llamadas reales de un agente
+(Claude) entre el 11 y el 12 de diciembre de 2026, sobre inventario, CMDB, catálogo de servicios,
+incidencias, contratos y auditoría. Los nombres e identificadores de la instancia se han omitido.
+
+**Resultado de esas llamadas:** 414 fallaron (13 %): 224 con 500, 173 con 400 y 17 con 404.
+Otras 49 respuestas fueron demasiado grandes para el cliente.
+
+## Estado de cada punto
+
+| Prioridad | Hallazgo | Estado | Dónde |
+|---|---|---|---|
+| P0 | Esquema de PATCH vacío | ✅ Ya corregido antes del informe (la sesión usaba una versión anterior). Además, un body `{"Campo": "valor"}` se convierte a `operations` | `src/tools/patch-document.ts`, `src/tools/response-shaping.ts` |
+| P0 | El bloqueo de escrituras repetidas impedía reintentos válidos | ✅ Ventana de 5 min → 30 s; una escritura correcta sobre el mismo elemento desbloquea; el mensaje dice cuándo repetir; solo errores deterministas (400/404/409/422) | `src/server.ts` |
+| P0 | 500 en `incidents_get_sources_by_id` | ✅ Pista: dato desconocido, no "sin fuentes"; no se reintenta. La causa es de la API (ver abajo) | `src/tools/error-hints.ts` |
+| P1 | Escrituras que devuelven la ficha completa (~6.500 caracteres) | ✅ PATCH/PUT devuelven Id, nombre y campos modificados; `verbose=true` para todo. `Links` y nulos fuera en todas las respuestas | `src/tools/response-shaping.ts` |
+| P1 | El comodín `%` no estaba documentado | ✅ En la descripción de los 858 filtros de texto + sugerencia cuando un filtro exacto no devuelve nada | `src/generator/generate-tools.ts` |
+| P1 | Sin operaciones por lotes (1.044 PATCH de PC uno a uno) | ✅ `batch_patch` (hasta 200 ids, `dry_run`, resumen por motivo). Sin borrado en lote, a propósito | `src/tools/virtual-tools.ts` |
+| P1 | Errores de negocio sin pista | ✅ Móviles, stacks, ids de otro recurso, `ElementAssociated_id`, fases y categorías de Portfolio, estado de CI, garantía manual, `Path not found` | `src/tools/error-hints.ts` |
+| P2 | Respuestas que no caben (hasta ~525.000 caracteres) | ✅ Máximo `MAX_RESPONSE_CHARS` (100.000); listados recortados por registros con el `offset` siguiente; JSON sin sangría | `src/server.ts` |
+| P2 | Recuentos por campo obligan a descargar el listado | ✅ `count_by` pagina en el servidor y devuelve `{valor: total}` | `src/tools/virtual-tools.ts` |
+| P2 | Demasiadas tools / duplicadas con dos conectores | ✅ `MCP_READ_ONLY`, `MCP_TOOL_TAGS`, anotaciones `readOnlyHint`/`destructiveHint`; recomendación de un conector por instancia | `src/server.ts`, README |
+| P2 | Trazabilidad: operaciones sin usuario en el histórico | ⏳ Pendiente de revisar: el MCP usa el token de API de la instancia; no hay forma de pasar el usuario real a la API hoy | — |
+| — | Guía rápida para agentes | ✅ Enviada como `instructions` del servidor MCP | `src/server.ts` |
+| — | Selección de columnas y fechas en `table_data` | ⏳ Pendiente: depende de lo que admita la API | — |
+
+## Lo que ya funcionaba bien (se conserva)
+
+- La línea `[Paginación]` con total, devueltos y siguiente página; contar con `limit=1`.
+- `fields` con lista cerrada de valores.
+- Los errores incluyen el detalle del servidor.
+- "Sin resultados" no se presenta como fallo aunque la API responda 404.
+- `table_data` para listados sin endpoint propio.
+
+## Casos documentados
+
+### Paso a producción en el catálogo
+
+1. `portfolio_production` → 400 "status is incompatible".
+2. `portfolio_post_related_categories_by_id` con la categoría por defecto → correcto.
+3. `portfolio_production` igual que en el paso 1 → antes quedaba bloqueado; **ahora llega a la API**
+   porque el paso 2 escribió sobre el mismo servicio.
+
+Requisitos: estar en construcción o retirado y tener una categoría por defecto.
+
+### PC con garantía manual
+
+Con `ManualWarranty=true`, cambiar cualquier campo exige `WarrantyEndDate`, y la API solo la acepta
+si es distinta de la guardada. Rodeo (documentado en la pista, no automatizado): enviar
+`/ManualWarranty=true` y `/WarrantyEndDate` con la misma fecha y otra hora, y después restaurar la
+hora original y comprobarlo leyendo el PC.
+
+## Pruebas de aceptación
+
+| Prueba | Estado |
+|---|---|
+| PATCH con `{"Campo": "valor"}` se convierte | ✅ test + prueba E2E |
+| Tras fallar `portfolio_production`, añadir la categoría y repetir llega a la API | ✅ prueba E2E con API simulada |
+| El 500 de las fuentes se distingue de "sin fuentes" | ✅ test de la pista |
+| Un PATCH de un campo devuelve menos de 500 caracteres | ✅ prueba E2E (≈90 caracteres) |
+| Un filtro exacto sin resultados sugiere `%` | ✅ prueba E2E |
+| Modificar un móvil con `devices_patch_by_id` indica la tool correcta | ✅ test de la pista |
+| Cambiar el responsable de un PC con garantía manual conserva la fecha | ⚠️ Solo documentado en la pista (no se automatiza) |
+| Ninguna respuesta supera el tamaño máximo | ✅ prueba E2E (1000 registros → 290 mostrados + offset) |
+
+Las pruebas E2E se hicieron con una API simulada; conviene confirmarlas con la instancia real.
+
+## Para notificar a Proactivanet (API, no MCP)
+
+1. Error 500 por valor nulo en `GET /api/Incidents/{id}/sources`.
+2. Validación de `WarrantyEndDate` al modificar cualquier campo de un PC con garantía manual.
+3. `production` del catálogo devuelve el mismo mensaje para causas distintas, sin indicar el requisito que falta.
