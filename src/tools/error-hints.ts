@@ -87,6 +87,21 @@ const HINTS: ReadonlyArray<{ pattern: RegExp; hint: string | ((m: RegExpExecArra
       "Ese campo no se puede modificar por PATCH en este recurso, aunque aparezca en el GET. No lo reintente " +
       "con otro formato: indíquelo al usuario o busque la operación específica (p. ej. un subrecurso o una acción).",
   },
+  {
+    // Un filtro IN(...)/BETWEEN(...) mal formado (paréntesis sin cerrar, valor cortado) que haya
+    // llegado a la API sin pasar por la validación del cliente: el valor literal no es un id/fecha/número válido.
+    pattern: /Cannot parse string '([^']*)' into \w+ for property '(\w+)'/i,
+    hint: (m) =>
+      `El valor "${m[1]}" enviado para el filtro "${m[2]}" no es válido: parece un filtro IN(...)/BETWEEN(...) ` +
+      "mal formado (paréntesis sin cerrar o cortado a mitad) o un id/fecha/número con formato incorrecto. " +
+      "Revise el valor completo del filtro antes de reintentar; no repita la misma llamada sin corregirlo.",
+  },
+  {
+    pattern: /Problem does not exist or is archived/i,
+    hint:
+      "Ese Problem_id no existe o está archivado: no se puede anotar. No reintente con el mismo id; " +
+      "compruebe el id con problems_get (filtrando por nombre u otro dato) antes de volver a llamar.",
+  },
 ];
 
 /** Pista para el mensaje de error, o undefined si no es un error conocido. */

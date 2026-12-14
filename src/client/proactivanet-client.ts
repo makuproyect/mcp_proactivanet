@@ -260,6 +260,23 @@ export function buildPath(template: string, pathParams: Record<string, string | 
   });
 }
 
+// Filtros "IN(...)" / "BETWEEN(...)" con el paréntesis de cierre recortado o sin coma: la API los
+// interpreta como el valor literal (p. ej. intenta parsear "IN(<uuid>" como un uuid) y devuelve un
+// error de validación genérico y confuso ("Cannot parse string ... into Guid"). Se detecta antes de
+// llamar a la API: mensaje claro y sin gastar una petición.
+const UNCLOSED_FILTER_OPERATOR = /^(IN|BETWEEN)\(/i;
+
+function checkFilterValue(key: string, value: string): void {
+  const match = UNCLOSED_FILTER_OPERATOR.exec(value);
+  if (match && !value.endsWith(")")) {
+    throw new ProactivanetClientError(
+      `El filtro "${key}" usa el operador ${match[1]}(...) pero falta el paréntesis de cierre: ` +
+        `"${value}". Escríbalo completo, p. ej. "${match[1]}(valor1,valor2)", con TODOS los valores ` +
+        "separados por comas y sin cortar la cadena a mitad.",
+    );
+  }
+}
+
 /** Serializa el querystring. URLSearchParams codifica correctamente $, %, comas y + (ver $sort, filtros). */
 export function serializeQuery(query?: Record<string, QueryValue>): string {
   if (!query) return "";
@@ -269,6 +286,7 @@ export function serializeQuery(query?: Record<string, QueryValue>): string {
     if (Array.isArray(value)) {
       params.append(key, value.map(String).join(","));
     } else {
+      if (typeof value === "string") checkFilterValue(key, value);
       params.append(key, String(value));
     }
   }

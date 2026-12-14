@@ -265,3 +265,19 @@ test("serializeQuery omite undefined/null y une arrays con coma", () => {
   assert.equal(serializeQuery({ a: 1, b: null, c: undefined, d: [1, 2], e: true }), "a=1&d=1%2C2&e=true");
   assert.equal(serializeQuery(undefined), "");
 });
+
+test("serializeQuery acepta filtros IN(...)/BETWEEN(...) bien formados", () => {
+  assert.equal(
+    serializeQuery({ Id: "IN(a,b,c)" }),
+    "Id=IN%28a%2Cb%2Cc%29",
+  );
+  assert.doesNotThrow(() => serializeQuery({ Fecha: "BETWEEN(2026-01-01,2026-01-31)" }));
+});
+
+test("serializeQuery rechaza un filtro IN(...)/BETWEEN(...) sin cerrar", () => {
+  assert.throws(
+    () => serializeQuery({ CustomField_id: "IN(8625691c-4f70-48be-b5a4-7c407bd84282" }),
+    (err: unknown) =>
+      err instanceof ProactivanetClientError && /falta el paréntesis de cierre/i.test(err.message),
+  );
+});
