@@ -870,11 +870,11 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
       badge.classList.add("warn");
       badge.textContent = "⚠ Hay una versión nueva en GitHub";
       badge.title = "En ejecución: " + localTxt + " — " + v.local.subject +
-        "\nEn GitHub (" + v.remote.branch + "): " + v.remote.shortSha + " · " + fmtDateTime(Date.parse(v.remote.date)) +
+        " · En GitHub (" + v.remote.branch + "): " + v.remote.shortSha + " · " + fmtDateTime(Date.parse(v.remote.date)) +
         " — " + v.remote.subject;
     } else {
       badge.textContent = "Versión: " + localTxt;
-      badge.title = v.local.subject + (v.error ? "\nNo se pudo comprobar GitHub: " + v.error : "");
+      badge.title = v.local.subject + (v.error ? " · No se pudo comprobar GitHub: " + v.error : "");
     }
   }
   function loadVersion() {
