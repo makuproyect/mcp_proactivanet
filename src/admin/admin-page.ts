@@ -40,6 +40,9 @@ export const ADMIN_HTML = `<!DOCTYPE html>
   form.edit-form label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
   form.edit-form input { font: inherit; padding:7px 8px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--text); }
   form.edit-form .full { grid-column: 1 / -1; }
+  .token-row { display:flex; gap:6px; }
+  .token-row input { flex:1; min-width:0; }
+  .token-row button { padding:7px 12px; white-space:nowrap; }
   form.edit-form label.check-row { flex-direction:row; align-items:center; gap:8px; }
   form.edit-form label.check-row input { width:auto; }
   .settings-note { margin:0 0 10px; }
@@ -107,7 +110,10 @@ export const ADMIN_HTML = `<!DOCTYPE html>
       servidor. Las instancias "panel" se gestionan aquí y se guardan en disco; los cambios se
       aplican de inmediato, sin reiniciar el proceso. El botón "Correo" solo aparece si arriba hay
       un relay SMTP configurado (desde este panel o por variables de entorno) y hay al menos un
-      método de conexión disponible para esa instancia.
+      método de conexión disponible para esa instancia. El botón "Generar" del campo Token crea uno
+      aleatorio en el propio navegador (no pasa por el servidor hasta que guardas) y lo copia al
+      portapapeles; úsalo también para rotar el token de una instancia existente, lo que invalida
+      el anterior en el momento de guardar.
     </p>
   </section>
 
@@ -146,7 +152,12 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     <h2 id="form-title">Añadir instancia</h2>
     <form class="edit-form" id="form">
       <label>Id (url: /mcp/&lt;id&gt;)<input name="id" id="f-id" required pattern="[a-z0-9][a-z0-9-]{0,31}" placeholder="demo"></label>
-      <label>Token<input name="token" id="f-token" type="password" placeholder="(dejar vacío para no cambiarlo al editar)"></label>
+      <label class="full">Token
+        <span class="token-row">
+          <input name="token" id="f-token" type="password" placeholder="(dejar vacío para no cambiarlo al editar)">
+          <button type="button" id="f-token-generate" title="Genera un token aleatorio seguro y lo copia al portapapeles">Generar</button>
+        </span>
+      </label>
       <label>Host (vacío = usar el genérico)<input name="host" id="f-host" placeholder="celsoalexdiaz.proactivanet.com"></label>
       <label>Base path (vacío = usar el genérico)<input name="basePath" id="f-basePath" placeholder="/panet"></label>
       <label>Esquema (vacío = usar el genérico)<input name="scheme" id="f-scheme" placeholder="https"></label>
@@ -180,8 +191,36 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     byId("form-title").textContent = "Añadir instancia";
     byId("f-submit").textContent = "Guardar";
     byId("f-cancel").style.display = "none";
+    byId("f-token").type = "password";
     byId("f-token").placeholder = "(obligatorio para una instancia nueva)";
   }
+
+  function randomToken() {
+    var bytes = new Uint8Array(32);
+    crypto.getRandomValues(bytes);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/, "");
+  }
+
+  byId("f-token-generate").addEventListener("click", function () {
+    var field = byId("f-token");
+    var token = randomToken();
+    field.type = "text";
+    field.value = token;
+    var copied = false;
+    try {
+      if (window.isSecureContext && navigator.clipboard) {
+        navigator.clipboard.writeText(token);
+        copied = true;
+      } else {
+        field.focus();
+        field.select();
+        copied = document.execCommand("copy");
+      }
+    } catch (e) { copied = false; }
+    setBanner(copied ? "Token generado y copiado al portapapeles. Revísalo y guarda los cambios." : "Token generado (cópialo del campo: no se pudo copiar automáticamente).", true);
+  });
 
   function fillFormForEdit(inst) {
     byId("f-id").value = inst.id;
@@ -191,8 +230,9 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     byId("f-scheme").value = inst.scheme || "";
     byId("f-acceptLanguage").value = inst.acceptLanguage || "";
     byId("f-tokenPrefix").value = inst.tokenPrefix || "";
+    byId("f-token").type = "password";
     byId("f-token").value = "";
-    byId("f-token").placeholder = "(dejar vacío para no cambiar el token actual)";
+    byId("f-token").placeholder = "(dejar vacío para no cambiar el token actual; \\"Generar\\" lo rota)";
     byId("form-title").textContent = "Editar instancia \\"" + inst.id + "\\"";
     byId("f-submit").textContent = "Guardar cambios";
     byId("f-cancel").style.display = "";
