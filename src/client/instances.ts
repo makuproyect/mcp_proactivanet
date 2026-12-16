@@ -50,6 +50,12 @@ export interface InstanceConfig {
   tokenPrefix?: string;
   acceptLanguage?: string;
   token: string;
+  /**
+   * Digest SHA-256 (hex) del token Bearer que un cliente MCP debe enviar para /mcp/<id>, generado
+   * automáticamente por el panel (ver src/admin/admin.ts). Nunca se guarda en claro: solo este
+   * digest, para poder verificarlo sin poder recuperarlo. Lo consulta src/auth/mcp-auth.ts.
+   */
+  mcpAuthTokenHash?: string;
 }
 
 /** Convierte un id de instancia ("demo-2") en el prefijo de sus variables de entorno ("DEMO_2"). */

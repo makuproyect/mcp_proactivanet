@@ -1,7 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { McpAuth, instanceAuthVar } from "./mcp-auth.js";
+import { createHash } from "node:crypto";
+
+import { McpAuth, generateInstanceMcpAuthToken, instanceAuthVar, sha256Hex } from "./mcp-auth.js";
 
 const A = "a".repeat(40);
 const B = "b".repeat(40);
@@ -50,4 +52,39 @@ test("token demasiado corto: no arranca", () => {
     () => McpAuth.load({ [instanceAuthVar("demo")]: "corto" }, ["demo"]),
     /PROACTIVANET_DEMO_MCP_AUTH_TOKEN/,
   );
+});
+
+test("sha256Hex calcula el mismo digest que node:crypto", () => {
+  assert.equal(sha256Hex("hola"), createHash("sha256").update("hola", "utf8").digest("hex"));
+});
+
+test("generateInstanceMcpAuthToken da tokens distintos, largos y sin caracteres de URL/base64 inseguros", () => {
+  const a = generateInstanceMcpAuthToken();
+  const b = generateInstanceMcpAuthToken();
+  assert.notEqual(a, b);
+  assert.ok(a.length >= 40);
+  assert.doesNotMatch(a, /[+/=]/);
+});
+
+test("el digest del panel sustituye a las variables de entorno para esa instancia, y se consulta en vivo", () => {
+  const panelToken = generateInstanceMcpAuthToken();
+  const panelHash = sha256Hex(panelToken);
+  let currentHash: string | undefined = panelHash;
+
+  const auth = McpAuth.load({ MCP_AUTH_TOKEN: A, [instanceAuthVar("demo")]: B }, ["demo"], (id) =>
+    id === "demo" ? currentHash : undefined,
+  );
+
+  // El del panel manda sobre PROACTIVANET_DEMO_MCP_AUTH_TOKEN (B) y sobre el genérico (A).
+  assert.equal(auth.isAuthorized(`Bearer ${panelToken}`, "demo"), true);
+  assert.equal(auth.isAuthorized(`Bearer ${B}`, "demo"), false);
+  assert.equal(auth.isAuthorized(`Bearer ${A}`, "demo"), false);
+  // Otra instancia sin digest de panel sigue con las variables de entorno de siempre.
+  assert.equal(auth.isAuthorized(`Bearer ${A}`, "otra"), true);
+
+  // Rotación sin reiniciar: una vez cambia el digest "en disco", la siguiente comprobación lo nota.
+  const rotatedToken = generateInstanceMcpAuthToken();
+  currentHash = sha256Hex(rotatedToken);
+  assert.equal(auth.isAuthorized(`Bearer ${panelToken}`, "demo"), false);
+  assert.equal(auth.isAuthorized(`Bearer ${rotatedToken}`, "demo"), true);
 });

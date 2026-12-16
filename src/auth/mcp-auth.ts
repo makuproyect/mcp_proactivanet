@@ -10,6 +10,11 @@
  * - PROACTIVANET_<ID>_MCP_AUTH_TOKEN: opcional, token(s) solo para /mcp/<id> (instancias de
  *   PROACTIVANET_INSTANCES o dadas de alta en /admin). Si existe, SUSTITUYE al MCP_AUTH_TOKEN
  *   genérico para esa ruta (así un cliente con el token de "demo" no entra en "prod").
+ * - Instancias dadas de alta desde /admin: además, el panel genera automáticamente un token
+ *   propio por instancia (nunca por variable de entorno, en caliente, sin reiniciar; ver
+ *   src/admin/admin.ts) y solo guarda su digest SHA-256. Ese digest, si existe, SUSTITUYE a
+ *   cualquiera de los dos anteriores para esa ruta, y se consulta en vivo (admite rotación sin
+ *   reiniciar) en vez de cachearse como los de variables de entorno.
  *
  * Si una ruta no tiene ningún token aplicable, queda SIN login (comportamiento anterior a este
  * módulo) y el servidor lo avisa al arrancar. Cada token debe tener al menos MIN_TOKEN_LENGTH
@@ -22,9 +27,12 @@
  * AVISO: el Bearer viaja en claro salvo que haya TLS delante (Nginx Proxy Manager, nginx, IIS).
  */
 
-import { createHash, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
 type Env = Readonly<Record<string, string | undefined>>;
+
+/** Busca el digest SHA-256 (hex) del token de instancia generado por el panel, o undefined si no tiene. */
+export type PanelDigestLookup = (instanceId: string) => string | undefined;
 
 export const MIN_TOKEN_LENGTH = 32;
 
@@ -32,6 +40,16 @@ const GLOBAL_VAR = "MCP_AUTH_TOKEN";
 
 function sha256(value: string): Buffer {
   return createHash("sha256").update(value, "utf8").digest();
+}
+
+/** Digest SHA-256 en hex: lo que guarda el panel de un token de acceso MCP generado. */
+export function sha256Hex(value: string): string {
+  return sha256(value).toString("hex");
+}
+
+/** Token aleatorio seguro para el acceso Bearer de una instancia del panel (256 bits, base64url). */
+export function generateInstanceMcpAuthToken(): string {
+  return randomBytes(32).toString("base64url");
 }
 
 /** Nombre de la variable de token específica de una instancia ("demo-2" -> PROACTIVANET_DEMO_2_MCP_AUTH_TOKEN). */
@@ -62,24 +80,31 @@ export class McpAuth {
   private readonly globalDigests: Buffer[];
   private readonly perInstance = new Map<string, Buffer[]>();
 
-  private constructor(private readonly env: Env) {
+  private constructor(
+    private readonly env: Env,
+    private readonly panelDigestFor: PanelDigestLookup,
+  ) {
     this.globalDigests = parseTokens(env[GLOBAL_VAR], GLOBAL_VAR);
   }
 
   /**
    * Lee MCP_AUTH_TOKEN y valida de inmediato los PROACTIVANET_<ID>_MCP_AUTH_TOKEN de los ids
    * conocidos al arrancar (para fallar pronto si alguno es débil). Las instancias dadas de alta
-   * después desde /admin se resuelven bajo demanda.
+   * después desde /admin se resuelven bajo demanda. `panelDigestFor` da, para cada id, el digest
+   * (hex) que el panel haya generado para esa instancia; se consulta en cada petición (nunca se
+   * cachea), para que una rotación desde /admin tenga efecto sin reiniciar el proceso.
    */
-  static load(env: Env, knownInstanceIds: Iterable<string> = []): McpAuth {
-    const auth = new McpAuth(env);
+  static load(env: Env, knownInstanceIds: Iterable<string> = [], panelDigestFor: PanelDigestLookup = () => undefined): McpAuth {
+    const auth = new McpAuth(env, panelDigestFor);
     for (const id of knownInstanceIds) auth.digestsFor(id);
     return auth;
   }
 
-  /** Digests aplicables a una ruta: los de la instancia si existen, si no los globales. */
+  /** Digests aplicables a una ruta: el del panel si existe, si no los de la instancia (env), si no los globales. */
   private digestsFor(instanceId: string | undefined): Buffer[] {
     if (instanceId === undefined) return this.globalDigests;
+    const panelHex = this.panelDigestFor(instanceId);
+    if (panelHex !== undefined) return [Buffer.from(panelHex, "hex")];
     let own = this.perInstance.get(instanceId);
     if (own === undefined) {
       const varName = instanceAuthVar(instanceId);

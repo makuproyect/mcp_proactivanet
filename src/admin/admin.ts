@@ -32,7 +32,7 @@ import { withBrand } from "../ui/brand.js";
 import { buildClientForInstance, validateInstanceId, type InstanceConfig } from "../client/instances.js";
 import { ProactivanetClientError } from "../client/errors.js";
 import type { ProactivanetClient } from "../client/proactivanet-client.js";
-import { instanceAuthVar } from "../auth/mcp-auth.js";
+import { generateInstanceMcpAuthToken, instanceAuthVar, sha256Hex } from "../auth/mcp-auth.js";
 import { buildConnectionEmail } from "../mail/connection-email.js";
 import { sendMail, SmtpError, type SmtpRelayConfig } from "../mail/smtp.js";
 import { isPrivateNetworkAddress } from "./private-network.js";
@@ -132,6 +132,11 @@ function toPublicView(
     updatedAt: updatedAt ?? null,
     /** Si hay token Bearer de MCP (no el de Proactivanet) configurado para /mcp/<id>. */
     canSendToken,
+    /**
+     * Si la instancia tiene su propio token de acceso MCP generado por el panel. null = no
+     * aplica (instancias de entorno: ese token se gestiona por PROACTIVANET_<ID>_MCP_AUTH_TOKEN).
+     */
+    hasMcpAuthToken: source === "panel" ? Boolean(config.mcpAuthTokenHash) : null,
   };
 }
 
@@ -397,6 +402,15 @@ async function handleUpsertInstance(req: IncomingMessage, res: ServerResponse, c
       throw new ProactivanetClientError('Falta "token" (obligatorio al dar de alta una instancia nueva).');
     }
 
+    // Instancia nueva: el panel genera por su cuenta el token de acceso MCP (Bearer) de /mcp/<id>,
+    // nunca a mano. Una edición conserva el que ya hubiera (se rota aparte, con /mcp-token).
+    let generatedMcpAuthToken: string | undefined;
+    let mcpAuthTokenHash = existing?.mcpAuthTokenHash;
+    if (!existing) {
+      generatedMcpAuthToken = generateInstanceMcpAuthToken();
+      mcpAuthTokenHash = sha256Hex(generatedMcpAuthToken);
+    }
+
     const config: InstanceConfig = {
       token,
       host: stringField(body, "host"),
@@ -404,6 +418,7 @@ async function handleUpsertInstance(req: IncomingMessage, res: ServerResponse, c
       scheme: stringField(body, "scheme"),
       tokenPrefix: stringField(body, "tokenPrefix"),
       acceptLanguage: stringField(body, "acceptLanguage"),
+      mcpAuthTokenHash,
     };
 
     // Lanza ProactivanetClientError si la configuración (host/scheme/basePath/...) no es válida.
@@ -413,9 +428,12 @@ async function handleUpsertInstance(req: IncomingMessage, res: ServerResponse, c
     await ctx.store.upsert(entry);
     ctx.liveInstances.set(id, client);
     ctx.addSecret(token);
+    if (generatedMcpAuthToken) ctx.addSecret(generatedMcpAuthToken);
 
     sendJson(res, existing ? 200 : 201, {
       instance: toPublicView(id, config, "panel", mcpBearerTokenFor(id, ctx.fallbackEnv) !== null, entry.updatedAt),
+      // Solo presente al dar de alta: es la única vez que el servidor conoce el valor en claro.
+      mcpAuthToken: generatedMcpAuthToken,
     });
   } catch (err) {
     if (err instanceof ProactivanetClientError) {
@@ -424,6 +442,41 @@ async function handleUpsertInstance(req: IncomingMessage, res: ServerResponse, c
     }
     throw err;
   }
+}
+
+/**
+ * Genera un nuevo token de acceso MCP (Bearer) para /mcp/<id> y lo sustituye de inmediato (sin
+ * reiniciar): solo se guarda su digest SHA-256 (ver src/client/instances.ts), así que el valor en
+ * claro solo viaja en esta respuesta, una vez. No toca el token de Proactivanet de la instancia.
+ */
+async function handleRotateMcpAuthToken(req: IncomingMessage, res: ServerResponse, ctx: AdminContext, id: string): Promise<void> {
+  const csrf = rejectsCrossOrigin(req);
+  if (csrf) {
+    sendJson(res, 415, { error: csrf });
+    return;
+  }
+  if (ctx.envInstanceIds.has(id)) {
+    sendJson(res, 400, {
+      error: `La instancia "${id}" está definida por PROACTIVANET_INSTANCES; su acceso MCP se gestiona con ${instanceAuthVar(id)} (variables de entorno), no desde aquí.`,
+    });
+    return;
+  }
+  const existing = ctx.store.get(id);
+  if (!existing) {
+    sendNotFound(res);
+    return;
+  }
+
+  const mcpAuthToken = generateInstanceMcpAuthToken();
+  const mcpAuthTokenHash = sha256Hex(mcpAuthToken);
+  const entry: StoredInstance = { ...existing, mcpAuthTokenHash, updatedAt: Date.now() };
+  await ctx.store.upsert(entry);
+  ctx.addSecret(mcpAuthToken);
+
+  sendJson(res, 200, {
+    mcpAuthToken,
+    instance: toPublicView(id, entry, "panel", mcpBearerTokenFor(id, ctx.fallbackEnv) !== null, entry.updatedAt),
+  });
 }
 
 async function handleDeleteInstance(req: IncomingMessage, res: ServerResponse, ctx: AdminContext, id: string): Promise<void> {
@@ -590,6 +643,15 @@ export function handleAdminRequest(
   const deleteMatch = /^\/admin\/api\/instances\/([^/]+)$/.exec(url.pathname);
   if (deleteMatch?.[1] && req.method === "DELETE") {
     return handleDeleteInstance(req, res, ctx, decodeURIComponent(deleteMatch[1]).toLowerCase()).then(() => true);
+  }
+
+  const mcpTokenMatch = /^\/admin\/api\/instances\/([^/]+)\/mcp-token$/.exec(url.pathname);
+  if (mcpTokenMatch?.[1]) {
+    if (req.method !== "POST") {
+      res.writeHead(405, { ...COMMON_HEADERS, Allow: "POST" }).end();
+      return true;
+    }
+    return handleRotateMcpAuthToken(req, res, ctx, decodeURIComponent(mcpTokenMatch[1]).toLowerCase()).then(() => true);
   }
 
   if (url.pathname === `${ADMIN_PREFIX}/api/settings/smtp`) {

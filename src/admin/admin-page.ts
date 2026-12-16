@@ -40,9 +40,6 @@ export const ADMIN_HTML = `<!DOCTYPE html>
   form.edit-form label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
   form.edit-form input { font: inherit; padding:7px 8px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--text); }
   form.edit-form .full { grid-column: 1 / -1; }
-  .token-row { display:flex; gap:6px; }
-  .token-row input { flex:1; min-width:0; }
-  .token-row button { padding:7px 12px; white-space:nowrap; }
   form.edit-form label.check-row { flex-direction:row; align-items:center; gap:8px; }
   form.edit-form label.check-row input { width:auto; }
   .settings-note { margin:0 0 10px; }
@@ -102,7 +99,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
   <section class="panel">
     <h2>Instancias configuradas</h2>
     <table>
-      <thead><tr><th>Id</th><th>Origen</th><th>Host</th><th>Base path</th><th>Token</th><th></th></tr></thead>
+      <thead><tr><th>Id</th><th>Origen</th><th>Host</th><th>Base path</th><th>Token</th><th>Acceso MCP</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
     <p class="muted" style="margin-top:10px">
@@ -110,10 +107,15 @@ export const ADMIN_HTML = `<!DOCTYPE html>
       servidor. Las instancias "panel" se gestionan aquí y se guardan en disco; los cambios se
       aplican de inmediato, sin reiniciar el proceso. El botón "Correo" solo aparece si arriba hay
       un relay SMTP configurado (desde este panel o por variables de entorno) y hay al menos un
-      método de conexión disponible para esa instancia. El botón "Generar" del campo Token crea uno
-      aleatorio en el propio navegador (no pasa por el servidor hasta que guardas) y lo copia al
-      portapapeles; úsalo también para rotar el token de una instancia existente, lo que invalida
-      el anterior en el momento de guardar.
+      método de conexión disponible para esa instancia. El campo Token es el token de la API REST
+      de esa instancia de Proactivanet (Administración → Gestión de accesos → API REST): pégalo
+      tal cual, nunca se genera aquí. Para rotarlo, edita la instancia, pega el nuevo token y
+      guarda; eso invalida el anterior en el momento de guardar. La columna "Acceso MCP" es otra
+      cosa: el token Bearer que un cliente MCP (Claude Code, Claude Desktop...) necesita para
+      conectarse a /mcp/&lt;id&gt;. Para las instancias del panel se genera solo, al darlas de
+      alta; el botón "Token MCP" genera uno nuevo en cualquier momento (sustituye al anterior de
+      inmediato, sin reiniciar). Solo se guarda su huella, nunca el valor: cópialo al generarlo,
+      porque no se puede volver a ver después.
     </p>
   </section>
 
@@ -153,10 +155,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     <form class="edit-form" id="form">
       <label>Id (url: /mcp/&lt;id&gt;)<input name="id" id="f-id" required pattern="[a-z0-9][a-z0-9-]{0,31}" placeholder="demo"></label>
       <label class="full">Token
-        <span class="token-row">
-          <input name="token" id="f-token" type="password" placeholder="(dejar vacío para no cambiarlo al editar)">
-          <button type="button" id="f-token-generate" title="Genera un token aleatorio seguro y lo copia al portapapeles">Generar</button>
-        </span>
+        <input name="token" id="f-token" type="password" placeholder="(dejar vacío para no cambiarlo al editar)">
       </label>
       <label>Host (vacío = usar el genérico)<input name="host" id="f-host" placeholder="celsoalexdiaz.proactivanet.com"></label>
       <label>Base path (vacío = usar el genérico)<input name="basePath" id="f-basePath" placeholder="/panet"></label>
@@ -179,6 +178,26 @@ export const ADMIN_HTML = `<!DOCTYPE html>
   function byId(id) { return document.getElementById(id); }
   function cell(text) { var td = document.createElement("td"); td.textContent = text; return td; }
 
+  /** Copia al portapapeles si el contexto lo permite; devuelve si lo consiguió. */
+  function copyText(text) {
+    try {
+      if (window.isSecureContext && navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+        return true;
+      }
+      var tmp = document.createElement("textarea");
+      tmp.value = text;
+      tmp.style.position = "fixed";
+      tmp.style.opacity = "0";
+      document.body.appendChild(tmp);
+      tmp.focus();
+      tmp.select();
+      var copied = document.execCommand("copy");
+      document.body.removeChild(tmp);
+      return copied;
+    } catch (e) { return false; }
+  }
+
   function setBanner(message, ok) {
     var banner = byId("banner");
     banner.textContent = message || "";
@@ -195,33 +214,6 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     byId("f-token").placeholder = "(obligatorio para una instancia nueva)";
   }
 
-  function randomToken() {
-    var bytes = new Uint8Array(32);
-    crypto.getRandomValues(bytes);
-    var bin = "";
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/, "");
-  }
-
-  byId("f-token-generate").addEventListener("click", function () {
-    var field = byId("f-token");
-    var token = randomToken();
-    field.type = "text";
-    field.value = token;
-    var copied = false;
-    try {
-      if (window.isSecureContext && navigator.clipboard) {
-        navigator.clipboard.writeText(token);
-        copied = true;
-      } else {
-        field.focus();
-        field.select();
-        copied = document.execCommand("copy");
-      }
-    } catch (e) { copied = false; }
-    setBanner(copied ? "Token generado y copiado al portapapeles. Revísalo y guarda los cambios." : "Token generado (cópialo del campo: no se pudo copiar automáticamente).", true);
-  });
-
   function fillFormForEdit(inst) {
     byId("f-id").value = inst.id;
     byId("f-id").disabled = true;
@@ -232,7 +224,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     byId("f-tokenPrefix").value = inst.tokenPrefix || "";
     byId("f-token").type = "password";
     byId("f-token").value = "";
-    byId("f-token").placeholder = "(dejar vacío para no cambiar el token actual; \\"Generar\\" lo rota)";
+    byId("f-token").placeholder = "(dejar vacío para no cambiar el token actual)";
     byId("form-title").textContent = "Editar instancia \\"" + inst.id + "\\"";
     byId("f-submit").textContent = "Guardar cambios";
     byId("f-cancel").style.display = "";
@@ -258,6 +250,16 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     tokenTd.textContent = inst.hasToken ? "configurado" : "falta";
     tr.appendChild(tokenTd);
 
+    var mcpAuthTd = document.createElement("td");
+    if (inst.hasMcpAuthToken === null) {
+      mcpAuthTd.className = "muted";
+      mcpAuthTd.textContent = "(por variables de entorno)";
+    } else {
+      mcpAuthTd.className = inst.hasMcpAuthToken ? "pill-token-ok" : "pill-token-missing";
+      mcpAuthTd.textContent = inst.hasMcpAuthToken ? "configurado" : "falta";
+    }
+    tr.appendChild(mcpAuthTd);
+
     var actionsTd = document.createElement("td");
     actionsTd.className = "row-actions";
     if (emailCaps.smtpConfigured && (inst.canSendToken || emailCaps.oauthAvailable)) {
@@ -269,6 +271,12 @@ export const ADMIN_HTML = `<!DOCTYPE html>
       actionsTd.appendChild(mailBtn);
     }
     if (inst.editable) {
+      var mcpTokenBtn = document.createElement("button");
+      mcpTokenBtn.type = "button";
+      mcpTokenBtn.textContent = inst.hasMcpAuthToken ? "Rotar token MCP" : "Generar token MCP";
+      mcpTokenBtn.addEventListener("click", function () { rotateMcpAuthToken(inst.id); });
+      actionsTd.appendChild(mcpTokenBtn);
+
       var editBtn = document.createElement("button");
       editBtn.type = "button";
       editBtn.textContent = "Editar";
@@ -297,7 +305,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     if (list.length === 0) {
       var tr = document.createElement("tr");
       var td = document.createElement("td");
-      td.colSpan = 6;
+      td.colSpan = 7;
       td.className = "empty";
       td.textContent = "Sin instancias configuradas todavía.";
       tr.appendChild(td);
@@ -380,6 +388,29 @@ export const ADMIN_HTML = `<!DOCTYPE html>
       status.className = "dlg-status err";
     }).then(function () { submitBtn.disabled = false; });
   });
+
+  function rotateMcpAuthToken(id) {
+    if (!window.confirm("¿Generar un nuevo token de acceso MCP para \\"" + id + "\\"? El anterior (si había uno) dejará de funcionar de inmediato.")) return;
+    fetch(API + "/" + encodeURIComponent(id) + "/mcp-token", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: "{}"
+    }).then(function (res) {
+      return res.json().then(function (body) {
+        if (!res.ok) throw new Error(body.error || ("HTTP " + res.status));
+        return body;
+      });
+    }).then(function (body) {
+      var copied = copyText(body.mcpAuthToken);
+      setBanner(
+        (copied ? "Token de acceso MCP generado y copiado al portapapeles: " : "Token de acceso MCP generado (no se pudo copiar, cópialo de aquí): ") +
+          body.mcpAuthToken + " — guárdalo ahora, no se volverá a mostrar.",
+        true,
+      );
+      return refresh();
+    }).catch(function (err) { setBanner("No se pudo generar el token: " + err.message, false); });
+  }
 
   function deleteInstance(id) {
     if (!window.confirm("¿Borrar la instancia \\"" + id + "\\"? Dejará de responder en /mcp/" + id + ".")) return;
@@ -498,8 +529,18 @@ export const ADMIN_HTML = `<!DOCTYPE html>
         if (!res.ok) throw new Error(body.error || ("HTTP " + res.status));
         return body;
       });
-    }).then(function () {
-      setBanner("Instancia \\"" + payload.id + "\\" guardada.", true);
+    }).then(function (body) {
+      if (body.mcpAuthToken) {
+        var copied = copyText(body.mcpAuthToken);
+        setBanner(
+          "Instancia \\"" + payload.id + "\\" guardada. " +
+            (copied ? "Token de acceso MCP generado y copiado al portapapeles: " : "Token de acceso MCP generado (no se pudo copiar, cópialo de aquí): ") +
+            body.mcpAuthToken + " — guárdalo ahora, no se volverá a mostrar.",
+          true,
+        );
+      } else {
+        setBanner("Instancia \\"" + payload.id + "\\" guardada.", true);
+      }
       resetForm();
       return refresh();
     }).catch(function (err) { setBanner("No se pudo guardar: " + err.message, false); });

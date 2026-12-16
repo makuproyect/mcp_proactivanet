@@ -834,7 +834,10 @@ async function main(): Promise<void> {
   }
 
   // Lanza si algún MCP_AUTH_TOKEN es demasiado corto: mejor no arrancar que arrancar con un token débil.
-  const mcpAuth = McpAuth.load(process.env, instances.keys());
+  // El tercer argumento consulta en vivo el token que el panel haya generado para una instancia
+  // (ver src/admin/admin.ts): si existe, manda sobre las variables de entorno para esa ruta, y una
+  // rotación desde /admin se nota en la siguiente petición, sin reiniciar.
+  const mcpAuth = McpAuth.load(process.env, instances.keys(), (id) => adminStore.get(id)?.mcpAuthTokenHash);
   if (mcpAuth.isRequired()) console.error("Login de /mcp habilitado (Bearer, MCP_AUTH_TOKEN).");
 
   // Lanza si OAUTH_* está a medias o es inseguro (p. ej. issuer sin https).
