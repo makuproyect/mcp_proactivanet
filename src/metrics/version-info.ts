@@ -52,13 +52,18 @@ function readLocal(): { commit: CommitInfo | null; branch: string | null; repo: 
   const SEP = "\u001f";
   const log = git(["log", "-1", `--format=%H${SEP}%h${SEP}%cI${SEP}%s`]);
   const commit = log
-    ? (([sha, shortSha, date, subject]): CommitInfo => ({ sha, shortSha, date, subject }))(log.split(SEP))
+    ? ((parts: readonly string[]): CommitInfo => ({
+        sha: parts[0] ?? "",
+        shortSha: parts[1] ?? "",
+        date: parts[2] ?? "",
+        subject: parts[3] ?? "",
+      }))(log.split(SEP))
     : null;
   const branchRaw = git(["rev-parse", "--abbrev-ref", "HEAD"]);
   const branch = branchRaw && branchRaw !== "HEAD" ? branchRaw : null; // HEAD = detached, sin rama fiable
   const remoteUrl = git(["remote", "get-url", "origin"]);
   const repoMatch = remoteUrl ? /github\.com[:/]([^/]+\/[^/.]+?)(?:\.git)?$/i.exec(remoteUrl) : null;
-  localCache = { commit, branch, repo: repoMatch ? repoMatch[1] : null };
+  localCache = { commit, branch, repo: repoMatch?.[1] ?? null };
   return localCache;
 }
 

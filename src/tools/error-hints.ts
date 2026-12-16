@@ -94,7 +94,7 @@ const HINTS: ReadonlyArray<{ pattern: RegExp; hint: string | ((m: RegExpExecArra
     // de id (uuid): la API no lo admite ahí aunque sí sobre número, fecha y texto (ver checkFilterValue).
     pattern: /Cannot parse string '([^']*)' into \w+ for property '(\w+)'/i,
     hint: (m) =>
-      /^(IN|BETWEEN)\(/i.test(m[1])
+      /^(IN|BETWEEN)\(/i.test(m[1] ?? "")
         ? `El filtro "${m[2]}" usa IN(...)/BETWEEN(...) sobre un campo de id (uuid): la API de Proactivanet no ` +
           "admite ese operador ahí, aunque el filtro esté bien escrito. Para \"igual a alguno de estos ids\" use " +
           "una lista separada por comas SIN el envoltorio IN(), p. ej. \"id1,id2\"; para un id exacto, solo el valor."

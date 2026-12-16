@@ -285,7 +285,7 @@ function checkFilterValue(key: string, value: string): void {
   // campo, que aquí no se conoce— y se evita la llamada perdida. Confirmado en producción.
   const closed = CLOSED_FILTER_OPERATOR.exec(value);
   if (closed) {
-    const values = closed[2].split(",").map((v) => v.trim());
+    const values = (closed[2] ?? "").split(",").map((v) => v.trim());
     if (values.length > 0 && values.every((v) => GUID_PATTERN.test(v))) {
       throw new ProactivanetClientError(
         `El filtro "${key}" usa ${closed[1]}(...) con id(s) (uuid): la API de Proactivanet no admite ` +
