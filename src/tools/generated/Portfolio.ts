@@ -336,11 +336,11 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "PadPortfolio_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "PadCategories_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "SetAsDefault": {
           "type": "boolean"
@@ -351,7 +351,7 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "sort": {
           "type": "string",
@@ -652,7 +652,7 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "PadPortfolio_idRelated": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "RelationType": {
           "type": "array",
@@ -671,7 +671,7 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "sort": {
           "type": "string",
@@ -1119,15 +1119,15 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "PadPortfolio_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "PadClasifications_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "Id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "sort": {
           "type": "string",
@@ -1324,11 +1324,11 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "Elements_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "CustomField_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "Value": {
           "type": "string",
@@ -1340,7 +1340,7 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "sort": {
           "type": "string",
@@ -2110,7 +2110,7 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "PadStatus_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "BusinessService": {
           "type": "boolean"
@@ -2123,11 +2123,11 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "PadClasifications_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "AssociatedCI": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "CreationDate": {
           "type": "string",
@@ -2151,7 +2151,7 @@ export const PortfolioTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "sort": {
           "type": "string",

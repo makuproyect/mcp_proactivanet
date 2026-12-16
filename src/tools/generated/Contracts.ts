@@ -309,11 +309,11 @@ export const ContractsTools: ToolDefinition[] = [
         },
         "Elements_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "CustomField_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "Value": {
           "type": "string",
@@ -325,7 +325,7 @@ export const ContractsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "sort": {
           "type": "string",
@@ -1130,7 +1130,7 @@ export const ContractsTools: ToolDefinition[] = [
         },
         "PadSuppliers_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "PadSuppliersName": {
           "type": "string",
@@ -1138,7 +1138,7 @@ export const ContractsTools: ToolDefinition[] = [
         },
         "PadContractsTypes_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "PadContractsTypesName": {
           "type": "string",
@@ -1146,7 +1146,7 @@ export const ContractsTools: ToolDefinition[] = [
         },
         "PadSuppliersCriticalities_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "PadSuppliersCriticalitiesName": {
           "type": "string",
@@ -1162,7 +1162,7 @@ export const ContractsTools: ToolDefinition[] = [
         },
         "PadContractsPayModes_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "PadContractsPayModesName": {
           "type": "string",
@@ -1170,7 +1170,7 @@ export const ContractsTools: ToolDefinition[] = [
         },
         "PadContractsCurrencies_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "PadContractsCurrenciesName": {
           "type": "string",
@@ -1182,7 +1182,7 @@ export const ContractsTools: ToolDefinition[] = [
         },
         "PadContractsPayPeriods_id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "PadContractsPayPeriodsName": {
           "type": "string",
@@ -1214,7 +1214,7 @@ export const ContractsTools: ToolDefinition[] = [
         },
         "Id": {
           "type": "string",
-          "description": "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\"."
+          "description": "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre campos de id, aunque sí sobre número, fecha y texto)."
         },
         "sort": {
           "type": "string",

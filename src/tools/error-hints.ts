@@ -90,11 +90,17 @@ const HINTS: ReadonlyArray<{ pattern: RegExp; hint: string | ((m: RegExpExecArra
   {
     // Un filtro IN(...)/BETWEEN(...) mal formado (paréntesis sin cerrar, valor cortado) que haya
     // llegado a la API sin pasar por la validación del cliente: el valor literal no es un id/fecha/número válido.
+    // También aparece, bien formado y con un solo valor, cuando IN()/BETWEEN() se usa sobre un campo
+    // de id (uuid): la API no lo admite ahí aunque sí sobre número, fecha y texto (ver checkFilterValue).
     pattern: /Cannot parse string '([^']*)' into \w+ for property '(\w+)'/i,
     hint: (m) =>
-      `El valor "${m[1]}" enviado para el filtro "${m[2]}" no es válido: parece un filtro IN(...)/BETWEEN(...) ` +
-      "mal formado (paréntesis sin cerrar o cortado a mitad) o un id/fecha/número con formato incorrecto. " +
-      "Revise el valor completo del filtro antes de reintentar; no repita la misma llamada sin corregirlo.",
+      /^(IN|BETWEEN)\(/i.test(m[1])
+        ? `El filtro "${m[2]}" usa IN(...)/BETWEEN(...) sobre un campo de id (uuid): la API de Proactivanet no ` +
+          "admite ese operador ahí, aunque el filtro esté bien escrito. Para \"igual a alguno de estos ids\" use " +
+          "una lista separada por comas SIN el envoltorio IN(), p. ej. \"id1,id2\"; para un id exacto, solo el valor."
+        : `El valor "${m[1]}" enviado para el filtro "${m[2]}" no es válido: parece un filtro IN(...)/BETWEEN(...) ` +
+          "mal formado (paréntesis sin cerrar o cortado a mitad) o un id/fecha/número con formato incorrecto. " +
+          "Revise el valor completo del filtro antes de reintentar; no repita la misma llamada sin corregirlo.",
   },
   {
     pattern: /Problem does not exist or is archived/i,

@@ -35,7 +35,7 @@ Además de traducir, ayuda a que el LLM se equivoque menos y gaste menos llamada
 | 🧰 **Tools propias** | `batch_patch` (cambios en lote con `dry_run`) y `count_by` (recuentos por campo). |
 | 🧩 **Esquemas fieles a la API** | PATCH con el formato real, filtros con operadores (`>=,10`, `IN(a,b)`, `BETWEEN`), campos personalizados y adjuntos. |
 | 📊 **Dashboard** | Rendimiento, volumen, métodos, recursos, caché y errores, filtrable por fecha e instancia. |
-| 🎨 **Imagen de marca** | Pantallas con los colores y la letra de Proactivanet; guía `report_style` y prompt `informe_auditoria` para informes. |
+| 🎨 **Imagen de marca** | Pantallas con los colores y la letra de Proactivanet; guía `report_style` y prompts `informe_auditoria` y `analisis_kb` para informes. |
 | 🔐 **OAuth 2.1** | Conector personalizado en el chat de Claude (web, escritorio y móvil) con pantalla de login propia. |
 
 > [!IMPORTANT]
@@ -214,6 +214,10 @@ responde 404, igual que cualquier ruta inexistente.
 - **Instancia**: todas o una sola (`cadm`, `rick`...). Filtra indicadores, gráficos, tablas y la caché.
 
 **Qué muestra**:
+- **Versión**, en la cabecera: el commit en ejecución (hash corto, fecha y mensaje) y si coincide con
+  el más reciente de la rama en GitHub (comprobado cada 5 min, sin autenticación). Si no coincide,
+  avisa de que hay una versión nueva sin desplegar aquí. Sin `.git` en el despliegue (p. ej. una
+  imagen Docker sin el repo) se muestra como desconocida, sin romper el resto del dashboard.
 - **Indicadores**: llamadas (a la API y resueltas sin llamar), % de éxito con estado, latencia p50/p95/p99, la llamada más lenta, registros obtenidos, datos recibidos, consultas desde caché y clientes.
 - **Actividad por método** (GET/POST/PUT/PATCH/DELETE apilados, con marca de errores), **latencia** media y p95, e histograma de tiempos.
 - **Métodos, respuestas, recursos e instancias** como barras con columnas alineadas: llamadas, errores (en rojo dentro de la barra), latencia media y registros.
@@ -312,6 +316,10 @@ en un solo sitio, [`src/ui/brand.ts`](src/ui/brand.ts).
 - **Prompt `informe_auditoria`**: auditoría ITAM / ITSM / ciberseguridad de solo lectura con informe
   web interactivo para dirección. En Claude aparece en el menú de prompts del conector; admite
   `cliente`, `conector`, `alcance` y `consultas`.
+- **Prompt `analisis_kb`**: detecta incidencias recurrentes y brechas de KB con el mínimo consumo
+  de tokens (cuenta con `count_by` antes de leer, resumen antes que detalle, solo redacta un
+  borrador de KB —Síntoma / Causa Raíz / Solución— cuando hay un ticket cerrado real sin artículo
+  vinculado). Admite `dias` (por defecto 30), `umbral` (por defecto 3), `categoria` y `conector`.
 
 ## 🧭 Multi-instancia por URL (solo modo HTTP)
 

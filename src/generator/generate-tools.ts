@@ -60,7 +60,10 @@ const FILTER_OPERATORS: Readonly<Record<string, string>> = {
   date:
     "Filtro de fecha: \"2026-06-20\" (todo el día) o \"2026-06-20T11:23:00\"; con operador: \">=,2026-06-01\", " +
     "\"<,2026-07-01T00:00:00\", \"IN(2026-06-01,2026-06-02)\", \"BETWEEN(2026-06-01,2026-06-30)\", \"!null\".",
-  uuid: "Filtro por id (uuid): valor exacto, \"IN(id1,id2)\", \"<>,id\" o \"!null\".",
+  uuid:
+    "Filtro por id (uuid): valor exacto, \"<>,id\" o \"!null\". Para \"igual a alguno de estos ids\" use una " +
+    "lista separada por comas SIN el operador IN(): \"id1,id2\" (la API no admite IN(...)/BETWEEN(...) sobre " +
+    "campos de id, aunque sí sobre número, fecha y texto).",
   text:
     "Filtro de texto: coincidencia EXACTA. Use % como comodín: \"%texto%\" (contiene), \"texto%\" (empieza por). " +
     "Sin resultados con un valor exacto no prueba que no exista: repita con %texto% antes de crear nada.",

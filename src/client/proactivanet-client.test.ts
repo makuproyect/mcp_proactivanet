@@ -281,3 +281,23 @@ test("serializeQuery rechaza un filtro IN(...)/BETWEEN(...) sin cerrar", () => {
       err instanceof ProactivanetClientError && /falta el paréntesis de cierre/i.test(err.message),
   );
 });
+
+test("serializeQuery rechaza IN(...)/BETWEEN(...) con ids (uuid), bien formado o no", () => {
+  // Confirmado contra la API real: SIEMPRE falla ("Cannot parse string 'IN(<uuid>' into Guid"),
+  // incluso con un único id y paréntesis bien cerrado.
+  assert.throws(
+    () => serializeQuery({ Id: "IN(c6d08eeb-9d22-47fd-bb85-18dc5a7ab10f)" }),
+    (err: unknown) => err instanceof ProactivanetClientError && /no admite IN\(\.\.\.\)\/BETWEEN\(\.\.\.\)/i.test(err.message),
+  );
+  assert.throws(
+    () =>
+      serializeQuery({
+        PadCategories_id: "IN(c6d08eeb-9d22-47fd-bb85-18dc5a7ab10f,b6758eca-144a-4add-a1a3-20bc3cb3740f)",
+      }),
+    (err: unknown) => err instanceof ProactivanetClientError && /lista separada por comas/i.test(err.message),
+  );
+  // La lista de ids sin el envoltorio IN() sí es válida: no se toca.
+  assert.doesNotThrow(() =>
+    serializeQuery({ Id: "c6d08eeb-9d22-47fd-bb85-18dc5a7ab10f,b6758eca-144a-4add-a1a3-20bc3cb3740f" }),
+  );
+});

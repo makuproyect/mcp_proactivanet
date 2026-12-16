@@ -34,6 +34,10 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   header h1 { margin:0; font-size:22px; font-weight:700; letter-spacing:-.01em; }
   header .sub { opacity:.85; font-size:13px; margin-top:2px; }
   header .status { font-size:12px; background:rgba(255,255,255,.16); padding:4px 10px; border-radius:999px; }
+  header .status.version { cursor:default; }
+  header .status.version.ok { background:rgba(10,172,35,.22); }
+  header .status.version.warn { background:rgba(251,179,21,.26); }
+  header .status.version.err { background:rgba(220,60,61,.26); }
   main { max-width:1320px; margin:-44px auto 0; padding:0 28px 48px; }
   .muted { color:var(--muted); }
   .banner { display:none; margin:0 0 14px; padding:10px 14px; border-radius:10px; background:#fde8e8; color:#8a1f1f; border:1px solid #f5c2c2; }
@@ -123,6 +127,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
       <div class="brand"><!--BRAND_LOGO--><h1>MCP <span class="dot">·</span> Proactivanet <span class="dot">·</span> Dashboard</h1></div>
       <div class="sub" id="subtitle">Rendimiento, volumen y caché de las llamadas a la API</div>
     </div>
+    <span class="status version" id="version-badge" title="Comprobando la versión en ejecución…">Versión: comprobando…</span>
     <span class="status" id="status">Cargando...</span>
   </div>
 </header>
@@ -846,6 +851,40 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     try { if (instanceFilter) localStorage.setItem("dashboardInstance", instanceFilter); else localStorage.removeItem("dashboardInstance"); } catch (e) { /* sin storage */ }
     refresh();
   });
+  var VERSION_REFRESH_MS = 60000;
+  function renderVersion(v) {
+    var badge = byId("version-badge");
+    badge.classList.remove("ok", "warn", "err");
+    if (!v.local) {
+      badge.classList.add("err");
+      badge.textContent = "Versión: desconocida";
+      badge.title = v.error || "No se encontró información de git en este despliegue.";
+      return;
+    }
+    var localTxt = v.local.shortSha + " · " + fmtDateTime(Date.parse(v.local.date));
+    if (v.upToDate === true) {
+      badge.classList.add("ok");
+      badge.textContent = "✓ Al día (" + localTxt + ")";
+      badge.title = v.local.subject;
+    } else if (v.upToDate === false) {
+      badge.classList.add("warn");
+      badge.textContent = "⚠ Hay una versión nueva en GitHub";
+      badge.title = "En ejecución: " + localTxt + " — " + v.local.subject +
+        "\nEn GitHub (" + v.remote.branch + "): " + v.remote.shortSha + " · " + fmtDateTime(Date.parse(v.remote.date)) +
+        " — " + v.remote.subject;
+    } else {
+      badge.textContent = "Versión: " + localTxt;
+      badge.title = v.local.subject + (v.error ? "\nNo se pudo comprobar GitHub: " + v.error : "");
+    }
+  }
+  function loadVersion() {
+    getJson("version").then(renderVersion).catch(function () {
+      var badge = byId("version-badge");
+      badge.classList.remove("ok", "warn");
+      badge.classList.add("err");
+      badge.textContent = "Versión: error al comprobar";
+    });
+  }
   function getJson(name) {
     return fetch(API + name, { cache: "no-store", credentials: "same-origin" }).then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status + " en " + name);
@@ -890,6 +929,8 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   setWindow(windowMinutes);
   setSince(sinceTs);
   setInterval(refresh, REFRESH_MS);
+  loadVersion();
+  setInterval(loadVersion, VERSION_REFRESH_MS);
 })();
 </script>
 </body>

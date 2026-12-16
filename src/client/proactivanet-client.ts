@@ -265,15 +265,34 @@ export function buildPath(template: string, pathParams: Record<string, string | 
 // error de validación genérico y confuso ("Cannot parse string ... into Guid"). Se detecta antes de
 // llamar a la API: mensaje claro y sin gastar una petición.
 const UNCLOSED_FILTER_OPERATOR = /^(IN|BETWEEN)\(/i;
+// IN(...)/BETWEEN(...) bien escrito (paréntesis cerrado): se usa para detectar, aparte, el caso de
+// la nota de abajo.
+const CLOSED_FILTER_OPERATOR = /^(IN|BETWEEN)\(([\s\S]*)\)$/i;
+const GUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function checkFilterValue(key: string, value: string): void {
-  const match = UNCLOSED_FILTER_OPERATOR.exec(value);
-  if (match && !value.endsWith(")")) {
+  const unclosed = UNCLOSED_FILTER_OPERATOR.exec(value);
+  if (unclosed && !value.endsWith(")")) {
     throw new ProactivanetClientError(
-      `El filtro "${key}" usa el operador ${match[1]}(...) pero falta el paréntesis de cierre: ` +
-        `"${value}". Escríbalo completo, p. ej. "${match[1]}(valor1,valor2)", con TODOS los valores ` +
+      `El filtro "${key}" usa el operador ${unclosed[1]}(...) pero falta el paréntesis de cierre: ` +
+        `"${value}". Escríbalo completo, p. ej. "${unclosed[1]}(valor1,valor2)", con TODOS los valores ` +
         "separados por comas y sin cortar la cadena a mitad.",
     );
+  }
+  // La API de Proactivanet no implementa IN(...)/BETWEEN(...) sobre campos de id (uuid), ni con un
+  // solo valor: siempre responde "Cannot parse string 'IN(<uuid>' into Guid" (confuso: parece un
+  // paréntesis mal cerrado, pero el filtro está bien escrito). Se detecta por el valor —no por el
+  // campo, que aquí no se conoce— y se evita la llamada perdida. Confirmado en producción.
+  const closed = CLOSED_FILTER_OPERATOR.exec(value);
+  if (closed) {
+    const values = closed[2].split(",").map((v) => v.trim());
+    if (values.length > 0 && values.every((v) => GUID_PATTERN.test(v))) {
+      throw new ProactivanetClientError(
+        `El filtro "${key}" usa ${closed[1]}(...) con id(s) (uuid): la API de Proactivanet no admite ` +
+          "IN(...)/BETWEEN(...) sobre campos de id, aunque el filtro esté bien escrito. Para \"igual a alguno " +
+          `de estos ids\" use una lista separada por comas SIN el envoltorio: "${values.join(",")}".`,
+      );
+    }
   }
 }
 

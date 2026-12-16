@@ -15,6 +15,7 @@ import { withBrand } from "../ui/brand.js";
 
 import { DASHBOARD_HTML } from "./dashboard-page.js";
 import { getKnownInstances, getRecentCalls, getRecentErrors, getSlowestCalls, getSummary, getTimeSeries, getTopIps } from "./store.js";
+import { getVersionStatus } from "./version-info.js";
 import type { ResponseCache } from "../cache/response-cache.js";
 
 const DASHBOARD_PREFIX = "/dashboard";
@@ -183,6 +184,9 @@ export function handleDashboardRequest(
       return true;
     case `${DASHBOARD_PREFIX}/api/calls`:
       sendJson(res, getRecentCalls(optionalInt(url, "limit"), since, url.searchParams.get("errors") === "1", instance));
+      return true;
+    case `${DASHBOARD_PREFIX}/api/version`:
+      getVersionStatus().then((status) => sendJson(res, status));
       return true;
     case `${DASHBOARD_PREFIX}/api/cache`: {
       const cache = getCache();

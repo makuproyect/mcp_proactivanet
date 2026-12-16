@@ -81,6 +81,7 @@ import {
   DEFAULT_MAX_RESPONSE_CHARS, changedFields, exactTextFilters, fitToSize, flatToOperations, isFlatPatchBody, stripNoise, writeSummary,
 } from "./tools/response-shaping.js";
 import { AUDIT_PROMPT, REPORT_STYLE_TOOL, getAuditPrompt, reportStyleGuide } from "./ui/report-style.js";
+import { KB_ANALYSIS_PROMPT, getKbAnalysisPrompt } from "./ui/kb-analysis.js";
 import { loadBrandLogo } from "./ui/brand.js";
 import { BATCH_PATCH_TOOL, COUNT_BY_TOOL, runBatchPatch, runCountBy, type InternalRun } from "./tools/virtual-tools.js";
 import { handleDashboardRequest, loadDashboardAuth, type DashboardAuth } from "./metrics/dashboard.js";
@@ -163,7 +164,7 @@ const SERVER_INSTRUCTIONS = [
   "7. Un error 500 al leer un registro (p. ej. fuentes de una incidencia) significa dato desconocido, no vacío.",
   "8. Confirme con el usuario antes de borrar, indicando cuántos elementos son.",
   "9. Las respuestas omiten Links y campos nulos; los listados muy grandes se recortan e indican el offset para seguir.",
-  "10. Informes, páginas o documentos con estos datos: llame antes a report_style y siga su guía de diseño (marca Proactivanet). Para una auditoría completa existe el prompt informe_auditoria.",
+  "10. Informes, páginas o documentos con estos datos: llame antes a report_style y siga su guía de diseño (marca Proactivanet). Para una auditoría completa existe el prompt informe_auditoria; para detectar incidencias recurrentes y brechas de KB con mínimo consumo de tokens, el prompt analisis_kb.",
 ].join("\n");
 
 function numberArg(args: ToolArguments, name: string): number | undefined {
@@ -281,12 +282,17 @@ export function createMcpServer(
     { capabilities: { tools: {}, prompts: {} }, instructions: SERVER_INSTRUCTIONS },
   );
 
-  server.setRequestHandler(ListPromptsRequestSchema, () => ({ prompts: [AUDIT_PROMPT] }));
+  server.setRequestHandler(ListPromptsRequestSchema, () => ({ prompts: [AUDIT_PROMPT, KB_ANALYSIS_PROMPT] }));
   server.setRequestHandler(GetPromptRequestSchema, (request) => {
-    if (request.params.name !== AUDIT_PROMPT.name) {
-      throw new McpError(ErrorCode.InvalidParams, `Prompt desconocido: ${request.params.name}`);
+    const args = request.params.arguments ?? {};
+    switch (request.params.name) {
+      case AUDIT_PROMPT.name:
+        return getAuditPrompt(args);
+      case KB_ANALYSIS_PROMPT.name:
+        return getKbAnalysisPrompt(args);
+      default:
+        throw new McpError(ErrorCode.InvalidParams, `Prompt desconocido: ${request.params.name}`);
     }
-    return getAuditPrompt(request.params.arguments ?? {});
   });
 
   server.setRequestHandler(ListToolsRequestSchema, () => ({ tools: mcpTools }));

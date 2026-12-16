@@ -558,6 +558,13 @@ proceso lo lanza directamente el cliente MCP, sin red).
 
 - **Filtros**: desde una fecha/hora, ventana de los gráficos (1 h, 6 h, 24 h) e **instancia**
   (todas o una). Se recuerdan en el navegador de cada persona.
+- **Versión**, en la cabecera: commit en ejecución (hash corto, fecha, mensaje) leído con `git`
+  desde el propio despliegue (memoizado: no cambia hasta reiniciar), comparado cada 5 min contra
+  el más reciente de la rama en GitHub (`api.github.com`, sin autenticación, mismo criterio que
+  `mcp-proactivanet-actualizar.sh`: `main` si existe o si no la rama por defecto). "Al día" si
+  coinciden; aviso si GitHub tiene un commit distinto; "desconocida" si no hay `.git` en el
+  despliegue (p. ej. imagen Docker) o falla la consulta a GitHub — nunca rompe el resto del panel.
+  Implementado en `src/metrics/version-info.ts`.
 - **Indicadores**: llamadas (a la API y resueltas sin llamar), % de éxito con estado, latencia
   p50/p95/p99, la llamada más lenta, registros obtenidos, datos recibidos, consultas desde
   caché y clientes.
@@ -1243,4 +1250,11 @@ oficial de Proactivanet.
   de solo lectura, con informe web interactivo para dirección. Argumentos opcionales: `cliente`,
   `conector`, `alcance` (automático, solo ITAM, solo ITSM, ambos) y `consultas`. Usa `count_by`,
   el comodín `%` y `report_style`.
+- **Prompt MCP `analisis_kb`**: detección de incidencias recurrentes y brechas de KB, de solo
+  lectura, optimizado para el mínimo consumo de tokens: cuenta con `count_by` antes de leer
+  ningún registro, pide un resumen (Id, Code, Title, Status, categoría, fechas) antes que el
+  detalle, y solo redacta un borrador de KB (Síntoma / Causa Raíz / Solución) para los 3-5 tickets
+  cerrados más repetidos que no tengan ya un artículo vinculado; nunca para tickets sin resolver
+  ni para datos de prueba. Argumentos opcionales: `dias` (por defecto 30), `umbral` (nº mínimo de
+  incidencias para considerarlo patrón, por defecto 3), `categoria` y `conector`.
 
