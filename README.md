@@ -190,7 +190,7 @@ multi-tenant también se pueden gestionar desde el panel `/admin`, ver más abaj
 | `METRICS_MEMORY_PERCENT` | No | `5` | Porcentaje de la memoria disponible que pueden ocupar las métricas |
 | `PROACTIVANET_INSTANCES` | No | *(instancia única)* | Lista `demo,prod` → sirve varios Proactivanet por URL (`/mcp/<id>`). Ver sección de abajo |
 | `ADMIN_USER` / `ADMIN_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan el panel `/admin` (dar de alta/editar/borrar instancias desde el navegador) |
-| `SMTP_RELAY_HOST` / `SMTP_FROM_ADDRESS` | No | *(deshabilitado)* | Ambas definidas activan, en `/admin`, el envío por correo de la configuración de conexión |
+| `SMTP_RELAY_HOST` / `SMTP_FROM_ADDRESS` | No | *(deshabilitado)* | Respaldo si no se configura el relay desde el propio `/admin`. Ambas definidas (aquí o en el panel) activan el envío por correo de la configuración de conexión |
 | `SMTP_RELAY_PORT` | No | `25` | Puerto del relay SMTP |
 | `SMTP_RELAY_STARTTLS` | No | `true` | `false` para hablar en claro (relays locales sin TLS) |
 | `SMTP_RELAY_TLS_INSECURE` | No | `true` | `false` para exigir un certificado válido (por defecto no se verifica: pensado para relays internos con CA propia) |
@@ -393,8 +393,10 @@ ADMIN_PASSWORD=una-contraseña-larga
   - *Token Bearer*: la URL + token, con el comando de `claude mcp add` y el JSON para Claude
     Desktop (puente `mcp-remote`), con la ruta del fichero de configuración para Windows y para
     Mac.
-  Requiere `SMTP_RELAY_HOST` y `SMTP_FROM_ADDRESS` (relay interno, sin usuario/contraseña, con
-  STARTTLS por defecto); si faltan, el botón no aparece. Ver variables en la tabla de arriba.
+  El relay SMTP (host, puerto, STARTTLS, TLS inseguro, remitente) se configura directamente desde
+  el propio panel — sección "Configuración del envío de correo" — sin tocar el `.env` ni reiniciar
+  el proceso; si no se guarda nada ahí, se usan `SMTP_RELAY_HOST`/`SMTP_FROM_ADDRESS` y el resto de
+  variables de la tabla de arriba como respaldo. Sin ninguna de las dos, el botón no aparece.
 
 Detalle completo en el manual, sección 14.
 

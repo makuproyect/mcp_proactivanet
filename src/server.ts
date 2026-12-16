@@ -88,6 +88,7 @@ import { handleDashboardRequest, loadDashboardAuth, type DashboardAuth } from ".
 import { initMetrics, recordCall } from "./metrics/store.js";
 import { handleAdminRequest, loadAdminAuth, type AdminAuth, type AdminContext } from "./admin/admin.js";
 import { InstanceStore } from "./admin/store.js";
+import { SettingsStore } from "./admin/settings-store.js";
 import { McpAuth, UNAUTHORIZED_BODY, UNAUTHORIZED_HEADERS, bearerToken } from "./auth/mcp-auth.js";
 import { OAuthServer, loadOAuthConfig } from "./oauth/oauth.js";
 
@@ -535,6 +536,7 @@ interface HttpServing {
   /** Ids definidos por PROACTIVANET_INSTANCES: el panel los trata como solo lectura. */
   envInstanceIds: ReadonlySet<string>;
   adminStore: InstanceStore;
+  settingsStore: SettingsStore;
   adminAuth: AdminAuth | null;
   mcpAuth: McpAuth;
   /** Servidor OAuth integrado (conectores de Claude); null si OAUTH_* no está configurado. */
@@ -640,6 +642,7 @@ async function handleHttpRequest(
 
   const adminContext: AdminContext = {
     store: serving.adminStore,
+    settingsStore: serving.settingsStore,
     liveInstances: serving.instances,
     envInstanceIds: serving.envInstanceIds,
     addSecret: (secret) => {
@@ -809,6 +812,7 @@ async function main(): Promise<void> {
 
   const adminAuth = loadAdminAuth(process.env);
   const adminStore = await InstanceStore.load(process.env);
+  const settingsStore = await SettingsStore.load(process.env);
   for (const entry of adminStore.list()) {
     if (envInstanceIds.has(entry.id)) {
       console.error(
@@ -847,7 +851,7 @@ async function main(): Promise<void> {
     console.error(`OAuth habilitado (issuer ${oauthConfig.issuer}, usuario "${oauthConfig.user}"): conectores personalizados de Claude con login.`);
   }
 
-  await startHttp({ legacyClient, instances, secrets, envInstanceIds, adminStore, adminAuth, mcpAuth, oauth });
+  await startHttp({ legacyClient, instances, secrets, envInstanceIds, adminStore, settingsStore, adminAuth, mcpAuth, oauth });
 }
 
 main().catch((err: unknown) => {

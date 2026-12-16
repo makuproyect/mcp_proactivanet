@@ -475,7 +475,8 @@ ejecutarían allí, y el comportamiento de reinicio automático del servicio.
 | `ADMIN_USER` | No | *(vacío = panel deshabilitado)* | servidor (modo http) | Usuario de Basic Auth del panel `/admin`. Debe definirse junto con `ADMIN_PASSWORD`. Ver [sección 14](#14-panel-de-administración-de-instancias-solo-modo-http). |
 | `ADMIN_PASSWORD` | No | *(vacío = panel deshabilitado)* | servidor (modo http) | Contraseña de Basic Auth del panel `/admin`. |
 | `ADMIN_INSTANCES_PATH` | No | `data/instances.json` | servidor (modo http) | Fichero donde el panel guarda las instancias que da de alta (contiene tokens: misma sensibilidad que `.env`). |
-| `SMTP_RELAY_HOST` | No | *(deshabilitado)* | servidor (modo http) | Host del relay SMTP. Junto con `SMTP_FROM_ADDRESS`, activa en `/admin` el envío por correo de la configuración de conexión. |
+| `ADMIN_SETTINGS_PATH` | No | `data/settings.json` | servidor (modo http) | Fichero donde el panel guarda ajustes editados desde él (hoy, la configuración del relay SMTP). Sin credenciales (el relay no usa usuario/contraseña), pero se crea con permiso 0600 igualmente. |
+| `SMTP_RELAY_HOST` | No | *(deshabilitado)* | servidor (modo http) | Respaldo si no se configura el relay desde el propio `/admin` (sección "Configuración del envío de correo", `data/settings.json`). Junto con `SMTP_FROM_ADDRESS`, activa el envío por correo de la configuración de conexión. |
 | `SMTP_RELAY_PORT` | No | `25` | servidor | Puerto del relay SMTP. |
 | `SMTP_RELAY_STARTTLS` | No | `true` | servidor | `false` para hablar en claro, sin STARTTLS (relays locales sin TLS). |
 | `SMTP_RELAY_TLS_INSECURE` | No | `true` | servidor | `false` para exigir un certificado TLS válido del relay; por defecto NO se verifica (pensado para un relay interno con CA propia). |
@@ -814,13 +815,16 @@ para no tener que dictar por chat una URL y un token. Botón "Correo" junto a ca
 aparece si hay algo que enviarle, ver más abajo), que abre un diálogo: correo destino y qué
 método(s) incluir.
 
-**Activación** (apagada por defecto, independiente del resto del panel): requiere `SMTP_RELAY_HOST`
-y `SMTP_FROM_ADDRESS`. Variables, con sus defaults, en la tabla de la
-[sección 7](#7-variables-de-entorno--referencia-completa). Pensado para un
-relay interno sin usuario/contraseña (acceso solo por IP de origen) con STARTTLS; si el relay no
-ofrece STARTTLS, defina `SMTP_RELAY_STARTTLS=false`. El cliente SMTP es propio
-(`src/mail/smtp.ts`, sin dependencias nuevas): EHLO, STARTTLS si aplica, MAIL FROM, RCPT TO, DATA,
-con desdoblado de puntos (RFC 5321) y codificación RFC 2047 del asunto si lleva tildes/ñ.
+**Activación** (apagada por defecto, independiente del resto del panel): se configura directamente
+en el panel, sección "Configuración del envío de correo" (host, puerto, STARTTLS, TLS inseguro y
+remitente) — se guarda en `data/settings.json` (0600, ver `ADMIN_SETTINGS_PATH`) y se aplica de
+inmediato, sin reiniciar el proceso ni tocar el `.env`. Si no se ha guardado nada ahí, se usa como
+respaldo `SMTP_RELAY_HOST`/`SMTP_FROM_ADDRESS` (variables, con sus defaults, en la tabla de la
+[sección 7](#7-variables-de-entorno--referencia-completa)). Pensado para un relay interno sin
+usuario/contraseña (acceso solo por IP de origen) con STARTTLS; si el relay no ofrece STARTTLS,
+desmarque la casilla (o `SMTP_RELAY_STARTTLS=false` si se configura por entorno). El cliente SMTP
+es propio (`src/mail/smtp.ts`, sin dependencias nuevas): EHLO, STARTTLS si aplica, MAIL FROM, RCPT
+TO, DATA, con desdoblado de puntos (RFC 5321) y codificación RFC 2047 del asunto si lleva tildes/ñ.
 
 **Dos métodos, cada uno opcional** (el diálogo solo ofrece los que de verdad están disponibles):
 

@@ -17,8 +17,12 @@
  *
  * También puede enviar por correo la configuración de conexión de una instancia (URL + token
  * Bearer, o enlace de inicio de sesión OAuth), a través de un relay SMTP interno (ver
- * src/mail/smtp.ts y src/mail/connection-email.ts). Requiere SMTP_RELAY_HOST y SMTP_FROM_ADDRESS;
- * si faltan, esa función queda apagada (el resto del panel sigue funcionando igual).
+ * src/mail/smtp.ts y src/mail/connection-email.ts). La configuración de ese relay (host, puerto,
+ * STARTTLS, TLS inseguro, remitente) se edita también desde el panel (ver src/admin/settings-store.ts)
+ * sin tocar el .env ni reiniciar el proceso; si no se ha guardado nada ahí, se cae a
+ * SMTP_RELAY_HOST/SMTP_RELAY_PORT/SMTP_RELAY_STARTTLS/SMTP_RELAY_TLS_INSECURE/SMTP_FROM_ADDRESS
+ * (variables de entorno), para no romper instalaciones existentes. Si ninguna de las dos está
+ * configurada, esa función queda apagada (el resto del panel sigue funcionando igual).
  */
 
 import { createHash, timingSafeEqual } from "node:crypto";
@@ -33,6 +37,7 @@ import { buildConnectionEmail } from "../mail/connection-email.js";
 import { sendMail, SmtpError, type SmtpRelayConfig } from "../mail/smtp.js";
 import { isPrivateNetworkAddress } from "./private-network.js";
 import { InstanceStore, type StoredInstance } from "./store.js";
+import { SettingsStore } from "./settings-store.js";
 import { ADMIN_HTML } from "./admin-page.js";
 
 const ADMIN_PREFIX = "/admin";
@@ -66,6 +71,7 @@ function isAuthorized(header: string | undefined, auth: AdminAuth): boolean {
 /** Contexto compartido con src/server.ts: el Map de clientes vivo y cómo registrar secretos nuevos. */
 export interface AdminContext {
   readonly store: InstanceStore;
+  readonly settingsStore: SettingsStore;
   /** Map EN VIVO usado por el enrutado de /mcp/<id>: mutarlo aquí se refleja de inmediato. */
   readonly liveInstances: Map<string, ProactivanetClient>;
   /** Ids definidos por PROACTIVANET_INSTANCES (entorno): no editables/borrables desde el panel. */
@@ -164,6 +170,125 @@ function smtpFromAddress(env: Readonly<Record<string, string | undefined>>): str
   return env.SMTP_FROM_ADDRESS?.trim() ?? "";
 }
 
+/** Lo guardado desde el panel manda; si no hay nada ahí, cae a las variables de entorno. */
+function smtpConfigFor(ctx: AdminContext): SmtpRelayConfig | null {
+  const stored = ctx.settingsStore.getSmtp();
+  if (stored) {
+    return { host: stored.host, port: stored.port, starttls: stored.starttls, rejectUnauthorized: !stored.insecureTls };
+  }
+  return smtpConfigFromEnv(ctx.fallbackEnv);
+}
+
+function smtpFromAddressFor(ctx: AdminContext): string {
+  const stored = ctx.settingsStore.getSmtp();
+  return stored ? stored.fromAddress : smtpFromAddress(ctx.fallbackEnv);
+}
+
+const SMTP_HOST_PATTERN = /^[a-zA-Z0-9.-]+$/;
+
+function isValidSmtpHost(value: string): boolean {
+  return value.length > 0 && value.length <= 255 && SMTP_HOST_PATTERN.test(value);
+}
+
+function boolField(body: Record<string, unknown>, name: string, fallback: boolean): boolean {
+  const value = body[name];
+  if (value === undefined || value === null) return fallback;
+  if (typeof value !== "boolean") throw new ProactivanetClientError(`El campo "${name}" debe ser verdadero/falso.`);
+  return value;
+}
+
+/** Vista pública de la config SMTP efectiva: no hay nada secreto que redactar (el relay no usa usuario/contraseña). */
+function smtpSettingsView(ctx: AdminContext): Record<string, unknown> {
+  const stored = ctx.settingsStore.getSmtp();
+  if (stored) {
+    return {
+      source: "panel",
+      host: stored.host,
+      port: stored.port,
+      starttls: stored.starttls,
+      insecureTls: stored.insecureTls,
+      fromAddress: stored.fromAddress,
+      updatedAt: stored.updatedAt,
+    };
+  }
+  const envConfig = smtpConfigFromEnv(ctx.fallbackEnv);
+  if (envConfig) {
+    return {
+      source: "env",
+      host: envConfig.host,
+      port: envConfig.port,
+      starttls: envConfig.starttls,
+      insecureTls: !envConfig.rejectUnauthorized,
+      fromAddress: smtpFromAddress(ctx.fallbackEnv),
+      updatedAt: null,
+    };
+  }
+  return { source: "none" };
+}
+
+async function handleGetSmtpSettings(res: ServerResponse, ctx: AdminContext): Promise<void> {
+  sendJson(res, 200, smtpSettingsView(ctx));
+}
+
+/** Body: { host, port?, starttls?, insecureTls?, fromAddress }. Guarda y pasa a mandar de inmediato (sin reiniciar). */
+async function handleUpsertSmtpSettings(req: IncomingMessage, res: ServerResponse, ctx: AdminContext): Promise<void> {
+  const csrf = rejectsCrossOrigin(req);
+  if (csrf) {
+    sendJson(res, 415, { error: csrf });
+    return;
+  }
+  let raw: unknown;
+  try {
+    raw = await readJsonBody(req);
+  } catch (err) {
+    sendJson(res, 400, { error: err instanceof Error ? err.message : "JSON inválido." });
+    return;
+  }
+  if (raw === null || typeof raw !== "object") {
+    sendJson(res, 400, { error: "Cuerpo inválido: se espera un objeto JSON." });
+    return;
+  }
+  const body = raw as Record<string, unknown>;
+
+  try {
+    const host = stringField(body, "host")?.trim();
+    if (!host || !isValidSmtpHost(host)) {
+      throw new ProactivanetClientError('El campo "host" debe ser un nombre de host o IP válido.');
+    }
+    const portRaw = body.port;
+    const port = portRaw === undefined || portRaw === null || portRaw === "" ? 25 : Number(portRaw);
+    if (!Number.isFinite(port) || port < 1 || port > 65535) {
+      throw new ProactivanetClientError('El campo "port" debe ser un número entre 1 y 65535.');
+    }
+    const fromAddress = stringField(body, "fromAddress")?.trim();
+    if (!fromAddress || !isValidEmail(fromAddress)) {
+      throw new ProactivanetClientError('El campo "fromAddress" no parece una dirección de correo válida.');
+    }
+    const starttls = boolField(body, "starttls", true);
+    const insecureTls = boolField(body, "insecureTls", true);
+
+    await ctx.settingsStore.setSmtp({ host, port: Math.trunc(port), starttls, insecureTls, fromAddress });
+    sendJson(res, 200, smtpSettingsView(ctx));
+  } catch (err) {
+    if (err instanceof ProactivanetClientError) {
+      sendJson(res, 400, { error: err.message });
+      return;
+    }
+    throw err;
+  }
+}
+
+/** Quita el ajuste guardado: vuelve a mandar lo que haya en variables de entorno (o nada, si tampoco las hay). */
+async function handleDeleteSmtpSettings(req: IncomingMessage, res: ServerResponse, ctx: AdminContext): Promise<void> {
+  const csrf = rejectsCrossOrigin(req);
+  if (csrf) {
+    sendJson(res, 415, { error: csrf });
+    return;
+  }
+  await ctx.settingsStore.clearSmtp();
+  sendJson(res, 200, smtpSettingsView(ctx));
+}
+
 /** Esquema+host público de ESTE servidor MCP (no el de Proactivanet), sin barra final. */
 function publicBaseUrl(req: IncomingMessage, env: Readonly<Record<string, string | undefined>>): string {
   const issuer = env.OAUTH_ISSUER?.trim();
@@ -231,7 +356,7 @@ async function handleListInstances(res: ServerResponse, ctx: AdminContext): Prom
     instances: [...envInstances, ...panelInstances],
     // Capacidades del envío por correo (ver handleSendEmail): el panel las usa para mostrar u
     // ocultar el botón sin tener que adivinar qué hay configurado en el servidor.
-    email: { smtpConfigured: smtpConfigFromEnv(env) !== null, oauthAvailable: oauthUserFrom(env) !== null },
+    email: { smtpConfigured: smtpConfigFor(ctx) !== null, oauthAvailable: oauthUserFrom(env) !== null },
   });
 }
 
@@ -339,10 +464,10 @@ async function handleSendEmail(req: IncomingMessage, res: ServerResponse, ctx: A
     return;
   }
   const env = ctx.fallbackEnv;
-  const smtp = smtpConfigFromEnv(env);
+  const smtp = smtpConfigFor(ctx);
   if (!smtp) {
     sendJson(res, 400, {
-      error: "El envío por correo no está configurado en este servidor (faltan SMTP_RELAY_HOST/SMTP_FROM_ADDRESS).",
+      error: 'El envío por correo no está configurado en este servidor (ver "Configuración del envío de correo" en el panel).',
     });
     return;
   }
@@ -402,7 +527,7 @@ async function handleSendEmail(req: IncomingMessage, res: ServerResponse, ctx: A
   });
 
   try {
-    await sendMail(smtp, { from: smtpFromAddress(env), to: [to], subject: email.subject, text: email.text, html: email.html });
+    await sendMail(smtp, { from: smtpFromAddressFor(ctx), to: [to], subject: email.subject, text: email.text, html: email.html });
   } catch (err) {
     const message = err instanceof SmtpError ? err.message : "No se pudo enviar el correo.";
     sendJson(res, 502, { error: message });
@@ -465,6 +590,14 @@ export function handleAdminRequest(
   const deleteMatch = /^\/admin\/api\/instances\/([^/]+)$/.exec(url.pathname);
   if (deleteMatch?.[1] && req.method === "DELETE") {
     return handleDeleteInstance(req, res, ctx, decodeURIComponent(deleteMatch[1]).toLowerCase()).then(() => true);
+  }
+
+  if (url.pathname === `${ADMIN_PREFIX}/api/settings/smtp`) {
+    if (req.method === "GET") return handleGetSmtpSettings(res, ctx).then(() => true);
+    if (req.method === "POST") return handleUpsertSmtpSettings(req, res, ctx).then(() => true);
+    if (req.method === "DELETE") return handleDeleteSmtpSettings(req, res, ctx).then(() => true);
+    res.writeHead(405, { ...COMMON_HEADERS, Allow: "GET, POST, DELETE" }).end();
+    return true;
   }
 
   const sendEmailMatch = /^\/admin\/api\/instances\/([^/]+)\/send-email$/.exec(url.pathname);

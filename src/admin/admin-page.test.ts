@@ -30,3 +30,10 @@ test("ADMIN_HTML incluye el diálogo de envío de correo y sus referencias de id
     assert.match(ADMIN_HTML, new RegExp(`id="${id}"`), `falta el elemento #${id} referenciado por el script`);
   }
 });
+
+test("ADMIN_HTML incluye el formulario de configuración SMTP y sus referencias de id coinciden", () => {
+  assert.match(ADMIN_HTML, /id="smtp-form"/);
+  for (const id of ["smtp-host", "smtp-port", "smtp-starttls", "smtp-insecure", "smtp-from", "smtp-status", "smtp-submit", "smtp-clear", "smtp-source-note"]) {
+    assert.match(ADMIN_HTML, new RegExp(`id="${id}"`), `falta el elemento #${id} referenciado por el script`);
+  }
+});

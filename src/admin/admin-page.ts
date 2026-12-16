@@ -40,6 +40,9 @@ export const ADMIN_HTML = `<!DOCTYPE html>
   form.edit-form label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
   form.edit-form input { font: inherit; padding:7px 8px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--text); }
   form.edit-form .full { grid-column: 1 / -1; }
+  form.edit-form label.check-row { flex-direction:row; align-items:center; gap:8px; }
+  form.edit-form label.check-row input { width:auto; }
+  .settings-note { margin:0 0 10px; }
   .actions { display:flex; gap:8px; margin-top:4px; grid-column: 1 / -1; }
   button { font: inherit; padding:7px 16px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; }
   button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
@@ -77,6 +80,23 @@ export const ADMIN_HTML = `<!DOCTYPE html>
   <div class="banner" id="banner" role="alert"></div>
 
   <section class="panel">
+    <h2>Configuración del envío de correo (relay SMTP)</h2>
+    <p class="muted settings-note" id="smtp-source-note">Cargando...</p>
+    <form class="edit-form" id="smtp-form">
+      <label>Host del relay<input name="host" id="smtp-host" required placeholder="smtp-relay.cadm-home.com"></label>
+      <label>Puerto<input name="port" id="smtp-port" type="number" min="1" max="65535" placeholder="25"></label>
+      <label class="check-row full"><input type="checkbox" id="smtp-starttls">Usar STARTTLS</label>
+      <label class="check-row full"><input type="checkbox" id="smtp-insecure">El relay usa certificado autofirmado (no verificar TLS)</label>
+      <label class="full">Correo remitente (De:)<input name="fromAddress" id="smtp-from" type="email" placeholder="mcp-proactivanet@cadm-home.com"></label>
+      <p class="dlg-status full" id="smtp-status"></p>
+      <div class="actions">
+        <button type="submit" class="primary" id="smtp-submit">Guardar</button>
+        <button type="button" id="smtp-clear" style="display:none">Quitar (volver a variables de entorno)</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
     <h2>Instancias configuradas</h2>
     <table>
       <thead><tr><th>Id</th><th>Origen</th><th>Host</th><th>Base path</th><th>Token</th><th></th></tr></thead>
@@ -85,9 +105,9 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     <p class="muted" style="margin-top:10px">
       Las instancias "entorno" vienen de PROACTIVANET_INSTANCES y solo se editan en el .env del
       servidor. Las instancias "panel" se gestionan aquí y se guardan en disco; los cambios se
-      aplican de inmediato, sin reiniciar el proceso. El botón "Correo" solo aparece si el
-      servidor tiene un relay SMTP configurado y hay al menos un método de conexión disponible
-      para esa instancia.
+      aplican de inmediato, sin reiniciar el proceso. El botón "Correo" solo aparece si arriba hay
+      un relay SMTP configurado (desde este panel o por variables de entorno) y hay al menos un
+      método de conexión disponible para esa instancia.
     </p>
   </section>
 
@@ -334,6 +354,87 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     }).catch(function (err) { setBanner("No se pudo borrar: " + err.message, false); });
   }
 
+  function loadSmtpSettings() {
+    return fetch("/admin/api/settings/smtp", { cache: "no-store", credentials: "same-origin" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        byId("smtp-host").value = data.host || "";
+        byId("smtp-port").value = data.port || 25;
+        byId("smtp-starttls").checked = data.starttls !== false;
+        byId("smtp-insecure").checked = data.insecureTls !== false;
+        byId("smtp-from").value = data.fromAddress || "";
+        var note = byId("smtp-source-note");
+        var clearBtn = byId("smtp-clear");
+        if (data.source === "panel") {
+          note.textContent = "Configurado desde este panel.";
+          clearBtn.style.display = "";
+        } else if (data.source === "env") {
+          note.textContent = "Usando variables de entorno del servidor (SMTP_RELAY_HOST...). Guarda aquí para tomar el control desde el panel.";
+          clearBtn.style.display = "none";
+        } else {
+          note.textContent = "Sin configurar todavía: el envío de correo está apagado.";
+          clearBtn.style.display = "none";
+        }
+      })
+      .catch(function (err) { byId("smtp-source-note").textContent = "No se pudo cargar: " + err.message; });
+  }
+
+  byId("smtp-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var status = byId("smtp-status");
+    var submitBtn = byId("smtp-submit");
+    submitBtn.disabled = true;
+    status.textContent = "Guardando...";
+    status.className = "dlg-status full";
+    fetch("/admin/api/settings/smtp", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        host: byId("smtp-host").value.trim(),
+        port: Number(byId("smtp-port").value) || 25,
+        starttls: byId("smtp-starttls").checked,
+        insecureTls: byId("smtp-insecure").checked,
+        fromAddress: byId("smtp-from").value.trim()
+      })
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+        return data;
+      });
+    }).then(function () {
+      status.textContent = "Guardado.";
+      status.className = "dlg-status full ok";
+      return loadSmtpSettings();
+    }).then(function () {
+      return refresh();
+    }).catch(function (err) {
+      status.textContent = err.message;
+      status.className = "dlg-status full err";
+    }).then(function () { submitBtn.disabled = false; });
+  });
+
+  byId("smtp-clear").addEventListener("click", function () {
+    if (!window.confirm("¿Quitar la configuración guardada? Se volverá a usar lo que haya en variables de entorno.")) return;
+    var status = byId("smtp-status");
+    fetch("/admin/api/settings/smtp", {
+      method: "DELETE",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" }
+    }).then(function (res) {
+      if (!res.ok) return res.json().then(function (body) { throw new Error(body.error || ("HTTP " + res.status)); });
+      return loadSmtpSettings();
+    }).then(function () {
+      return refresh();
+    }).catch(function (err) {
+      status.textContent = err.message;
+      status.className = "dlg-status full err";
+    });
+  });
+
   byId("f-cancel").addEventListener("click", resetForm);
 
   byId("form").addEventListener("submit", function (ev) {
@@ -365,6 +466,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
   });
 
   refresh();
+  loadSmtpSettings();
 })();
 </script>
 </body>
