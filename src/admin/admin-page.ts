@@ -47,6 +47,25 @@ export const ADMIN_HTML = `<!DOCTYPE html>
   button:disabled { opacity:.6; cursor:not-allowed; }
   .row-actions { white-space:nowrap; }
   .row-actions button { padding:4px 10px; margin-right:6px; }
+  button.mail { color:var(--brand-ink); border-color:var(--brand-accent); }
+  dialog#email-dialog { border:none; border-radius:10px; padding:0; width:min(480px, 92vw); box-shadow:0 10px 40px rgba(11,37,64,.25); }
+  dialog#email-dialog::backdrop { background:rgba(11,37,64,.45); }
+  dialog#email-dialog .dlg-head { padding:16px 20px; border-bottom:1px solid var(--line); }
+  dialog#email-dialog .dlg-head h2 { margin:0; font-size:15px; }
+  dialog#email-dialog .dlg-head p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  dialog#email-dialog .dlg-body { padding:16px 20px; display:flex; flex-direction:column; gap:12px; }
+  dialog#email-dialog label.field { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
+  dialog#email-dialog input[type=email] { font: inherit; padding:7px 8px; border:1px solid var(--line); border-radius:6px; }
+  .method-row { display:flex; flex-direction:column; gap:8px; }
+  .method-opt { display:flex; align-items:flex-start; gap:8px; font-size:13px; }
+  .method-opt input { margin-top:3px; }
+  .method-opt .opt-title { font-weight:600; }
+  .method-opt .opt-desc { display:block; color:var(--muted); font-size:11.5px; font-weight:400; }
+  .method-opt.disabled { opacity:.5; }
+  .dlg-status { font-size:12.5px; min-height:1.2em; }
+  .dlg-status.err { color:var(--err); }
+  .dlg-status.ok { color:var(--ok); }
+  dialog#email-dialog .dlg-foot { padding:14px 20px; border-top:1px solid var(--line); display:flex; justify-content:flex-end; gap:8px; }
 </style>
 </head>
 <body>
@@ -66,9 +85,42 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     <p class="muted" style="margin-top:10px">
       Las instancias "entorno" vienen de PROACTIVANET_INSTANCES y solo se editan en el .env del
       servidor. Las instancias "panel" se gestionan aquí y se guardan en disco; los cambios se
-      aplican de inmediato, sin reiniciar el proceso.
+      aplican de inmediato, sin reiniciar el proceso. El botón "Correo" solo aparece si el
+      servidor tiene un relay SMTP configurado y hay al menos un método de conexión disponible
+      para esa instancia.
     </p>
   </section>
+
+  <dialog id="email-dialog">
+    <form id="email-form">
+      <div class="dlg-head">
+        <h2 id="email-dialog-title">Enviar configuración por correo</h2>
+        <p>Instancia: <strong id="email-dialog-id"></strong></p>
+      </div>
+      <div class="dlg-body">
+        <label class="field">Correo destino
+          <input type="email" id="email-to" name="to" required placeholder="persona@empresa.com">
+        </label>
+        <div class="method-row">
+          <label class="method-opt" id="email-opt-oauth">
+            <input type="checkbox" id="email-method-oauth" value="oauth">
+            <span><span class="opt-title">Enlace de inicio de sesión (recomendado)</span>
+              <span class="opt-desc">URL + recordatorio de usuario. Igual en Windows, Mac, Linux o móvil.</span></span>
+          </label>
+          <label class="method-opt" id="email-opt-token">
+            <input type="checkbox" id="email-method-token" value="token">
+            <span><span class="opt-title">Token Bearer (JSON)</span>
+              <span class="opt-desc">Para Claude Code o Claude Desktop (incluye el token en claro).</span></span>
+          </label>
+        </div>
+        <p class="dlg-status" id="email-status"></p>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" id="email-cancel">Cancelar</button>
+        <button type="submit" class="primary" id="email-submit">Enviar</button>
+      </div>
+    </form>
+  </dialog>
 
   <section class="panel">
     <h2 id="form-title">Añadir instancia</h2>
@@ -91,6 +143,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
 (function () {
   "use strict";
   var API = "/admin/api/instances";
+  var emailCaps = { smtpConfigured: false, oauthAvailable: false };
 
   function byId(id) { return document.getElementById(id); }
   function cell(text) { var td = document.createElement("td"); td.textContent = text; return td; }
@@ -147,6 +200,14 @@ export const ADMIN_HTML = `<!DOCTYPE html>
 
     var actionsTd = document.createElement("td");
     actionsTd.className = "row-actions";
+    if (emailCaps.smtpConfigured && (inst.canSendToken || emailCaps.oauthAvailable)) {
+      var mailBtn = document.createElement("button");
+      mailBtn.type = "button";
+      mailBtn.className = "mail";
+      mailBtn.textContent = "Correo";
+      mailBtn.addEventListener("click", function () { openEmailDialog(inst); });
+      actionsTd.appendChild(mailBtn);
+    }
     if (inst.editable) {
       var editBtn = document.createElement("button");
       editBtn.type = "button";
@@ -192,9 +253,73 @@ export const ADMIN_HTML = `<!DOCTYPE html>
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
-      .then(function (data) { renderRows(data.instances || []); })
+      .then(function (data) {
+        emailCaps = data.email || { smtpConfigured: false, oauthAvailable: false };
+        renderRows(data.instances || []);
+      })
       .catch(function (err) { setBanner("No se pudo cargar la lista: " + err.message, false); });
   }
+
+  function openEmailDialog(inst) {
+    var dialog = byId("email-dialog");
+    byId("email-dialog-id").textContent = inst.id;
+    byId("email-to").value = "";
+    byId("email-status").textContent = "";
+    byId("email-status").className = "dlg-status";
+    dialog.dataset.instanceId = inst.id;
+
+    var oauthOpt = byId("email-opt-oauth");
+    var oauthBox = byId("email-method-oauth");
+    oauthBox.disabled = !emailCaps.oauthAvailable;
+    oauthBox.checked = emailCaps.oauthAvailable;
+    oauthOpt.className = "method-opt" + (emailCaps.oauthAvailable ? "" : " disabled");
+
+    var tokenOpt = byId("email-opt-token");
+    var tokenBox = byId("email-method-token");
+    tokenBox.disabled = !inst.canSendToken;
+    tokenBox.checked = inst.canSendToken && !emailCaps.oauthAvailable;
+    tokenOpt.className = "method-opt" + (inst.canSendToken ? "" : " disabled");
+
+    dialog.showModal();
+  }
+
+  byId("email-cancel").addEventListener("click", function () { byId("email-dialog").close(); });
+
+  byId("email-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var id = byId("email-dialog").dataset.instanceId;
+    var methods = [];
+    if (byId("email-method-oauth").checked) methods.push("oauth");
+    if (byId("email-method-token").checked) methods.push("token");
+    var status = byId("email-status");
+    if (methods.length === 0) {
+      status.textContent = "Elige al menos un método de conexión.";
+      status.className = "dlg-status err";
+      return;
+    }
+    var submitBtn = byId("email-submit");
+    submitBtn.disabled = true;
+    status.textContent = "Enviando...";
+    status.className = "dlg-status";
+    fetch(API + "/" + encodeURIComponent(id) + "/send-email", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ to: byId("email-to").value.trim(), methods: methods })
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+        return data;
+      });
+    }).then(function (data) {
+      status.textContent = "Enviado a " + data.to + ".";
+      status.className = "dlg-status ok";
+      setTimeout(function () { byId("email-dialog").close(); }, 1200);
+    }).catch(function (err) {
+      status.textContent = err.message;
+      status.className = "dlg-status err";
+    }).then(function () { submitBtn.disabled = false; });
+  });
 
   function deleteInstance(id) {
     if (!window.confirm("¿Borrar la instancia \\"" + id + "\\"? Dejará de responder en /mcp/" + id + ".")) return;

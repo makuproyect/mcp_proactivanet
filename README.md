@@ -190,6 +190,10 @@ multi-tenant también se pueden gestionar desde el panel `/admin`, ver más abaj
 | `METRICS_MEMORY_PERCENT` | No | `5` | Porcentaje de la memoria disponible que pueden ocupar las métricas |
 | `PROACTIVANET_INSTANCES` | No | *(instancia única)* | Lista `demo,prod` → sirve varios Proactivanet por URL (`/mcp/<id>`). Ver sección de abajo |
 | `ADMIN_USER` / `ADMIN_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan el panel `/admin` (dar de alta/editar/borrar instancias desde el navegador) |
+| `SMTP_RELAY_HOST` / `SMTP_FROM_ADDRESS` | No | *(deshabilitado)* | Ambas definidas activan, en `/admin`, el envío por correo de la configuración de conexión |
+| `SMTP_RELAY_PORT` | No | `25` | Puerto del relay SMTP |
+| `SMTP_RELAY_STARTTLS` | No | `true` | `false` para hablar en claro (relays locales sin TLS) |
+| `SMTP_RELAY_TLS_INSECURE` | No | `true` | `false` para exigir un certificado válido (por defecto no se verifica: pensado para relays internos con CA propia) |
 | `ADMIN_INSTANCES_PATH` | No | `data/instances.json` | Fichero donde el panel guarda las instancias. Contiene tokens: protegerlo igual que `.env` |
 
 > El token nunca se pega en texto plano (chat, commits, logs). En Docker va en `.env`
@@ -382,6 +386,15 @@ ADMIN_PASSWORD=una-contraseña-larga
 - El token nunca se devuelve una vez guardado: la lista solo dice "configurado" / "falta".
 - Peticiones que mutan algo (`POST`/`DELETE`) exigen `Content-Type: application/json` y, si
   llega `Origin`, que coincida con el host — bloquea el CSRF clásico vía `<form>`.
+- **Enviar la configuración de conexión por correo**: botón "Correo" por instancia (si hay algo
+  que enviarle). Ofrece dos formas, cada una solo si está disponible en el servidor:
+  - *Enlace de inicio de sesión* (OAuth): la URL del conector y el usuario (nunca la contraseña).
+    Igual en Windows, Mac, Linux o móvil.
+  - *Token Bearer*: la URL + token, con el comando de `claude mcp add` y el JSON para Claude
+    Desktop (puente `mcp-remote`), con la ruta del fichero de configuración para Windows y para
+    Mac.
+  Requiere `SMTP_RELAY_HOST` y `SMTP_FROM_ADDRESS` (relay interno, sin usuario/contraseña, con
+  STARTTLS por defecto); si faltan, el botón no aparece. Ver variables en la tabla de arriba.
 
 Detalle completo en el manual, sección 14.
 

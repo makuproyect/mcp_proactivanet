@@ -14,6 +14,11 @@
  * (se le pasa la MISMA instancia de Map, por referencia, así que una alta/baja aquí es visible
  * en la siguiente petición a /mcp/<id> sin reiniciar). El token nunca se devuelve en las
  * respuestas de la API una vez guardado (solo "token: true/false").
+ *
+ * También puede enviar por correo la configuración de conexión de una instancia (URL + token
+ * Bearer, o enlace de inicio de sesión OAuth), a través de un relay SMTP interno (ver
+ * src/mail/smtp.ts y src/mail/connection-email.ts). Requiere SMTP_RELAY_HOST y SMTP_FROM_ADDRESS;
+ * si faltan, esa función queda apagada (el resto del panel sigue funcionando igual).
  */
 
 import { createHash, timingSafeEqual } from "node:crypto";
@@ -23,6 +28,9 @@ import { withBrand } from "../ui/brand.js";
 import { buildClientForInstance, validateInstanceId, type InstanceConfig } from "../client/instances.js";
 import { ProactivanetClientError } from "../client/errors.js";
 import type { ProactivanetClient } from "../client/proactivanet-client.js";
+import { instanceAuthVar } from "../auth/mcp-auth.js";
+import { buildConnectionEmail } from "../mail/connection-email.js";
+import { sendMail, SmtpError, type SmtpRelayConfig } from "../mail/smtp.js";
 import { isPrivateNetworkAddress } from "./private-network.js";
 import { InstanceStore, type StoredInstance } from "./store.js";
 import { ADMIN_HTML } from "./admin-page.js";
@@ -98,7 +106,13 @@ function sendNotFound(res: ServerResponse): void {
   res.writeHead(404).end();
 }
 
-function toPublicView(id: string, config: InstanceConfig, source: "env" | "panel", updatedAt?: number) {
+function toPublicView(
+  id: string,
+  config: InstanceConfig,
+  source: "env" | "panel",
+  canSendToken: boolean,
+  updatedAt?: number,
+) {
   return {
     id,
     source,
@@ -110,7 +124,61 @@ function toPublicView(id: string, config: InstanceConfig, source: "env" | "panel
     hasToken: Boolean(config.token),
     editable: source === "panel",
     updatedAt: updatedAt ?? null,
+    /** Si hay token Bearer de MCP (no el de Proactivanet) configurado para /mcp/<id>. */
+    canSendToken,
   };
+}
+
+/** Primer token de una lista separada por comas (MCP_AUTH_TOKEN admite varios), o null si vacío. */
+function firstToken(raw: string | undefined): string | null {
+  const first = raw
+    ?.split(",")
+    .map((t) => t.trim())
+    .find((t) => t !== "");
+  return first ?? null;
+}
+
+/** Token Bearer que un cliente MCP debe usar para /mcp/<id>: el propio si existe, si no el genérico. */
+function mcpBearerTokenFor(id: string, env: Readonly<Record<string, string | undefined>>): string | null {
+  return firstToken(env[instanceAuthVar(id)]) ?? firstToken(env.MCP_AUTH_TOKEN);
+}
+
+function oauthUserFrom(env: Readonly<Record<string, string | undefined>>): string | null {
+  const issuer = env.OAUTH_ISSUER?.trim();
+  const user = env.OAUTH_USER?.trim();
+  const password = env.OAUTH_PASSWORD?.trim();
+  return issuer && user && password ? user : null;
+}
+
+function smtpConfigFromEnv(env: Readonly<Record<string, string | undefined>>): SmtpRelayConfig | null {
+  const host = env.SMTP_RELAY_HOST?.trim();
+  const from = env.SMTP_FROM_ADDRESS?.trim();
+  if (!host || !from) return null;
+  const port = Number(env.SMTP_RELAY_PORT?.trim() || "25");
+  const starttls = (env.SMTP_RELAY_STARTTLS?.trim() || "true").toLowerCase() !== "false";
+  const insecure = (env.SMTP_RELAY_TLS_INSECURE?.trim() || "true").toLowerCase() !== "false";
+  return { host, port: Number.isFinite(port) && port > 0 ? port : 25, starttls, rejectUnauthorized: !insecure };
+}
+
+function smtpFromAddress(env: Readonly<Record<string, string | undefined>>): string {
+  return env.SMTP_FROM_ADDRESS?.trim() ?? "";
+}
+
+/** Esquema+host público de ESTE servidor MCP (no el de Proactivanet), sin barra final. */
+function publicBaseUrl(req: IncomingMessage, env: Readonly<Record<string, string | undefined>>): string {
+  const issuer = env.OAUTH_ISSUER?.trim();
+  if (issuer) return issuer.replace(/\/+$/, "");
+  const forwardedProto = req.headers["x-forwarded-proto"];
+  const protoHeader = Array.isArray(forwardedProto) ? forwardedProto[0] : forwardedProto;
+  const proto = protoHeader?.split(",")[0]?.trim() || "http";
+  const host = req.headers.host ?? "localhost";
+  return `${proto}://${host}`;
+}
+
+const EMAIL_PATTERN = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
+
+function isValidEmail(value: string): boolean {
+  return EMAIL_PATTERN.test(value);
 }
 
 async function readJsonBody(req: IncomingMessage, maxBytes = 65536): Promise<unknown> {
@@ -152,11 +220,19 @@ function stringField(body: Record<string, unknown>, name: string): string | unde
 }
 
 async function handleListInstances(res: ServerResponse, ctx: AdminContext): Promise<void> {
-  const panelInstances = ctx.store.list().map((entry) => toPublicView(entry.id, entry, "panel", entry.updatedAt));
+  const env = ctx.fallbackEnv;
+  const panelInstances = ctx.store
+    .list()
+    .map((entry) => toPublicView(entry.id, entry, "panel", mcpBearerTokenFor(entry.id, env) !== null, entry.updatedAt));
   const envInstances = [...ctx.envInstanceIds].map((id) =>
-    toPublicView(id, { token: "x" }, "env"),
+    toPublicView(id, { token: "x" }, "env", mcpBearerTokenFor(id, env) !== null),
   );
-  sendJson(res, 200, { instances: [...envInstances, ...panelInstances] });
+  sendJson(res, 200, {
+    instances: [...envInstances, ...panelInstances],
+    // Capacidades del envío por correo (ver handleSendEmail): el panel las usa para mostrar u
+    // ocultar el botón sin tener que adivinar qué hay configurado en el servidor.
+    email: { smtpConfigured: smtpConfigFromEnv(env) !== null, oauthAvailable: oauthUserFrom(env) !== null },
+  });
 }
 
 async function handleUpsertInstance(req: IncomingMessage, res: ServerResponse, ctx: AdminContext): Promise<void> {
@@ -213,7 +289,9 @@ async function handleUpsertInstance(req: IncomingMessage, res: ServerResponse, c
     ctx.liveInstances.set(id, client);
     ctx.addSecret(token);
 
-    sendJson(res, existing ? 200 : 201, { instance: toPublicView(id, config, "panel", entry.updatedAt) });
+    sendJson(res, existing ? 200 : 201, {
+      instance: toPublicView(id, config, "panel", mcpBearerTokenFor(id, ctx.fallbackEnv) !== null, entry.updatedAt),
+    });
   } catch (err) {
     if (err instanceof ProactivanetClientError) {
       sendJson(res, 400, { error: err.message });
@@ -242,6 +320,95 @@ async function handleDeleteInstance(req: IncomingMessage, res: ServerResponse, c
   }
   ctx.liveInstances.delete(id);
   sendJson(res, 200, { removed: id });
+}
+
+/**
+ * Envía por correo la configuración de conexión de una instancia (ver src/mail/connection-email.ts
+ * para el contenido exacto). Body: { to: string, methods: ("token"|"oauth")[] }.
+ * - 400 si el relay no está configurado (SMTP_RELAY_HOST/SMTP_FROM_ADDRESS), si "to" no parece un
+ *   correo válido, si "methods" está vacío o no es válido, o si ninguno de los métodos pedidos
+ *   tiene algo que mostrar (p. ej. se pide "oauth" pero este servidor no tiene OAuth activo).
+ * - 404 si la instancia no existe.
+ * - 502 si el relay SMTP rechaza o no responde (SmtpError): el intento falló de verdad, a
+ *   diferencia de la alerta del auto-actualizador, aquí SÍ se informa al panel.
+ */
+async function handleSendEmail(req: IncomingMessage, res: ServerResponse, ctx: AdminContext, id: string): Promise<void> {
+  const csrf = rejectsCrossOrigin(req);
+  if (csrf) {
+    sendJson(res, 415, { error: csrf });
+    return;
+  }
+  const env = ctx.fallbackEnv;
+  const smtp = smtpConfigFromEnv(env);
+  if (!smtp) {
+    sendJson(res, 400, {
+      error: "El envío por correo no está configurado en este servidor (faltan SMTP_RELAY_HOST/SMTP_FROM_ADDRESS).",
+    });
+    return;
+  }
+  if (!ctx.envInstanceIds.has(id) && !ctx.store.has(id)) {
+    sendNotFound(res);
+    return;
+  }
+
+  let raw: unknown;
+  try {
+    raw = await readJsonBody(req);
+  } catch (err) {
+    sendJson(res, 400, { error: err instanceof Error ? err.message : "JSON inválido." });
+    return;
+  }
+  if (raw === null || typeof raw !== "object") {
+    sendJson(res, 400, { error: "Cuerpo inválido: se espera un objeto JSON." });
+    return;
+  }
+  const body = raw as Record<string, unknown>;
+
+  const to = stringField(body, "to")?.trim();
+  if (!to || !isValidEmail(to)) {
+    sendJson(res, 400, { error: 'El campo "to" no parece una dirección de correo válida.' });
+    return;
+  }
+  const methodsRaw = body.methods;
+  if (!Array.isArray(methodsRaw) || methodsRaw.length === 0 || methodsRaw.some((m) => m !== "token" && m !== "oauth")) {
+    sendJson(res, 400, { error: 'El campo "methods" debe ser una lista con "token" y/o "oauth".' });
+    return;
+  }
+  const methods = new Set(methodsRaw as ("token" | "oauth")[]);
+
+  const token = methods.has("token") ? mcpBearerTokenFor(id, env) : null;
+  const oauthUser = methods.has("oauth") ? oauthUserFrom(env) : null;
+  if ((methods.has("token") && token === null) && (methods.has("oauth") && oauthUser === null)) {
+    sendJson(res, 400, {
+      error: "Ninguno de los métodos pedidos está configurado en este servidor (ni token Bearer ni OAuth).",
+    });
+    return;
+  }
+  if (methods.size === 1 && methods.has("token") && token === null) {
+    sendJson(res, 400, { error: `La instancia "${id}" no tiene token Bearer configurado (MCP_AUTH_TOKEN/${instanceAuthVar(id)}).` });
+    return;
+  }
+  if (methods.size === 1 && methods.has("oauth") && oauthUser === null) {
+    sendJson(res, 400, { error: "OAuth no está activo en este servidor (OAUTH_ISSUER/OAUTH_USER/OAUTH_PASSWORD)." });
+    return;
+  }
+
+  const email = buildConnectionEmail({
+    instanceId: id,
+    baseUrl: publicBaseUrl(req, env),
+    token,
+    oauthUser,
+    include: { token: methods.has("token"), oauth: methods.has("oauth") },
+  });
+
+  try {
+    await sendMail(smtp, { from: smtpFromAddress(env), to: [to], subject: email.subject, text: email.text, html: email.html });
+  } catch (err) {
+    const message = err instanceof SmtpError ? err.message : "No se pudo enviar el correo.";
+    sendJson(res, 502, { error: message });
+    return;
+  }
+  sendJson(res, 200, { sent: true, to });
 }
 
 /**
@@ -298,6 +465,15 @@ export function handleAdminRequest(
   const deleteMatch = /^\/admin\/api\/instances\/([^/]+)$/.exec(url.pathname);
   if (deleteMatch?.[1] && req.method === "DELETE") {
     return handleDeleteInstance(req, res, ctx, decodeURIComponent(deleteMatch[1]).toLowerCase()).then(() => true);
+  }
+
+  const sendEmailMatch = /^\/admin\/api\/instances\/([^/]+)\/send-email$/.exec(url.pathname);
+  if (sendEmailMatch?.[1]) {
+    if (req.method !== "POST") {
+      res.writeHead(405, { ...COMMON_HEADERS, Allow: "POST" }).end();
+      return true;
+    }
+    return handleSendEmail(req, res, ctx, decodeURIComponent(sendEmailMatch[1]).toLowerCase()).then(() => true);
   }
 
   sendNotFound(res);

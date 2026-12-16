@@ -475,6 +475,11 @@ ejecutarían allí, y el comportamiento de reinicio automático del servicio.
 | `ADMIN_USER` | No | *(vacío = panel deshabilitado)* | servidor (modo http) | Usuario de Basic Auth del panel `/admin`. Debe definirse junto con `ADMIN_PASSWORD`. Ver [sección 14](#14-panel-de-administración-de-instancias-solo-modo-http). |
 | `ADMIN_PASSWORD` | No | *(vacío = panel deshabilitado)* | servidor (modo http) | Contraseña de Basic Auth del panel `/admin`. |
 | `ADMIN_INSTANCES_PATH` | No | `data/instances.json` | servidor (modo http) | Fichero donde el panel guarda las instancias que da de alta (contiene tokens: misma sensibilidad que `.env`). |
+| `SMTP_RELAY_HOST` | No | *(deshabilitado)* | servidor (modo http) | Host del relay SMTP. Junto con `SMTP_FROM_ADDRESS`, activa en `/admin` el envío por correo de la configuración de conexión. |
+| `SMTP_RELAY_PORT` | No | `25` | servidor | Puerto del relay SMTP. |
+| `SMTP_RELAY_STARTTLS` | No | `true` | servidor | `false` para hablar en claro, sin STARTTLS (relays locales sin TLS). |
+| `SMTP_RELAY_TLS_INSECURE` | No | `true` | servidor | `false` para exigir un certificado TLS válido del relay; por defecto NO se verifica (pensado para un relay interno con CA propia). |
+| `SMTP_FROM_ADDRESS` | No | *(deshabilitado)* | servidor | Dirección "De:" de los correos que envía `/admin`. |
 | `MAX_RESPONSE_CHARS` | No | `100000` | servidor | Tamaño máximo de una respuesta para el LLM; los listados se recortan e indican el offset. |
 | `MCP_READ_ONLY` | No | `false` | servidor | `true`: solo se exponen las tools de lectura (y `count_by`). |
 | `MCP_TOOL_TAGS` | No | *(todas)* | servidor | Recursos (tags) a exponer, separados por comas: `Pcs,Devices,Incidents`. |
@@ -801,6 +806,48 @@ rechaza con 415 antes de tocar nada.
   de host/basePath/scheme): un token inválido se detecta en la primera llamada real a esa
   instancia, no al darla de alta.
 - Solo modo HTTP, igual que el dashboard: no tiene sentido en stdio.
+
+### Enviar la configuración de conexión por correo
+
+Además de gestionar instancias, el panel puede enviar por correo cómo conectarse a una de ellas,
+para no tener que dictar por chat una URL y un token. Botón "Correo" junto a cada instancia (solo
+aparece si hay algo que enviarle, ver más abajo), que abre un diálogo: correo destino y qué
+método(s) incluir.
+
+**Activación** (apagada por defecto, independiente del resto del panel): requiere `SMTP_RELAY_HOST`
+y `SMTP_FROM_ADDRESS`. Variables, con sus defaults, en la tabla de la
+[sección 7](#7-variables-de-entorno--referencia-completa). Pensado para un
+relay interno sin usuario/contraseña (acceso solo por IP de origen) con STARTTLS; si el relay no
+ofrece STARTTLS, defina `SMTP_RELAY_STARTTLS=false`. El cliente SMTP es propio
+(`src/mail/smtp.ts`, sin dependencias nuevas): EHLO, STARTTLS si aplica, MAIL FROM, RCPT TO, DATA,
+con desdoblado de puntos (RFC 5321) y codificación RFC 2047 del asunto si lleva tildes/ñ.
+
+**Dos métodos, cada uno opcional** (el diálogo solo ofrece los que de verdad están disponibles):
+
+- **Enlace de inicio de sesión** (recomendado): necesita `OAUTH_ISSUER`/`OAUTH_USER`/
+  `OAUTH_PASSWORD` activos ([sección 17](#17-oauth-integrado-conector-personalizado-en-el-chat-de-claude)).
+  El correo lleva la URL del conector y el usuario; **la contraseña nunca va en el correo**. Igual
+  en Windows, Mac, Linux o móvil: es un login web.
+- **Token Bearer**: necesita que esa ruta tenga `MCP_AUTH_TOKEN` o
+  `PROACTIVANET_<ID>_MCP_AUTH_TOKEN` configurado
+  ([sección 16](#16-login-bearer-de-mcp-y-publicación-con-nginx-proxy-manager-recomendado)). El correo incluye:
+  - el comando `claude mcp add --transport http ... --header "Authorization: Bearer <token>"`
+    (igual en Windows -PowerShell- y Mac -Terminal-, para Claude Code);
+  - el JSON para Claude Desktop vía el puente `mcp-remote` (Desktop no admite aún servidores
+    remotos con cabecera propia), con la ruta del fichero de configuración para cada sistema
+    (`%APPDATA%\Claude\claude_desktop_config.json` en Windows,
+    `~/Library/Application Support/Claude/claude_desktop_config.json` en Mac).
+  Este método manda el token en claro por correo: adviértalo al destinatario y rote el token si
+  se filtra.
+
+Si se piden los dos métodos pero solo uno está disponible, se manda igualmente con el que sí lo
+está (nunca falla por eso); si ninguno de los pedidos está disponible, o el relay rechaza el
+envío, el panel muestra el error exacto — a diferencia del script de auto-actualización del
+servidor (fuera de este repositorio), que ante un fallo de envío solo lo registra y sigue, sin
+bloquear el despliegue por eso.
+
+El correo sale en texto plano y HTML (`multipart/alternative`, con el texto plano primero);
+contenido en `src/mail/connection-email.ts`.
 
 ### Qué es
 
