@@ -128,7 +128,7 @@ export interface IpActivity {
 
 const DEFAULT_LOG_PATH = "data/metrics.jsonl";
 const DEFAULT_LOG_MAX_BYTES = 20 * 1024 * 1024; // 20 MiB
-const MIN_LOG_MAX_BYTES = 1024 * 1024; // 1 MiB: evita rotar en casi cada escritura por un valor absurdo
+const MIN_LOG_MAX_BYTES = 64 * 1024; // 64 KiB: evita rotar en casi cada escritura por un valor absurdo
 const DEFAULT_LOG_MAX_FILES = 5;
 const MIN_LOG_MAX_FILES = 1;
 const MAX_LOG_MAX_FILES = 50;
@@ -287,6 +287,11 @@ function persist(event: MetricEvent, path: string): void {
     .catch((err: unknown) => {
       console.error(`No se pudo escribir en el fichero de métricas: ${messageOf(err)}`);
     });
+}
+
+/** Solo para tests: espera a que la cola de escritura/rotación a disco esté vacía. */
+export async function flushPendingWrites(): Promise<void> {
+  await writeQueue;
 }
 
 /**
