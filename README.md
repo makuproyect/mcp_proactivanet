@@ -183,6 +183,8 @@ multi-tenant también se pueden gestionar desde el panel `/admin`, ver más abaj
 | `MCP_TOOL_TAGS` | No | *(todas)* | Lista de recursos a exponer, p. ej. `Pcs,Devices,Incidents` |
 | `BRAND_LOGO_PATH` | No | *(sin logo)* | Logo `.svg`/`.png` local (máx. 200 KB) para login, dashboard y admin |
 | `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | Fichero JSONL donde se añaden las métricas. Contiene IPs: protegerlo |
+| `METRICS_LOG_MAX_BYTES` | No | `20971520` (20 MiB) | Al superarlo, el fichero rota (`metrics.jsonl` → `metrics.jsonl.1` → `.2`...) |
+| `METRICS_LOG_MAX_FILES` | No | `5` | Ficheros rotados a conservar; el más antiguo se borra al superarlo |
 | `METRICS_MEMORY_CAPACITY` | No | (automático) | Llamadas que guarda en memoria el dashboard. Sin definir, se calcula al arrancar con la memoria del contenedor o de la máquina (ver abajo), entre 2.000 y 50.000 |
 | `METRICS_MEMORY_RESERVE_MB` | No | mayor de 512 MB y 25 % | Memoria que se deja libre para el sistema operativo y el resto del proceso antes de calcular |
 | `METRICS_MEMORY_PERCENT` | No | `5` | Porcentaje de la memoria disponible que pueden ocupar las métricas |

@@ -463,7 +463,9 @@ ejecutarían allí, y el comportamiento de reinicio automático del servicio.
 | `PROACTIVANET_<ID>_MCP_AUTH_TOKEN` | No | hereda `MCP_AUTH_TOKEN` | servidor (modo http) | Token(s) propios de `/mcp/<id>`; sustituyen a `MCP_AUTH_TOKEN` en esa ruta. |
 | `DASHBOARD_USER` | No | *(vacío = dashboard deshabilitado)* | servidor (modo http) | Usuario de Basic Auth del dashboard. Debe definirse junto con `DASHBOARD_PASSWORD`. Ver [sección 12](#12-dashboard-de-observabilidad-solo-modo-http). |
 | `DASHBOARD_PASSWORD` | No | *(vacío = dashboard deshabilitado)* | servidor (modo http) | Contraseña de Basic Auth del dashboard. Ambas variables deben estar definidas, si no el dashboard queda apagado. |
-| `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | servidor (ambos modos) | Fichero JSONL donde se añade una línea por llamada a tool. Contiene IPs de clientes: protegerlo y definir retención. |
+| `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | servidor (ambos modos) | Fichero JSONL donde se añade una línea por llamada a tool. Contiene IPs de clientes: protegerlo. Rota solo según `METRICS_LOG_MAX_BYTES`/`_FILES`; para retención por antigüedad, limpiar aparte (p. ej. cron con `find -mtime`). |
+| `METRICS_LOG_MAX_BYTES` | No | `20971520` (20 MiB) | servidor | Tamaño máximo del fichero activo antes de rotar a `metrics.jsonl.1`. |
+| `METRICS_LOG_MAX_FILES` | No | `5` | servidor | Ficheros rotados a conservar (`.1` a `.N`); al superarlo se borra el más antiguo. |
 | `METRICS_MEMORY_CAPACITY` | No | (automático) | servidor | Llamadas que se guardan en memoria para el dashboard. Si se define, se salta el cálculo automático. |
 | `METRICS_MEMORY_RESERVE_MB` | No | mayor de 512 MB y 25 % | servidor | Memoria reservada para el sistema operativo y el proceso antes de calcular la capacidad. |
 | `METRICS_MEMORY_PERCENT` | No | `5` | servidor | Porcentaje de la memoria disponible que pueden ocupar las métricas. |
@@ -672,8 +674,11 @@ del error se sanea otra vez (quita patrones tipo `Bearer ...` o `token=...`) ant
 - El fichero está en `METRICS_LOG_PATH` (default `data/metrics.jsonl`, relativo al directorio
   desde donde arranca el proceso). Cada evento se **añade** al final; nunca se reescribe. Al
   arrancar se cargan las últimas líneas que quepan en memoria para que el dashboard tenga histórico.
-- **No hay rotación ni retención**: el fichero crece sin límite. Si hace falta, gestiónelo con
-  `logrotate` o un proceso de limpieza.
+- **Rotación por tamaño**: antes de cada escritura se comprueba el tamaño; al superar
+  `METRICS_LOG_MAX_BYTES` (default 20 MiB) se renombra en cadena a `metrics.jsonl.1`, `.2`...
+  hasta `METRICS_LOG_MAX_FILES` (default 5), borrando el más antiguo. No hay retención por
+  antigüedad (un `.1` puede ser de hace un minuto o de hace un año): para eso, gestiónelo con
+  `logrotate` o un cron de limpieza aparte.
 - **El fichero contiene IPs de clientes**, que son datos personales. Protéjalo en disco y defina
   una política de retención.
 - Docker: `data/` está en `.dockerignore`, así que no entra en la imagen. Para conservar el

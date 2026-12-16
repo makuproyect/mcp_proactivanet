@@ -14,13 +14,22 @@
  *   (getSummary, getTimeSeries, ...) se calculan sobre este buffer.
  * - Fichero JSONL (METRICS_LOG_PATH, default data/metrics.jsonl): cada evento se AÑADE con
  *   appendFile, nunca se reescribe. Al arrancar, initMetrics() carga las últimas
- *   líneas que quepan en el buffer. No hay rotación ni retención: el fichero crece sin límite.
+ *   líneas que quepan en el buffer.
+ * - Rotación: antes de cada escritura se comprueba el tamaño del fichero (ver rotateIfNeeded());
+ *   al superar METRICS_LOG_MAX_BYTES (default 20 MiB) se renombra en cadena metrics.jsonl.1,
+ *   .2, ... hasta METRICS_LOG_MAX_FILES (default 5) y se empieza un fichero nuevo. El más
+ *   antiguo de la cadena se borra. La comprobación va en la misma cola (writeQueue) que las
+ *   escrituras, así que nunca compite con un append en marcha. Solo rota el fichero activo: los
+ *   ya rotados (.1, .2, ...) no se vuelven a tocar ni se cargan al arrancar (initMetrics() solo
+ *   lee metrics.jsonl).
  *
  * AVISO: el fichero contiene IPs de clientes (en modo HTTP), que son datos personales. Protéjalo
- * en disco y defina una política de retención.
+ * en disco. La rotación limita el espacio en disco (METRICS_LOG_MAX_BYTES x METRICS_LOG_MAX_FILES
+ * como cota superior) pero no borra los ficheros rotados por antigüedad: si se necesita una
+ * retención por tiempo, hay que limpiarlos aparte (p. ej. un cron con find -mtime).
  */
 
-import { appendFile, chmod, mkdir, readFile } from "node:fs/promises";
+import { appendFile, chmod, mkdir, readFile, rename, stat, unlink } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
 import { MIN_CAPACITY, computeMetricsCapacity, type CapacityDecision } from "./capacity.js";
@@ -118,6 +127,11 @@ export interface IpActivity {
 }
 
 const DEFAULT_LOG_PATH = "data/metrics.jsonl";
+const DEFAULT_LOG_MAX_BYTES = 20 * 1024 * 1024; // 20 MiB
+const MIN_LOG_MAX_BYTES = 1024 * 1024; // 1 MiB: evita rotar en casi cada escritura por un valor absurdo
+const DEFAULT_LOG_MAX_FILES = 5;
+const MIN_LOG_MAX_FILES = 1;
+const MAX_LOG_MAX_FILES = 50;
 const MAX_ERROR_MESSAGE_LENGTH = 300;
 const MAX_TOOL_LENGTH = 128;
 const MAX_PATH_LENGTH = 256;
@@ -170,6 +184,8 @@ class RingBuffer<T> {
 
 let buffer = new RingBuffer<MetricEvent>(MIN_CAPACITY);
 let logPath: string | null = null;
+let logMaxBytes = DEFAULT_LOG_MAX_BYTES;
+let logMaxFiles = DEFAULT_LOG_MAX_FILES;
 let writeQueue: Promise<void> = Promise.resolve();
 
 function messageOf(err: unknown): string {
@@ -232,13 +248,41 @@ function isMetricLike(value: unknown): value is MetricEvent {
 }
 
 /**
- * Añade una línea al fichero, en serie para mantener el orden. Nunca lanza.
+ * Si `path` ya alcanza `maxBytes`, lo rota: borra `path.<maxFiles>` (el más antiguo), desplaza
+ * `path.<i>` a `path.<i+1>` en cadena y renombra `path` a `path.1`, dejando sitio para que
+ * appendFile cree un fichero nuevo. Nunca lanza (solo registra el error): si la rotación falla,
+ * se sigue escribiendo en el fichero actual, que simplemente queda más grande de lo deseado.
+ */
+async function rotateIfNeeded(path: string, maxBytes: number, maxFiles: number): Promise<void> {
+  let size: number;
+  try {
+    size = (await stat(path)).size;
+  } catch {
+    return; // Aún no existe: nada que rotar.
+  }
+  if (size < maxBytes) return;
+
+  try {
+    await unlink(`${path}.${maxFiles}`).catch(() => undefined);
+    for (let i = maxFiles - 1; i >= 1; i--) {
+      await rename(`${path}.${i}`, `${path}.${i + 1}`).catch(() => undefined);
+    }
+    await rename(path, `${path}.1`);
+  } catch (err) {
+    console.error(`No se pudo rotar el fichero de métricas (${path}): ${messageOf(err)}`);
+  }
+}
+
+/**
+ * Añade una línea al fichero, en serie para mantener el orden (misma cola que la rotación, así
+ * nunca compiten). Nunca lanza.
  * mode 0o600 en la creación (el fichero contiene IPs, dato personal): solo el usuario del
  * proceso debe poder leerlo. appendFile solo aplica `mode` si el fichero no existía.
  */
 function persist(event: MetricEvent, path: string): void {
   const line = `${JSON.stringify(event)}\n`;
   writeQueue = writeQueue
+    .then(() => rotateIfNeeded(path, logMaxBytes, logMaxFiles))
     .then(() => appendFile(path, line, { encoding: "utf8", mode: 0o600 }))
     .catch((err: unknown) => {
       console.error(`No se pudo escribir en el fichero de métricas: ${messageOf(err)}`);
@@ -262,6 +306,18 @@ export async function initMetrics(
 
   const configured = env.METRICS_LOG_PATH?.trim();
   const path = resolve(configured && configured !== "" ? configured : DEFAULT_LOG_PATH);
+  logMaxBytes = clampInt(
+    envNumber(env.METRICS_LOG_MAX_BYTES),
+    MIN_LOG_MAX_BYTES,
+    Number.MAX_SAFE_INTEGER,
+    DEFAULT_LOG_MAX_BYTES,
+  );
+  logMaxFiles = clampInt(
+    envNumber(env.METRICS_LOG_MAX_FILES),
+    MIN_LOG_MAX_FILES,
+    MAX_LOG_MAX_FILES,
+    DEFAULT_LOG_MAX_FILES,
+  );
 
   try {
     // mode 0o700: el fichero contiene IPs (dato personal); solo el usuario del proceso
@@ -315,6 +371,12 @@ export function recordCall(input: MetricEvent): void {
 function clampInt(value: number, min: number, max: number, fallback: number): number {
   if (!Number.isFinite(value)) return fallback;
   return Math.min(max, Math.max(min, Math.trunc(value)));
+}
+
+/** NaN si la variable no está definida o está en blanco, para que clampInt aplique el fallback. */
+function envNumber(raw: string | undefined): number {
+  const trimmed = raw?.trim();
+  return trimmed && trimmed !== "" ? Number(trimmed) : NaN;
 }
 
 function percentile(sorted: readonly number[], p: number): number | null {
