@@ -48,6 +48,18 @@ export function sha256Hex(value: string): string {
 }
 
 /** Token aleatorio seguro para el acceso Bearer de una instancia del panel (256 bits, base64url). */
+/**
+ * Digest (hex) del token MCP que el panel guardó para una instancia, o undefined si no tiene.
+ * Un hash antiguo mal formado se ignora: si no, timingSafeEqual lanzaría y la petición daría 500.
+ */
+export function panelMcpAuthDigest(
+  entry: { readonly mcpAuthToken?: string; readonly mcpAuthTokenHash?: string } | undefined,
+): string | undefined {
+  if (entry?.mcpAuthToken) return sha256Hex(entry.mcpAuthToken);
+  const hash = entry?.mcpAuthTokenHash?.toLowerCase();
+  return hash !== undefined && /^[0-9a-f]{64}$/.test(hash) ? hash : undefined;
+}
+
 export function generateInstanceMcpAuthToken(): string {
   return randomBytes(32).toString("base64url");
 }
@@ -155,6 +167,6 @@ export function bearerToken(header: string | undefined): string | null {
 
 export const UNAUTHORIZED_BODY = JSON.stringify({
   jsonrpc: "2.0",
-  error: { code: -32001, message: "No autorizado: falta o no es válido el token Bearer (MCP_AUTH_TOKEN)." },
+  error: { code: -32001, message: "No autorizado: falta o no es válido el token Bearer de acceso MCP." },
   id: null,
 });

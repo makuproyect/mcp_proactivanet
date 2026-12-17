@@ -37,3 +37,12 @@ test("ADMIN_HTML incluye el formulario de configuración SMTP y sus referencias 
     assert.match(ADMIN_HTML, new RegExp(`id="${id}"`), `falta el elemento #${id} referenciado por el script`);
   }
 });
+
+test("todo byId(...) del script apunta a un elemento que existe en ADMIN_HTML", () => {
+  const script = extractScript(ADMIN_HTML);
+  const ids = new Set([...script.matchAll(/byId\("([\w-]+)"\)/g)].map((m) => m[1] as string));
+  assert.ok(ids.has("token-copy"), "el diálogo del token MCP debería estar referenciado");
+  for (const id of ids) {
+    assert.match(ADMIN_HTML, new RegExp(`id="${id}"`), `falta el elemento #${id} referenciado por el script`);
+  }
+});

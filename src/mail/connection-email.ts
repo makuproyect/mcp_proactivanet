@@ -46,8 +46,10 @@ export function buildConnectionEmail(input: ConnectionEmailInput): ComposedEmail
   const showOauth = input.include.oauth && input.oauthUser !== null;
   const showToken = input.include.token && input.token !== null;
 
-  const text = buildText({ ...input, mcpUrl, showOauth, showToken });
-  const html = buildHtml({ ...input, mcpUrl, showOauth, showToken });
+  // mcp-remote rechaza URLs http:// que no sean localhost salvo con --allow-http.
+  const allowHttp = /^http:\/\//i.test(mcpUrl) && !/^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|\/)/i.test(mcpUrl);
+  const text = buildText({ ...input, mcpUrl, showOauth, showToken, allowHttp });
+  const html = buildHtml({ ...input, mcpUrl, showOauth, showToken, allowHttp });
   return { subject, text, html };
 }
 
@@ -55,6 +57,7 @@ interface Resolved extends ConnectionEmailInput {
   mcpUrl: string;
   showOauth: boolean;
   showToken: boolean;
+  allowHttp: boolean;
 }
 
 function buildText(r: Resolved): string {
@@ -101,6 +104,7 @@ function buildText(r: Resolved): string {
       '          "-y",',
       '          "mcp-remote",',
       `          "${r.mcpUrl}",`,
+      ...(r.allowHttp ? ['          "--allow-http",'] : []),
       '          "--header",',
       `          "Authorization: Bearer ${r.token}"`,
       "        ]",
@@ -172,6 +176,7 @@ function buildHtml(r: Resolved): string {
       '        "-y",',
       '        "mcp-remote",',
       `        "${r.mcpUrl}",`,
+      ...(r.allowHttp ? ['        "--allow-http",'] : []),
       '        "--header",',
       `        "${tokenHeader}"`,
       "      ]",

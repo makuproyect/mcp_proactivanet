@@ -69,3 +69,12 @@ test("ambas secciones disponibles: el texto plano recomienda primero la opción 
   const tokenIdx = email.text.indexOf("OPCIÓN AVANZADA");
   assert.ok(oauthIdx > -1 && tokenIdx > -1 && oauthIdx < tokenIdx);
 });
+
+test("añade --allow-http a mcp-remote solo si la URL es http y no es localhost", () => {
+  const base = { instanceId: "demo", token: "t".repeat(43), oauthUser: null, include: { token: true, oauth: false } };
+  const lan = buildConnectionEmail({ ...base, baseUrl: "http://192.168.3.45:3000" });
+  assert.match(lan.text, /"--allow-http"/);
+  assert.match(lan.html, /--allow-http/);
+  assert.doesNotMatch(buildConnectionEmail({ ...base, baseUrl: "https://mcp.example.com" }).text, /--allow-http/);
+  assert.doesNotMatch(buildConnectionEmail({ ...base, baseUrl: "http://localhost:3000" }).text, /--allow-http/);
+});

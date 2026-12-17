@@ -32,7 +32,7 @@ import { withBrand } from "../ui/brand.js";
 import { buildClientForInstance, validateInstanceId, type InstanceConfig } from "../client/instances.js";
 import { ProactivanetClientError } from "../client/errors.js";
 import type { ProactivanetClient } from "../client/proactivanet-client.js";
-import { generateInstanceMcpAuthToken, instanceAuthVar, sha256Hex } from "../auth/mcp-auth.js";
+import { generateInstanceMcpAuthToken, instanceAuthVar, panelMcpAuthDigest } from "../auth/mcp-auth.js";
 import { buildConnectionEmail } from "../mail/connection-email.js";
 import { sendMail, SmtpError, type SmtpRelayConfig } from "../mail/smtp.js";
 import { isPrivateNetworkAddress } from "./private-network.js";
@@ -130,13 +130,15 @@ function toPublicView(
     hasToken: Boolean(config.token),
     editable: source === "panel",
     updatedAt: updatedAt ?? null,
-    /** Si hay token Bearer de MCP (no el de Proactivanet) configurado para /mcp/<id>. */
+    /** Si hay un token Bearer de MCP (no el de Proactivanet) que se pueda enviar por correo y que /mcp/<id> acepte. */
     canSendToken,
     /**
      * Si la instancia tiene su propio token de acceso MCP generado por el panel. null = no
      * aplica (instancias de entorno: ese token se gestiona por PROACTIVANET_<ID>_MCP_AUTH_TOKEN).
      */
-    hasMcpAuthToken: source === "panel" ? Boolean(config.mcpAuthTokenHash) : null,
+    hasMcpAuthToken: source === "panel" ? panelMcpAuthDigest(config) !== undefined : null,
+    /** Si el panel puede volver a mostrar ese token (los antiguos solo guardaban su hash). */
+    mcpAuthTokenViewable: source === "panel" ? Boolean(config.mcpAuthToken) : false,
   };
 }
 
@@ -149,9 +151,21 @@ function firstToken(raw: string | undefined): string | null {
   return first ?? null;
 }
 
-/** Token Bearer que un cliente MCP debe usar para /mcp/<id>: el propio si existe, si no el genérico. */
-function mcpBearerTokenFor(id: string, env: Readonly<Record<string, string | undefined>>): string | null {
+/** Token Bearer de entorno para /mcp/<id>: el propio si existe, si no el genérico. */
+function envBearerTokenFor(id: string, env: Readonly<Record<string, string | undefined>>): string | null {
   return firstToken(env[instanceAuthVar(id)]) ?? firstToken(env.MCP_AUTH_TOKEN);
+}
+
+/**
+ * Token Bearer que /mcp/<id> acepta de verdad, o null si no se conoce en claro. Debe seguir la
+ * misma precedencia que McpAuth: si el panel generó un token para la instancia, ese manda y los
+ * de entorno dejan de valer; si solo queda su hash (formato antiguo), no hay nada que enviar.
+ */
+function mcpBearerTokenFor(id: string, ctx: AdminContext): string | null {
+  const entry = ctx.envInstanceIds.has(id) ? undefined : ctx.store.get(id);
+  if (entry?.mcpAuthToken) return entry.mcpAuthToken;
+  if (panelMcpAuthDigest(entry) !== undefined) return null;
+  return envBearerTokenFor(id, ctx.fallbackEnv);
 }
 
 function oauthUserFrom(env: Readonly<Record<string, string | undefined>>): string | null {
@@ -353,9 +367,9 @@ async function handleListInstances(res: ServerResponse, ctx: AdminContext): Prom
   const env = ctx.fallbackEnv;
   const panelInstances = ctx.store
     .list()
-    .map((entry) => toPublicView(entry.id, entry, "panel", mcpBearerTokenFor(entry.id, env) !== null, entry.updatedAt));
+    .map((entry) => toPublicView(entry.id, entry, "panel", mcpBearerTokenFor(entry.id, ctx) !== null, entry.updatedAt));
   const envInstances = [...ctx.envInstanceIds].map((id) =>
-    toPublicView(id, { token: "x" }, "env", mcpBearerTokenFor(id, env) !== null),
+    toPublicView(id, { token: "x" }, "env", mcpBearerTokenFor(id, ctx) !== null),
   );
   sendJson(res, 200, {
     instances: [...envInstances, ...panelInstances],
@@ -404,12 +418,7 @@ async function handleUpsertInstance(req: IncomingMessage, res: ServerResponse, c
 
     // Instancia nueva: el panel genera por su cuenta el token de acceso MCP (Bearer) de /mcp/<id>,
     // nunca a mano. Una edición conserva el que ya hubiera (se rota aparte, con /mcp-token).
-    let generatedMcpAuthToken: string | undefined;
-    let mcpAuthTokenHash = existing?.mcpAuthTokenHash;
-    if (!existing) {
-      generatedMcpAuthToken = generateInstanceMcpAuthToken();
-      mcpAuthTokenHash = sha256Hex(generatedMcpAuthToken);
-    }
+    const generatedMcpAuthToken = existing ? undefined : generateInstanceMcpAuthToken();
 
     const config: InstanceConfig = {
       token,
@@ -418,7 +427,8 @@ async function handleUpsertInstance(req: IncomingMessage, res: ServerResponse, c
       scheme: stringField(body, "scheme"),
       tokenPrefix: stringField(body, "tokenPrefix"),
       acceptLanguage: stringField(body, "acceptLanguage"),
-      mcpAuthTokenHash,
+      mcpAuthToken: generatedMcpAuthToken ?? existing?.mcpAuthToken,
+      mcpAuthTokenHash: generatedMcpAuthToken ? undefined : existing?.mcpAuthTokenHash,
     };
 
     // Lanza ProactivanetClientError si la configuración (host/scheme/basePath/...) no es válida.
@@ -431,8 +441,8 @@ async function handleUpsertInstance(req: IncomingMessage, res: ServerResponse, c
     if (generatedMcpAuthToken) ctx.addSecret(generatedMcpAuthToken);
 
     sendJson(res, existing ? 200 : 201, {
-      instance: toPublicView(id, config, "panel", mcpBearerTokenFor(id, ctx.fallbackEnv) !== null, entry.updatedAt),
-      // Solo presente al dar de alta: es la única vez que el servidor conoce el valor en claro.
+      instance: toPublicView(id, config, "panel", mcpBearerTokenFor(id, ctx) !== null, entry.updatedAt),
+      // Solo al dar de alta, para mostrarlo en ese momento; después se puede pedir con GET /mcp-token.
       mcpAuthToken: generatedMcpAuthToken,
     });
   } catch (err) {
@@ -446,8 +456,7 @@ async function handleUpsertInstance(req: IncomingMessage, res: ServerResponse, c
 
 /**
  * Genera un nuevo token de acceso MCP (Bearer) para /mcp/<id> y lo sustituye de inmediato (sin
- * reiniciar): solo se guarda su digest SHA-256 (ver src/client/instances.ts), así que el valor en
- * claro solo viaja en esta respuesta, una vez. No toca el token de Proactivanet de la instancia.
+ * reiniciar): el anterior deja de valer en la siguiente petición. No toca el token de Proactivanet.
  */
 async function handleRotateMcpAuthToken(req: IncomingMessage, res: ServerResponse, ctx: AdminContext, id: string): Promise<void> {
   const csrf = rejectsCrossOrigin(req);
@@ -468,15 +477,30 @@ async function handleRotateMcpAuthToken(req: IncomingMessage, res: ServerRespons
   }
 
   const mcpAuthToken = generateInstanceMcpAuthToken();
-  const mcpAuthTokenHash = sha256Hex(mcpAuthToken);
-  const entry: StoredInstance = { ...existing, mcpAuthTokenHash, updatedAt: Date.now() };
+  const entry: StoredInstance = { ...existing, mcpAuthToken, mcpAuthTokenHash: undefined, updatedAt: Date.now() };
   await ctx.store.upsert(entry);
   ctx.addSecret(mcpAuthToken);
 
   sendJson(res, 200, {
     mcpAuthToken,
-    instance: toPublicView(id, entry, "panel", mcpBearerTokenFor(id, ctx.fallbackEnv) !== null, entry.updatedAt),
+    instance: toPublicView(id, entry, "panel", mcpBearerTokenFor(id, ctx) !== null, entry.updatedAt),
   });
+}
+
+/** Devuelve el token de acceso MCP guardado de una instancia del panel, para volver a copiarlo. */
+async function handleGetMcpAuthToken(res: ServerResponse, ctx: AdminContext, id: string): Promise<void> {
+  const entry = ctx.envInstanceIds.has(id) ? undefined : ctx.store.get(id);
+  if (!entry) {
+    sendNotFound(res);
+    return;
+  }
+  if (!entry.mcpAuthToken) {
+    sendJson(res, 409, {
+      error: `La instancia "${id}" no tiene un token MCP que se pueda mostrar (los antiguos solo guardaban su huella). Rótalo para generar uno nuevo.`,
+    });
+    return;
+  }
+  sendJson(res, 200, { mcpAuthToken: entry.mcpAuthToken });
 }
 
 async function handleDeleteInstance(req: IncomingMessage, res: ServerResponse, ctx: AdminContext, id: string): Promise<void> {
@@ -554,7 +578,7 @@ async function handleSendEmail(req: IncomingMessage, res: ServerResponse, ctx: A
   }
   const methods = new Set(methodsRaw as ("token" | "oauth")[]);
 
-  const token = methods.has("token") ? mcpBearerTokenFor(id, env) : null;
+  const token = methods.has("token") ? mcpBearerTokenFor(id, ctx) : null;
   const oauthUser = methods.has("oauth") ? oauthUserFrom(env) : null;
   if ((methods.has("token") && token === null) && (methods.has("oauth") && oauthUser === null)) {
     sendJson(res, 400, {
@@ -563,7 +587,11 @@ async function handleSendEmail(req: IncomingMessage, res: ServerResponse, ctx: A
     return;
   }
   if (methods.size === 1 && methods.has("token") && token === null) {
-    sendJson(res, 400, { error: `La instancia "${id}" no tiene token Bearer configurado (MCP_AUTH_TOKEN/${instanceAuthVar(id)}).` });
+    sendJson(res, 400, {
+      error: ctx.envInstanceIds.has(id)
+        ? `La instancia "${id}" no tiene token Bearer configurado (MCP_AUTH_TOKEN/${instanceAuthVar(id)}).`
+        : `La instancia "${id}" no tiene un token MCP que se pueda enviar: pulsa "Rotar token MCP" y vuelve a intentarlo.`,
+    });
     return;
   }
   if (methods.size === 1 && methods.has("oauth") && oauthUser === null) {
@@ -647,11 +675,11 @@ export function handleAdminRequest(
 
   const mcpTokenMatch = /^\/admin\/api\/instances\/([^/]+)\/mcp-token$/.exec(url.pathname);
   if (mcpTokenMatch?.[1]) {
-    if (req.method !== "POST") {
-      res.writeHead(405, { ...COMMON_HEADERS, Allow: "POST" }).end();
-      return true;
-    }
-    return handleRotateMcpAuthToken(req, res, ctx, decodeURIComponent(mcpTokenMatch[1]).toLowerCase()).then(() => true);
+    const id = decodeURIComponent(mcpTokenMatch[1]).toLowerCase();
+    if (req.method === "GET") return handleGetMcpAuthToken(res, ctx, id).then(() => true);
+    if (req.method === "POST") return handleRotateMcpAuthToken(req, res, ctx, id).then(() => true);
+    res.writeHead(405, { ...COMMON_HEADERS, Allow: "GET, POST" }).end();
+    return true;
   }
 
   if (url.pathname === `${ADMIN_PREFIX}/api/settings/smtp`) {

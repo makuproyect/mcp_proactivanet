@@ -51,10 +51,12 @@ export interface InstanceConfig {
   acceptLanguage?: string;
   token: string;
   /**
-   * Digest SHA-256 (hex) del token Bearer que un cliente MCP debe enviar para /mcp/<id>, generado
-   * automáticamente por el panel (ver src/admin/admin.ts). Nunca se guarda en claro: solo este
-   * digest, para poder verificarlo sin poder recuperarlo. Lo consulta src/auth/mcp-auth.ts.
+   * Token Bearer que un cliente MCP debe enviar para /mcp/<id>, generado por el panel (ver
+   * src/admin/admin.ts). Se guarda en claro, junto al token de Proactivanet y con la misma
+   * protección (fichero 0600), para poder reenviarlo por correo o volver a mostrarlo.
    */
+  mcpAuthToken?: string;
+  /** Formato antiguo: solo el SHA-256 (hex) del token anterior. Sigue valiendo hasta que se rote. */
   mcpAuthTokenHash?: string;
 }
 

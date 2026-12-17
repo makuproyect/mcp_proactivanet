@@ -89,7 +89,7 @@ import { initMetrics, recordCall } from "./metrics/store.js";
 import { handleAdminRequest, loadAdminAuth, type AdminAuth, type AdminContext } from "./admin/admin.js";
 import { InstanceStore } from "./admin/store.js";
 import { SettingsStore } from "./admin/settings-store.js";
-import { McpAuth, UNAUTHORIZED_BODY, UNAUTHORIZED_HEADERS, bearerToken } from "./auth/mcp-auth.js";
+import { McpAuth, UNAUTHORIZED_BODY, UNAUTHORIZED_HEADERS, bearerToken, panelMcpAuthDigest } from "./auth/mcp-auth.js";
 import { OAuthServer, loadOAuthConfig } from "./oauth/oauth.js";
 
 const SERVER_NAME = "proactivanet";
@@ -824,6 +824,7 @@ async function main(): Promise<void> {
     try {
       instances.set(entry.id, buildClientForInstance(entry.id, entry, process.env));
       secrets.push(entry.token);
+      if (entry.mcpAuthToken) secrets.push(entry.mcpAuthToken);
     } catch (err) {
       const message = err instanceof Error ? err.message : "error desconocido";
       console.error(`No se pudo cargar la instancia guardada por el panel "${entry.id}": ${message}`);
@@ -837,7 +838,9 @@ async function main(): Promise<void> {
   // El tercer argumento consulta en vivo el token que el panel haya generado para una instancia
   // (ver src/admin/admin.ts): si existe, manda sobre las variables de entorno para esa ruta, y una
   // rotación desde /admin se nota en la siguiente petición, sin reiniciar.
-  const mcpAuth = McpAuth.load(process.env, instances.keys(), (id) => adminStore.get(id)?.mcpAuthTokenHash);
+  const mcpAuth = McpAuth.load(process.env, instances.keys(), (id) =>
+    envInstanceIds.has(id) ? undefined : panelMcpAuthDigest(adminStore.get(id)),
+  );
   if (mcpAuth.isRequired()) console.error("Login de /mcp habilitado (Bearer, MCP_AUTH_TOKEN).");
 
   // Lanza si OAUTH_* está a medias o es inseguro (p. ej. issuer sin https).

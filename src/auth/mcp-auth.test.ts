@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 import { createHash } from "node:crypto";
 
-import { McpAuth, generateInstanceMcpAuthToken, instanceAuthVar, sha256Hex } from "./mcp-auth.js";
+import { McpAuth, generateInstanceMcpAuthToken, instanceAuthVar, panelMcpAuthDigest, sha256Hex } from "./mcp-auth.js";
 
 const A = "a".repeat(40);
 const B = "b".repeat(40);
@@ -87,4 +87,16 @@ test("el digest del panel sustituye a las variables de entorno para esa instanci
   currentHash = sha256Hex(rotatedToken);
   assert.equal(auth.isAuthorized(`Bearer ${panelToken}`, "demo"), false);
   assert.equal(auth.isAuthorized(`Bearer ${rotatedToken}`, "demo"), true);
+});
+
+test("panelMcpAuthDigest: el token guardado manda, el hash antiguo vale solo si está bien formado", () => {
+  const token = generateInstanceMcpAuthToken();
+  assert.equal(panelMcpAuthDigest({ mcpAuthToken: token, mcpAuthTokenHash: sha256Hex("otro") }), sha256Hex(token));
+  assert.equal(panelMcpAuthDigest({ mcpAuthTokenHash: sha256Hex(token).toUpperCase() }), sha256Hex(token));
+  assert.equal(panelMcpAuthDigest({ mcpAuthTokenHash: "" }), undefined);
+  assert.equal(panelMcpAuthDigest({ mcpAuthTokenHash: "abc" }), undefined);
+  assert.equal(panelMcpAuthDigest(undefined), undefined);
+
+  const auth = McpAuth.load({}, ["demo"], (id) => panelMcpAuthDigest(id === "demo" ? { mcpAuthTokenHash: "zz" } : undefined));
+  assert.equal(auth.isAuthorized(`Bearer ${token}`, "demo"), true, "un hash corrupto no debe lanzar ni bloquear");
 });
