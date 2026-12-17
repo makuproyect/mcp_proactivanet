@@ -112,6 +112,39 @@ export class McpAuth {
     return auth;
   }
 
+  /**
+   * Digests del token PROPIO de una instancia (panel o PROACTIVANET_<ID>_MCP_AUTH_TOKEN), nunca los
+   * globales. No cachea ids desconocidos: lo llaman logins con un usuario que escribe cualquiera.
+   */
+  private ownDigestsFor(instanceId: string): Buffer[] {
+    const panelHex = this.panelDigestFor(instanceId);
+    if (panelHex !== undefined) return [Buffer.from(panelHex, "hex")];
+    return this.perInstance.get(instanceId) ?? [];
+  }
+
+  /** Login por instancia (OAuth, dashboard): la contraseña es el token MCP propio de esa instancia. */
+  verifyInstanceLogin(instanceId: string, password: string): boolean {
+    const digests = this.ownDigestsFor(instanceId);
+    const candidate = sha256(password.trim());
+    let ok = false;
+    for (const digest of digests) {
+      if (timingSafeEqual(candidate, digest)) ok = true;
+    }
+    return ok;
+  }
+
+  /**
+   * Huella del token propio de una instancia, o undefined si no tiene. Cambia al rotarlo: las
+   * sesiones OAuth guardan la de su login y dejan de valer cuando ya no coincide.
+   */
+  instanceCredentialTag(instanceId: string): string | undefined {
+    const digests = this.ownDigestsFor(instanceId);
+    if (digests.length === 0) return undefined;
+    const hash = createHash("sha256");
+    for (const digest of digests) hash.update(digest);
+    return hash.digest("hex").slice(0, 32);
+  }
+
   /** Digests aplicables a una ruta: el del panel si existe, si no los de la instancia (env), si no los globales. */
   private digestsFor(instanceId: string | undefined): Buffer[] {
     if (instanceId === undefined) return this.globalDigests;

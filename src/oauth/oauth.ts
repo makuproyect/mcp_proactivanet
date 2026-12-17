@@ -104,10 +104,20 @@ export function loadOAuthConfig(env: Env): OAuthConfig | null {
   };
 }
 
+/** Login por instancia: usuario = id de la instancia, contraseña = su token MCP propio. */
+export interface InstanceLogin {
+  verify(instanceId: string, password: string): boolean;
+  /** Huella actual del token de la instancia (cambia al rotarlo), o undefined si no tiene. */
+  tag(instanceId: string): string | undefined;
+}
+
 export interface OAuthContext {
   /** true si la ruta (/mcp o /mcp/<id>) existe ahora mismo en el servidor. */
   resourcePathExists(path: string): boolean;
+  instanceLogin?: InstanceLogin;
 }
+
+const INSTANCE_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,31}$/;
 
 // ---------------------------------------------------------------------------------------------
 // Utilidades HTTP
@@ -221,7 +231,24 @@ export class OAuthServer {
   verifyAccessToken(token: string, resourcePath: string): boolean {
     const grant = this.store.getAccessToken(token);
     if (!grant) return false;
-    return this.resourceMatches(grant.resource, resourcePath);
+    return this.resourceMatches(grant.resource, resourcePath) && this.credentialStillValid(grant.credential);
+  }
+
+  /** Una sesión de login de instancia vale mientras el token de esa instancia no se haya rotado. */
+  private credentialStillValid(credential: string | undefined): boolean {
+    if (credential === undefined) return true;
+    const sep = credential.indexOf(":");
+    if (sep < 0) return false;
+    const tag = this.ctx.instanceLogin?.tag(credential.slice(0, sep));
+    return tag !== undefined && tag === credential.slice(sep + 1);
+  }
+
+  /** Id de instancia si `resource` es exactamente <issuer>/mcp/<id>; si no, undefined. */
+  private instanceIdOf(resource: string | undefined): string | undefined {
+    const prefix = `${this.config.issuer}/mcp/`;
+    if (resource === undefined || !resource.startsWith(prefix)) return undefined;
+    const id = resource.slice(prefix.length);
+    return INSTANCE_ID_PATTERN.test(id) ? id : undefined;
   }
 
   private resourceMatches(resource: string | undefined, resourcePath: string): boolean {
@@ -520,11 +547,23 @@ export class OAuthServer {
     if (this.loginFails.size > 10_000) this.loginFails.clear();
   }
 
-  private credentialsOk(user: string, password: string): boolean {
+  /**
+   * null si las credenciales no valen. undefined si son las de OAUTH_USER (acceso a todo). Un
+   * texto "<id>:<huella>" si son las de una instancia: solo valen si el cliente pide exactamente
+   * el recurso /mcp/<id> (sin recurso, el token valdría para todas las rutas).
+   */
+  private loginCredential(user: string, password: string, resource: string | undefined): string | undefined | null {
     // trim: espacios al copiar y pegar en el formulario (las contraseñas generadas no los llevan).
     const userOk = timingSafeEqual(sha256(user.trim()), this.config.userDigest);
     const passwordOk = timingSafeEqual(sha256(password.trim()), this.config.passwordDigest);
-    return userOk && passwordOk;
+    if (userOk && passwordOk) return undefined;
+
+    const id = this.instanceIdOf(resource);
+    const login = this.ctx.instanceLogin;
+    if (id === undefined || login === undefined || user.trim().toLowerCase() !== id) return null;
+    if (!login.verify(id, password)) return null;
+    const tag = login.tag(id);
+    return tag === undefined ? null : `${id}:${tag}`;
   }
 
   private async handleAuthorizePost(req: IncomingMessage, res: ServerResponse, clientIp: string | null): Promise<void> {
@@ -552,7 +591,8 @@ export class OAuthServer {
         error: "Demasiados intentos fallidos. Espere 15 minutos." }), value.redirectUri);
       return;
     }
-    if (!this.credentialsOk(form.get("username") ?? "", form.get("password") ?? "")) {
+    const credential = this.loginCredential(form.get("username") ?? "", form.get("password") ?? "", value.resource);
+    if (credential === null) {
       this.registerFail(ip);
       // 401: lo registra el log del proxy y fail2ban puede banear la IP (ver deploy/npm/fail2ban).
       sendPage(res, 401, renderLoginPage({ params: form, clientName: client.clientName, redirectUri: value.redirectUri, resource: value.resource,
@@ -569,6 +609,7 @@ export class OAuthServer {
       resource: value.resource,
       scope: value.scope,
       expiresAt: Date.now() + CODE_TTL_MS,
+      ...(credential !== undefined ? { credential } : {}),
     });
     const target = new URL(value.redirectUri);
     target.searchParams.set("code", code);
@@ -599,12 +640,19 @@ export class OAuthServer {
     return client;
   }
 
-  private async issueTokens(res: ServerResponse, clientId: string, resource: string | undefined, scope: string | undefined): Promise<void> {
+  private async issueTokens(
+    res: ServerResponse,
+    clientId: string,
+    resource: string | undefined,
+    scope: string | undefined,
+    credential: string | undefined,
+  ): Promise<void> {
     const accessToken = randomToken("mcp_at_");
     const refreshToken = randomToken("mcp_rt_");
     const now = Date.now();
-    const access: TokenGrant = { clientId, resource, scope, expiresAt: now + ACCESS_TTL_SECONDS * 1000 };
-    const refresh: TokenGrant = { clientId, resource, scope, expiresAt: now + REFRESH_TTL_SECONDS * 1000 };
+    const bound = credential !== undefined ? { credential } : {};
+    const access: TokenGrant = { clientId, resource, scope, expiresAt: now + ACCESS_TTL_SECONDS * 1000, ...bound };
+    const refresh: TokenGrant = { clientId, resource, scope, expiresAt: now + REFRESH_TTL_SECONDS * 1000, ...bound };
     await this.store.saveTokens(accessToken, access, refreshToken, refresh);
     sendJson(res, 200, {
       access_token: accessToken,
@@ -648,7 +696,11 @@ export class OAuthServer {
         sendOAuthError(res, 400, "invalid_target", "resource no coincide con el autorizado.");
         return;
       }
-      await this.issueTokens(res, client.clientId, code.resource ?? resource, code.scope);
+      if (!this.credentialStillValid(code.credential)) {
+        sendOAuthError(res, 400, "invalid_grant", "El token de la instancia ha cambiado; vuelva a iniciar sesión.");
+        return;
+      }
+      await this.issueTokens(res, client.clientId, code.resource ?? resource, code.scope, code.credential);
       return;
     }
 
@@ -663,7 +715,11 @@ export class OAuthServer {
         sendOAuthError(res, 400, "invalid_target", "resource no coincide con el autorizado.");
         return;
       }
-      await this.issueTokens(res, client.clientId, grant.resource, grant.scope);
+      if (!this.credentialStillValid(grant.credential)) {
+        sendOAuthError(res, 400, "invalid_grant", "El token de la instancia ha cambiado; vuelva a iniciar sesión.");
+        return;
+      }
+      await this.issueTokens(res, client.clientId, grant.resource, grant.scope, grant.credential);
       return;
     }
 

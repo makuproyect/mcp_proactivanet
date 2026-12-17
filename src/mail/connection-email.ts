@@ -21,6 +21,10 @@ export interface ConnectionEmailInput {
   readonly token: string | null;
   /** Usuario de OAuth a mostrar, o null si OAuth no está activo en este servidor. */
   readonly oauthUser: string | null;
+  /** Contraseña del login de la instancia (su token MCP); null/ausente = no va en el correo. */
+  readonly oauthPassword?: string | null;
+  /** URL del dashboard de métricas, si se puede entrar con usuario = id y contraseña = token. */
+  readonly dashboardUrl?: string | null;
   /** Qué secciones incluir (ya filtradas por admin.ts según lo disponible y lo pedido). */
   readonly include: { readonly token: boolean; readonly oauth: boolean };
 }
@@ -77,7 +81,9 @@ function buildText(r: Resolved): string {
       "   personalizado.",
       `2. Pega esta URL: ${r.mcpUrl}`,
       `3. Te pedirá iniciar sesión. Usuario: ${r.oauthUser}`,
-      "   (La contraseña te la debe dar quien administra el servidor; no va en este correo.)",
+      ...(r.oauthPassword
+        ? [`   Contraseña: ${r.oauthPassword}`]
+        : ["   (La contraseña te la debe dar quien administra el servidor; no va en este correo.)"]),
       "",
     );
   }
@@ -113,6 +119,17 @@ function buildText(r: Resolved): string {
       "  }",
       "",
       "  Si tu versión de mcp-remote no acepta --header tal cual, revisa \"npx -y mcp-remote --help\".",
+      "",
+    );
+  }
+
+  if (r.dashboardUrl && r.oauthPassword) {
+    lines.push(
+      "MÉTRICAS DE USO",
+      "---------------",
+      `Panel con las llamadas, errores y rendimiento de tu instancia: ${r.dashboardUrl}`,
+      `Usuario: ${r.instanceId}`,
+      `Contraseña: ${r.oauthPassword}`,
       "",
     );
   }
@@ -158,7 +175,9 @@ function buildHtml(r: Resolved): string {
           `<li style="margin-bottom:6px">En claude.ai, o en la app de escritorio/móvil: <b>Ajustes → Conectores → Añadir conector personalizado</b>.</li>` +
           `<li style="margin-bottom:6px">Pega esta URL:${codeBlock(r.mcpUrl)}</li>` +
           `<li>Te pedirá iniciar sesión. Usuario: <b>${escapeHtml(r.oauthUser ?? "")}</b><br>` +
-          `<span style="color:${p.muted};font-size:12.5px">La contraseña te la debe dar quien administra el servidor; no va en este correo.</span></li>` +
+          (r.oauthPassword
+            ? `Contraseña:${codeBlock(r.oauthPassword)}</li>`
+            : `<span style="color:${p.muted};font-size:12.5px">La contraseña te la debe dar quien administra el servidor; no va en este correo.</span></li>`) +
           `</ol>`,
       ),
     );
@@ -202,6 +221,19 @@ function buildHtml(r: Resolved): string {
           `<p style="margin:0 0 4px;color:${p.muted};font-size:12.5px">El mismo contenido sirve para los dos sistemas:</p>` +
           codeBlock(desktopJson) +
           `<p style="margin:10px 0 0;color:${p.muted};font-size:12px">Si tu versión de mcp-remote no acepta <code>--header</code> tal cual, revisa <code>npx -y mcp-remote --help</code>.</p>`,
+      ),
+    );
+  }
+
+  if (r.dashboardUrl && r.oauthPassword) {
+    sections.push(
+      card(
+        "Métricas de uso",
+        `<p style="margin:0 0 8px;color:${p.text}">Panel con las llamadas, errores y rendimiento de tu instancia:</p>` +
+          codeBlock(r.dashboardUrl) +
+          `<p style="margin:10px 0 0;color:${p.text}">Usuario: <b>${escapeHtml(r.instanceId)}</b></p>` +
+          `<p style="margin:4px 0 0;color:${p.text}">Contraseña:</p>` +
+          codeBlock(r.oauthPassword),
       ),
     );
   }

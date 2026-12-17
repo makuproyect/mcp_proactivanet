@@ -38,16 +38,34 @@ export function loadDashboardAuth(env: Readonly<Record<string, string | undefine
   return { userDigest: sha256(user), passwordDigest: sha256(password) };
 }
 
-function isAuthorized(header: string | undefined, auth: DashboardAuth): boolean {
-  if (header === undefined || !/^basic\s+/i.test(header)) return false;
+/** Login por instancia: usuario = id, contraseña = su token MCP propio (ver src/auth/mcp-auth.ts). */
+export type DashboardInstanceLogin = (instanceId: string, password: string) => boolean;
+
+const INSTANCE_ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,31}$/;
+
+/**
+ * "all" con DASHBOARD_USER/DASHBOARD_PASSWORD; el id de la instancia si entra con las credenciales
+ * de una instancia (solo verá sus datos); null si no vale ninguna.
+ */
+function authorizedScope(
+  header: string | undefined,
+  auth: DashboardAuth,
+  instanceLogin: DashboardInstanceLogin | null,
+): "all" | { instance: string } | null {
+  if (header === undefined || !/^basic\s+/i.test(header)) return null;
   const encoded = header.replace(/^basic\s+/i, "").trim();
   const decoded = Buffer.from(encoded, "base64").toString("utf8");
   const separator = decoded.indexOf(":");
-  if (separator < 0) return false;
+  if (separator < 0) return null;
+  const user = decoded.slice(0, separator);
+  const password = decoded.slice(separator + 1);
   // Se comparan siempre ambos digests (sin cortocircuito) para no revelar cuál falló.
-  const userOk = timingSafeEqual(sha256(decoded.slice(0, separator)), auth.userDigest);
-  const passwordOk = timingSafeEqual(sha256(decoded.slice(separator + 1)), auth.passwordDigest);
-  return userOk && passwordOk;
+  const userOk = timingSafeEqual(sha256(user), auth.userDigest);
+  const passwordOk = timingSafeEqual(sha256(password), auth.passwordDigest);
+  if (userOk && passwordOk) return "all";
+  const id = user.trim().toLowerCase();
+  if (instanceLogin !== null && INSTANCE_ID_PATTERN.test(id) && instanceLogin(id, password)) return { instance: id };
+  return null;
 }
 
 const COMMON_HEADERS = {
@@ -128,6 +146,7 @@ export function handleDashboardRequest(
   url: URL,
   auth: DashboardAuth | null,
   getCache: () => ResponseCache | null = () => null,
+  instanceLogin: DashboardInstanceLogin | null = null,
 ): boolean {
   if (url.pathname !== DASHBOARD_PREFIX && !url.pathname.startsWith(`${DASHBOARD_PREFIX}/`)) {
     return false;
@@ -136,7 +155,8 @@ export function handleDashboardRequest(
     sendNotFound(res);
     return true;
   }
-  if (!isAuthorized(req.headers.authorization, auth)) {
+  const scope = authorizedScope(req.headers.authorization, auth, instanceLogin);
+  if (scope === null) {
     res
       .writeHead(401, {
         ...COMMON_HEADERS,
@@ -148,7 +168,8 @@ export function handleDashboardRequest(
   }
   if (req.method === "POST" && url.pathname === `${DASHBOARD_PREFIX}/api/cache/clear`) {
     const cache = getCache();
-    if (!isSafeDashboardAction(req)) {
+    // Vaciar la caché afecta a todas las instancias: solo con las credenciales generales.
+    if (scope !== "all" || !isSafeDashboardAction(req)) {
       res.writeHead(403, COMMON_HEADERS).end();
       return true;
     }
@@ -160,7 +181,8 @@ export function handleDashboardRequest(
     return true;
   }
   const since = sinceParam(url);
-  const instance = instanceParam(url);
+  // Con credenciales de una instancia, el filtro es siempre esa instancia, pida lo que pida.
+  const instance = scope === "all" ? instanceParam(url) : scope.instance;
 
   switch (url.pathname) {
     case DASHBOARD_PREFIX:
@@ -168,7 +190,11 @@ export function handleDashboardRequest(
       sendHtml(res);
       return true;
     case `${DASHBOARD_PREFIX}/api/summary`:
-      sendJson(res, { ...getSummary(since, instance), instances: getKnownInstances() });
+      sendJson(res, {
+        ...getSummary(since, instance),
+        instances: scope === "all" ? getKnownInstances() : [scope.instance],
+        scope: scope === "all" ? null : scope.instance,
+      });
       return true;
     case `${DASHBOARD_PREFIX}/api/timeseries`:
       sendJson(res, getTimeSeries(optionalInt(url, "bucket"), optionalInt(url, "window"), Date.now(), instance));

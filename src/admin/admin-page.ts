@@ -117,7 +117,9 @@ export const ADMIN_HTML = `<!DOCTYPE html>
       conectarse a /mcp/&lt;id&gt;. Para las instancias del panel se genera solo, al darlas de
       alta, y se guarda junto al resto de la instancia: el botón "Token MCP" lo muestra para
       copiarlo o enviarlo por correo, y desde ahí se puede rotar (el anterior deja de valer al
-      momento, sin reiniciar). En estas instancias el MCP_AUTH_TOKEN del .env ya no sirve.
+      momento, sin reiniciar). En estas instancias el MCP_AUTH_TOKEN del .env ya no sirve. Ese
+      mismo token es la contraseña para iniciar sesión (usuario = id de la instancia) en el
+      conector de claude.ai y en el dashboard, que solo mostrará los datos de esa instancia.
     </p>
   </section>
 
@@ -131,7 +133,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
         <input id="token-value" readonly aria-label="Token de acceso MCP">
         <button type="button" class="primary" id="token-copy">Copiar</button>
       </div>
-      <p class="muted" style="margin:0;font-size:12px">El cliente MCP lo envía como <code>Authorization: Bearer &lt;token&gt;</code> a /mcp/<span id="token-dialog-path"></span>. Puedes volver a verlo aquí cuando quieras.</p>
+      <p class="muted" style="margin:0;font-size:12px">El cliente MCP lo envía como <code>Authorization: Bearer &lt;token&gt;</code> a /mcp/<span id="token-dialog-path"></span>. También es la contraseña del inicio de sesión (conector de claude.ai) y del dashboard, con usuario <strong id="token-dialog-user"></strong>. Puedes volver a verlo aquí cuando quieras.</p>
       <p class="dlg-status" id="token-status"></p>
     </div>
     <div class="dlg-foot">
@@ -160,7 +162,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
           <label class="method-opt" id="email-opt-token">
             <input type="checkbox" id="email-method-token" value="token">
             <span><span class="opt-title">Token Bearer (JSON)</span>
-              <span class="opt-desc">Para Claude Code o Claude Desktop (incluye el token en claro).</span></span>
+              <span class="opt-desc" id="email-token-desc">Para Claude Code o Claude Desktop (incluye el token en claro).</span></span>
           </label>
         </div>
         <p class="dlg-status" id="email-status"></p>
@@ -371,6 +373,13 @@ export const ADMIN_HTML = `<!DOCTYPE html>
     tokenBox.disabled = !inst.canSendToken;
     tokenBox.checked = inst.canSendToken && !emailCaps.oauthAvailable;
     tokenOpt.className = "method-opt" + (inst.canSendToken ? "" : " disabled");
+    var tokenDesc = "Para Claude Code o Claude Desktop (incluye el token en claro).";
+    if (!inst.canSendToken) {
+      tokenDesc = inst.hasMcpAuthToken && !inst.mcpAuthTokenViewable
+        ? "No disponible: este token es del formato antiguo y no se puede enviar. Pulsa \\"Rotar token MCP\\" en la fila de la instancia."
+        : "No disponible: esta instancia no tiene token MCP.";
+    }
+    byId("email-token-desc").textContent = tokenDesc;
 
     dialog.showModal();
   }
@@ -428,6 +437,7 @@ export const ADMIN_HTML = `<!DOCTYPE html>
   function openTokenDialog(id, token, message) {
     byId("token-dialog-id").textContent = id;
     byId("token-dialog-path").textContent = id;
+    byId("token-dialog-user").textContent = id;
     byId("token-value").value = token;
     byId("token-status").textContent = message || "";
     byId("token-status").className = "dlg-status" + (message ? " ok" : "");

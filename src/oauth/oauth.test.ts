@@ -4,13 +4,13 @@ import { createHash, randomBytes } from "node:crypto";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 
-import { OAuthServer, loadOAuthConfig } from "./oauth.js";
+import { OAuthServer, loadOAuthConfig, type InstanceLogin } from "./oauth.js";
 
 const USER = "operador";
 const PASSWORD = "una-clave-bien-larga";
 const CLAUDE_CALLBACK = "https://claude.ai/api/mcp/auth_callback";
 
-async function startServer(): Promise<{ base: string; oauth: OAuthServer; server: Server }> {
+async function startServer(instanceLogin?: InstanceLogin): Promise<{ base: string; oauth: OAuthServer; server: Server }> {
   // Primero se reserva el puerto para conocer el issuer (http://127.0.0.1:<puerto>).
   let oauth: OAuthServer | null = null;
   const server = createServer((req, res) => {
@@ -24,7 +24,11 @@ async function startServer(): Promise<{ base: string; oauth: OAuthServer; server
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   const config = loadOAuthConfig({ OAUTH_ISSUER: base, OAUTH_USER: USER, OAUTH_PASSWORD: PASSWORD });
   assert.ok(config);
-  oauth = await OAuthServer.create(config, { resourcePathExists: (p) => p === "/mcp" || p === "/mcp/cadm" }, null);
+  oauth = await OAuthServer.create(
+    config,
+    { resourcePathExists: (p) => p === "/mcp" || p === "/mcp/cadm" || p === "/mcp/paolo", instanceLogin },
+    null,
+  );
   return { base, oauth, server };
 }
 
@@ -194,4 +198,42 @@ test("loadOAuthConfig ignora espacios y \\r al final de usuario y contraseña", 
   assert.equal(a?.user, "cadm");
   assert.deepEqual(a?.userDigest, b?.userDigest);
   assert.deepEqual(a?.passwordDigest, b?.passwordDigest);
+});
+
+test("login por instancia: usuario = id, contraseña = su token; solo vale para su ruta y cae al rotar", async () => {
+  const tokens: Record<string, string> = { cadm: "token-de-cadm-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", paolo: "token-de-paolo-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" };
+  const instanceLogin: InstanceLogin = {
+    verify: (id, password) => tokens[id] !== undefined && tokens[id] === password.trim(),
+    tag: (id) => (tokens[id] !== undefined ? createHash("sha256").update(tokens[id] as string).digest("hex").slice(0, 32) : undefined),
+  };
+  const { base, oauth, server } = await startServer(instanceLogin);
+  try {
+    const reg = await register(base, { redirect_uris: [CLAUDE_CALLBACK], token_endpoint_auth_method: "none" });
+    const { client_id: clientId } = await reg.json() as { client_id: string };
+    const { verifier, challenge } = pkce();
+    const login = (user: string, password: string, resource: string) =>
+      postForm(`${base}/oauth/authorize`, new URLSearchParams([...authorizeForm(clientId, challenge, { resource }), ["username", user], ["password", password], ["action", "allow"]]));
+
+    const ok = await login("CADM", ` ${tokens.cadm} `, `${base}/mcp/cadm`);
+    assert.equal(ok.status, 302, "usuario sin distinguir mayúsculas y contraseña con espacios pegados");
+    const code = new URL(ok.headers.get("location") ?? "").searchParams.get("code") ?? "";
+    const tokenRes = await postForm(`${base}/oauth/token`, new URLSearchParams({ grant_type: "authorization_code", code, redirect_uri: CLAUDE_CALLBACK, client_id: clientId, code_verifier: verifier }));
+    assert.equal(tokenRes.status, 200);
+    const t = await tokenRes.json() as { access_token: string; refresh_token: string };
+    assert.equal(oauth.verifyAccessToken(t.access_token, "/mcp/cadm"), true);
+    assert.equal(oauth.verifyAccessToken(t.access_token, "/mcp/paolo"), false);
+    assert.equal(oauth.verifyAccessToken(t.access_token, "/mcp"), false);
+
+    assert.equal((await login("cadm", tokens.cadm as string, `${base}/mcp/paolo`)).status, 401, "las credenciales de cadm no abren paolo");
+    assert.equal((await login("paolo", tokens.cadm as string, `${base}/mcp/paolo`)).status, 401, "el token de otra instancia no vale");
+    assert.equal((await login("cadm", tokens.cadm as string, "")).status, 401, "sin recurso el token valdría para todo: se rechaza");
+
+    // Rotar el token de cadm corta su sesión: ni el access token ni el refresh siguen valiendo.
+    tokens.cadm = "token-rotado-cccccccccccccccccccccccccccccccccccccc";
+    assert.equal(oauth.verifyAccessToken(t.access_token, "/mcp/cadm"), false);
+    const refreshed = await postForm(`${base}/oauth/token`, new URLSearchParams({ grant_type: "refresh_token", refresh_token: t.refresh_token, client_id: clientId }));
+    assert.equal(refreshed.status, 400);
+  } finally {
+    server.close();
+  }
 });

@@ -836,7 +836,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   }
   function updateInstanceOptions(list) {
     var sel = byId("instance-select");
-    var wanted = [""].concat(list || []);
+    var wanted = sel.disabled ? (list || []).slice() : [""].concat(list || []);
     if (instanceFilter && wanted.indexOf(instanceFilter) < 0) wanted.push(instanceFilter);
     var current = Array.prototype.map.call(sel.options, function (o) { return o.value; });
     if (current.join("|") !== wanted.join("|")) {
@@ -905,6 +905,12 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
       getJson(withSince("calls?limit=100" + (byId("calls-errors-only").checked ? "&errors=1" : ""))),
       getJson(withInstance("cache"))
     ]).then(function (r) {
+      if (r[0].scope) {
+        // Entró con las credenciales de una instancia: solo ve esa, y vaciar la caché no le corresponde.
+        instanceFilter = r[0].scope;
+        byId("instance-select").disabled = true;
+        byId("cache-clear").style.display = "none";
+      }
       updateInstanceOptions(r[0].instances);
       renderSummary(r[0]);
       renderActivity(r[1]);

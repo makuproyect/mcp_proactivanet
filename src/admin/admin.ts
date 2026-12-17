@@ -168,6 +168,21 @@ function mcpBearerTokenFor(id: string, ctx: AdminContext): string | null {
   return envBearerTokenFor(id, ctx.fallbackEnv);
 }
 
+/**
+ * Contraseña del login de la instancia (OAuth y dashboard): su token MCP propio, nunca el global.
+ * Misma regla que McpAuth.verifyInstanceLogin; null si no se conoce en claro.
+ */
+function instanceLoginPasswordFor(id: string, ctx: AdminContext): string | null {
+  const entry = ctx.envInstanceIds.has(id) ? undefined : ctx.store.get(id);
+  if (entry?.mcpAuthToken) return entry.mcpAuthToken;
+  if (panelMcpAuthDigest(entry) !== undefined) return null;
+  return firstToken(ctx.fallbackEnv[instanceAuthVar(id)]);
+}
+
+function dashboardEnabled(env: Readonly<Record<string, string | undefined>>): boolean {
+  return Boolean(env.DASHBOARD_USER && env.DASHBOARD_PASSWORD);
+}
+
 function oauthUserFrom(env: Readonly<Record<string, string | undefined>>): string | null {
   const issuer = env.OAUTH_ISSUER?.trim();
   const user = env.OAUTH_USER?.trim();
@@ -579,7 +594,9 @@ async function handleSendEmail(req: IncomingMessage, res: ServerResponse, ctx: A
   const methods = new Set(methodsRaw as ("token" | "oauth")[]);
 
   const token = methods.has("token") ? mcpBearerTokenFor(id, ctx) : null;
-  const oauthUser = methods.has("oauth") ? oauthUserFrom(env) : null;
+  // Con OAuth activo, cada instancia con token propio entra con usuario = id y contraseña = token.
+  const loginPassword = oauthUserFrom(env) !== null ? instanceLoginPasswordFor(id, ctx) : null;
+  const oauthUser = methods.has("oauth") ? (loginPassword !== null ? id : oauthUserFrom(env)) : null;
   if ((methods.has("token") && token === null) && (methods.has("oauth") && oauthUser === null)) {
     sendJson(res, 400, {
       error: "Ninguno de los métodos pedidos está configurado en este servidor (ni token Bearer ni OAuth).",
@@ -604,6 +621,8 @@ async function handleSendEmail(req: IncomingMessage, res: ServerResponse, ctx: A
     baseUrl: publicBaseUrl(req, env),
     token,
     oauthUser,
+    oauthPassword: methods.has("oauth") ? loginPassword : null,
+    dashboardUrl: loginPassword !== null && dashboardEnabled(env) ? `${publicBaseUrl(req, env)}/dashboard` : null,
     include: { token: methods.has("token"), oauth: methods.has("oauth") },
   });
 

@@ -78,3 +78,15 @@ test("añade --allow-http a mcp-remote solo si la URL es http y no es localhost"
   assert.doesNotMatch(buildConnectionEmail({ ...base, baseUrl: "https://mcp.example.com" }).text, /--allow-http/);
   assert.doesNotMatch(buildConnectionEmail({ ...base, baseUrl: "http://localhost:3000" }).text, /--allow-http/);
 });
+
+test("con login de instancia el correo lleva usuario, contraseña y el enlace al dashboard", () => {
+  const email = buildConnectionEmail({
+    instanceId: "cadm", baseUrl: "https://mcp.example.com", token: null, oauthUser: "cadm",
+    oauthPassword: "clave-token-xyz", dashboardUrl: "https://mcp.example.com/dashboard",
+    include: { token: false, oauth: true },
+  });
+  assert.match(email.text, /Contraseña: clave-token-xyz/);
+  assert.match(email.text, /https:\/\/mcp\.example\.com\/dashboard/);
+  assert.doesNotMatch(email.text, /no va en este correo/);
+  assert.match(email.html, /clave-token-xyz/);
+});

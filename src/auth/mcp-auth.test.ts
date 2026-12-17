@@ -100,3 +100,17 @@ test("panelMcpAuthDigest: el token guardado manda, el hash antiguo vale solo si 
   const auth = McpAuth.load({}, ["demo"], (id) => panelMcpAuthDigest(id === "demo" ? { mcpAuthTokenHash: "zz" } : undefined));
   assert.equal(auth.isAuthorized(`Bearer ${token}`, "demo"), true, "un hash corrupto no debe lanzar ni bloquear");
 });
+
+test("verifyInstanceLogin usa solo el token propio de la instancia, nunca el global", () => {
+  const panel = generateInstanceMcpAuthToken();
+  const auth = McpAuth.load({ MCP_AUTH_TOKEN: A, [instanceAuthVar("envi")]: B }, ["envi", "sola"], (id) =>
+    id === "panel" ? sha256Hex(panel) : undefined,
+  );
+  assert.equal(auth.verifyInstanceLogin("panel", panel), true);
+  assert.equal(auth.verifyInstanceLogin("panel", A), false);
+  assert.equal(auth.verifyInstanceLogin("envi", B), true);
+  assert.equal(auth.verifyInstanceLogin("sola", A), false, "sin token propio no hay login, aunque exista el global");
+  assert.equal(auth.verifyInstanceLogin("inventada", A), false);
+  assert.equal(auth.instanceCredentialTag("sola"), undefined);
+  assert.notEqual(auth.instanceCredentialTag("panel"), auth.instanceCredentialTag("envi"));
+});

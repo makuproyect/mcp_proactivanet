@@ -636,7 +636,9 @@ async function handleHttpRequest(
   const url = new URL(req.url ?? "/", "http://localhost");
   const clientIp = clientIpOf(req);
 
-  if (handleDashboardRequest(req, res, url, dashboardAuth, () => responseCache)) {
+  const instanceLogin = (id: string, password: string): boolean =>
+    serving.instances.has(id) && serving.mcpAuth.verifyInstanceLogin(id, password);
+  if (handleDashboardRequest(req, res, url, dashboardAuth, () => responseCache, instanceLogin)) {
     return;
   }
 
@@ -852,6 +854,11 @@ async function main(): Promise<void> {
         if (path === HTTP_PATH) return legacyClient !== null;
         const match = MCP_PATH_PATTERN.exec(path);
         return match !== null && instances.has(match[1] as string);
+      },
+      // Usuario = id de la instancia, contraseña = su token MCP; la sesión cae si se rota el token.
+      instanceLogin: {
+        verify: (id, password) => instances.has(id) && mcpAuth.verifyInstanceLogin(id, password),
+        tag: (id) => (instances.has(id) ? mcpAuth.instanceCredentialTag(id) : undefined),
       },
     });
     console.error(`OAuth habilitado (issuer ${oauthConfig.issuer}, usuario "${oauthConfig.user}"): conectores personalizados de Claude con login.`);

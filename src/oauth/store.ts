@@ -30,6 +30,11 @@ export interface TokenGrant {
   readonly resource?: string;
   readonly scope?: string;
   readonly expiresAt: number;
+  /**
+   * Solo en logins de una instancia (usuario = id, contraseña = su token MCP): "<id>:<huella>" del
+   * token con el que se entró. Si el token se rota, la huella cambia y la sesión deja de valer.
+   */
+  readonly credential?: string;
 }
 
 export interface AuthorizationCode extends TokenGrant {
