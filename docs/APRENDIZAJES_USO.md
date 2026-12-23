@@ -51,6 +51,27 @@ si es distinta de la guardada. Rodeo (documentado en la pista, no automatizado):
 `/ManualWarranty=true` y `/WarrantyEndDate` con la misma fecha y otra hora, y después restaurar la
 hora original y comprobarlo leyendo el PC.
 
+### Token rechazado que parecía un error de configuración (22-12-2026)
+
+Una instancia del panel devolvía en todas las tools «Redirección no seguida (302): revise
+PROACTIVANET_SCHEME, PROACTIVANET_HOST y PROACTIVANET_BASE_PATH». El agente trasladó ese
+mensaje al usuario y le mandó revisar la configuración del servidor, que era correcta.
+
+- Con la URL configurada, la API respondía 401 sin token: host, esquema y ruta estaban bien.
+- Con cualquier token no válido respondía 302 a `/panet/common/exceptions/genericException.paw`.
+- Causa: el token de esa instancia no era válido. Se arregló pegando uno nuevo en `/admin`, sin reiniciar.
+
+Cambios: el error incluye el destino de la redirección (sin query) y, si es
+`genericException.paw`, dice «Token rechazado por Proactivanet» (`src/client/errors.ts`, con test).
+Lección: un mensaje de error con una causa equivocada hace que el agente la repita con seguridad;
+los mensajes deben dar la evidencia (a dónde redirige), no solo una hipótesis.
+
+### Prompts que «no existen»
+
+Un usuario pidió a Claude Desktop «la skill informe_auditoria» y la respuesta fue que no había
+ninguna. Es un prompt MCP: se lanza desde **+** → conector, o en Claude Code con
+`/mcp__<conector>__informe_auditoria`. Documentado en el manual (§19, «Cómo lanzar los prompts del MCP»).
+
 ## Pruebas de aceptación
 
 | Prueba | Estado |
@@ -71,3 +92,4 @@ Las pruebas E2E se hicieron con una API simulada; conviene confirmarlas con la i
 1. Error 500 por valor nulo en `GET /api/Incidents/{id}/sources`.
 2. Validación de `WarrantyEndDate` al modificar cualquier campo de un PC con garantía manual.
 3. `production` del catálogo devuelve el mismo mensaje para causas distintas, sin indicar el requisito que falta.
+4. Con un token no válido, la API responde 302 a una página HTML (`genericException.paw`) en lugar de 401 con un JSON de error. Sin header `Authorization` sí responde 401.

@@ -118,12 +118,38 @@ function describeStatus(status: number): string {
   }
 }
 
+/**
+ * Destino de una redirección, sin query ni fragmento (pueden llevar tokens o sesiones).
+ * Si la cabecera es relativa se devuelve solo su ruta.
+ */
+function describeLocation(header: string | null | undefined, secrets: readonly string[]): string | undefined {
+  const raw = header?.trim();
+  if (!raw) return undefined;
+  let shown: string;
+  try {
+    const url = new URL(raw);
+    shown = `${url.protocol}//${url.host}${url.pathname}`;
+  } catch {
+    shown = raw.split(/[?#]/)[0] ?? "";
+  }
+  shown = redactSecrets(shown, secrets).slice(0, 300);
+  return shown === "" ? undefined : shown;
+}
+
 function buildApiErrorMessage(
   status: number,
   detail: string | undefined,
   retryAfterSeconds: number | undefined,
+  location?: string,
 ): string {
+  // Proactivanet responde 302 a genericException.paw cuando el header Authorization trae un
+  // token que no puede validar (caducado, revocado, de otro entorno o mal copiado). Sin header
+  // responde 401. No es un problema de host ni de ruta.
+  if (status >= 300 && status < 400 && location && /\/genericException\.paw$/i.test(location)) {
+    return `Token rechazado por Proactivanet (${status} a la página de error genérico): revise el token de esta instancia (caducado, revocado, de otro entorno o con espacios al copiarlo) y PROACTIVANET_TOKEN_PREFIX.`;
+  }
   const parts = [describeStatus(status)];
+  if (location) parts.push(`El servidor redirige a: ${location}`);
   if (status === 429 || status === 503) {
     parts.push(
       retryAfterSeconds !== undefined
@@ -144,13 +170,16 @@ export function createApiError(args: {
   rawBody: string;
   retryAfterHeader: string | null;
   secrets: readonly string[];
+  /** Cabecera Location de una respuesta 3xx (se muestra sin query ni fragmento). */
+  locationHeader?: string | null;
 }): ProactivanetApiError {
   const safeBody = redactSecrets(args.rawBody, args.secrets).slice(0, MAX_RAW_BODY_LENGTH);
   const retryAfterSeconds = parseRetryAfter(args.retryAfterHeader);
   const detail = extractDetail(safeBody);
+  const location = describeLocation(args.locationHeader, args.secrets);
   return new ProactivanetApiError({
     status: args.status,
-    message: buildApiErrorMessage(args.status, detail, retryAfterSeconds),
+    message: buildApiErrorMessage(args.status, detail, retryAfterSeconds, location),
     retryAfterSeconds,
     rawBody: safeBody === "" ? undefined : safeBody,
   });

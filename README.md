@@ -326,6 +326,10 @@ en un solo sitio, [`src/ui/brand.ts`](src/ui/brand.ts).
   de tokens (cuenta con `count_by` antes de leer, resumen antes que detalle, solo redacta un
   borrador de KB —Síntoma / Causa Raíz / Solución— cuando hay un ticket cerrado real sin artículo
   vinculado). Admite `dias` (por defecto 30), `umbral` (por defecto 3), `categoria` y `conector`.
+- **Cómo lanzarlos**: son prompts MCP, no skills. En Claude web / Desktop: **+** → el conector →
+  el prompt. En Claude Code: `/mcp__<nombre-del-conector>__informe_auditoria` (`/mcp` o
+  `claude mcp list` dan el nombre). Si no aparecen en Desktop, reconecte el conector. Detalle en
+  el [manual, §19](docs/MANUAL_IMPLEMENTACION.md#cómo-lanzar-los-prompts-del-mcp).
 
 ## 🧭 Multi-instancia por URL (solo modo HTTP)
 
@@ -431,6 +435,10 @@ Alternativa sin NPM: [`deploy/nginx/`](deploy/nginx/README.md) (nginx + certbot 
   instancias multi-tenant tienen panel, y apagado/solo-red-local por defecto. El dashboard de
   métricas es de solo lectura.
 - Dashboard de métricas e IP de cliente: solo en modo HTTP (en stdio no hay IP ni dashboard).
+- El cliente no sigue redirecciones (para no reenviar el token a otro host). Si Proactivanet
+  responde 302 a `genericException.paw`, el MCP lo indica como **token rechazado**; en otro 3xx
+  muestra a dónde redirige. Ver [Diagnóstico de un 302](docs/MANUAL_IMPLEMENTACION.md#diagnóstico-de-un-302-redirección-no-seguida).
+- Los cambios de una instancia en `/admin` (token, host, ruta…) se aplican al guardar, sin reiniciar.
 
 ---
 

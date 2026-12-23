@@ -238,18 +238,36 @@ test("una redirección no se sigue y se reporta como error", async () => {
   const client = createProactivanetClient({
     env: { PROACTIVANET_TOKEN: FAKE_TOKEN },
     fetch: mockFetch(
-      () => new Response(null, { status: 302, headers: { location: "https://otro.example/" } }),
+      () => new Response(null, { status: 302, headers: { location: "https://otro.example/login?session=abc#x" } }),
       captured,
     ),
   });
   await assert.rejects(client.callOperation({ method: "GET", path: "/api/x" }), (err: unknown) => {
     assert.ok(err instanceof ProactivanetApiError);
     assert.equal(err.status, 302);
+    assert.match(err.message, /redirige a: https:\/\/otro\.example\/login/);
+    assert.doesNotMatch(err.message, /session=abc/);
     return true;
   });
   const captured0 = captured[0];
   assert.ok(captured0);
   assert.equal(captured0.init.redirect, "manual");
+});
+
+test("un 302 a genericException.paw se reporta como token rechazado", async () => {
+  const client = createProactivanetClient({
+    env: { PROACTIVANET_TOKEN: FAKE_TOKEN },
+    fetch: mockFetch(
+      () => new Response(null, { status: 302, headers: { location: "https://h.example/panet/common/exceptions/genericException.paw" } }),
+      [],
+    ),
+  });
+  await assert.rejects(client.callOperation({ method: "GET", path: "/api/x" }), (err: unknown) => {
+    assert.ok(err instanceof ProactivanetApiError);
+    assert.match(err.message, /Token rechazado/);
+    assert.doesNotMatch(err.message, /PROACTIVANET_SCHEME/);
+    return true;
+  });
 });
 
 test("parseRetryAfter acepta segundos y fecha HTTP", () => {
