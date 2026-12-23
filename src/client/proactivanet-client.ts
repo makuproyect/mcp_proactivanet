@@ -405,6 +405,7 @@ export function createProactivanetClient(
         rawBody,
         retryAfterHeader: response.headers.get("retry-after"),
         secrets,
+        locationHeader: response.headers.get("location"),
       });
     }
 

@@ -546,6 +546,43 @@ fichero de configuración fuera del repositorio que describe `deploy/iis/README.
 | `/dashboard` responde 404 | Falta `DASHBOARD_USER` o `DASHBOARD_PASSWORD` (el dashboard queda apagado a propósito), o el proceso no está en `MCP_TRANSPORT=http` | Definir ambas variables y reiniciar el proceso |
 | `/dashboard` responde 401 con credenciales correctas | Usuario o contraseña distintos a las variables, o el proxy delante elimina la cabecera `Authorization` | Revisar ambas variables; comprobar que el proxy reenvía `Authorization` |
 | El dashboard no muestra el histórico tras reiniciar | `METRICS_LOG_PATH` apunta a otra ruta, o el contenedor no conserva `data/` | Fijar la ruta con un volumen persistente o revisar el log de arranque (`Métricas: N eventos cargados`) |
+| Todas las tools devuelven «Token rechazado por Proactivanet (302 a la página de error genérico)» | Proactivanet no acepta el token de esa instancia: caducado, revocado, generado en otro entorno o pegado con espacios. La API responde 302 a `/panet/common/exceptions/genericException.paw` cuando el token no es válido (sin header `Authorization` responde 401) | Generar un token nuevo en esa instancia de Proactivanet y pegarlo en `/admin` (o en `PROACTIVANET[_<ID>]_TOKEN`). Dejar vacío el prefijo de Authorization salvo que la instancia lo pida. Ver [Diagnóstico de un 302](#diagnóstico-de-un-302-redirección-no-seguida) |
+| Todas las tools devuelven «Redirección no seguida (3xx)… El servidor redirige a: …» | `PROACTIVANET_SCHEME`, `PROACTIVANET_HOST` o `PROACTIVANET_BASE_PATH` no apuntan a la URL definitiva de la API | Comparar la URL de «redirige a» con la configurada y corregir la que difiera. Ver [Diagnóstico de un 302](#diagnóstico-de-un-302-redirección-no-seguida) |
+| He cambiado el token o el host de una instancia en `/admin` y sigue fallando | Normalmente el valor nuevo también es incorrecto: al guardar, el cambio se aplica al momento, sin reiniciar | Repetir la consulta: si el error persiste, revisar el valor guardado. Reiniciar no cambia nada |
+| Un prompt del MCP (`informe_auditoria`, `analisis_kb`) no aparece en Claude Desktop, o Claude dice que «no existe esa skill» | Es un prompt MCP, no una skill; o el conector se conectó antes de desplegar la versión con prompts; o no está activo en ese chat | Ver [Cómo lanzar los prompts del MCP](#cómo-lanzar-los-prompts-del-mcp) |
+
+### Diagnóstico de un 302 (redirección no seguida)
+
+El cliente **no sigue redirecciones** (`redirect: "manual"`), a propósito: seguirlas podría
+reenviar el token a otro host. Un 3xx se devuelve como error, y el mensaje incluye a dónde
+redirige Proactivanet (solo esquema, host y ruta; nunca la query, que puede llevar sesiones).
+
+| Destino de la redirección | Qué significa |
+|---|---|
+| `…/panet/common/exceptions/genericException.paw` | **Token rechazado.** El MCP lo reporta como «Token rechazado por Proactivanet». La configuración de host y ruta es correcta |
+| `…/panet/library/loginform/default.paw…` | La URL llega a la consola web, no a la API: revisar `PROACTIVANET_BASE_PATH` (la API vive en `<base>/api/...`) |
+| `https://…` cuando se configuró `http` | Falta `PROACTIVANET_SCHEME=https` |
+| Otro host | `PROACTIVANET_HOST` no es el definitivo (alias, dominio antiguo…) |
+
+Comprobación manual, sin token real (no envía credenciales):
+
+```bash
+H=https://<instancia>.proactivanet.com/panet
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' -H 'Accept: application/json' "$H/api/auth/info"
+# 401            -> host, esquema y ruta correctos (falta token, como se espera)
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' -H 'Accept: application/json' -H 'Authorization: x' "$H/api/auth/info"
+# 302 -> …/genericException.paw  -> así responde Proactivanet a un token no válido
+```
+
+Si con la URL configurada sale 401 sin token, y el MCP devuelve 302 a `genericException.paw`,
+el problema es el token de esa instancia y no el despliegue.
+
+Caso real (diciembre de 2026): una instancia del panel devolvía 302 en todas las consultas,
+mientras otra instancia del mismo servidor funcionaba. Host, esquema y ruta eran correctos; el
+token no era válido para ese entorno. Se resolvió pegando un token nuevo en `/admin`, sin
+reiniciar. El mensaje antiguo («revise PROACTIVANET_SCHEME, PROACTIVANET_HOST y
+PROACTIVANET_BASE_PATH») llevaba a buscar el fallo en el sitio equivocado; por eso ahora el MCP
+distingue el token rechazado y muestra el destino de la redirección.
 
 ---
 
@@ -776,6 +813,10 @@ curl -i -u operador:una-contraseña-larga http://127.0.0.1:3000/admin      # 200
   inmediato. No se puede borrar (ni editar) una instancia que venga de `PROACTIVANET_INSTANCES`.
 - Un id no puede estar a la vez en `PROACTIVANET_INSTANCES` y en el panel: si colisionan, manda
   el de entorno y se registra un aviso en los logs al arrancar.
+- **Los cambios se aplican al guardar, sin reiniciar**: el panel reconstruye el cliente de esa
+  instancia y lo pone en uso para la siguiente petición. Tampoco hay errores antiguos que esperar:
+  el servidor solo recuerda durante 60 s los 5xx de lectura y algunos errores de escritura, nunca
+  un 3xx ni un 401.
 
 ### Persistencia
 
@@ -1313,4 +1354,42 @@ oficial de Proactivanet.
   cerrados más repetidos que no tengan ya un artículo vinculado; nunca para tickets sin resolver
   ni para datos de prueba. Argumentos opcionales: `dias` (por defecto 30), `umbral` (nº mínimo de
   incidencias para considerarlo patrón, por defecto 3), `categoria` y `conector`.
+
+### Cómo lanzar los prompts del MCP
+
+`informe_auditoria` y `analisis_kb` son **prompts MCP**, no skills ni tools. El servidor los
+publica en stdio y en HTTP (también en `/mcp/<id>`). Si se le pide a Claude «usa la skill
+informe_auditoria», busca entre sus skills, no la encuentra y responde que no existe.
+
+| Cliente | Cómo lanzarlo |
+|---|---|
+| Claude web / Claude Desktop | En el chat, botón **+** → el conector (por ejemplo `proactivanet-demo`) → «Informe de auditoría ITAM / ITSM / ciberseguridad». Ahí se rellenan los argumentos |
+| Claude Code | `/mcp__<nombre-del-conector>__informe_auditoria`, por ejemplo `/mcp__proactivanet-demo__informe_auditoria` |
+| Cualquier cliente, sin menú | Pedirlo en texto libre: «hazme un informe de auditoría de Proactivanet siguiendo report_style». No ejecuta el prompt, pero las instrucciones del servidor hacen que use `report_style` |
+
+**Saber el nombre del conector** (cada persona ve el que puso al añadirlo; lo que identifica este
+MCP es la URL `…/mcp` o `…/mcp/<id>` de su despliegue):
+
+- Claude Code, en el chat: `/mcp` lista los servidores; al elegir uno, **View tools** muestra
+  sus tools. Escribir `/mcp__<nombre>__` sin pulsar Enter autocompleta sus prompts.
+- Claude Code, en la terminal: `claude mcp list` (nombre, URL y estado) y
+  `claude mcp get <nombre>` (configuración de uno).
+- Claude web / Desktop: Ajustes → Conectores.
+
+**Argumentos en Claude Code**: el texto que se escribe tras el comando se reparte **por orden**
+entre los argumentos (`cliente`, `conector`, `alcance`, `consultas`). Una frase libre acaba como
+valores de esos campos. Para lanzarlo sin argumentos, escribir solo el comando.
+
+**Si no aparece en Claude Desktop**, por orden de probabilidad:
+
+1. El conector se añadió antes de desplegar la versión con prompts y Desktop conserva la lista
+   antigua: Ajustes → Conectores → desconectar y volver a conectar, o cerrar Desktop del todo
+   (Cmd+Q / bandeja) y abrirlo.
+2. Se busca en el sitio equivocado: no sale escribiendo `/`, sale en **+** → conector.
+3. El conector no está activo en ese chat (interruptor en el menú de herramientas).
+4. El conector apunta a otro servidor MCP de Proactivanet que no tiene estos prompts. Para
+   comprobarlo: pedir «lista las herramientas del conector de Proactivanet»; si aparece
+   `report_style`, es este MCP.
+5. La versión del cliente no muestra prompts de conectores remotos. En ese caso, usar la
+   petición en texto libre.
 
