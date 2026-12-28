@@ -642,9 +642,13 @@ async function handleHttpRequest(
   const url = new URL(req.url ?? "/", "http://localhost");
   const clientIp = clientIpOf(req);
 
-  const instanceLogin = (id: string, password: string): boolean =>
-    serving.instances.has(id) && serving.mcpAuth.verifyInstanceLogin(id, password);
-  if (handleDashboardRequest(req, res, url, dashboardAuth, () => responseCache, instanceLogin)) {
+  const instanceLogin = {
+    verify: (id: string, password: string): boolean =>
+      serving.instances.has(id) && serving.mcpAuth.verifyInstanceLogin(id, password),
+    tag: (id: string): string | undefined =>
+      serving.instances.has(id) ? serving.mcpAuth.instanceCredentialTag(id) : undefined,
+  };
+  if (handleDashboardRequest(req, res, url, dashboardAuth, () => responseCache, instanceLogin, clientIp)) {
     return;
   }
 
@@ -706,7 +710,7 @@ function startHttp(serving: HttpServing): Promise<void> {
   const host = process.env.MCP_HOST?.trim() || "127.0.0.1";
   const dashboardAuth = loadDashboardAuth(process.env);
   if (dashboardAuth !== null) {
-    console.error("Dashboard de métricas habilitado en /dashboard (Basic Auth).");
+    console.error("Dashboard de métricas habilitado en /dashboard (login en /dashboard/login).");
   }
 
   const httpServer = createHttpServer((req, res) => {

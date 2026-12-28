@@ -35,6 +35,8 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   header .sub { opacity:.85; font-size:13px; margin-top:2px; }
   header .status { font-size:12px; background:rgba(255,255,255,.16); padding:4px 10px; border-radius:999px; }
   header .status.version { cursor:default; }
+  header .logout { font:inherit; font-size:12px; color:#fff; background:transparent; border:1px solid rgba(255,255,255,.45); padding:4px 12px; border-radius:999px; cursor:pointer; }
+  header .logout:hover { background:rgba(255,255,255,.16); }
   header .status.version.ok { background:rgba(10,172,35,.22); }
   header .status.version.warn { background:rgba(251,179,21,.26); }
   header .status.version.err { background:rgba(220,60,61,.26); }
@@ -129,6 +131,7 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
     </div>
     <span class="status version" id="version-badge" title="Comprobando la versión en ejecución…">Versión: comprobando…</span>
     <span class="status" id="status">Cargando...</span>
+    <button type="button" class="logout" id="logout">Cerrar sesión</button>
   </div>
 </header>
 <main>
@@ -885,8 +888,15 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
       badge.textContent = "Versión: error al comprobar";
     });
   }
+  function toLogin() { window.location.href = "/dashboard/login"; }
+  byId("logout").addEventListener("click", function () {
+    fetch("/dashboard/logout", { method: "POST", credentials: "same-origin", headers: { "X-Dashboard-Action": "logout" } })
+      .then(toLogin, toLogin);
+  });
   function getJson(name) {
     return fetch(API + name, { cache: "no-store", credentials: "same-origin" }).then(function (res) {
+      // Sesión caducada, cerrada en otra pestaña o token de la instancia rotado: volver al login.
+      if (res.status === 401) { toLogin(); throw new Error("Sesión cerrada"); }
       if (!res.ok) throw new Error("HTTP " + res.status + " en " + name);
       return res.json();
     });
@@ -939,6 +949,42 @@ export const DASHBOARD_HTML = `<!DOCTYPE html>
   setInterval(loadVersion, VERSION_REFRESH_MS);
 })();
 </script>
+</body>
+</html>
+`;
+
+/** Pantalla de login del dashboard (formulario sin JS; el servidor pone la cookie y redirige). Sin barras invertidas. */
+export const DASHBOARD_LOGIN_HTML = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Dashboard MCP Proactivanet</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+    font:14px/1.45 "Plus Jakarta Sans", PlusJakartaSans, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    background:linear-gradient(120deg, #0b2540 0%, #0b2540 55%, #0a4f7e 100%); color:#0b2540; }
+  .card { width:min(380px, 100%); background:#fff; border-radius:12px; border-top:4px solid #00a0dd; padding:24px; box-shadow:0 12px 40px rgba(0,0,0,.25); }
+  .brand { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+  .brand-logo { height:28px; width:auto; }
+  h1 { font-size:17px; margin:0; }
+  p.sub { margin:0 0 18px; color:#5b6b7a; font-size:12.5px; }
+  label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:#5b6b7a; margin-bottom:12px; }
+  input { font:inherit; padding:8px 10px; border:1px solid #e1e8ef; border-radius:6px; color:#0b2540; }
+  button { width:100%; font:inherit; font-weight:600; padding:9px 16px; border-radius:999px; border:none; background:#0b2540; color:#fff; cursor:pointer; margin-top:4px; }
+  .error { background:#fde8e8; color:#8a1f1f; padding:8px 10px; border-radius:6px; margin:0 0 14px; font-size:13px; }
+</style>
+</head>
+<body>
+<form class="card" method="post" action="/dashboard/login">
+  <div class="brand"><!--BRAND_LOGO--><h1>Dashboard MCP Proactivanet</h1></div>
+  <p class="sub">Con el id de tu instancia como usuario y su token MCP como contraseña verás solo tu instancia.</p>
+  <!--ERROR-->
+  <label>Usuario<input name="username" autocomplete="username" required autofocus></label>
+  <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+  <button type="submit">Entrar</button>
+</form>
 </body>
 </html>
 `;
