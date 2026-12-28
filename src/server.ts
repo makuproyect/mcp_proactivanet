@@ -18,7 +18,8 @@
  *   están definidas. Ver src/metrics/.
  *
  * Variables del cliente HTTP (PROACTIVANET_TOKEN, PROACTIVANET_HOST, ...): ver
- * src/client/proactivanet-client.ts. Sin PROACTIVANET_TOKEN el proceso termina al arrancar.
+ * src/client/proactivanet-client.ts. Sin PROACTIVANET_TOKEN, sin
+ * PROACTIVANET_INSTANCES y sin panel de administración, el proceso termina al arrancar.
  *
  * Multi-instancia (varios Proactivanet bajo el mismo servidor/puerto, solo modo HTTP): si se
  * define PROACTIVANET_INSTANCES (lista de ids separados por comas, p. ej. "demo,prod"), además
@@ -70,6 +71,7 @@ import {
   redactSecrets,
 } from "./client/errors.js";
 import { buildClientForInstance, buildInstanceRegistry, parseInstanceIds } from "./client/instances.js";
+import { RequestNotSentError } from "./client/request-limiter.js";
 import { allTools } from "./tools/generated/index.js";
 import { describePagination } from "./tools/pagination.js";
 import { callWithPatchFallback } from "./tools/patch-document.js";
@@ -166,6 +168,8 @@ const SERVER_INSTRUCTIONS = [
   "8. Confirme con el usuario antes de borrar, indicando cuántos elementos son.",
   "9. Las respuestas omiten Links y campos nulos; los listados muy grandes se recortan e indican el offset para seguir.",
   "10. Informes, páginas o documentos con estos datos: llame antes a report_style y siga su guía de diseño (marca Proactivanet). Para una auditoría completa existe el prompt informe_auditoria; para detectar incidencias recurrentes y brechas de KB con mínimo consumo de tokens, el prompt analisis_kb.",
+  "11. Ritmo: el servidor limita y pone en cola las llamadas de cada instancia; no lance más de 5 a la vez (2 si son escrituras). Ante un 429, un 503 o \"Petición NO enviada\", espere lo que indique el error antes de seguir; si es una cuota agotada, avise al usuario.",
+  "12. Si una creación (ticket, anotación, actividad...) acaba en timeout, error de red o 5xx, puede haberse guardado: compruébelo leyendo antes de repetirla, para no duplicarla.",
 ].join("\n");
 
 function numberArg(args: ToolArguments, name: string): number | undefined {
@@ -475,7 +479,9 @@ export function createMcpServer(
         httpStatus: err instanceof ProactivanetApiError ? err.status : undefined,
         errorMessage: message,
       });
-      return fail(message);
+      const failed = fail(message);
+      failed.run.notProcessed = err instanceof RequestNotSentError || (err instanceof ProactivanetApiError && err.status === 429);
+      return failed;
     }
   }
 
@@ -775,13 +781,13 @@ async function main(): Promise<void> {
     secrets.push(...registry.secrets);
   }
 
-  // El cliente de /mcp (instancia única) se crea si hay PROACTIVANET_TOKEN, o si no hay forma de
-  // configurar nada más: únicamente se omite cuando el panel de administración está habilitado
-  // (ADMIN_USER/ADMIN_PASSWORD) en modo http, para permitir un arranque sin ninguna instancia
-  // todavía, a la espera de que se den de alta desde /admin.
+  // El cliente de /mcp (instancia única) se crea si hay PROACTIVANET_TOKEN, o si no hay nada más
+  // que servir (y entonces falla indicando que falta el token). Sin token se omite, y /mcp no
+  // existe, cuando PROACTIVANET_INSTANCES ya define instancias o cuando el panel (ADMIN_USER/
+  // ADMIN_PASSWORD, solo http) permite darlas de alta después desde /admin.
   const tokenPresent = Boolean(process.env.PROACTIVANET_TOKEN?.trim());
   const adminEnabledHttp = transportMode === "http" && loadAdminAuth(process.env) !== null;
-  if (tokenPresent || !adminEnabledHttp) {
+  if (tokenPresent || (instanceIds.length === 0 && !adminEnabledHttp)) {
     legacyClient = createProactivanetClient();
     const token = process.env.PROACTIVANET_TOKEN?.trim();
     if (token) secrets.push(token);

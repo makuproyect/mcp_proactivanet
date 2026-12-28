@@ -72,6 +72,60 @@ Un usuario pidió a Claude Desktop «la skill informe_auditoria» y la respuesta
 ninguna. Es un prompt MCP: se lanza desde **+** → conector, o en Claude Code con
 `/mcp__<conector>__informe_auditoria`. Documentado en el manual (§19, «Cómo lanzar los prompts del MCP»).
 
+## Límites de uso y ritmo recomendado
+
+El swagger de Proactivanet documenta límites por volumen y simultaneidad (`429`), por cuota de hora,
+día, semana o mes (`429`) y por coste (`503`), pero no publica las cifras: dependen de cada instancia.
+
+**Observado en uso real** (1.355 llamadas a tools en sesiones de Claude Code, del 11 al 23 de
+diciembre de 2026):
+
+| Dato | Resultado |
+|---|---|
+| Lecturas ligeras | 497 en un minuto, todas de `incidents_get_sources_by_id` (190 con el 500 conocido) |
+| PATCH de PC con `batch_patch` | 2 lotes de 69, en 13 y 23 s (22 y 15 rechazados por validación) |
+| Escrituras en incidencias | 27 (4 con error), máximo 21 en un minuto; ninguna resolución |
+| Respuestas `429` o `503` | Ninguna |
+
+**Benchmark de lecturas** (24-12-2026, una instancia, `GET /api/Priorities` de un registro, desde un
+solo equipo y con un solo token): 1.115 peticiones, todas correctas.
+
+| Prueba | Resultado | p50 | p95 |
+|---|---|---|---|
+| Ráfaga de 16 simultáneas | 16/16 | 171 ms | 183 ms |
+| 60 por minuto | 60/60 | 138 ms | 148 ms |
+| 120 por minuto | 120/120 | 138 ms | 149 ms |
+| 300 por minuto | 300/300 | 137 ms | 147 ms |
+| 600 por minuto (10 por segundo) | 600/600 | 136 ms | 145 ms |
+
+**Prueba de escrituras** (24-12-2026, misma instancia): 10 tickets ficticios con el ciclo completo, de
+una en una y a 1 escritura por segundo como máximo. 40 escrituras, todas correctas.
+
+| Operación | Correctas | Mediana | Máximo |
+|---|---|---|---|
+| Crear incidencia | 10/10 | 415 ms | 2.009 ms (la primera) |
+| Anotar | 10/10 | 194 ms | 238 ms |
+| Escalar | 10/10 | 211 ms | 481 ms |
+| Resolver | 10/10 | 268 ms | 406 ms |
+
+No se alcanzó el límite en ninguna prueba: son mínimos comprobados, no máximos. No cubren escrituras
+simultáneas ni a más de 1 por segundo, listados grandes ni otras instancias.
+
+**Ritmo recomendado** (margen prudente, no límite técnico ni garantía):
+
+| Operación | Sostenido | Picos cortos | Simultáneas |
+|---|---|---|---|
+| Consultas ligeras | 2 por segundo | 5 por segundo | 5 |
+| Escrituras | 1 por segundo | 2 por segundo | 2 |
+
+- El MCP aplica por cada Proactivanet: 5 simultáneas (2 escrituras), 300 peticiones y 60 escrituras por
+  minuto, con cola y pausa tras `429`/`503` (`src/client/request-limiter.ts`; variables en el manual, §7).
+- `batch_patch` se detiene si la API no admite más o a los 40 s, y devuelve los ids `pendientes`. Cada
+  elemento es al menos una solicitud a la API.
+- Una creación que acaba en timeout o 5xx puede haberse guardado: comprobar antes de repetirla.
+- Para medir una instancia: `scripts/benchmark-limites.mjs` (solo lecturas; sin `--confirmar` solo
+  muestra el plan). Consume cuota: mejor en una instancia de pruebas.
+
 ## Pruebas de aceptación
 
 | Prueba | Estado |

@@ -35,3 +35,15 @@ test("count_by pagina y agrupa", async () => {
   assert.equal(out.completo, true);
   assert.deepEqual(out.recuento, { "Windows 11": 834, "Windows 10": 833, "(vacío)": 833 });
 });
+
+test("batch_patch se detiene si la API no admite más y devuelve los pendientes", async () => {
+  let calls = 0;
+  const limited: InternalRunner = async () => (++calls <= 3 ? { ok: true, data: {} } : { ok: false, message: "Límite de uso superado (429)", notProcessed: true });
+  const ids = Array.from({ length: 20 }, (_, i) => `id${i}`);
+  const out = await runBatchPatch({ tool: "pcs_patch_by_id", ids, operations: [{ op: "replace", path: "/Name", value: "x" }] }, tools, limited);
+  assert.equal(out.correctos, 3);
+  assert.equal(out.fallidos, 0);
+  assert.equal((out.pendientes as string[]).length, 17);
+  assert.ok(calls <= 5, `no debe seguir llamando: ${calls}`);
+  assert.match(String(out.aviso), /429/);
+});

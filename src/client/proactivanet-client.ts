@@ -31,7 +31,9 @@ import {
   ProactivanetClientError,
   ProactivanetNetworkError,
   createApiError,
+  parseRetryAfter,
 } from "./errors.js";
+import { limitsFromEnv, sharedLimiter, type RequestLimiter } from "./request-limiter.js";
 
 export {
   ProactivanetApiError,
@@ -171,7 +173,12 @@ export interface CreateProactivanetClientOptions {
   env?: Readonly<Record<string, string | undefined>>;
   /** Implementación de fetch (útil para tests). Por defecto la global de Node. */
   fetch?: typeof fetch;
-  /** Timeout por petición en milisegundos. Default: 30000. */
+  /**
+   * Limitador de peticiones. Por defecto, el compartido del destino (ver request-limiter.ts). Con un
+   * `fetch` inyectado (tests, sin red real) no se limita salvo que se pase uno.
+   */
+  limiter?: RequestLimiter;
+  /** Timeout por petición en milisegundos (no incluye la espera en cola). Default: 30000. */
   timeoutMs?: number;
 }
 
@@ -349,6 +356,8 @@ export function createProactivanetClient(
   const { config, token } = loadConfig(env);
   const fetchImpl = options.fetch ?? globalThis.fetch;
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  const limits = limitsFromEnv(env);
+  const limiter = options.limiter ?? (options.fetch ? undefined : sharedLimiter(config.baseUrl, limits));
 
   // Valor del header Authorization. Vive solo en esta closure, nunca en `config`.
   const authorizationValue = `${config.tokenPrefix}${token}`;
@@ -382,6 +391,16 @@ export function createProactivanetClient(
       payload = JSON.stringify(body);
     }
 
+    const send = () => sendRequest<T>(fullUrl, method, headers, payload);
+    return limiter ? limiter.run(method !== "GET", send) : send();
+  }
+
+  async function sendRequest<T>(
+    fullUrl: string,
+    method: HttpMethod,
+    headers: Record<string, string>,
+    payload: string | FormData | undefined,
+  ): Promise<ProactivanetResponse<T>> {
     let response: Response;
     try {
       response = await fetchImpl(fullUrl, {
@@ -399,6 +418,9 @@ export function createProactivanetClient(
     }
 
     if (!response.ok) {
+      if (response.status === 429 || response.status === 503) {
+        limiter?.pause(response.status, parseRetryAfter(response.headers.get("retry-after")));
+      }
       const rawBody = await response.text().catch(() => "");
       throw createApiError({
         status: response.status,

@@ -164,12 +164,15 @@ multi-tenant también se pueden gestionar desde el panel `/admin`, ver más abaj
 
 | Variable | Obligatoria | Default | Descripción |
 |---|:---:|---|---|
-| `PROACTIVANET_TOKEN` | **Sí** | — | Token de la API (Administración → Gestión de accesos → API REST) |
+| `PROACTIVANET_TOKEN` | **Sí**, salvo en multi-instancia o con el panel `/admin` | — | Token de la API (Administración → Gestión de accesos → API REST). Si falta en esos dos casos, el servidor arranca sin la ruta `/mcp` |
 | `PROACTIVANET_HOST` | No | `celsoalexdiaz.proactivanet.com` | Host de la instancia |
 | `PROACTIVANET_BASE_PATH` | No | `/panet` | `/panet` = demo, `/proactivanet` = producción |
 | `PROACTIVANET_SCHEME` | No | `https` | |
 | `PROACTIVANET_TOKEN_PREFIX` | No | *(vacío)* | Prefijo ante el token en `Authorization` (esquema `apiKey`, no Bearer estándar) |
 | `PROACTIVANET_ACCEPT_LANGUAGE` | No | `es` | |
+| `PROACTIVANET_MAX_PER_MINUTE` / `PROACTIVANET_MAX_WRITES_PER_MINUTE` | No | `300` / `60` | Máximo de peticiones y de escrituras por minuto hacia cada Proactivanet. Con `PROACTIVANET_<ID>_MAX_...` se fija por instancia |
+| `PROACTIVANET_MAX_CONCURRENT` / `PROACTIVANET_MAX_CONCURRENT_WRITES` | No | `5` / `2` | Máximo de peticiones y de escrituras simultáneas hacia cada Proactivanet |
+| `PROACTIVANET_MAX_QUEUE_SECONDS` | No | `25` | Espera máxima en cola; pasado ese tiempo la petición se rechaza sin enviarse |
 | `MCP_TRANSPORT` | No | `stdio` | `http` para exponerlo como servicio (Docker/IIS) |
 | `PORT` / `MCP_HOST` | No | `3000` / `127.0.0.1` | Solo en modo `http` |
 | `MCP_AUTH_TOKEN` | No (sí si se publica) | *(sin login)* | Login de `/mcp`: exige `Authorization: Bearer <token>` (mín. 32 caracteres, varios separados por comas). `PROACTIVANET_<ID>_MCP_AUTH_TOKEN` da token propio a `/mcp/<id>`. Solo en modo `http` |
@@ -292,7 +295,7 @@ punto en [`docs/APRENDIZAJES_USO.md`](docs/APRENDIZAJES_USO.md)):
   | *Path not found* | Ese campo no se modifica por PATCH |
 
 - **Tools propias** (además de las 680 generadas):
-  - `batch_patch`: el mismo PATCH sobre hasta 200 ids, de 4 en 4, con `dry_run` (muestra el valor actual) y resumen de correctos/fallidos por motivo. No hay borrado masivo a propósito.
+  - `batch_patch`: el mismo PATCH sobre hasta 200 ids, al ritmo que admite la instancia (unos 60 por llamada; el resto vuelve en `pendientes`), con `dry_run` (muestra el valor actual) y resumen de correctos/fallidos por motivo. No hay borrado masivo a propósito.
   - `count_by`: recuento de un listado por un campo (p. ej. PCs por `OsName`), paginando en el servidor sin traer el listado al contexto.
 - **Anotaciones MCP**: `readOnlyHint` en lecturas y `destructiveHint` en borrados; los DELETE piden confirmar con el usuario.
 - **Menos tools**: `MCP_READ_ONLY=true` expone solo lecturas; `MCP_TOOL_TAGS=Pcs,Devices,Incidents` limita a esos recursos. Use **un solo conector por instancia**: dos conectores a la misma instancia duplican todas las tools.

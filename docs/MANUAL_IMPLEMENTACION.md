@@ -387,8 +387,8 @@ docker compose down
 
 - **`Dockerfile`**: build multi-stage. La imagen final no contiene `spec/`, `src/` ni
   dependencias de desarrollo — solo `dist/` compilado y lo necesario para ejecutarlo.
-- **`docker-compose.yml`**: `PROACTIVANET_TOKEN` es obligatorio (`${PROACTIVANET_TOKEN:?...}`,
-  Compose se niega a arrancar sin él), healthcheck contra `/health` usando el propio
+- **`docker-compose.yml`**: pasa todo el `.env` al contenedor (el propio servidor valida los
+  tokens al arrancar), healthcheck contra `/health` usando el propio
   Node (la imagen alpine no trae `curl`/`wget`), `init: true` para que `docker stop`
   cierre el proceso limpio (el servidor no gestiona `SIGTERM` por sí mismo).
 - **`.dockerignore`**: excluye `spec/`, `*.md`, `.git`, `node_modules`, `.env` — nada de
@@ -450,12 +450,16 @@ ejecutarían allí, y el comportamiento de reinicio automático del servicio.
 
 | Variable | Obligatoria | Default | Dónde se usa | Descripción |
 |---|---|---|---|---|
-| `PROACTIVANET_TOKEN` | **Sí** | — | cliente HTTP | Token de la API. Sin él, el proceso no arranca. |
+| `PROACTIVANET_TOKEN` | **Sí**, salvo con `PROACTIVANET_INSTANCES` o con el panel `/admin` (modo HTTP) | — | cliente HTTP | Token de la API. Sin él, el proceso no arranca; en esos dos casos sí arranca, pero sin la ruta `/mcp` (solo `/mcp/<id>`). |
 | `PROACTIVANET_HOST` | No | `celsoalexdiaz.proactivanet.com` | cliente HTTP | Host de la instancia de Proactivanet. |
 | `PROACTIVANET_BASE_PATH` | No | `/panet` | cliente HTTP | `/panet` = demo, `/proactivanet` = producción. |
 | `PROACTIVANET_SCHEME` | No | `https` | cliente HTTP | `http` solo para pruebas locales. |
 | `PROACTIVANET_TOKEN_PREFIX` | No | *(vacío)* | cliente HTTP | Texto antepuesto al token en `Authorization` (apiKey, no Bearer estándar). |
 | `PROACTIVANET_ACCEPT_LANGUAGE` | No | `es` | cliente HTTP | Header `Accept-Language` de cada petición. |
+| `PROACTIVANET_MAX_PER_MINUTE` / `_MAX_WRITES_PER_MINUTE` | No | `300` / `60` | cliente HTTP | Peticiones y escrituras por minuto hacia cada Proactivanet. Ver «Límite de ritmo por instancia» más abajo. |
+| `PROACTIVANET_MAX_CONCURRENT` / `_MAX_CONCURRENT_WRITES` | No | `5` / `2` | cliente HTTP | Peticiones y escrituras simultáneas hacia cada Proactivanet. |
+| `PROACTIVANET_MAX_QUEUE_SECONDS` | No | `25` | cliente HTTP | Espera máxima en cola antes de rechazar la petición sin enviarla. |
+| `PROACTIVANET_<ID>_MAX_...` | No | hereda la genérica | cliente HTTP (modo multi-instancia) | Cualquiera de los cinco límites anteriores, solo para esa instancia. |
 | `MCP_TRANSPORT` | No | `stdio` | servidor | `http` para Docker/IIS; cualquier otro valor (u omitido) usa stdio. |
 | `MCP_HOST` | No | `127.0.0.1` | servidor (modo http) | Debe ser `0.0.0.0` dentro de un contenedor para ser alcanzable. |
 | `PORT` | No | `3000` | servidor (modo http) | Puerto del endpoint `/mcp` y `/health`. |
@@ -485,6 +489,22 @@ ejecutarían allí, y el comportamiento de reinicio automático del servicio.
 | `MCP_READ_ONLY` | No | `false` | servidor | `true`: solo se exponen las tools de lectura (y `count_by`). |
 | `MCP_TOOL_TAGS` | No | *(todas)* | servidor | Recursos (tags) a exponer, separados por comas: `Pcs,Devices,Incidents`. |
 | `BRAND_LOGO_PATH` | No | *(sin logo)* | servidor | Logo `.svg`/`.png` local (máx. 200 KB) incrustado en login, dashboard y admin. |
+
+### Límite de ritmo por instancia
+
+`src/client/request-limiter.ts` controla todas las llamadas antes de que salgan:
+
+- **Un cupo por Proactivanet de destino** (esquema + host + ruta base). Instancias con destinos
+  distintos no se afectan. Si dos ids apuntan al mismo, comparten cupo y se aplica el límite más estricto.
+- Lo que no cabe **espera en cola**. Si no puede salir a tiempo, se rechaza con «Petición NO enviada»,
+  que se puede repetir sin riesgo de duplicar.
+- Además de los límites por minuto, separa las salidas: como mucho 5 por segundo y 2 escrituras por
+  segundo, salvo que se configuren límites por minuto mayores.
+- Tras un `429` o `503`, **pausa ese destino** lo que indique `Retry-After` (30 s o 10 s si no viene;
+  máximo 15 min, y entonces vuelve a probar). No reintenta por su cuenta.
+- Las instancias del panel `/admin` usan los límites genéricos. Subir un límite requiere reiniciar.
+- **No cubre**: otras aplicaciones que usen la misma API, ni varios procesos del MCP a la vez (cada uno
+  tiene su cupo), ni cuotas o límites de la instancia menores que los configurados aquí.
 
 El token (y en general cualquier secreto) **nunca se pega en texto plano** en chats,
 commits o logs: en Docker se inyecta vía `.env` (ignorado por git), y en IIS vía el
@@ -537,7 +557,7 @@ fichero de configuración fuera del repositorio que describe `deploy/iis/README.
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
-| El proceso termina al arrancar con "Falta PROACTIVANET_TOKEN" | No se definió la variable | Definirla en `.env` (Docker) o en el fichero de configuración del servicio (IIS) |
+| El proceso termina al arrancar con "Falta PROACTIVANET_TOKEN" | No se definió la variable, y tampoco `PROACTIVANET_INSTANCES` ni el panel `/admin` | Definirla en `.env` (Docker) o en el fichero de configuración del servicio (IIS) |
 | `npm run build` falla con errores de TypeScript | `node_modules` desactualizado o corrupto | `rm -rf node_modules && npm ci` |
 | `docker build` falla en `npm ci` con errores de TLS/certificado | Proxy de red que intercepta TLS (típico de sandboxes/CI) | No ocurre en un host normal con salida directa a npm registry; si el host sí tiene un proxy TLS, inyectar su CA (`NODE_EXTRA_CA_CERTS`) en el build |
 | Respuesta HTTP se corta o llega bufferizada (modo HTTP / IIS) | ARR sin `responseBufferLimit="0"` o usando iisnode | Usar la configuración de `deploy/iis/web.config` tal cual, no iisnode |
@@ -1278,10 +1298,12 @@ respuesta añade `[Sugerencia]` para repetir con `%texto%`. No se aplica a `url`
 
 **`batch_patch`** `{tool, ids[], operations[], dry_run?}`
 
-- `tool`: una `*_patch_by_id` (con `entity_id`). Máximo 200 ids, 4 en paralelo.
+- `tool`: una `*_patch_by_id` (con `entity_id`). Máximo 200 ids; 2 escrituras en paralelo (4 lecturas
+  con `dry_run`) y al ritmo del limitador (§7), unos 60 por llamada.
 - `dry_run=true`: lee cada elemento con la `*_get_by_id` correspondiente y devuelve el valor
   actual de los campos que cambiarían; no modifica nada.
-- Respuesta: `correctos`, `fallidos`, `motivos` (agrupados) y `detalle_fallidos`.
+- Respuesta: `correctos`, `fallidos`, `motivos` (agrupados) y `detalle_fallidos`. Si la API no admite más o
+  pasan 40 s, deja de enviar y devuelve los ids restantes en `pendientes`.
 - Cada PATCH pasa por el mismo camino que una llamada normal (métricas, caché, pistas de error).
 - No existe borrado en lote, a propósito.
 

@@ -18,6 +18,7 @@
  * - PROACTIVANET_<ID>_HOST, _BASE_PATH, _SCHEME, _TOKEN_PREFIX, _ACCEPT_LANGUAGE: opcionales,
  *   si faltan se usa el valor genérico PROACTIVANET_* (o su default) — útil cuando varias
  *   instancias comparten host y solo cambia el basePath (ej. /panet vs /proactivanet).
+ * - PROACTIVANET_<ID>_MAX_CONCURRENT, _MAX_PER_MINUTE...: límites propios (ver request-limiter.ts).
  * - PROACTIVANET_<ID>_TOKEN: OBLIGATORIO por instancia, sin fallback al PROACTIVANET_TOKEN
  *   genérico. Esto es deliberado: evita que, por olvido, dos instancias acaben compartiendo
  *   credencial sin que quien despliega lo haya decidido explícitamente. Si de verdad comparten
@@ -25,6 +26,7 @@
  */
 
 import { ProactivanetClientError } from "./errors.js";
+import { LIMIT_ENV_SUFFIXES } from "./request-limiter.js";
 import { createProactivanetClient, type ProactivanetClient } from "./proactivanet-client.js";
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -49,6 +51,8 @@ export interface InstanceConfig {
   scheme?: string;
   tokenPrefix?: string;
   acceptLanguage?: string;
+  /** Límites propios (PROACTIVANET_MAX_*), con el nombre genérico. Los que falten se heredan. */
+  limits?: Env;
   token: string;
   /**
    * Token Bearer que un cliente MCP debe enviar para /mcp/<id>, generado por el panel (ver
@@ -90,7 +94,12 @@ export function buildClientForInstance(
   if (!token) {
     throw new ProactivanetClientError(`Instancia "${id}": falta el token.`);
   }
+  const limits = Object.fromEntries(LIMIT_ENV_SUFFIXES.map((suffix) => {
+    const key = `PROACTIVANET_${suffix}`;
+    return [key, nonEmptyOr(config.limits?.[key], fallbackEnv[key])];
+  }));
   const instanceEnv: Env = {
+    ...limits,
     PROACTIVANET_HOST: nonEmptyOr(config.host, fallbackEnv.PROACTIVANET_HOST),
     PROACTIVANET_BASE_PATH: config.basePath !== undefined ? config.basePath : fallbackEnv.PROACTIVANET_BASE_PATH,
     PROACTIVANET_SCHEME: nonEmptyOr(config.scheme, fallbackEnv.PROACTIVANET_SCHEME),
@@ -152,6 +161,7 @@ function configFromEnv(id: string, env: Env): InstanceConfig {
     scheme: env[`${prefix}SCHEME`],
     tokenPrefix: env[`${prefix}TOKEN_PREFIX`],
     acceptLanguage: env[`${prefix}ACCEPT_LANGUAGE`],
+    limits: Object.fromEntries(LIMIT_ENV_SUFFIXES.map((suffix) => [`PROACTIVANET_${suffix}`, env[`${prefix}${suffix}`]])),
   };
 }
 
