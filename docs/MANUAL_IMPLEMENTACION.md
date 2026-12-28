@@ -465,8 +465,8 @@ ejecutarían allí, y el comportamiento de reinicio automático del servicio.
 | `PORT` | No | `3000` | servidor (modo http) | Puerto del endpoint `/mcp` y `/health`. |
 | `MCP_AUTH_TOKEN` | No (sí si se publica fuera de una red de confianza) | *(vacío = sin login)* | servidor (modo http) | Token(s) Bearer que el cliente MCP debe enviar en `Authorization` para usar `/mcp` y `/mcp/<id>`. Mínimo 32 caracteres; varios separados por comas para rotar. Ver [sección 16](#16-login-bearer-de-mcp-y-publicación-con-nginx-proxy-manager-recomendado). |
 | `PROACTIVANET_<ID>_MCP_AUTH_TOKEN` | No | hereda `MCP_AUTH_TOKEN` | servidor (modo http) | Token(s) propios de `/mcp/<id>`; sustituyen a `MCP_AUTH_TOKEN` en esa ruta. |
-| `DASHBOARD_USER` | No | *(vacío = dashboard deshabilitado)* | servidor (modo http) | Usuario de Basic Auth del dashboard. Debe definirse junto con `DASHBOARD_PASSWORD`. Ver [sección 12](#12-dashboard-de-observabilidad-solo-modo-http). |
-| `DASHBOARD_PASSWORD` | No | *(vacío = dashboard deshabilitado)* | servidor (modo http) | Contraseña de Basic Auth del dashboard. Ambas variables deben estar definidas, si no el dashboard queda apagado. |
+| `DASHBOARD_USER` | No | *(vacío = dashboard deshabilitado)* | servidor (modo http) | Usuario del login del dashboard. Debe definirse junto con `DASHBOARD_PASSWORD`. Ver [sección 12](#12-dashboard-de-observabilidad-solo-modo-http). |
+| `DASHBOARD_PASSWORD` | No | *(vacío = dashboard deshabilitado)* | servidor (modo http) | Contraseña del login del dashboard. Ambas variables deben estar definidas, si no el dashboard queda apagado. |
 | `METRICS_LOG_PATH` | No | `data/metrics.jsonl` | servidor (ambos modos) | Fichero JSONL donde se añade una línea por llamada a tool. Contiene IPs de clientes: protegerlo. Rota solo según `METRICS_LOG_MAX_BYTES`/`_FILES`; para retención por antigüedad, limpiar aparte (p. ej. cron con `find -mtime`). |
 | `METRICS_LOG_MAX_BYTES` | No | `20971520` (20 MiB) | servidor | Tamaño máximo del fichero activo antes de rotar a `metrics.jsonl.1`. |
 | `METRICS_LOG_MAX_FILES` | No | `5` | servidor | Ficheros rotados a conservar (`.1` a `.N`); al superarlo se borra el más antiguo. |
@@ -564,7 +564,8 @@ fichero de configuración fuera del repositorio que describe `deploy/iis/README.
 | Una tool de subida de adjuntos falla con error de validación | El fichero no está en base64 o falta su nombre | Enviar el contenido en base64 (sin o con prefijo `data:`) y el nombre en `<campo>_name` |
 | Se lee un dato antiguo tras cambiarlo en la consola | La respuesta salió de la caché | Esperar al TTL de su tipo, bajarlo con `CACHE_TTL_OVERRIDES` o usar "Vaciar caché" en `/dashboard` |
 | `/dashboard` responde 404 | Falta `DASHBOARD_USER` o `DASHBOARD_PASSWORD` (el dashboard queda apagado a propósito), o el proceso no está en `MCP_TRANSPORT=http` | Definir ambas variables y reiniciar el proceso |
-| `/dashboard` responde 401 con credenciales correctas | Usuario o contraseña distintos a las variables, o el proxy delante elimina la cabecera `Authorization` | Revisar ambas variables; comprobar que el proxy reenvía `Authorization` |
+| El login del dashboard dice «Usuario o contraseña incorrectos» | Usuario o contraseña distintos a las variables (o al id y token MCP de la instancia) | Revisar ambos valores; tras 5 fallos, esa IP queda bloqueada 15 minutos |
+| El login del dashboard dice «Origen no permitido» | El proxy delante cambia la cabecera `Host` | Configurar el proxy para conservar el `Host` original |
 | El dashboard no muestra el histórico tras reiniciar | `METRICS_LOG_PATH` apunta a otra ruta, o el contenedor no conserva `data/` | Fijar la ruta con un volumen persistente o revisar el log de arranque (`Métricas: N eventos cargados`) |
 | Todas las tools devuelven «Token rechazado por Proactivanet (302 a la página de error genérico)» | Proactivanet no acepta el token de esa instancia: caducado, revocado, generado en otro entorno o pegado con espacios. La API responde 302 a `/panet/common/exceptions/genericException.paw` cuando el token no es válido (sin header `Authorization` responde 401) | Generar un token nuevo en esa instancia de Proactivanet y pegarlo en `/admin` (o en `PROACTIVANET[_<ID>]_TOKEN`). Dejar vacío el prefijo de Authorization salvo que la instancia lo pida. Ver [Diagnóstico de un 302](#diagnóstico-de-un-302-redirección-no-seguida) |
 | Todas las tools devuelven «Redirección no seguida (3xx)… El servidor redirige a: …» | `PROACTIVANET_SCHEME`, `PROACTIVANET_HOST` o `PROACTIVANET_BASE_PATH` no apuntan a la URL definitiva de la API | Comparar la URL de «redirige a» con la configurada y corregir la que difiera. Ver [Diagnóstico de un 302](#diagnóstico-de-un-302-redirección-no-seguida) |
@@ -668,10 +669,14 @@ catálogos y lo archivado se conservan.
 
 | Variable | Obligatoria | Default | Descripción |
 |---|---|---|---|
-| `DASHBOARD_USER` | Sí, junto con la otra | *(vacío)* | Usuario de Basic Auth |
-| `DASHBOARD_PASSWORD` | Sí, junto con la otra | *(vacío)* | Contraseña de Basic Auth |
+| `DASHBOARD_USER` | Sí, junto con la otra | *(vacío)* | Usuario del login |
+| `DASHBOARD_PASSWORD` | Sí, junto con la otra | *(vacío)* | Contraseña del login |
 
-- **Ambas definidas**: `/dashboard` queda activo y protegido con HTTP Basic Auth.
+- **Ambas definidas**: `/dashboard` queda activo y se entra por `/dashboard/login`. Con estas
+  credenciales se ven todas las instancias; con el id de una instancia y su token MCP, solo esa.
+- La sesión dura 12 horas y se cierra con «Cerrar sesión», al reiniciar el servidor o, si se entró
+  con una instancia, al rotar su token. Tras 5 fallos en el formulario, la IP se bloquea 15 minutos.
+- Los scripts pueden seguir enviando esas credenciales por HTTP Basic, sin cookie.
 - **Falta cualquiera**: todas las rutas `/dashboard*` responden **404**, igual que una ruta
   inexistente. No se revela que la funcionalidad existe.
 
@@ -684,16 +689,16 @@ DASHBOARD_PASSWORD=una-contraseña-larga
 Comprobación rápida:
 
 ```bash
-curl -i http://127.0.0.1:3000/dashboard                  # 401 + WWW-Authenticate: Basic
+curl -i http://127.0.0.1:3000/dashboard                  # 303 a /dashboard/login
 curl -i -u operador:una-contraseña-larga http://127.0.0.1:3000/dashboard   # 200, HTML
 ```
 
-Endpoints JSON del dashboard (todos con Basic Auth): `/dashboard/api/summary`,
+Endpoints JSON del dashboard (con sesión abierta o HTTP Basic; si no, 401): `/dashboard/api/summary`,
 `/dashboard/api/timeseries?bucket=1&window=60` (minutos), `/dashboard/api/slowest?limit=`,
 `/dashboard/api/errors?limit=`, `/dashboard/api/ips?limit=`, `/dashboard/api/calls?limit=&errors=1`
 y `/dashboard/api/cache`. Todos aceptan `since=<epoch ms>` e `instance=<id>`.
 
-> **Basic Auth viaja en claro** salvo que haya HTTPS delante. Publique el dashboard siempre
+> **Las credenciales y la cookie viajan en claro** salvo que haya HTTPS delante. Publique el dashboard siempre
 > detrás de un proxy o IIS con TLS, nunca directamente.
 
 ### Qué se registra (y qué no)
@@ -794,7 +799,7 @@ panel.
      (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `127.0.0.0/8`, link-local, `::1`, ULA
      IPv6 `fc00::/7`), la petición recibe **403** antes de leer ninguna cabecera de autenticación.
      Código en `src/admin/private-network.ts`.
-  2. **HTTP Basic Auth** (timing-safe, igual patrón que el dashboard): si la IP pasa el filtro
+  2. **HTTP Basic Auth** (comparación timing-safe): si la IP pasa el filtro
      anterior pero las credenciales no coinciden, **401**.
   - **Esto es defensa en profundidad, no el control principal.** El control principal sigue
     siendo no exponer el puerto a Internet (firewall, VPN, red interna, IIS/ARR solo en una red
@@ -1138,8 +1143,8 @@ Se evaluaron tres opciones:
   arranca**.
 - Solo se guardan en memoria digests SHA-256; la comparación es de tiempo constante y recorre
   todos los tokens sin cortocircuito.
-- `/health` sigue sin login (no devuelve datos). `/admin` y `/dashboard` mantienen su propio Basic
-  Auth, sin cambios.
+- `/health` sigue sin login (no devuelve datos). `/admin` mantiene su propio Basic
+  Auth y `/dashboard` su propio login.
 - Sin `MCP_AUTH_TOKEN`, el comportamiento es el de antes (sin login), con un `AVISO` al arrancar
   que lista las rutas abiertas. No se hizo obligatorio para no romper despliegues internos
   existentes (IIS, red local).

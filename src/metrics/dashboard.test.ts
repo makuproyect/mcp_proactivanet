@@ -92,3 +92,23 @@ test("dashboard: el usuario general ve todo y Basic sigue valiendo para scripts"
     server.close();
   }
 });
+
+test("dashboard: el formulario del navegador puede entrar y otra web no", async () => {
+  const { base, server } = await start({});
+  const post = (origin: string): Promise<Response> => fetch(`${base}/dashboard/login`, {
+    method: "POST",
+    headers: { Origin: origin },
+    body: new URLSearchParams({ username: "admin", password: "clave-admin-larga" }),
+    redirect: "manual",
+  });
+  try {
+    // Con "no-referrer" los navegadores mandan "Origin: null" al enviar el formulario y el login daría 403.
+    assert.equal((await fetch(`${base}/dashboard/login`)).headers.get("referrer-policy"), "same-origin");
+    assert.equal((await login(base, "admin", "mala")).headers.get("referrer-policy"), "same-origin");
+    assert.equal((await post(base)).status, 303);
+    assert.equal((await post("null")).status, 403);
+    assert.equal((await post("https://otra-web.example")).status, 403);
+  } finally {
+    server.close();
+  }
+});

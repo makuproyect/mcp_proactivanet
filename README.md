@@ -177,7 +177,7 @@ multi-tenant también se pueden gestionar desde el panel `/admin`, ver más abaj
 | `PORT` / `MCP_HOST` | No | `3000` / `127.0.0.1` | Solo en modo `http` |
 | `MCP_AUTH_TOKEN` | No (sí si se publica) | *(sin login)* | Login de `/mcp`: exige `Authorization: Bearer <token>` (mín. 32 caracteres, varios separados por comas). `PROACTIVANET_<ID>_MCP_AUTH_TOKEN` da token propio a `/mcp/<id>`. Solo en modo `http` |
 | `OAUTH_ISSUER` / `OAUTH_USER` / `OAUTH_PASSWORD` | No | *(deshabilitado)* | Las tres activan OAuth: conector personalizado en el chat de Claude (claude.ai/app) con pantalla de login. Ver `deploy/npm/README.md` |
-| `DASHBOARD_USER` / `DASHBOARD_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan `/dashboard` con Basic Auth. Solo en modo `http` |
+| `DASHBOARD_USER` / `DASHBOARD_PASSWORD` | No | *(deshabilitado)* | Ambas definidas activan `/dashboard`, con login en `/dashboard/login`. Solo en modo `http` |
 | `CACHE_TTL_SECONDS` | No | *(desactivada)* | Caché de consultas GET en memoria, en segundos (p. ej. `60`). Se ve y se vacía en `/dashboard` |
 | `CACHE_TTL_INVENTORY_SECONDS` / `CACHE_TTL_CATALOG_SECONDS` | No | `900` / `1800` | Plazo de caché para inventario (PCs, CIs...) y catálogos (tipos, estados...). Tickets archivados o cerrados: `CACHE_TTL_HISTORY_SECONDS` (3600). `CACHE_TTL_OVERRIDES=Incidents=15,Pcs=900` ajusta por recurso. Ver "Caché de consultas" |
 | `CACHE_MAX_MB` | No | `50` | Memoria máxima de la caché |

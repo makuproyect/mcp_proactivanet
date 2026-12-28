@@ -197,6 +197,8 @@ function sendLoginPage(res: ServerResponse, status: number, error: string | null
   res
     .writeHead(status, {
       ...COMMON_HEADERS,
+      // Con no-referrer el navegador envía "Origin: null" en el formulario y sameOriginOrAbsent lo rechaza.
+      "Referrer-Policy": "same-origin",
       ...extraHeaders,
       "Content-Type": "text/html; charset=utf-8",
       "Content-Security-Policy": LOGIN_CSP,
