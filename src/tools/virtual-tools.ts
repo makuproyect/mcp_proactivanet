@@ -17,13 +17,18 @@ export interface InternalRun {
   data?: unknown;
   /** Mensaje de error (con su pista) si !ok. */
   message?: string;
+  /** La API no llegó a procesarla (429, o el limitador no la envió): se puede repetir sin riesgo. */
+  notProcessed?: boolean;
   cached?: boolean;
 }
 
 export type InternalRunner = (tool: ToolDefinition, args: ToolArguments) => Promise<InternalRun>;
 
 export const BATCH_PATCH_MAX_IDS = 200;
-const BATCH_CONCURRENCY = 4;
+const READ_CONCURRENCY = 4;
+const WRITE_CONCURRENCY = 2;
+/** Pasado este tiempo no se empiezan más elementos: muchos clientes MCP cortan la llamada hacia los 60 s. */
+const BATCH_BUDGET_MS = 40_000;
 const COUNT_PAGE = 1000;
 const COUNT_MAX_RECORDS_DEFAULT = 20_000;
 const COUNT_MAX_RECORDS_LIMIT = 100_000;
@@ -49,8 +54,9 @@ const OPERATIONS_SCHEMA = {
 export const BATCH_PATCH_TOOL: Tool = {
   name: "batch_patch",
   description:
-    "Aplica el MISMO PATCH a varios elementos de un recurso (hasta 200 ids), de 4 en 4. Devuelve un resumen breve: " +
-    "correctos, fallidos y el motivo de cada fallo. Use dry_run=true primero para ver el valor actual de los campos " +
+    "Aplica el MISMO PATCH a varios elementos de un recurso (hasta 200 ids), al ritmo que admite la instancia. Devuelve un resumen breve: " +
+    "correctos, fallidos y el motivo de cada fallo. Si no da tiempo a todos (unos 60 por llamada), devuelve en \"pendientes\" los ids " +
+    "no enviados: repita la llamada solo con esos ids. Use dry_run=true primero para ver el valor actual de los campos " +
     "que cambiarían sin modificar nada. Recomendado: pruebe antes con un solo id, compruebe el resultado leyendo el " +
     "elemento y después lance el resto. No borra: para borrados use la tool individual y confirme con el usuario.",
   inputSchema: {
@@ -99,17 +105,34 @@ function short(message: string | undefined): string {
   return text.length > 300 ? `${text.slice(0, 300)}…` : text;
 }
 
-async function mapLimited<T, R>(items: readonly T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
-  const results = new Array<R>(items.length);
+/**
+ * Ejecuta fn sobre cada id con simultaneidad limitada. Si la API o el limitador no admiten más
+ * (notProcessed), o se agota el tiempo, no empieza ninguno más y devuelve el resto en `pending`.
+ */
+async function runBatch<R>(
+  ids: readonly string[], limit: number, call: (id: string) => Promise<InternalRun>, toRow: (id: string, r: InternalRun) => R,
+): Promise<{ rows: R[]; pending: string[]; reason?: string }> {
+  const rows = new Map<string, R>();
+  const deadline = Date.now() + BATCH_BUDGET_MS;
   let next = 0;
+  let reason: string | undefined;
   const worker = async (): Promise<void> => {
-    while (next < items.length) {
-      const index = next++;
-      results[index] = await fn(items[index] as T);
+    while (next < ids.length && reason === undefined) {
+      if (Date.now() >= deadline) { reason = "Tiempo máximo por llamada alcanzado."; return; }
+      const id = ids[next++] as string;
+      const r = await call(id);
+      if (r.notProcessed) reason ??= short(r.message);
+      else rows.set(id, toRow(id, r));
     }
   };
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
-  return results;
+  await Promise.all(Array.from({ length: Math.min(limit, ids.length) }, worker));
+  const pending = ids.filter((id) => !rows.has(id));
+  return { rows: ids.filter((id) => rows.has(id)).map((id) => rows.get(id) as R), pending, reason };
+}
+
+function pendingInfo(pending: readonly string[], reason: string | undefined): Record<string, unknown> {
+  if (pending.length === 0) return {};
+  return { pendientes: pending, aviso: `${pending.length} elementos sin procesar: ${reason ?? ""} Repita la llamada solo con los ids de "pendientes".` };
 }
 
 function topField(path: string): string {
@@ -133,21 +156,20 @@ export async function runBatchPatch(args: ToolArguments, toolsByName: ReadonlyMa
   if (args.dry_run === true) {
     const getTool = toolsByName.get(name.replace(/_patch_by_id$/, "_get_by_id"));
     if (!getTool) throw new InvalidArgumentsError(`No hay tool de lectura para ${name}; no se puede hacer dry_run.`);
-    const rows = await mapLimited(uniqueIds, BATCH_CONCURRENCY, async (id) => {
-      const r = await run(getTool, { entity_id: id });
+    const { rows, pending, reason } = await runBatch(uniqueIds, READ_CONCURRENCY, (id) => run(getTool, { entity_id: id }), (id, r) => {
       if (!r.ok) return { id, error: short(r.message) };
       const record = (r.data ?? {}) as Record<string, unknown>;
       const current: Record<string, unknown> = {};
       for (const field of fields) current[field] = field in record ? record[field] : "(no aparece en la ficha)";
       return { id, name: record.Name ?? record.Title ?? record.Code, actual: current };
     });
-    return { dry_run: true, tool: name, elementos: uniqueIds.length, cambiaria: operations, estado_actual: rows };
+    return { dry_run: true, tool: name, elementos: uniqueIds.length, cambiaria: operations, estado_actual: rows, ...pendingInfo(pending, reason) };
   }
 
-  const results = await mapLimited(uniqueIds, BATCH_CONCURRENCY, async (id) => {
-    const r = await run(patchTool, { entity_id: id, body: { operations } });
-    return r.ok ? { id, ok: true } : { id, ok: false, error: short(r.message) };
-  });
+  const { rows: results, pending, reason } = await runBatch(
+    uniqueIds, WRITE_CONCURRENCY, (id) => run(patchTool, { entity_id: id, body: { operations } }),
+    (id, r): { id: string; ok: boolean; error?: string } => (r.ok ? { id, ok: true } : { id, ok: false, error: short(r.message) }),
+  );
   const failed = results.filter((r) => !r.ok);
   const reasons = new Map<string, number>();
   for (const f of failed) reasons.set(f.error as string, (reasons.get(f.error as string) ?? 0) + 1);
@@ -158,6 +180,7 @@ export async function runBatchPatch(args: ToolArguments, toolsByName: ReadonlyMa
     fallidos: failed.length,
     motivos: Object.fromEntries([...reasons.entries()].sort((a, b) => b[1] - a[1])),
     detalle_fallidos: failed.map((f) => ({ id: f.id, error: f.error })),
+    ...pendingInfo(pending, reason),
   };
 }
 
@@ -178,12 +201,14 @@ export async function runCountBy(args: ToolArguments, toolsByName: ReadonlyMap<s
   let seen = 0;
   let complete = false;
   let missingField = 0;
+  let readError: string | undefined;
   for (let offset = 0; seen < maxRecords; offset += COUNT_PAGE) {
     const pageArgs: ToolArguments = { ...(filters as ToolArguments), [paramName("$limit")]: COUNT_PAGE, [paramName("$offset")]: offset };
     if (hasParam("$fields")) pageArgs[paramName("$fields")] = [field];
     const r = await run(listTool, pageArgs);
     if (!r.ok) {
       if (seen === 0) throw new InvalidArgumentsError(r.message ?? "Error al leer el listado.");
+      readError = short(r.message);
       break;
     }
     const page = Array.isArray(r.data) ? r.data : [];
@@ -210,7 +235,8 @@ export async function runCountBy(args: ToolArguments, toolsByName: ReadonlyMap<s
   if (sorted.length > COUNT_MAX_VALUES) {
     result.otros = { valores: sorted.length - COUNT_MAX_VALUES, registros: sorted.slice(COUNT_MAX_VALUES).reduce((s, [, n]) => s + n, 0) };
   }
-  if (!complete) result.aviso = `Se pararon en ${seen} registros (max_records). Súbalo o añada filtros para contar el resto.`;
+  if (readError) result.aviso = `Recuento INCOMPLETO: falló la lectura tras ${seen} registros. ${readError}`;
+  else if (!complete) result.aviso = `Se pararon en ${seen} registros (max_records). Súbalo o añada filtros para contar el resto.`;
   if (seen > 0 && missingField === seen) {
     result.aviso = `El campo "${field}" no aparece en los registros (todos cuentan como vacío). Revise el nombre exacto con una lectura de 1 registro.`;
   }
