@@ -35,7 +35,7 @@ Además de traducir, ayuda a que el LLM se equivoque menos y gaste menos llamada
 | 🧰 **Tools propias** | `batch_patch` (cambios en lote con `dry_run`) y `count_by` (recuentos por campo). |
 | 🧩 **Esquemas fieles a la API** | PATCH con el formato real, filtros con operadores (`>=,10`, `IN(a,b)`, `BETWEEN`), campos personalizados y adjuntos. |
 | 📊 **Dashboard** | Rendimiento, volumen, métodos, recursos, caché y errores, filtrable por fecha e instancia. |
-| 🎨 **Imagen de marca** | Pantallas con los colores y la letra de Proactivanet; guía `report_style` y prompts `informe_auditoria` y `analisis_kb` para informes. |
+| 🎨 **Imagen de marca** | Pantallas con los colores y la letra de Proactivanet; guía `report_style` y prompts `informe_auditoria`, `analisis_kb` y `arquitectura_catalogo` para informes. |
 | 🔐 **OAuth 2.1** | Conector personalizado en el chat de Claude (web, escritorio y móvil) con pantalla de login propia. |
 
 > [!IMPORTANT]
@@ -329,6 +329,10 @@ en un solo sitio, [`src/ui/brand.ts`](src/ui/brand.ts).
   de tokens (cuenta con `count_by` antes de leer, resumen antes que detalle, solo redacta un
   borrador de KB —Síntoma / Causa Raíz / Solución— cuando hay un ticket cerrado real sin artículo
   vinculado). Admite `dias` (por defecto 30), `umbral` (por defecto 3), `categoria` y `conector`.
+- **Prompt `arquitectura_catalogo`**: detecta categorías genéricas («Otros», «General»...) que
+  concentran tickets y propone subcategorías, con el nº de tickets que lo justifica. No cambia el
+  catálogo sin confirmación. Admite `dias` (por defecto 90), `categorias_genericas`, `umbral` (por
+  defecto 5) y `conector`.
 - **Cómo lanzarlos**: son prompts MCP, no skills. En Claude web / Desktop: **+** → el conector →
   el prompt. En Claude Code: `/mcp__<nombre-del-conector>__informe_auditoria` (`/mcp` o
   `claude mcp list` dan el nombre). Si no aparecen en Desktop, reconecte el conector. Detalle en

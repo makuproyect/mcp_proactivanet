@@ -570,7 +570,7 @@ fichero de configuración fuera del repositorio que describe `deploy/iis/README.
 | Todas las tools devuelven «Token rechazado por Proactivanet (302 a la página de error genérico)» | Proactivanet no acepta el token de esa instancia: caducado, revocado, generado en otro entorno o pegado con espacios. La API responde 302 a `/panet/common/exceptions/genericException.paw` cuando el token no es válido (sin header `Authorization` responde 401) | Generar un token nuevo en esa instancia de Proactivanet y pegarlo en `/admin` (o en `PROACTIVANET[_<ID>]_TOKEN`). Dejar vacío el prefijo de Authorization salvo que la instancia lo pida. Ver [Diagnóstico de un 302](#diagnóstico-de-un-302-redirección-no-seguida) |
 | Todas las tools devuelven «Redirección no seguida (3xx)… El servidor redirige a: …» | `PROACTIVANET_SCHEME`, `PROACTIVANET_HOST` o `PROACTIVANET_BASE_PATH` no apuntan a la URL definitiva de la API | Comparar la URL de «redirige a» con la configurada y corregir la que difiera. Ver [Diagnóstico de un 302](#diagnóstico-de-un-302-redirección-no-seguida) |
 | He cambiado el token o el host de una instancia en `/admin` y sigue fallando | Normalmente el valor nuevo también es incorrecto: al guardar, el cambio se aplica al momento, sin reiniciar | Repetir la consulta: si el error persiste, revisar el valor guardado. Reiniciar no cambia nada |
-| Un prompt del MCP (`informe_auditoria`, `analisis_kb`) no aparece en Claude Desktop, o Claude dice que «no existe esa skill» | Es un prompt MCP, no una skill; o el conector se conectó antes de desplegar la versión con prompts; o no está activo en ese chat | Ver [Cómo lanzar los prompts del MCP](#cómo-lanzar-los-prompts-del-mcp) |
+| Un prompt del MCP (`informe_auditoria`, `analisis_kb`, `arquitectura_catalogo`) no aparece en Claude Desktop, o Claude dice que «no existe esa skill» | Es un prompt MCP, no una skill; o el conector se conectó antes de desplegar la versión con prompts; o no está activo en ese chat | Ver [Cómo lanzar los prompts del MCP](#cómo-lanzar-los-prompts-del-mcp) |
 
 ### Diagnóstico de un 302 (redirección no seguida)
 
@@ -1381,10 +1381,16 @@ oficial de Proactivanet.
   cerrados más repetidos que no tengan ya un artículo vinculado; nunca para tickets sin resolver
   ni para datos de prueba. Argumentos opcionales: `dias` (por defecto 30), `umbral` (nº mínimo de
   incidencias para considerarlo patrón, por defecto 3), `categoria` y `conector`.
+- **Prompt MCP `arquitectura_catalogo`**: limpieza de la taxonomía de categorías. Cuenta con
+  `count_by` los tickets de las categorías genéricas, lee solo una muestra de títulos y propone de 2
+  a 4 subcategorías por cada una. Pide confirmación antes de crear, editar o inactivar categorías.
+  Argumentos opcionales: `dias` (por defecto 90), `categorias_genericas` (nombres separados por
+  comas; por defecto `Otros,General,Varios,Sin categorizar,Pendiente`), `umbral` (nº mínimo de
+  tickets, por defecto 5) y `conector`.
 
 ### Cómo lanzar los prompts del MCP
 
-`informe_auditoria` y `analisis_kb` son **prompts MCP**, no skills ni tools. El servidor los
+`informe_auditoria`, `analisis_kb` y `arquitectura_catalogo` son **prompts MCP**, no skills ni tools. El servidor los
 publica en stdio y en HTTP (también en `/mcp/<id>`). Si se le pide a Claude «usa la skill
 informe_auditoria», busca entre sus skills, no la encuentra y responde que no existe.
 

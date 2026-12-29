@@ -83,6 +83,7 @@ import {
   DEFAULT_MAX_RESPONSE_CHARS, changedFields, exactTextFilters, fitToSize, flatToOperations, isFlatPatchBody, stripNoise, writeSummary,
 } from "./tools/response-shaping.js";
 import { AUDIT_PROMPT, REPORT_STYLE_TOOL, getAuditPrompt, reportStyleGuide } from "./ui/report-style.js";
+import { CATALOG_ANALYSIS_PROMPT, getCatalogAnalysisPrompt } from "./ui/catalog-analysis.js";
 import { KB_ANALYSIS_PROMPT, getKbAnalysisPrompt } from "./ui/kb-analysis.js";
 import { loadBrandLogo } from "./ui/brand.js";
 import { BATCH_PATCH_TOOL, COUNT_BY_TOOL, runBatchPatch, runCountBy, type InternalRun } from "./tools/virtual-tools.js";
@@ -167,7 +168,7 @@ const SERVER_INSTRUCTIONS = [
   "7. Un error 500 al leer un registro (p. ej. fuentes de una incidencia) significa dato desconocido, no vacío.",
   "8. Confirme con el usuario antes de borrar, indicando cuántos elementos son.",
   "9. Las respuestas omiten Links y campos nulos; los listados muy grandes se recortan e indican el offset para seguir.",
-  "10. Informes, páginas o documentos con estos datos: llame antes a report_style y siga su guía de diseño (marca Proactivanet). Para una auditoría completa existe el prompt informe_auditoria; para detectar incidencias recurrentes y brechas de KB con mínimo consumo de tokens, el prompt analisis_kb.",
+  "10. Informes, páginas o documentos con estos datos: llame antes a report_style y siga su guía de diseño (marca Proactivanet). Para una auditoría completa existe el prompt informe_auditoria; para detectar incidencias recurrentes y brechas de KB con mínimo consumo de tokens, el prompt analisis_kb; para repartir categorías genéricas en subcategorías, el prompt arquitectura_catalogo.",
   "11. Ritmo: el servidor limita y pone en cola las llamadas de cada instancia; no lance más de 5 a la vez (2 si son escrituras). Ante un 429, un 503 o \"Petición NO enviada\", espere lo que indique el error antes de seguir; si es una cuota agotada, avise al usuario.",
   "12. Si una creación (ticket, anotación, actividad...) acaba en timeout, error de red o 5xx, puede haberse guardado: compruébelo leyendo antes de repetirla, para no duplicarla.",
 ].join("\n");
@@ -287,7 +288,7 @@ export function createMcpServer(
     { capabilities: { tools: {}, prompts: {} }, instructions: SERVER_INSTRUCTIONS },
   );
 
-  server.setRequestHandler(ListPromptsRequestSchema, () => ({ prompts: [AUDIT_PROMPT, KB_ANALYSIS_PROMPT] }));
+  server.setRequestHandler(ListPromptsRequestSchema, () => ({ prompts: [AUDIT_PROMPT, KB_ANALYSIS_PROMPT, CATALOG_ANALYSIS_PROMPT] }));
   server.setRequestHandler(GetPromptRequestSchema, (request) => {
     const args = request.params.arguments ?? {};
     switch (request.params.name) {
@@ -295,6 +296,8 @@ export function createMcpServer(
         return getAuditPrompt(args);
       case KB_ANALYSIS_PROMPT.name:
         return getKbAnalysisPrompt(args);
+      case CATALOG_ANALYSIS_PROMPT.name:
+        return getCatalogAnalysisPrompt(args);
       default:
         throw new McpError(ErrorCode.InvalidParams, `Prompt desconocido: ${request.params.name}`);
     }
